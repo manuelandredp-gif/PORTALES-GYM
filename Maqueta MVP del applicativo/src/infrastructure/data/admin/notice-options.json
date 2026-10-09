@@ -1,0 +1,5 @@
+{
+  "tipos":    [ { "k": "evento", "t": "Evento" }, { "k": "horario", "t": "Horario" }, { "k": "promo", "t": "Promoción" }, { "k": "aviso", "t": "Aviso" } ],
+  "publicos": [ "Todos los socios", "Solo activos", "En riesgo de baja" ],
+  "tipoLabels": { "evento": "Evento", "horario": "Horario", "promo": "Promoción", "aviso": "Aviso" }
+}

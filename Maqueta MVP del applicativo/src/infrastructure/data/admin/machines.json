@@ -1,0 +1,8 @@
+[
+  { "name": "Prensa de piernas",        "code": "GYM-014", "scans": 386, "hasVideo": true },
+  { "name": "Press de pecho",           "code": "GYM-003", "scans": 341, "hasVideo": true },
+  { "name": "Jalón al pecho",           "code": "GYM-007", "scans": 318, "hasVideo": true },
+  { "name": "Extensión de cuádriceps",  "code": "GYM-011", "scans": 264, "hasVideo": true },
+  { "name": "Remo sentado",             "code": "GYM-009", "scans": 231, "hasVideo": false },
+  { "name": "Elevación de gemelos",     "code": "GYM-021", "scans": 147, "hasVideo": false }
+]

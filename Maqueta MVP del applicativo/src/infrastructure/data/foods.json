@@ -1,0 +1,16 @@
+[
+  { "name": "Pechuga de pollo", "portion": "150 g", "kcal": 248, "p": 47, "c": 0, "g": 5 },
+  { "name": "Huevo", "portion": "1 unidad", "kcal": 78, "p": 6, "c": 1, "g": 5 },
+  { "name": "Arroz cocido", "portion": "1 taza", "kcal": 205, "p": 4, "c": 45, "g": 0 },
+  { "name": "Quinua cocida", "portion": "1 taza", "kcal": 222, "p": 8, "c": 39, "g": 4 },
+  { "name": "Atún en agua", "portion": "1 lata", "kcal": 128, "p": 29, "c": 0, "g": 1 },
+  { "name": "Palta", "portion": "media", "kcal": 160, "p": 2, "c": 9, "g": 15 },
+  { "name": "Plátano", "portion": "1 unidad", "kcal": 105, "p": 1, "c": 27, "g": 0 },
+  { "name": "Yogur griego", "portion": "200 g", "kcal": 130, "p": 20, "c": 8, "g": 3 },
+  { "name": "Lentejas cocidas", "portion": "1 taza", "kcal": 230, "p": 18, "c": 40, "g": 1 },
+  { "name": "Pan integral", "portion": "2 rebanadas", "kcal": 160, "p": 8, "c": 28, "g": 2 },
+  { "name": "Camote horneado", "portion": "200 g", "kcal": 180, "p": 4, "c": 41, "g": 0 },
+  { "name": "Maní tostado", "portion": "30 g", "kcal": 170, "p": 7, "c": 6, "g": 14 },
+  { "name": "Queso fresco", "portion": "80 g", "kcal": 200, "p": 14, "c": 3, "g": 15 },
+  { "name": "Avena", "portion": "60 g", "kcal": 228, "p": 8, "c": 40, "g": 4 }
+]

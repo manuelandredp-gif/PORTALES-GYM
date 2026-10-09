@@ -1,0 +1,1083 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Propuesta de implementación y mantenimiento · Portales Gym 2026</title>
+<link rel="stylesheet" href="styles/propuesta/main.css">
+<script defer src="src/infrastructure/persistence/StorageAdapter.js"></script>
+<script defer src="src/infrastructure/persistence/ViewModePreference.js"></script>
+<script defer src="src/domain/services/RoiCalculator.js"></script>
+<script defer src="src/presentation/controllers/propuesta/ReadingProgressController.js"></script>
+<script defer src="src/presentation/controllers/propuesta/SectionJumpController.js"></script>
+<script defer src="src/presentation/controllers/propuesta/ViewModeController.js"></script>
+<script defer src="src/presentation/controllers/propuesta/RoiSimulatorController.js"></script>
+<script defer src="src/presentation/controllers/propuesta/FaqAccordionController.js"></script>
+<script defer src="src/presentation/controllers/propuesta/PrintButtonController.js"></script>
+</head>
+<body>
+
+<!-- ================= BARRA EJECUTIVA SUPERIOR ================= -->
+<div id="executive-toolbar" class="no-print">
+  <div class="tb-brand">
+    <img src="project/uploads/pasted-1788578065021-0.png" alt="Portales Gym">
+    <div>
+      <span class="full-title">Portales Gym · </span><strong>Propuesta 2026</strong>
+    </div>
+    <span class="tb-badge">Gerencia</span>
+  </div>
+
+  <div class="tb-controls">
+    <select id="sectionJump" class="tb-select" title="Saltar a una sección">
+      <option value="sec-cover">📄 Portada</option>
+      <option value="sec-01">01 · Resumen ejecutivo</option>
+      <option value="sec-02">02 · Diagnóstico</option>
+      <option value="sec-03">03 · App del socio</option>
+      <option value="sec-04">04 · Panel del gym</option>
+      <option value="sec-05">05 · Arquitectura</option>
+      <option value="sec-06">06 · RF App socio</option>
+      <option value="sec-07">07 · RF Panel e IA</option>
+      <option value="sec-08">08 · RNF</option>
+      <option value="sec-09">09 · Caso de negocio (ROI)</option>
+      <option value="sec-10">10 · Comparativa</option>
+      <option value="sec-11">11 · Implementación y valor</option>
+      <option value="sec-12">12 · Horas y WBS</option>
+      <option value="sec-13">13 · IA con Claude</option>
+      <option value="sec-14">14 · Cuota desglosada</option>
+      <option value="sec-15">15 · SLA y Soporte</option>
+      <option value="sec-16">16 · Pagos y garantías</option>
+      <option value="sec-17">17 · Cronograma 12 sem.</option>
+      <option value="sec-18">18 · Plan de adopción</option>
+      <option value="sec-19">19 · Riesgos y mitigación</option>
+      <option value="sec-20">20 · Preguntas frecuentes</option>
+      <option value="sec-21">21 · Condiciones y firma</option>
+      <option value="sec-anexo-a">Anexo A · Pantallas</option>
+      <option value="sec-anexo-b">Anexo B · Fuentes y glosario</option>
+    </select>
+
+    <button id="toggleViewBtn" class="tb-btn" title="Alternar entre modo página A4 y lectura móvil fluida">
+      <span id="viewModeIcon">📱</span> <span id="viewModeLabel" class="btn-text-long">Vista Móvil</span>
+    </button>
+
+    <button id="jumpRoiBtn" class="tb-btn" title="Ir al Simulador de Retorno de Inversión">
+      📊 <span class="btn-text-long">Simulador ROI</span>
+    </button>
+
+    <a href="app.html" target="_blank" class="tb-btn primary" title="Abrir y probar la App Móvil en localhost:3000">
+      📲 <span>Probar App Móvil</span>
+    </a>
+
+    <button id="printBtn" class="tb-btn" title="Imprimir o Guardar como PDF en formato A4">
+      🖨️ <span class="btn-text-long">Imprimir PDF</span>
+    </button>
+  </div>
+
+  <div id="reading-progress"></div>
+</div>
+
+
+<!-- ================= PORTADA ================= -->
+<section id="sec-cover" class="page cover">
+  <div class="band">
+    <div style="display:flex;align-items:center;gap:12px">
+      <img src="project/uploads/pasted-1788578065021-0.png" alt="Portales Gym" style="width:64px;height:64px;border-radius:14px;display:block">
+      <div>
+        <div style="font-family:'Bahnschrift','Segoe UI',sans-serif;font-size:18px;font-weight:700;color:#fff">Portales Gym</div>
+        <div style="font-size:9px;letter-spacing:.18em;color:var(--acc);text-transform:uppercase">Tacna · Solo para socios</div>
+      </div>
+    </div>
+    <h1>Propuesta de<br>implementación y mantenimiento</h1>
+    <div class="lead">App del socio con rutina y alimentación generadas por IA, escaneo QR de máquinas, progreso y clases; panel administrador con asistencia, retención, máquinas y avisos. Informe completo: diagnóstico, requerimientos, caso de negocio, costos desglosados, plan de pagos por hitos, garantías, cronograma y plan de adopción.</div>
+    <div style="margin-top:14px"><span class="tag" style="background:var(--acc);color:var(--ink)">Versión completa para gerencia</span> <span class="tag" style="background:#2E2F36;color:#fff">24 páginas · precios verificados a la fecha</span></div>
+  </div>
+  <div class="meta">
+    <div><div class="k">Preparado para</div><div class="v">Gerencia de Portales Gym</div></div>
+    <div><div class="k">Fecha</div><div class="v">Tacna, septiembre de 2026</div></div>
+    <div><div class="k">Base del documento</div><div class="v">Prototipos aprobados "Portales Gym 2026" (app del socio) y "Portales Gym Admin" (panel), 412 socios activos</div></div>
+    <div><div class="k">Moneda</div><div class="v">Soles (S/) · T/C referencial S/ 4.00 por US$</div></div>
+  </div>
+  <div class="stats">
+    <div class="stat"><div class="lbl">Implementación</div><div class="val">S/ 500</div><div class="note">en 3 pagos por hitos (40 · 30 · 30) · valor referencial S/ 23,400</div></div>
+    <div class="stat"><div class="lbl">Mantenimiento</div><div class="val">S/ 200/mes</div><div class="note">IA + soporte + 4 h de mejoras · hasta 500 socios</div></div>
+    <div class="stat"><div class="lbl">Permanencia</div><div class="val">18 meses</div><div class="note">luego mes a mes con 30 días de aviso</div></div>
+    <div class="stat"><div class="lbl">Membresía vitalicia</div><div class="val">De por vida</div><div class="note">1 membresía para el desarrollador · parte del acuerdo · listo en 12 semanas</div></div>
+  </div>
+</section>
+
+<!-- ================= RESUMEN EJECUTIVO ================= -->
+<section id="sec-01" class="page">
+  <div class="pg-head"><div class="brand"><img src="project/uploads/pasted-1788578065021-0.png" alt="">Portales Gym · Propuesta 2026</div><div class="sec">01 · Resumen ejecutivo</div></div>
+  <span class="kicker">Qué se propone</span>
+  <h2>Una app para el socio y un panel para el gym</h2>
+  <p class="sub">El socio entra con el correo que dejó en recepción, responde un cuestionario y la <strong>IA le genera su rutina y su alimentación</strong>. En sala escanea el <strong>QR de la máquina</strong>, ve el video de uso y registra sus series; en casa sigue sus comidas, su peso y sus medidas. El gym ve en su <strong>panel</strong> quién viene, quién dejó de venir, qué máquinas se usan y publica avisos, eventos y clases.</p>
+
+  <div class="grid" style="grid-template-columns:1.15fr 1fr;margin-top:6px">
+    <div class="pkg rec">
+      <div class="name">Precios, en claro</div>
+      <div style="font-size:9.4px;color:var(--muted);margin:2px 0 6px">Incluye app Android en Google Play, panel administrador, backend, IA, QR en 28 máquinas, capacitación y manuales.</div>
+      <table class="tight" style="font-size:9.2px">
+        <tr><th>Concepto</th><th class="num">Monto</th><th>Cuándo se paga</th></tr>
+        <tr><td><strong>Implementación</strong></td><td class="num"><strong>S/ 500</strong></td><td>S/ 200 al firmar · S/ 150 al entregar el panel · S/ 150 al publicar la app</td></tr>
+        <tr><td><strong>Mantenimiento</strong></td><td class="num"><strong>S/ 200 / mes</strong></td><td>Desde el mes siguiente a la publicación · mínimo 18 meses</td></tr>
+        <tr><td>Cuenta de Google Play (a nombre del gym)</td><td class="num">S/ 100</td><td>Pago único, semana 1</td></tr>
+        <tr><td>28 QR impresos en PVC (opcional)</td><td class="num">S/ 140</td><td>Pago único, semana 10</td></tr>
+        <tr><td>Membresía vitalicia para el desarrollador</td><td class="num">incluida</td><td>Se formaliza al firmar</td></tr>
+        <tr class="total"><td>Total primer año</td><td class="num">S/ 3,140</td><td>S/ 500 + S/ 240 + 12 × S/ 200</td></tr>
+      </table>
+      <div style="font-size:9px;color:var(--muted);margin-top:5px">Sin otros cobros. Hasta 500 socios; +S/ 150/mes por cada 250 adicionales. Precio congelado durante los 18 meses.</div>
+    </div>
+    <div class="card cream">
+      <div style="font-family:'Bahnschrift','Segoe UI',sans-serif;font-weight:700;font-size:12px;margin-bottom:6px">Qué cubre la cuota mensual de S/ 200</div>
+      <ul style="margin-left:14px;font-size:9.8px">
+        <li>Base de datos (Supabase, plan gratuito, con copias diarias automatizadas por el equipo), alojamiento del panel, notificaciones push y monitoreo.</li>
+        <li>IA de Claude para generar y recalcular rutinas y dietas (≈ S/ 80/mes con 412 socios).</li>
+        <li>Soporte prioritario por WhatsApp (respuesta &lt; 12 h), 4 h de mejoras al mes y ajustes de la IA.</li>
+        <li>Actualizaciones de la app en Google Play y compatibilidad con nuevas versiones de Android.</li>
+        <li>Reporte mensual: asistencia, retención, máquinas más usadas, consumo real de servicios.</li>
+      </ul>
+      <div style="font-size:9px;color:var(--muted);margin-top:4px">Aparte, a nombre del gym: cuenta de Google Play US$ 25 ≈ S/ 100 (pago único). Hasta 500 socios; +S/ 150/mes por cada 250 adicionales. Precio congelado durante la permanencia.</div>
+    </div>
+  </div>
+
+  <div class="grid g4" style="margin-top:12px">
+    <div class="stat dark"><div class="lbl">Cuota mensual</div><div class="val">S/ 200</div><div class="note">≈ S/ 0.49 por socio activo</div></div>
+    <div class="stat"><div class="lbl">Socios en riesgo hoy</div><div class="val">31</div><div class="note">representan S/ 4,340/mes (panel)</div></div>
+    <div class="stat"><div class="lbl">Se paga con</div><div class="val">2 socios</div><div class="note">retenidos al mes (membresía ≈ S/ 100)</div></div>
+    <div class="stat"><div class="lbl">Pagos</div><div class="val">40·30·30</div><div class="note">S/ 200 · 150 · 150, cada uno contra un hito</div></div>
+  </div>
+
+  <h3>Tres razones para decir que sí</h3>
+  <div class="grid g3">
+    <div class="card"><strong>1 · Riesgo casi cero para el gym.</strong> El desarrollo vale S/ 23,400 y se cobra S/ 500. Cada pago se hace después de ver el hito funcionando. Garantía de 60 días. El código, las cuentas y los datos son del gym desde el primer día.</div>
+    <div class="card"><strong>2 · Se paga sola.</strong> Con una membresía de ≈ S/ 100, bastan 2 socios que sigan viniendo un mes más. El panel ya muestra 31 socios en riesgo que valen S/ 4,340 al mes; hoy nadie los llama a tiempo.</div>
+    <div class="card"><strong>3 · Hecha para Portales Gym.</strong> No es una app genérica: solo entran socios activos, las máquinas son las de la sala, los avisos son los del gym y el equipo está en Tacna, a una llamada de distancia.</div>
+  </div>
+
+  <h3>Contenido del informe</h3>
+  <div class="toc" style="grid-template-columns:1fr 1fr 1fr;gap:2px 16px;font-size:9.2px">
+    <div><span>01 Resumen ejecutivo</span><span>2</span></div>
+    <div><span>02 Diagnóstico: Portales Gym hoy</span><span>3</span></div>
+    <div><span>03 La app del socio, en pantallas</span><span>4</span></div>
+    <div><span>04 El panel del gym, en pantallas</span><span>5</span></div>
+    <div><span>05 Alcance y arquitectura</span><span>6</span></div>
+    <div><span>06 Requerimientos: app</span><span>7</span></div>
+    <div><span>07 Requerimientos: panel e IA</span><span>8</span></div>
+    <div><span>08 Requerimientos no funcionales</span><span>9</span></div>
+    <div><span>09 Caso de negocio</span><span>10</span></div>
+    <div><span>10 Comparado con las alternativas</span><span>11</span></div>
+    <div><span>11 Valor del desarrollo</span><span>12</span></div>
+    <div><span>12 Desglose de tareas y horas</span><span>13</span></div>
+    <div><span>13 IA con Claude: precios</span><span>14</span></div>
+    <div><span>14 Cuota desglosada</span><span>15</span></div>
+    <div><span>15 Soporte: niveles y tiempos</span><span>16</span></div>
+    <div><span>16 Plan de pagos y garantías</span><span>17</span></div>
+    <div><span>17 Cronograma semana a semana</span><span>18</span></div>
+    <div><span>18 Adopción y metas 30/60/90</span><span>19</span></div>
+    <div><span>19 Riesgos y cómo se controlan</span><span>20</span></div>
+    <div><span>20 Preguntas frecuentes</span><span>21</span></div>
+    <div><span>21 Condiciones y aceptación</span><span>22</span></div>
+    <div><span>Anexos: pantallas, fuentes, glosario</span><span>23–24</span></div>
+  </div>
+  <div class="pg-foot"><span>Propuesta de implementación y mantenimiento · Portales Gym</span><span>Página 2 de 24</span></div>
+</section>
+
+<!-- ================= DIAGNÓSTICO ================= -->
+<section id="sec-02" class="page">
+  <div class="pg-head"><div class="brand"><img src="project/uploads/pasted-1788578065021-0.png" alt="">Portales Gym · Propuesta 2026</div><div class="sec">02 · Diagnóstico · Portales Gym hoy</div></div>
+  <span class="kicker">De dónde partimos</span>
+  <h2>Lo que el gym ya sabe y lo que hoy no puede ver</h2>
+  <p class="sub">Cifras de referencia cargadas en el prototipo aprobado a partir de la información del gym; se reemplazan por el padrón real en la semana 1. Sirven para dimensionar el problema y el retorno.</p>
+
+  <div class="grid g4">
+    <div class="stat"><div class="lbl">Socios activos</div><div class="val">412</div><div class="note">27 altas este mes · 138 entrenaron hoy</div></div>
+    <div class="stat"><div class="lbl">Bajas al mes</div><div class="val">9</div><div class="note">≈ 2.2 % del padrón cada mes</div></div>
+    <div class="stat"><div class="lbl">Socios inactivos</div><div class="val">31</div><div class="note">12 con más de 10 días sin venir · 19 entre 4 y 9 días</div></div>
+    <div class="stat dark"><div class="lbl">Ingreso en riesgo</div><div class="val">S/ 4,340</div><div class="note">al mes, solo con los 31 inactivos de hoy</div></div>
+  </div>
+
+  <div class="grid" style="grid-template-columns:1fr 1.1fr;margin-top:12px;align-items:start">
+    <div>
+      <h3 style="margin-top:0">Lo que hoy no se ve</h3>
+      <ul style="font-size:9.8px">
+        <li><strong>El socio que dejó de venir se descubre cuando no renueva.</strong> Para entonces ya pasaron 3 o 4 semanas y es tarde para recuperarlo.</li>
+        <li><strong>Las rutinas se abandonan en silencio.</strong> En la referencia, el 38 % de quienes empiezan Torso/Pierna y el 31 % de Push/Pull/Legs la dejan antes de 3 semanas. Nadie se entera.</li>
+        <li><strong>El socio nuevo no sabe usar las máquinas.</strong> Pregunta una vez, luego evita la máquina, luego evita el gym. 28 máquinas, sin instrucción a la mano.</li>
+        <li><strong>Los avisos se pierden.</strong> Facebook y WhatsApp no dicen quién leyó el cambio de horario o la promo.</li>
+        <li><strong>La sala se satura a las 19:00</strong> (64 socios en el pico) sin datos para escalonar horarios o clases.</li>
+        <li><strong>Sin historial:</strong> peso, medidas y progreso viven en la memoria del socio o en papel; no hay motivo para quedarse.</li>
+      </ul>
+    </div>
+    <div>
+      <h3 style="margin-top:0">Qué cuesta no hacer nada</h3>
+      <table>
+        <tr><th>Concepto</th><th class="num">Al mes</th><th class="num">Al año</th></tr>
+        <tr><td>Bajas actuales (9 al mes) × membresía ≈ S/ 100</td><td class="num">S/ 900</td><td class="num">S/ 10,800</td></tr>
+        <tr><td>Ingreso futuro perdido por esas bajas (cada socio que se va dejaba ≈ 6 meses más: S/ 600)</td><td class="num">S/ 5,400</td><td class="num">S/ 64,800</td></tr>
+        <tr><td>31 socios inactivos hoy, si no se recuperan</td><td class="num">S/ 4,340</td><td class="num">S/ 52,080</td></tr>
+        <tr class="total"><td>Costo de esta propuesta (referencia)</td><td class="num">S/ 200</td><td class="num">S/ 3,140</td></tr>
+      </table>
+      <div class="callout" style="margin-top:8px"><strong>Lectura:</strong> el gym pierde cada mes más de veinte veces lo que cuesta el servicio, sin saber a quién llamar ni por qué se fue. Recuperar 1 de cada 15 socios en riesgo ya cubre la cuota.</div>
+    </div>
+  </div>
+
+  <div class="grid" style="grid-template-columns:1.2fr 1fr;margin-top:10px;align-items:center">
+    <div class="ashot"><img src="project/screenshots/prop_admin_retencion.png" alt="Retención en el panel"><div class="cap"><strong>Retención en el panel (prototipo aprobado):</strong> 12 en riesgo alto, 19 en riesgo medio, 8 recuperados tras el aviso. Cada fila dice cuántos días lleva sin venir, por qué (plan por vencer, dejó la rutina, nunca abrió la app) y tiene el botón de llamar o enviar el WhatsApp con el mensaje listo.</div></div>
+    <div class="card cream"><strong>Lo que cambia con el sistema</strong><ul class="check" style="font-size:9.6px;margin-top:4px"><li>Recepción ve cada mañana quién lleva 4 días sin venir y le escribe en un toque.</li><li>El socio nuevo tiene rutina, dieta y video de cada máquina desde el día 1.</li><li>Cada aviso muestra cuántos lo leyeron y cuántos se inscribieron.</li><li>La afluencia por hora permite mover clases y aliviar el pico de las 19:00.</li><li>El progreso queda registrado: la razón para volver está en su celular.</li></ul></div>
+  </div>
+  <div class="pg-foot"><span>Propuesta de implementación y mantenimiento · Portales Gym</span><span>Página 3 de 24</span></div>
+</section>
+
+<!-- ================= APP EN PANTALLAS ================= -->
+<section id="sec-03" class="page">
+  <div class="pg-head"><div class="brand"><img src="project/uploads/pasted-1788578065021-0.png" alt="">Portales Gym · Propuesta 2026</div><div class="sec">03 · La app del socio, en pantallas</div></div>
+  <span class="kicker">Prototipo aprobado "Portales Gym 2026"</span>
+  <h2>Lo que verá el socio en su celular</h2>
+  <p class="sub">Pantallas del prototipo aprobado. La versión publicada en Google Play reproduce este diseño: tema oscuro, amarillo Portales Gym, botones grandes para usar con una mano en la sala.</p>
+  <div class="shots">
+    <div class="shot"><img src="project/screenshots/prop_app_login.png" alt="Login"><div class="cap"><strong>Entrada solo para socios</strong>Correo registrado en recepción; sin registro público.</div></div>
+    <div class="shot"><img src="project/screenshots/prop_app_inicio.png" alt="Inicio"><div class="cap"><strong>Inicio</strong>Entrenamiento de hoy, calorías objetivo, vencimiento de la membresía y avisos.</div></div>
+    <div class="shot"><img src="project/screenshots/prop_app_rutinas.png" alt="Rutinas"><div class="cap"><strong>Rutinas</strong>Generada por IA o propia; días, ejercicios y modo entrenamiento.</div></div>
+    <div class="shot"><img src="project/screenshots/prop_app_nutricion.png" alt="Comida"><div class="cap"><strong>Comida</strong>Comidas del día con calorías y macros, semana, compras y registro.</div></div>
+    <div class="shot"><img src="project/screenshots/prop_app_progreso.png" alt="Progreso"><div class="cap"><strong>Progreso</strong>Peso, recálculo de calorías con IA, asistencia del mes, récords.</div></div>
+  </div>
+
+  <h3>El recorrido del socio, de recepción a su casa</h3>
+  <div class="steps" style="grid-template-columns:1fr 1fr 1fr">
+    <div class="st"><span class="stepnum">1</span><div><strong>Recepción lo da de alta</strong> con correo, plan y vencimiento en el panel. Recibe el enlace de descarga por WhatsApp o escanea el QR del mostrador.</div></div>
+    <div class="st"><span class="stepnum">2</span><div><strong>Entra con su correo</strong> y responde el cuestionario de 3 minutos: objetivo, nivel, días, lesiones, lo que tiene en casa y presupuesto.</div></div>
+    <div class="st"><span class="stepnum">3</span><div><strong>La IA le genera su plan</strong> en menos de 20 segundos: rutina con las máquinas de Portales Gym y comidas con lo que tiene en la despensa.</div></div>
+    <div class="st"><span class="stepnum">4</span><div><strong>En la sala escanea la máquina</strong>, ve el video de uso, registra series y carga, y el temporizador de descanso le marca el ritmo. Funciona sin señal.</div></div>
+    <div class="st"><span class="stepnum">5</span><div><strong>En casa marca sus comidas y su peso</strong>; la IA recalcula calorías y ajusta la rutina. Recibe recordatorios de entrenar y de sus comidas.</div></div>
+    <div class="st"><span class="stepnum">6</span><div><strong>El gym lo ve en el panel</strong>: asistencia, adherencia, máquinas que usa. Si deja de venir 4 días, aparece en Retención con el mensaje listo.</div></div>
+  </div>
+  <div class="callout green" style="margin-top:10px"><strong>Por qué el socio la va a usar:</strong> resuelve las tres preguntas que hoy hace en recepción ("¿qué hago hoy?", "¿cómo se usa esto?", "¿qué como?") y le muestra su progreso, que es la razón número uno para seguir pagando la membresía.</div>
+  <div class="pg-foot"><span>Propuesta de implementación y mantenimiento · Portales Gym</span><span>Página 4 de 24</span></div>
+</section>
+
+<!-- ================= PANEL EN PANTALLAS ================= -->
+<section id="sec-04" class="page">
+  <div class="pg-head"><div class="brand"><img src="project/uploads/pasted-1788578065021-0.png" alt="">Portales Gym · Propuesta 2026</div><div class="sec">04 · El panel del gym, en pantallas</div></div>
+  <span class="kicker">Prototipo aprobado "Portales Gym Admin"</span>
+  <h2>Lo que verá recepción y gerencia</h2>
+  <p class="sub">Panel web para la laptop o tablet de recepción; también se abre desde el celular. Tres roles: administrador, recepción y entrenador, cada uno con sus permisos.</p>
+  <div class="grid g2">
+    <div class="ashot"><img src="project/screenshots/prop_admin_panel.png" alt="Panel"><div class="cap"><strong>Panel de métricas.</strong> Socios activos, entrenamientos de hoy, altas y bajas del mes, inactivos; afluencia por hora con el pico de las 19:00; máquinas más escaneadas; rutinas más abandonadas.</div></div>
+    <div class="ashot"><img src="project/screenshots/prop_admin_maquinas.png" alt="Máquinas y QR"><div class="cap"><strong>Máquinas y QR.</strong> Cada máquina con su código, su QR listo para descargar e imprimir, su video de uso y los escaneos del mes. Registrar una máquina nueva toma un minuto.</div></div>
+  </div>
+  <div class="grid g2" style="margin-top:10px">
+    <div class="ashot"><img src="project/screenshots/prop_admin_avisos.png" alt="Avisos y eventos"><div class="cap"><strong>Avisos y eventos.</strong> Lo que se publica llega a la campana de la app y por notificación push. Se ve la lectura de cada aviso (67 % promedio en la referencia) y los inscritos a cada evento.</div></div>
+    <div>
+      <h3 style="margin-top:0">La mañana de recepción con el panel</h3>
+      <div class="steps">
+        <div class="st"><span class="stepnum">1</span><div><strong>8:00 · Retención.</strong> Ve quién lleva 4 días o más sin venir y por qué. Envía 5 WhatsApp con mensaje listo en 5 minutos.</div></div>
+        <div class="st"><span class="stepnum">2</span><div><strong>Durante el día · Socios.</strong> Da de alta al nuevo (correo, plan, vencimiento) y renueva al que paga. La app se activa sola.</div></div>
+        <div class="st"><span class="stepnum">3</span><div><strong>Cuando haga falta · Avisos.</strong> Publica el cambio de horario, la clase abierta o la promo; ve cuántos lo leyeron.</div></div>
+        <div class="st"><span class="stepnum">4</span><div><strong>Fin de mes · Reporte.</strong> Gerencia recibe asistencia, retención, máquinas más usadas y consumo de servicios en soles.</div></div>
+      </div>
+    </div>
+  </div>
+  <div class="callout" style="margin-top:10px"><strong>Sin cobros dentro de la app:</strong> las membresías se siguen cobrando en recepción, como hoy. El panel solo registra plan y vencimiento; sin pasarela, sin comisiones, sin datos de tarjeta. El cobro en línea es una fase futura, cotizable aparte.</div>
+  <div class="pg-foot"><span>Propuesta de implementación y mantenimiento · Portales Gym</span><span>Página 5 de 24</span></div>
+</section>
+<section id="sec-05" class="page">
+  <div class="pg-head"><div class="brand"><img src="project/uploads/pasted-1788578065021-0.png" alt="">Portales Gym · Propuesta 2026</div><div class="sec">05 · Alcance y arquitectura</div></div>
+  <span class="kicker">Cómo se conecta todo</span>
+  <h2>Arquitectura de la solución</h2>
+  <p class="sub">Un backend único alimenta la app del socio y el panel. La IA se consulta solo cuando hace falta (al generar o recalcular un plan) y sus respuestas se guardan; en sala la app funciona con la rutina descargada aunque no haya señal.</p>
+
+  <div class="arch">
+    <div class="node hl"><div class="t">📱 App del socio</div><div class="d">Flutter · Android (Google Play; iOS en fase futura) · login por correo de recepción · onboarding · rutina · nutrición · progreso · QR · clases · avisos</div></div>
+    <div class="node hl"><div class="t">🖥️ Panel administrador</div><div class="d">Web · panel de métricas · socios · máquinas y QR · avisos y eventos · retención · clases · usuarios</div></div>
+    <div class="node hl"><div class="t">🛎️ Recepción</div><div class="d">Da de alta al socio (correo + plan + vencimiento); la app solo deja entrar a socios activos</div></div>
+    <div class="arrow">⬇</div><div class="arrow">⬇</div><div class="arrow">⬇</div>
+    <div class="node" style="grid-column:1/3"><div class="t">☁️ Backend (Supabase)</div><div class="d">Socios, planes y vencimientos, asistencia, rutinas y series, nutrición y peso, escaneos de máquinas, avisos, clases y reservas · reglas de acceso por rol · copias diarias</div></div>
+    <div class="node dk"><div class="t">🤖 IA (Claude API)</div><div class="d">Genera rutina y plan de alimentación con el perfil, equipo, despensa y presupuesto del socio; recalcula al cambiar peso u objetivo; sustituye ingredientes</div></div>
+    <div class="arrow">⬇</div><div class="arrow">⬇</div><div class="arrow">⬇</div>
+    <div class="node"><div class="t">🔳 QR en máquinas</div><div class="d">28 códigos generados desde el panel e impresos en la sala; cada uno abre el video de uso</div></div>
+    <div class="node"><div class="t">🎥 Videos de máquinas</div><div class="d">Grabados por el gym con celular; alojados en YouTube no listado (sin costo) y enlazados desde el panel</div></div>
+    <div class="node"><div class="t">🔔 Push y WhatsApp</div><div class="d">Notificaciones push (Firebase) para avisos y recordatorios; WhatsApp con mensaje listo para retención</div></div>
+  </div>
+
+  <h3>Componentes y estado actual</h3>
+  <table>
+    <tr><th>Componente</th><th>Estado hoy</th><th>Qué falta para producción</th><th>Tecnología</th></tr>
+    <tr><td><strong>App del socio</strong></td><td>Prototipo "Portales Gym 2026" aprobado: login, onboarding de 14 pasos, 5 pestañas (Inicio, Rutinas, Nutrición, Progreso, Perfil), modo entrenamiento, QR, clases, avisos</td><td>Programar en Flutter, conectar backend e IA, publicar en Google Play</td><td>Flutter · Supabase · FCM · cámara/QR</td></tr>
+    <tr><td><strong>Panel administrador</strong></td><td>Prototipo "Portales Gym Admin": panel, socios, máquinas y QR, avisos y eventos, retención</td><td>Conectar a datos reales, alta de socios desde recepción, usuarios y roles, clases, exportar a Excel</td><td>Web (React/Next.js) · Supabase</td></tr>
+    <tr><td><strong>IA entrenador y nutricionista</strong></td><td>Guía "fitness-trainer" con catálogo de ejercicios por 19 grupos musculares, referencia de nutrición y suplementos</td><td>Prompts, formato estructurado, caché, guardarraíles (sin consejo médico) y pruebas con 10 socios reales</td><td>Claude API (Sonnet 5 / Haiku 4.5)</td></tr>
+    <tr><td><strong>Máquinas y videos</strong></td><td>28 máquinas registradas en el prototipo, 24 con video</td><td>Grabar y enlazar videos, imprimir QR en PVC y pegarlos</td><td>Generador de QR · YouTube no listado</td></tr>
+  </table>
+  <div class="pg-foot"><span>Propuesta de implementación y mantenimiento · Portales Gym</span><span>Página 6 de 24</span></div>
+</section>
+
+<!-- ================= RF APP SOCIO ================= -->
+<section id="sec-06" class="page">
+  <div class="pg-head"><div class="brand"><img src="project/uploads/pasted-1788578065021-0.png" alt="">Portales Gym · Propuesta 2026</div><div class="sec">06 · Requerimientos funcionales · App del socio</div></div>
+  <span class="kicker">Qué debe hacer</span>
+  <h2>Requerimientos funcionales — App del socio</h2>
+  <p class="sub">Tomados del prototipo "Portales Gym 2026". <span class="tag alta">Alta</span> = va en la primera versión publicada; <span class="tag media">Media</span> = segunda entrega sin bloquear el lanzamiento.</p>
+  <table>
+    <tr><th style="width:52px">Código</th><th style="width:140px">Requerimiento</th><th>Descripción</th><th style="width:52px">Prioridad</th></tr>
+    <tr><td class="code">RF-01</td><td>Acceso solo para socios</td><td>Entra con el correo registrado en recepción; sin registro público. Modo visitante limitado. Cierra el acceso cuando la membresía vence.</td><td><span class="tag alta">Alta</span></td></tr>
+    <tr><td class="code">RF-02</td><td>Punto de partida</td><td>Objetivo (bajar grasa, ganar músculo, recomposición, salud, rendimiento), sexo, peso, talla, edad, nivel de actividad y peso objetivo.</td><td><span class="tag alta">Alta</span></td></tr>
+    <tr><td class="code">RF-03</td><td>Preferencias de entrenamiento</td><td>Modo (gym o casa), nivel, días por semana, minutos por sesión, zonas a priorizar, lesiones o limitaciones y equipo disponible.</td><td><span class="tag alta">Alta</span></td></tr>
+    <tr><td class="code">RF-04</td><td>Preferencias de alimentación</td><td>Tipo de dieta, lo que tiene en casa (despensa), alergias, lo que no piensa comer, presupuesto semanal y cuánto cocina.</td><td><span class="tag alta">Alta</span></td></tr>
+    <tr><td class="code">RF-05</td><td>Plan generado por IA</td><td>Con el perfil, la IA crea rutina y plan de alimentación (objetivo → entrenamiento → alimentación → progreso) con pantalla de generación; recalcula calorías al registrar peso.</td><td><span class="tag alta">Alta</span></td></tr>
+    <tr><td class="code">RF-06</td><td>Inicio</td><td>Entrenamiento de hoy, comidas del día, agua, recordatorios, estado del plan y vencimiento, clases de hoy y campana de avisos.</td><td><span class="tag alta">Alta</span></td></tr>
+    <tr><td class="code">RF-07</td><td>Rutinas</td><td>Rutina generada o propia; plantillas (Push/Pull/Legs, Torso/Pierna, Cuerpo completo); catálogo de ejercicios por grupo muscular; editar días y ejercicios.</td><td><span class="tag alta">Alta</span></td></tr>
+    <tr><td class="code">RF-08</td><td>Modo entrenamiento</td><td>Series, repeticiones y carga (discos por lado), RPE, nota por ejercicio, temporizador de descanso, sesión sin terminar, resumen y récords al finalizar.</td><td><span class="tag alta">Alta</span></td></tr>
+    <tr><td class="code">RF-09</td><td>Escanear máquina (QR)</td><td>Abre video de uso y errores comunes, indica si está en la rutina de hoy (series y carga), historial de carga en esa máquina; linterna.</td><td><span class="tag alta">Alta</span></td></tr>
+    <tr><td class="code">RF-10</td><td>Nutrición</td><td>Comidas por día y semana, porciones, cómo se hace, sustituir ingrediente, recetas guardadas, lista de compras y registro rápido de lo comido.</td><td><span class="tag alta">Alta</span></td></tr>
+    <tr><td class="code">RF-11</td><td>Progreso</td><td>Peso corporal con gráfico, medidas (cintura, cadera), asistencia del mes, récords personales, insignias y próximo logro; compartir.</td><td><span class="tag alta">Alta</span></td></tr>
+    <tr><td class="code">RF-12</td><td>Clases</td><td>Ver clases de hoy con cupos y reservar en un toque; cancelar reserva.</td><td><span class="tag media">Media</span></td></tr>
+    <tr><td class="code">RF-13</td><td>Avisos y eventos</td><td>Campana con avisos del gym (horario, promo, evento, aviso); inscripción a eventos con cupos; marcar leído.</td><td><span class="tag alta">Alta</span></td></tr>
+    <tr><td class="code">RF-14</td><td>Membresía</td><td>Plan (mensual, trimestral, anual), vencimiento, estado y aviso antes de vencer. El cobro sigue en recepción.</td><td><span class="tag alta">Alta</span></td></tr>
+    <tr><td class="code">RF-15</td><td>Notificaciones y recordatorios</td><td>Push de avisos y eventos; recordatorios de comidas, de entrenar y de inactividad, configurables por el socio.</td><td><span class="tag alta">Alta</span></td></tr>
+    <tr><td class="code">RF-16</td><td>Perfil y configuración</td><td>Datos del socio, número de socio, entrenador, recordatorios, privacidad, eliminar cuenta y cerrar sesión.</td><td><span class="tag media">Media</span></td></tr>
+  </table>
+  <div class="callout green" style="margin-top:10px"><strong>Lo que hace distinta a esta app:</strong> no es una app genérica de fitness, está atada al gym: solo entran socios activos, las máquinas son las de la sala, los avisos y clases son los del gym, y el panel ve la actividad real para retener.</div>
+  <div class="pg-foot"><span>Propuesta de implementación y mantenimiento · Portales Gym</span><span>Página 7 de 24</span></div>
+</section>
+
+<!-- ================= RF ADMIN + IA ================= -->
+<section id="sec-07" class="page">
+  <div class="pg-head"><div class="brand"><img src="project/uploads/pasted-1788578065021-0.png" alt="">Portales Gym · Propuesta 2026</div><div class="sec">07 · Requerimientos funcionales · Panel e IA</div></div>
+  <span class="kicker">Qué debe hacer</span>
+  <h2>Panel administrador e inteligencia artificial</h2>
+  <h3 style="margin-top:8px">Panel administrador (prototipo "Portales Gym Admin")</h3>
+  <table>
+    <tr><th style="width:52px">Código</th><th style="width:140px">Requerimiento</th><th>Descripción</th><th style="width:52px">Prioridad</th></tr>
+    <tr><td class="code">RF-A01</td><td>Panel de métricas</td><td>Socios activos, entrenamientos de hoy, altas y bajas del mes, socios inactivos; afluencia por hora; máquinas más escaneadas; rutinas más abandonadas. Rangos hoy / semana / mes.</td><td><span class="tag alta">Alta</span></td></tr>
+    <tr><td class="code">RF-A02</td><td>Socios</td><td>Alta, renovación y baja desde recepción (correo, plan, vencimiento); búsqueda; última visita, adherencia y entrenador asignado; ficha con progreso.</td><td><span class="tag alta">Alta</span></td></tr>
+    <tr><td class="code">RF-A03</td><td>Máquinas y QR</td><td>Registrar máquina, generar y descargar el QR para imprimir, enlazar video de uso, ver escaneos del mes.</td><td><span class="tag alta">Alta</span></td></tr>
+    <tr><td class="code">RF-A04</td><td>Avisos y eventos</td><td>Publicar aviso, horario, promo o evento con cupos y público objetivo; borradores; lectura e inscritos; llega a la campana y por push.</td><td><span class="tag alta">Alta</span></td></tr>
+    <tr><td class="code">RF-A05</td><td>Retención</td><td>Lista de socios en riesgo con días sin venir, motivo y nivel; botón de WhatsApp con mensaje listo; registro de la acción y resultado.</td><td><span class="tag alta">Alta</span></td></tr>
+    <tr><td class="code">RF-A06</td><td>Clases</td><td>Programar clases con horario y cupos; ver reservas; alimenta "Clases de hoy" en la app.</td><td><span class="tag media">Media</span></td></tr>
+    <tr><td class="code">RF-A07</td><td>Usuarios y roles</td><td>Administrador, recepción y entrenador con permisos distintos; registro de quién hizo cada cambio.</td><td><span class="tag media">Media</span></td></tr>
+    <tr><td class="code">RF-A08</td><td>Exportar a Excel</td><td>Socios, asistencia, retención y escaneos exportables en CSV.</td><td><span class="tag media">Media</span></td></tr>
+  </table>
+
+  <h3>Inteligencia artificial (entrenador y nutricionista)</h3>
+  <table>
+    <tr><th style="width:52px">Código</th><th style="width:140px">Requerimiento</th><th>Descripción</th><th style="width:52px">Prioridad</th></tr>
+    <tr><td class="code">RF-I01</td><td>Generar rutina</td><td>Con objetivo, nivel, días, minutos, zonas, limitaciones y equipo del gym; usa el catálogo de ejercicios por grupo muscular y las máquinas registradas.</td><td><span class="tag alta">Alta</span></td></tr>
+    <tr><td class="code">RF-I02</td><td>Generar plan de alimentación</td><td>Calorías y macros según el perfil; comidas con lo que hay en casa, presupuesto semanal, alergias y preferencias; recetas con pasos.</td><td><span class="tag alta">Alta</span></td></tr>
+    <tr><td class="code">RF-I03</td><td>Recalcular</td><td>Al registrar peso, medidas o cambiar objetivo, recalcula calorías y ajusta la rutina; el socio confirma antes de aplicar.</td><td><span class="tag alta">Alta</span></td></tr>
+    <tr><td class="code">RF-I04</td><td>Ayudas puntuales</td><td>Sustituir un ingrediente, explicar cómo se hace una comida, interpretar el registro rápido ("2 huevos y pan").</td><td><span class="tag media">Media</span></td></tr>
+    <tr><td class="code">RF-I05</td><td>Guardarraíles</td><td>No da consejo médico: ante dolor, lesión o condición de salud deriva a un profesional; respuestas en español, breves y con el porqué; el gym puede revisar y ajustar los planes.</td><td><span class="tag alta">Alta</span></td></tr>
+  </table>
+  <div class="pg-foot"><span>Propuesta de implementación y mantenimiento · Portales Gym</span><span>Página 8 de 24</span></div>
+</section>
+
+<!-- ================= RNF ================= -->
+<section id="sec-08" class="page">
+  <div class="pg-head"><div class="brand"><img src="project/uploads/pasted-1788578065021-0.png" alt="">Portales Gym · Propuesta 2026</div><div class="sec">08 · Requerimientos no funcionales</div></div>
+  <span class="kicker">Cómo debe comportarse</span>
+  <h2>Requerimientos no funcionales</h2>
+  <p class="sub">Compromisos de calidad medibles. Se verifican antes de publicar y forman parte de la aceptación de cada entrega.</p>
+  <table>
+    <tr><th style="width:60px">Código</th><th style="width:120px">Atributo</th><th>Compromiso</th><th style="width:150px">Cómo se mide</th></tr>
+    <tr><td class="code">RNF-01</td><td>Rendimiento</td><td>Pantallas en menos de 2 s; escaneo de QR y apertura del video en menos de 3 s; generación del plan con IA en menos de 20 s con indicador de avance.</td><td>Pruebas en celular gama media con 4G y con el wifi de la sala</td></tr>
+    <tr><td class="code">RNF-02</td><td>Disponibilidad</td><td>99.5 % mensual; horario crítico 17:00–21:00 (pico de 64 socios a las 19:00).</td><td>Monitoreo de caídas con alerta al equipo</td></tr>
+    <tr><td class="code">RNF-03</td><td>Seguridad</td><td>Solo socios activos entran; sesiones con tokens; permisos por rol (admin, recepción, entrenador); QR firmados para que no se copien a otra máquina.</td><td>Revisión de reglas de acceso y pruebas por rol</td></tr>
+    <tr><td class="code">RNF-04</td><td>Privacidad de datos de salud</td><td>Peso, medidas, lesiones y alimentación son datos sensibles: consentimiento explícito, cifrado en tránsito y en reposo, acceso solo del socio y del personal autorizado, eliminación a pedido. Ley N.° 29733.</td><td>Checklist legal y prueba de eliminación de cuenta</td></tr>
+    <tr><td class="code">RNF-05</td><td>Usabilidad en sala</td><td>Uso con una mano, botones grandes y alto contraste (tema oscuro); modo entrenamiento sin distracciones; registrar una serie en 2 toques.</td><td>Prueba con 10 socios reales en la sala</td></tr>
+    <tr><td class="code">RNF-06</td><td>Compatibilidad</td><td>Android 8+ (la versión iOS queda para una fase futura); panel en Chrome, Safari y Edge en laptop y tablet de recepción.</td><td>Matriz de dispositivos de prueba</td></tr>
+    <tr><td class="code">RNF-07</td><td>Escalabilidad</td><td>De 412 a 2,000 socios sin cambiar la arquitectura; solo sube el plan del backend y el consumo de IA.</td><td>Prueba de carga simulada</td></tr>
+    <tr><td class="code">RNF-08</td><td>Mantenibilidad</td><td>Código en repositorio, documentado, despliegue automatizado; el gym es dueño del código, las cuentas y los datos.</td><td>Entrega de repositorio y manual técnico</td></tr>
+    <tr><td class="code">RNF-09</td><td>Respaldo</td><td>Copias diarias con 7 días de retención; restauración probada antes del lanzamiento.</td><td>Simulacro de restauración</td></tr>
+    <tr><td class="code">RNF-10</td><td>Costo operativo</td><td>IA con caché de prompt y respuestas guardadas (no se regenera lo que no cambió); capas gratuitas donde el volumen lo permita; alerta al 80 % de cualquier límite.</td><td>Reporte mensual de consumo</td></tr>
+    <tr><td class="code">RNF-11</td><td>Monitoreo</td><td>Registro de errores de app y panel; alerta si la IA o el backend dejan de responder.</td><td>Panel de errores (Sentry, gratuito)</td></tr>
+    <tr><td class="code">RNF-12</td><td>Funciona sin señal</td><td>La rutina del día y los videos ya vistos quedan en el celular; las series se guardan localmente y se sincronizan al recuperar señal; sin registros duplicados.</td><td>Prueba con modo avión en la sala</td></tr>
+  </table>
+  <div class="grid g3" style="margin-top:12px">
+    <div class="card cream"><strong>Idioma y formato</strong><div style="font-size:9.6px;margin-top:3px">Todo en español (Perú), pesos en kg, fecha y hora de Lima, unidades del gym (discos por lado).</div></div>
+    <div class="card cream"><strong>Identidad visual</strong><div style="font-size:9.6px;margin-top:3px">Tema oscuro con amarillo Portales Gym, tal como en los prototipos aprobados; logo oficial.</div></div>
+    <div class="card cream"><strong>Propiedad</strong><div style="font-size:9.6px;margin-top:3px">Cuentas de Google Play, backend y API de IA a nombre del gym; código entregado al finalizar.</div></div>
+  </div>
+  <div class="pg-foot"><span>Propuesta de implementación y mantenimiento · Portales Gym</span><span>Página 9 de 24</span></div>
+</section>
+
+<!-- ================= CASO DE NEGOCIO ================= -->
+<section id="sec-09" class="page">
+  <div class="pg-head"><div class="brand"><img src="project/uploads/pasted-1788578065021-0.png" alt="">Portales Gym · Propuesta 2026</div><div class="sec">09 · Caso de negocio · cuánto rinde</div></div>
+  <span class="kicker">Retorno para el gym</span>
+  <h2>La cuota se paga con retención; lo demás es ganancia</h2>
+  <p class="sub">Supuestos conservadores y explícitos: membresía promedio de <strong>S/ 100 al mes</strong>; un socio que se iba y se queda sigue pagando <strong>6 meses más en promedio</strong> (S/ 600); solo se cuentan los ingresos que caen dentro de los primeros 12 meses; el costo del primer año incluye implementación, Google Play, QR y 12 cuotas (S/ 3,140).</p>
+
+  <table>
+    <tr><th>Escenario</th><th>Socios que se quedan gracias al sistema</th><th class="num">Ingreso recuperado en 12 meses</th><th class="num">Costo del primer año</th><th class="num">Resultado neto</th><th>Qué lo hace posible</th></tr>
+    <tr><td><strong>Conservador</strong></td><td>2 socios al mes (de los 9 que hoy se van)</td><td class="num">S/ 10,200</td><td class="num">S/ 3,140</td><td class="num" style="color:var(--green)">+ S/ 7,060</td><td>Solo el módulo de retención, usado dos veces por semana</td></tr>
+    <tr><td><strong>Base</strong> <span class="tag green">esperado</span></td><td>2 socios al mes</td><td class="num">S/ 20,400</td><td class="num">S/ 3,140</td><td class="num" style="color:var(--green)">+ S/ 17,260</td><td>Retención diaria + rutina y video de máquinas para el socio nuevo (menos abandono en las primeras 3 semanas)</td></tr>
+    <tr><td><strong>Optimista</strong></td><td>6 socios al mes</td><td class="num">S/ 30,600</td><td class="num">S/ 3,140</td><td class="num" style="color:var(--green)">+ S/ 27,460</td><td>Lo anterior + avisos con lectura, eventos con inscripción y recordatorios push</td></tr>
+    <tr class="total"><td colspan="2">Punto de equilibrio mensual</td><td class="num" colspan="2">2 socios que paguen un mes más</td><td class="num">S/ 200 = S/ 200</td><td>El panel de referencia ya muestra 8 recuperados tras el aviso</td></tr>
+  </table>
+  <div style="font-size:8.8px;color:var(--muted);margin-top:4px">Cálculo: cada socio retenido en el mes m aporta S/ 100 por cada mes restante del año, hasta 6. Un socio retenido al mes equivale a S/ 5,100 en el primer año; a partir del segundo año, cada socio retenido vale los S/ 600 completos y el costo anual baja a S/ 2,400.</div>
+
+  
+  <!-- SIMULADOR INTERACTIVO SCREEN-ONLY -->
+  <div class="roi-sim-card screen-only" id="interactive-roi-sim">
+    <div class="roi-sim-head">
+      <div class="roi-sim-title">
+        <span>⚡ Simulador Interactivo de Retorno e Inversión (Portales Gym)</span>
+      </div>
+      <span class="tag green">Cálculo dinámico en tiempo real</span>
+    </div>
+    <div class="roi-sim-grid">
+      <div>
+        <div class="roi-slider-group">
+          <div class="roi-slider-label">
+            <span>Socios activos en el padrón</span>
+            <strong id="lbl-members">412 socios</strong>
+          </div>
+          <input type="range" id="rng-members" class="roi-slider" min="200" max="800" value="412" step="10">
+        </div>
+        <div class="roi-slider-group">
+          <div class="roi-slider-label">
+            <span>Membresía mensual promedio</span>
+            <strong id="lbl-fee">S/ 100 / mes</strong>
+          </div>
+          <input type="range" id="rng-fee" class="roi-slider" min="60" max="160" value="100" step="5">
+        </div>
+        <div class="roi-slider-group">
+          <div class="roi-slider-label">
+            <span>Socios recuperados / retenidos al mes</span>
+            <strong id="lbl-retained">2 socios / mes</strong>
+          </div>
+          <input type="range" id="rng-retained" class="roi-slider" min="1" max="10" value="2" step="1">
+        </div>
+        <div class="roi-slider-group" style="margin-bottom:0">
+          <div class="roi-slider-label">
+            <span>Meses promedio que se quedan al ser retenidos</span>
+            <strong id="lbl-months">6 meses</strong>
+          </div>
+          <input type="range" id="rng-months" class="roi-slider" min="3" max="12" value="6" step="1">
+        </div>
+      </div>
+
+      <div class="roi-results-box">
+        <div class="roi-kpi-row">
+          <div>
+            <div class="roi-kpi-lbl">Ingreso anual recuperado</div>
+            <div class="roi-kpi-val" id="res-recovered">S/ 20,400</div>
+          </div>
+          <div>
+            <div class="roi-kpi-lbl">Inversión año 1 (fijo)</div>
+            <div class="roi-kpi-val" style="color:#d8d8de">S/ 3,140</div>
+          </div>
+        </div>
+        <div class="roi-kpi-row" style="border-top:1px solid rgba(255,255,255,0.08);padding-top:8px">
+          <div>
+            <div class="roi-kpi-lbl">Ganancia neta para el gym</div>
+            <div class="roi-kpi-val is-positive" id="res-net">+ S/ 17,260</div>
+          </div>
+          <div>
+            <div class="roi-kpi-lbl">Retorno de inversión (ROI)</div>
+            <div class="roi-kpi-val is-positive" id="res-roi">+ 550 %</div>
+          </div>
+        </div>
+        <div class="roi-verdict" id="res-verdict">
+          <p data-verdict="favorable"><strong>Veredicto favorable:</strong> Reteniendo <strong data-field="retained">2 socio(s) al mes</strong>, Portales Gym obtiene una ganancia neta anual de <strong data-field="net">S/ 8 260</strong> con un ROI del <strong data-field="roi">263%</strong>.</p>
+          <p data-verdict="atencion" hidden><strong>Atención:</strong> Con estos parámetros mínimos, se requiere al menos retener 1 o 2 socios mensuales para alcanzar el punto de equilibrio.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="grid g4" style="margin-top:12px">
+    <div class="stat dark"><div class="lbl">Se paga con</div><div class="val">2 socios</div><div class="note">de 412 · 0.5 % del padrón</div></div>
+    <div class="stat"><div class="lbl">Costo por socio</div><div class="val">S/ 0.49</div><div class="note">al mes · menos que una botella de agua</div></div>
+    <div class="stat"><div class="lbl">Bajas hoy</div><div class="val">9 / mes</div><div class="note">meta a 90 días: 6 o menos</div></div>
+    <div class="stat"><div class="lbl">Segundo año</div><div class="val">S/ 2,400</div><div class="note">solo cuotas; ya no hay implementación</div></div>
+  </div>
+
+  <div class="grid g2" style="margin-top:12px">
+    <div class="card">
+      <strong>Otros ingresos que el sistema habilita (no contados arriba)</strong>
+      <ul style="font-size:9.6px">
+        <li><strong>Pase a trimestral desde la app</strong> ("tres meses pagando dos y medio", S/ 245): el socio paga por adelantado y se compromete 3 meses; menos bajas, más caja.</li>
+        <li><strong>Carné familiar</strong> (segundo carné al 60 %, S/ 58/mes) ofrecido en la app al socio activo.</li>
+        <li><strong>Eventos con inscripción</strong>: la referencia muestra 52 inscritos en 2 eventos; cada evento es una razón para venir.</li>
+        <li><strong>"Trae un amigo"</strong> como aviso con lectura medible; las altas por referidos se registran en recepción.</li>
+      </ul>
+    </div>
+    <div class="card">
+      <strong>Ahorros operativos</strong>
+      <ul style="font-size:9.6px">
+        <li><strong>Recepción deja de llamar a ciegas</strong>: la lista de riesgo llega ordenada por urgencia con el mensaje listo (≈ 5 minutos al día en vez de revisar el cuaderno).</li>
+        <li><strong>El entrenador no repite la inducción</strong> de cada máquina: el video la hace por él; su tiempo va a corregir técnica.</li>
+        <li><strong>Sin impresiones de rutinas</strong> ni hojas de control; el historial vive en la app.</li>
+        <li><strong>Decisiones con datos</strong>: qué máquina comprar (la más escaneada) y a qué hora abrir una clase (afluencia por hora).</li>
+      </ul>
+    </div>
+  </div>
+  <div class="callout green" style="margin-top:10px"><strong>Conclusión:</strong> incluso en el escenario conservador el sistema se paga en el primer año. En el escenario base deja S/ 17,260 netos y, además, el gym gana algo que hoy no tiene: saber a tiempo quién se está yendo.</div>
+  <div class="pg-foot"><span>Propuesta de implementación y mantenimiento · Portales Gym</span><span>Página 10 de 24</span></div>
+</section>
+
+<!-- ================= COMPARATIVA ================= -->
+<section id="sec-10" class="page">
+  <div class="pg-head"><div class="brand"><img src="project/uploads/pasted-1788578065021-0.png" alt="">Portales Gym · Propuesta 2026</div><div class="sec">10 · Comparado con las alternativas</div></div>
+  <span class="kicker">Qué más podría hacer el gym</span>
+  <h2>Las cinco opciones sobre la mesa</h2>
+  <p class="sub">Costo total a 18 meses para comparar en igualdad. Los precios de terceros son rangos públicos referenciales a la fecha; los de esta propuesta son los de este documento.</p>
+  <table class="fixed">
+    <colgroup><col style="width:104px"><col style="width:126px"><col style="width:54px"><col style="width:58px"><col style="width:54px"><col style="width:62px"><col></colgroup>
+    <tr><th>Alternativa</th><th class="num">Costo 18 meses</th><th>App propia</th><th>IA rutinas y dietas</th><th>QR de máquinas</th><th>Datos y código del gym</th><th>Lo que hay que saber</th></tr>
+    <tr><td><strong>No hacer nada</strong></td><td class="num">S/ 0 visibles <div>≈ S/ 97,000 en ingreso futuro perdido por bajas (9 al mes × S/ 600 × 18)</div></td><td>No</td><td>No</td><td>No</td><td>—</td><td>Se sigue descubriendo la baja cuando el socio no renueva. Sin historial ni datos de uso.</td></tr>
+    <tr><td><strong>Excel + WhatsApp manual</strong></td><td class="num">Horas de recepción <div>≈ 1 h diaria revisando asistencia</div></td><td>No</td><td>No</td><td>No</td><td>Sí</td><td>Depende de que alguien revise el cuaderno cada día; no escala, no motiva al socio, no mide nada.</td></tr>
+    <tr><td><strong>Software genérico de gimnasios</strong> (SaaS: Trainingym, Boxmagic, Gymsoft y similares)</td><td class="num">S/ 2,900 – 10,800 <div>US$ 40 – 150 al mes según plan; app con marca propia solo en planes altos</div></td><td>Genérica, con marca del proveedor</td><td>No (rutinas cargadas a mano por el entrenador)</td><td>No (máquinas ajenas)</td><td>No: los datos viven en el proveedor</td><td>Diseñado para cobrar membresías y controlar acceso; el socio rara vez lo usa en la sala. Soporte en Lima o en el extranjero, en horario de oficina.</td></tr>
+    <tr><td><strong>Agencia de desarrollo en Lima</strong></td><td class="num">S/ 39,000 – 72,000 <div>desarrollo S/ 25,000 – 45,000 (S/ 80 – 150/h) + mantenimiento S/ 800 – 1,500/mes</div></td><td>Sí</td><td>Sí, cotizado aparte</td><td>Sí</td><td>Sí, según contrato</td><td>Mismo alcance, 4 a 6 meses de plazo y reuniones a distancia. Cada cambio se cotiza.</td></tr>
+    <tr><td><strong>Desarrollador en planilla</strong></td><td class="num">S/ 45,000 – 63,000 <div>S/ 2,500 – 3,500/mes + beneficios sociales + servicios en la nube</div></td><td>Sí</td><td>Sí</td><td>Sí</td><td>Sí</td><td>Una sola persona para app, panel, backend e IA; alta rotación en Tacna y el gym asume la gestión técnica.</td></tr>
+    <tr class="total"><td><strong>Esta propuesta</strong></td><td class="num">S/ 4,340 <div style="font-weight:400">S/ 500 + 18 × S/ 200 + S/ 240</div></td><td>Sí, Portales Gym</td><td>Sí, incluida</td><td>Sí, 28 máquinas</td><td>Sí, desde el día 1</td><td>Prototipos ya aprobados, 12 semanas, equipo en Tacna, pagos contra hitos y precio congelado 18 meses.</td></tr>
+  </table>
+
+  <div class="grid g3" style="margin-top:12px">
+    <div class="card cream"><strong>Contra el software genérico:</strong> cuesta parecido y hace otra cosa. Cobra membresías y controla el torniquete; no le dice al socio qué hacer hoy en la sala ni al gym quién está por irse.</div>
+    <div class="card cream"><strong>Contra la agencia:</strong> el mismo alcance cuesta entre 9 y 16 veces más, porque aquí el diseño ya está resuelto y el equipo asume casi todo el desarrollo a cambio de la relación de largo plazo.</div>
+    <div class="card cream"><strong>Contra no hacer nada:</strong> cada mes que pasa se van 9 socios sin que nadie los llame. El sistema cuesta lo que dos de esos socios recuperados.</div>
+  </div>
+  <div class="pg-foot"><span>Propuesta de implementación y mantenimiento · Portales Gym</span><span>Página 11 de 24</span></div>
+</section>
+
+<!-- ================= VALOR DEL DESARROLLO ================= -->
+<section id="sec-11" class="page">
+  <div class="pg-head"><div class="brand"><img src="project/uploads/pasted-1788578065021-0.png" alt="">Portales Gym · Propuesta 2026</div><div class="sec">11 · Implementación · valor del desarrollo</div></div>
+  <span class="kicker">Qué se entrega por S/ 500</span>
+  <h2>Implementación: S/ 500 en tres pagos por hitos</h2>
+  <p class="sub">La implementación se cobra a precio simbólico: <strong>S/ 500 en tres pagos (40 %, 30 % y 30 %)</strong>, cada uno después de ver un hito funcionando. Para que gerencia dimensione lo que recibe, se muestra el esfuerzo real y su <strong>valor referencial</strong> a S/ 30 por hora (tarifa junior de desarrollador en Tacna; una agencia en Lima cobra S/ 80–150/h). El servicio se sostiene con la cuota mensual de mantenimiento, con permanencia mínima de 18 meses.</p>
+
+
+  <table>
+    <tr><th>Módulo</th><th>Qué incluye</th><th class="num">Horas</th><th class="num">Valor referencial</th><th class="num">Cobro</th></tr>
+    <tr><td><strong>📱 App del socio</strong></td><td>Login por correo de recepción, onboarding de 14 pasos, 5 pestañas, modo entrenamiento con temporizador y registro de series, escaneo QR con video, nutrición con recetas y compras, progreso con peso, medidas, récords e insignias, clases, avisos, notificaciones. Android (Google Play); versión iOS en una fase futura.</td><td class="num">480 h</td><td class="num">S/ 14,400</td><td class="num">S/ 250</td></tr>
+    <tr><td><strong>🖥️ Panel administrador</strong></td><td>Panel de métricas, socios (alta desde recepción), máquinas y QR con generador imprimible, avisos y eventos, retención con WhatsApp, clases, usuarios y roles, exportar a Excel.</td><td class="num">140 h</td><td class="num">S/ 4,200</td><td class="num">S/ 125</td></tr>
+    <tr><td><strong>☁️ Backend + IA</strong></td><td>Base de datos y reglas de acceso, sincronización sin señal, integración con Claude: prompts del entrenador y nutricionista, formato estructurado, caché, guardarraíles, pruebas con 10 socios.</td><td class="num">100 h</td><td class="num">S/ 3,000</td><td class="num">S/ 75</td></tr>
+    <tr><td><strong>🧪 Pruebas y lanzamiento</strong></td><td>Pruebas en sala, publicación en Google Play, impresión y colocación de QR (con el gym), capacitación a recepción y entrenadores, manuales.</td><td class="num">60 h</td><td class="num">S/ 1,800</td><td class="num">S/ 50</td></tr>
+    <tr class="total"><td colspan="2">Total del desarrollo</td><td class="num">780 h</td><td class="num">S/ 23,400</td><td class="num">S/ 500</td></tr>
+  </table>
+
+  <div class="grid" style="grid-template-columns:150px 1fr 1fr;margin-top:14px;align-items:center">
+    <svg width="122" height="122" viewBox="0 0 120 120" aria-label="Distribución del esfuerzo">
+      <g transform="rotate(-90 60 60)" fill="none" stroke-width="20" stroke-linecap="butt">
+        <circle cx="60" cy="60" r="44" stroke="#FFD600" stroke-dasharray="170.13 276.46" stroke-dashoffset="0"/>
+        <circle cx="60" cy="60" r="44" stroke="#121316" stroke-dasharray="49.62 276.46" stroke-dashoffset="-170.13"/>
+        <circle cx="60" cy="60" r="44" stroke="#0EA5E9" stroke-dasharray="35.44 276.46" stroke-dashoffset="-219.75"/>
+        <circle cx="60" cy="60" r="44" stroke="#1F9D62" stroke-dasharray="21.27 276.46" stroke-dashoffset="-255.19"/>
+      </g>
+      <text x="60" y="57" text-anchor="middle" font-family="Bahnschrift, Segoe UI, Arial" font-size="9" fill="#6B6B72">780 horas</text>
+      <text x="60" y="70" text-anchor="middle" font-family="Bahnschrift, Segoe UI, Arial" font-size="12" font-weight="700" fill="#121316">S/ 500</text>
+    </svg>
+    <div class="legend">
+      <div><i style="background:#FFD600"></i>App del socio · 480 h · 62 %</div>
+      <div><i style="background:#121316"></i>Panel administrador · 140 h · 18 %</div>
+      <div><i style="background:#0EA5E9"></i>Backend + IA · 100 h · 13 %</div>
+      <div><i style="background:#1F9D62"></i>Pruebas y lanzamiento · 60 h · 8 %</div>
+    </div>
+    <table>
+      <tr><th>Concepto</th><th class="num">Monto</th></tr>
+      <tr><td>Implementación (780 h) · 40 % · 30 % · 30 %</td><td class="num">S/ 500</td></tr>
+      <tr><td>Mantenimiento mensual (desde el mes siguiente a la publicación)</td><td class="num">S/ 200</td></tr>
+      <tr><td>Google Play + QR impresos (pago único)</td><td class="num">S/ 240</td></tr>
+      <tr><td>Membresía vitalicia para el desarrollador</td><td class="num">parte del acuerdo</td></tr>
+      <tr class="total"><td>Total primer año</td><td class="num">S/ 3,140</td></tr>
+    </table>
+  </div>
+  <div class="callout" style="margin-top:8px"><strong>Por qué el precio es este:</strong> el diseño ya está resuelto en los prototipos aprobados y el equipo asume el desarrollo como inversión; los S/ 500 cubren la puesta en marcha y lo que sostiene el servicio es la cuota mensual, que cubre los servicios en la nube, la IA, el soporte y la evolución del producto. Condiciones: permanencia mínima de 18 meses de la cuota de mantenimiento y <strong>una membresía vitalicia en Portales Gym para el desarrollador</strong> (intransferible) como contraprestación del desarrollo que no se cobra. Recibo por honorarios; el código, las cuentas y los datos quedan a nombre de Portales Gym.</div>
+  <div class="pg-foot"><span>Propuesta de implementación y mantenimiento · Portales Gym</span><span>Página 12 de 24</span></div>
+</section>
+
+<!-- ================= WBS ================= -->
+<section id="sec-12" class="page">
+  <div class="pg-head"><div class="brand"><img src="project/uploads/pasted-1788578065021-0.png" alt="">Portales Gym · Propuesta 2026</div><div class="sec">12 · Desglose de tareas y horas</div></div>
+  <span class="kicker">Cómo se llega a 780 horas</span>
+  <h2>Tarea por tarea, con su estimación</h2>
+  <p class="sub">Estimación por tarea a partir de los prototipos aprobados. Dos desarrolladores en paralelo; 780 h en 12 semanas equivalen a 32.5 h semanales por persona. Cada tarea se marca como terminada en la revisión semanal de 30 minutos con el gym.</p>
+  <div class="grid g2" style="align-items:start">
+    <table class="fixed">
+      <colgroup><col><col style="width:44px"><col style="width:60px"></colgroup>
+      <tr><th>Tarea</th><th class="num">Horas</th><th class="num">Valor ref.</th></tr>
+      <tr class="grp"><td colspan="3">📱 App del socio · 480 h</td></tr>
+      <tr><td>Base del proyecto Flutter, tema oscuro, navegación de 5 pestañas</td><td class="num">24</td><td class="num">S/ 720</td></tr>
+      <tr><td>Login por correo, control de membresía activa, modo visitante</td><td class="num">24</td><td class="num">S/ 720</td></tr>
+      <tr><td>Onboarding de 14 pasos (objetivo, cuerpo, entrenamiento, alimentación)</td><td class="num">48</td><td class="num">S/ 1,440</td></tr>
+      <tr><td>Inicio: entrenamiento de hoy, comidas, agua, vencimiento, campana</td><td class="num">32</td><td class="num">S/ 960</td></tr>
+      <tr><td>Rutinas: generada y propia, plantillas, catálogo por grupo muscular</td><td class="num">56</td><td class="num">S/ 1,680</td></tr>
+      <tr><td>Modo entrenamiento: series, carga, RPE, temporizador, resumen, récords</td><td class="num">64</td><td class="num">S/ 1,920</td></tr>
+      <tr><td>Escaneo QR de máquina, video, historial de carga, linterna</td><td class="num">32</td><td class="num">S/ 960</td></tr>
+      <tr><td>Nutrición: comidas del día y semana, recetas, sustituir, compras, registro</td><td class="num">72</td><td class="num">S/ 2,160</td></tr>
+      <tr><td>Progreso: peso con gráfico, medidas, asistencia, récords, insignias</td><td class="num">48</td><td class="num">S/ 1,440</td></tr>
+      <tr><td>Clases con reserva, avisos y eventos con inscripción</td><td class="num">32</td><td class="num">S/ 960</td></tr>
+      <tr><td>Notificaciones push y recordatorios configurables</td><td class="num">16</td><td class="num">S/ 480</td></tr>
+      <tr><td>Perfil, configuración, privacidad, eliminar cuenta</td><td class="num">8</td><td class="num">S/ 240</td></tr>
+      <tr><td>Modo sin señal: rutina y videos en el celular, sincronización sin duplicados</td><td class="num">24</td><td class="num">S/ 720</td></tr>
+      <tr class="grp"><td colspan="3">🖥️ Panel administrador · 140 h</td></tr>
+      <tr><td>Base web, login y permisos por rol (admin, recepción, entrenador)</td><td class="num">16</td><td class="num">S/ 480</td></tr>
+      <tr><td>Panel de métricas: tarjetas, afluencia por hora, máquinas, rutinas abandonadas</td><td class="num">24</td><td class="num">S/ 720</td></tr>
+      <tr><td>Socios: alta, renovación, baja, búsqueda, ficha con progreso y adherencia</td><td class="num">28</td><td class="num">S/ 840</td></tr>
+      <tr><td>Máquinas y QR: registro, generador de QR imprimible, video, escaneos</td><td class="num">20</td><td class="num">S/ 600</td></tr>
+      <tr><td>Avisos y eventos: publicar, borradores, público objetivo, lectura, inscritos</td><td class="num">20</td><td class="num">S/ 600</td></tr>
+      <tr><td>Retención: lista por riesgo y motivo, WhatsApp con mensaje listo, registro</td><td class="num">20</td><td class="num">S/ 600</td></tr>
+      <tr><td>Clases: horarios, cupos y reservas</td><td class="num">8</td><td class="num">S/ 240</td></tr>
+      <tr><td>Exportar a Excel (CSV): socios, asistencia, retención, escaneos</td><td class="num">4</td><td class="num">S/ 120</td></tr>
+    </table>
+    <div>
+      <table class="fixed">
+        <colgroup><col><col style="width:44px"><col style="width:60px"></colgroup>
+        <tr><th>Tarea</th><th class="num">Horas</th><th class="num">Valor ref.</th></tr>
+        <tr class="grp"><td colspan="3">☁️ Backend + IA · 100 h</td></tr>
+        <tr><td>Modelo de datos (socios, planes, rutinas, series, nutrición, escaneos, avisos) y reglas de acceso</td><td class="num">24</td><td class="num">S/ 720</td></tr>
+        <tr><td>Autenticación, roles y sesiones</td><td class="num">8</td><td class="num">S/ 240</td></tr>
+        <tr><td>Prompts del entrenador y del nutricionista con el catálogo y las máquinas del gym</td><td class="num">20</td><td class="num">S/ 600</td></tr>
+        <tr><td>Formato estructurado de la respuesta y validación (nada inválido llega al socio)</td><td class="num">12</td><td class="num">S/ 360</td></tr>
+        <tr><td>Caché de prompt, planes guardados y tope mensual de consumo con alerta</td><td class="num">8</td><td class="num">S/ 240</td></tr>
+        <tr><td>Guardarraíles: sin consejo médico, sin planes extremos, español de Perú</td><td class="num">8</td><td class="num">S/ 240</td></tr>
+        <tr><td>Pruebas con 10 socios reales y ajuste de los planes con el entrenador</td><td class="num">20</td><td class="num">S/ 600</td></tr>
+        <tr class="grp"><td colspan="3">🧪 Pruebas y lanzamiento · 60 h</td></tr>
+        <tr><td>Pruebas en sala (gama media, 4G y wifi del gym, modo avión)</td><td class="num">16</td><td class="num">S/ 480</td></tr>
+        <tr><td>Publicación en Google Play: ficha, política de privacidad, revisión</td><td class="num">12</td><td class="num">S/ 360</td></tr>
+        <tr><td>QR impresos y colocación en las 28 máquinas (con el gym)</td><td class="num">8</td><td class="num">S/ 240</td></tr>
+        <tr><td>Capacitación a recepción y entrenadores (2 sesiones)</td><td class="num">12</td><td class="num">S/ 360</td></tr>
+        <tr><td>Manuales y videos cortos de uso del panel</td><td class="num">12</td><td class="num">S/ 360</td></tr>
+        <tr class="total"><td>Total</td><td class="num">780 h</td><td class="num">S/ 23,400</td></tr>
+      </table>
+      <div class="callout" style="margin-top:10px"><strong>Cómo se controla el avance:</strong> cada semana el gym ve las tareas terminadas en una demo de 30 minutos. Si una tarea crece más de lo estimado, la absorbe el equipo: el precio de S/ 500 y la fecha de 12 semanas no cambian por eso.</div>
+      <div class="callout green" style="margin-top:8px"><strong>Lo que ya está hecho y no se cobra:</strong> diseño de las 40+ pantallas, flujos, textos, identidad visual y la guía del entrenador con IA (catálogo de ejercicios por 19 grupos musculares, referencia de nutrición y suplementos).</div>
+    </div>
+  </div>
+  <div class="pg-foot"><span>Propuesta de implementación y mantenimiento · Portales Gym</span><span>Página 13 de 24</span></div>
+</section>
+<!-- ================= IA CON CLAUDE ================= -->
+<section id="sec-13" class="page">
+  <div class="pg-head"><div class="brand"><img src="project/uploads/pasted-1788578065021-0.png" alt="">Portales Gym · Propuesta 2026</div><div class="sec">13 · IA con Claude · precios oficiales</div></div>
+  <span class="kicker">Entrenador y nutricionista con IA</span>
+  <h2>Cuánto cuesta la inteligencia artificial</h2>
+  <p class="sub">La app usa la <strong>API de Claude (Anthropic)</strong>, que cobra por tokens (fragmentos de texto) de entrada y salida. No hay cuota mensual: se paga lo que se usa. Precios oficiales de la API, vigentes a junio de 2026.</p>
+
+  <table>
+    <tr><th>Modelo</th><th class="num">Entrada US$ / millón</th><th class="num">Salida US$ / millón</th><th>Uso propuesto en Portales Gym</th></tr>
+    <tr><td><strong>Claude Sonnet 5</strong> <span class="tag green">recomendado</span></td><td class="num">2.00</td><td class="num">10.00</td><td>Generar la rutina y el plan de alimentación completos; recalcular al cambiar peso u objetivo.</td></tr>
+    <tr><td><strong>Claude Haiku 4.5</strong></td><td class="num">1.00</td><td class="num">5.00</td><td>Ayudas cortas: sustituir ingrediente, "cómo se hace", interpretar el registro rápido.</td></tr>
+    <tr><td>Claude Opus 5</td><td class="num">5.00</td><td class="num">25.00</td><td>No es necesario para este caso; se reserva para tareas más complejas.</td></tr>
+  </table>
+  <div style="font-size:8.8px;color:var(--muted);margin-top:4px">Fuente: tabla de precios de la API de Claude (Anthropic), junio 2026. Las lecturas de caché de prompt se cobran al 10 % del precio de entrada. T/C S/ 4.00 por US$.</div>
+
+  <h3>Costo por acción y estimación mensual (412 socios, 60 % usan la app)</h3>
+  <div class="grid g2">
+    <table class="fixed">
+      <colgroup><col><col style="width:96px"><col style="width:112px"></colgroup>
+      <tr><th>Acción</th><th class="num">Tokens (entr. + sal.)</th><th class="num">Costo</th></tr>
+      <tr><td>Generar rutina + alimentación completas (Sonnet 5)</td><td class="num">8,000 + 4,000</td><td class="num">US$ 0.056 · S/ 0.22</td></tr>
+      <tr><td>Recalcular por cambio de peso u objetivo (Sonnet 5)</td><td class="num">8,000 + 4,000</td><td class="num">S/ 0.22</td></tr>
+      <tr><td>Ayuda corta: sustituir ingrediente, cómo se hace (Haiku 4.5)</td><td class="num">2,000 + 400</td><td class="num">US$ 0.004 · S/ 0.016</td></tr>
+      <tr class="total"><td>Con caché del prompt del entrenador y del catálogo</td><td class="num"></td><td class="num">≈ 35 % menos</td></tr>
+    </table>
+    <table>
+      <tr><th>Uso mensual estimado</th><th class="num">Cantidad</th><th class="num">Costo</th></tr>
+      <tr><td>Planes de socios nuevos (altas del mes)</td><td class="num">27</td><td class="num">S/ 5.90</td></tr>
+      <tr><td>Recálculos (1 por socio activo en la app)</td><td class="num">250</td><td class="num">S/ 55.00</td></tr>
+      <tr><td>Ayudas cortas en nutrición</td><td class="num">1,500</td><td class="num">S/ 24.00</td></tr>
+      <tr class="total"><td>Total sin caché</td><td class="num"></td><td class="num">≈ S/ 85</td></tr>
+      <tr class="total"><td>Total con caché (lo que se presupuesta)</td><td class="num"></td><td class="num">≈ S/ 55–80</td></tr>
+    </table>
+  </div>
+
+  <div class="grid g2" style="margin-top:10px">
+    <div class="callout green"><strong>Lo importante:</strong> un plan completo cuesta S/ 0.22; con 412 socios la IA cuesta ≈ S/ 80 al mes y ya está dentro de la cuota de mantenimiento. Si el gym crece a 1,000 socios, sube a ≈ S/ 200 (se ajusta la cuota por tramo de socios).</div>
+    <div class="callout"><strong>Cómo se controla:</strong> los planes generados se guardan (no se regeneran si nada cambió), el prompt del entrenador y el catálogo de ejercicios van en caché, y hay un tope mensual de consumo con alerta al 80 %. La API se contrata a nombre del gym; el equipo la configura y reporta el consumo cada mes.</div>
+  </div>
+
+  <h3>Qué sabe la IA y qué no hace</h3>
+  <div class="grid g3">
+    <div class="card"><strong>Sabe</strong><ul><li>Catálogo de ejercicios por 19 grupos musculares</li><li>Referencia de nutrición, porciones y suplementos</li><li>Las máquinas y el equipo de Portales Gym</li><li>El perfil, objetivo y progreso del socio</li></ul></div>
+    <div class="card"><strong>No hace</strong><ul><li>Diagnóstico ni consejo médico: deriva a un profesional</li><li>Planes extremos (déficits o cargas peligrosas)</li><li>Cobros ni decisiones sobre la membresía</li><li>Reemplazar al entrenador: sus planes se pueden revisar y ajustar</li></ul></div>
+    <div class="card"><strong>Idioma y tono</strong><ul><li>Español de Perú, claro y breve</li><li>Explica el porqué de cada recomendación</li><li>Motiva sin exagerar</li><li>Marca cuándo descansar en vez de entrenar</li></ul></div>
+  </div>
+  <div class="pg-foot"><span>Propuesta de implementación y mantenimiento · Portales Gym</span><span>Página 14 de 24</span></div>
+</section>
+
+<!-- ================= COSTOS MENSUALES ================= -->
+<section id="sec-14" class="page">
+  <div class="pg-head"><div class="brand"><img src="project/uploads/pasted-1788578065021-0.png" alt="">Portales Gym · Propuesta 2026</div><div class="sec">14 · Cuota de mantenimiento desglosada</div></div>
+  <span class="kicker">Mantener el sistema vivo</span>
+  <h2>La cuota de mantenimiento, desglosada</h2>
+  <p class="sub">Dimensionada para <strong>412 socios activos</strong> (hasta 500). <strong>Base</strong>: lo que cubre la cuota de S/ 200; el panel se aloja sin costo en el subdominio del proveedor. <strong>Crecimiento</strong>: 1,000 socios, con la cuota ajustada por tramo (+S/ 150 por cada 250 socios adicionales).</p>
+
+  <table class="fixed">
+    <colgroup><col style="width:118px"><col style="width:150px"><col><col></colgroup>
+    <tr><th>Servicio</th><th>Para qué</th><th class="num">Base · 412 socios</th><th class="num">Crecimiento · 1,000 socios</th></tr>
+    <tr><td><strong>Backend Supabase</strong></td><td>Socios, rutinas, series, nutrición, escaneos, avisos</td><td class="num">S/ 0 <div style="font-size:8.5px;color:var(--muted)">plan Free (500 MB BD, 1 GB archivos); copias diarias automatizadas por el equipo</div></td><td class="num">S/ 100 <div style="font-size:8.5px;color:var(--muted)">plan Pro US$ 25 al pasar 400 MB o 1,000 socios: 8 GB, copias diarias, sin pausas</div></td></tr>
+    <tr><td><strong>IA Claude API</strong></td><td>Rutinas, dietas, recálculos, ayudas</td><td class="num">S/ 80 <div style="font-size:8.5px;color:var(--muted)">≈ 277 planes + 1,500 ayudas al mes</div></td><td class="num">S/ 200 <div style="font-size:8.5px;color:var(--muted)">volumen proporcional al número de socios</div></td></tr>
+    <tr><td><strong>Videos de máquinas</strong></td><td>28 videos de uso</td><td class="num">S/ 0 <div style="font-size:8.5px;color:var(--muted)">YouTube no listado</div></td><td class="num">S/ 0 <div style="font-size:8.5px;color:var(--muted)">o Cloudflare Stream ≈ S/ 20 si se quiere sin marca</div></td></tr>
+    <tr><td><strong>Alojamiento del panel</strong></td><td>Subdominio del proveedor</td><td class="num">S/ 0 <div style="font-size:8.5px;color:var(--muted)">Vercel gratuito</div></td><td class="num">S/ 0</td></tr>
+    <tr><td><strong>Notificaciones push</strong></td><td>Firebase Cloud Messaging</td><td class="num">S/ 0</td><td class="num">S/ 0</td></tr>
+    <tr><td><strong>WhatsApp para retención</strong></td><td>Mensajes listos desde el panel</td><td class="num">S/ 0 <div style="font-size:8.5px;color:var(--muted)">enlaces directos, sin API</div></td><td class="num">S/ 0 <div style="font-size:8.5px;color:var(--muted)">API oficial opcional: ≈ S/ 0.08 por aviso</div></td></tr>
+    <tr><td><strong>Monitoreo y errores</strong></td><td>Sentry</td><td class="num">S/ 0</td><td class="num">S/ 0</td></tr>
+    <tr class="total"><td colspan="2">Servicios al mes</td><td class="num">≈ S/ 80</td><td class="num">≈ S/ 300</td></tr>
+    <tr><td colspan="2"><strong>Soporte y mejoras</strong> · respuesta &lt; 12 h, 4 h de mejoras, ajustes de IA, actualizaciones en Google Play, reporte mensual</td><td class="num">S/ 120</td><td class="num">S/ 200</td></tr>
+    <tr class="total"><td colspan="2">Cuota de mantenimiento</td><td class="num">S/ 200</td><td class="num">S/ 500</td></tr>
+  </table>
+
+  <div class="grid g2" style="margin-top:12px">
+    <div>
+      <h3 style="margin-top:0">Cuotas únicas y anuales a nombre del gym</h3>
+      <table>
+        <tr><th>Concepto</th><th class="num">Precio</th><th class="num">En soles</th></tr>
+        <tr><td>Google Play Console (cuenta de desarrollador)</td><td class="num">US$ 25 único</td><td class="num">S/ 100</td></tr>
+        <tr><td>Impresión de 28 QR en PVC para las máquinas (opcional)</td><td class="num">≈ S/ 5 c/u</td><td class="num">S/ 140</td></tr>
+        <tr class="total"><td>Total pago único</td><td class="num"></td><td class="num">≈ S/ 240</td></tr>
+        <tr><td colspan="2"><em>Fase futura, no incluida ahora:</em> versión iOS en App Store (Apple Developer US$ 99/año)</td><td class="num">S/ 396 / año</td></tr>
+      </table>
+    </div>
+    <div>
+      <h3 style="margin-top:0">Lectura rápida</h3>
+      <div class="card cream" style="margin-bottom:8px"><strong>Primer año:</strong> S/ 500 de implementación + 12 × S/ 200 + S/ 240 de Google Play y QR = <strong>≈ S/ 3,140</strong>. Por socio activo: S/ 0.49 al mes. Más una membresía vitalicia para el desarrollador.</div>
+      <div class="card cream" style="margin-bottom:8px"><strong>Se paga sola con retención:</strong> con una membresía de ≈ S/ 100, la cuota equivale a 2 socios. El panel muestra hoy 31 socios en riesgo que valen S/ 4,340 al mes; recuperar 2 de ellos cubre el servicio.</div>
+      <div class="card cream"><strong>Cuándo sube:</strong> solo por tramo de socios (+S/ 150 por cada 250 adicionales), al pasar a Supabase Pro (más de 400 MB o 1,000 socios), si se contrata la API oficial de WhatsApp para avisos masivos o cuando se lance la versión iOS (Apple Developer S/ 396/año). Nada más sube durante la permanencia.</div>
+    </div>
+  </div>
+  <div class="pg-foot"><span>Propuesta de implementación y mantenimiento · Portales Gym</span><span>Página 15 de 24</span></div>
+</section>
+
+<!-- ================= SLA ================= -->
+<section id="sec-15" class="page">
+  <div class="pg-head"><div class="brand"><img src="project/uploads/pasted-1788578065021-0.png" alt="">Portales Gym · Propuesta 2026</div><div class="sec">15 · Soporte · niveles y tiempos</div></div>
+  <span class="kicker">Qué compra el gym cada mes</span>
+  <h2>Soporte con tiempos comprometidos</h2>
+  <p class="sub">Un canal directo (WhatsApp del equipo) atendido de 7:00 a 22:00 todos los días, que es el horario del gym. Cada incidencia se clasifica y tiene un tiempo de respuesta y otro de solución. Estos tiempos forman parte del acuerdo.</p>
+  <table>
+    <tr><th style="width:90px">Nivel</th><th>Ejemplos</th><th class="num" style="width:120px">Primera respuesta</th><th class="num" style="width:120px">Solución</th><th style="width:150px">Qué hace el equipo</th></tr>
+    <tr><td><span class="tag alta">Crítico</span></td><td>La app no abre, el panel no carga, ningún socio puede entrar, la IA no responde a nadie</td><td class="num">2 horas</td><td class="num">8 horas</td><td>Atención inmediata; aviso al gym cada 2 h hasta resolver</td></tr>
+    <tr><td><span class="tag media">Alto</span></td><td>Una función no funciona (escaneo QR, reservas, avisos, un socio no puede entrar)</td><td class="num">12 horas</td><td class="num">48 horas</td><td>Corrección y actualización en Google Play si hace falta</td></tr>
+    <tr><td><span class="tag blue">Medio</span></td><td>Error visual, dato mal mostrado, texto por corregir</td><td class="num">24 horas</td><td class="num">5 días</td><td>Se agrupa en la actualización semanal</td></tr>
+    <tr><td><span class="tag green">Consulta / mejora</span></td><td>Nuevo tipo de aviso, cambio en las reglas de la IA, un reporte nuevo, ajuste del onboarding</td><td class="num">24 horas</td><td class="num">Se programa</td><td>Se usa la bolsa de 4 horas mensuales de mejoras</td></tr>
+  </table>
+
+  <div class="grid g3" style="margin-top:12px">
+    <div class="card">
+      <strong>Las 4 horas de mejoras al mes</strong>
+      <ul style="font-size:9.6px">
+        <li>Son para evolucionar el producto, no para corregir errores (eso no consume horas).</li>
+        <li>Ejemplos: una insignia nueva, un campo más en el alta de socios, un reporte para gerencia, ajustar el tono de la IA, una promo con cupos.</li>
+        <li>Se acumulan hasta 8 h (dos meses) para mejoras más grandes.</li>
+        <li>Lo que exceda se cotiza a S/ 30/h, tarifa preferencial del contrato.</li>
+      </ul>
+    </div>
+    <div class="card">
+      <strong>Incluido siempre, sin consumir horas</strong>
+      <ul class="check" style="font-size:9.6px">
+        <li>Corrección de errores de la app y del panel.</li>
+        <li>Compatibilidad con nuevas versiones de Android y cambios de Google Play.</li>
+        <li>Actualizaciones de seguridad de Supabase, Flutter y librerías.</li>
+        <li>Monitoreo de caídas y consumo con alerta al 80 % de cualquier límite.</li>
+        <li>Copias diarias y restauración probada cada 3 meses.</li>
+        <li>Reporte mensual a gerencia.</li>
+      </ul>
+    </div>
+    <div class="card">
+      <strong>No incluido (cotizable aparte)</strong>
+      <ul style="font-size:9.6px">
+        <li>Módulos nuevos grandes: cobro en línea, versión iOS, control de acceso físico, segunda sede.</li>
+        <li>Producción de videos de máquinas (el gym graba, el equipo edita y enlaza).</li>
+        <li>Campañas de marketing y contenido en redes.</li>
+        <li>Costos de terceros que el gym decida contratar (API oficial de WhatsApp, Apple Developer).</li>
+      </ul>
+    </div>
+  </div>
+
+  <h3>El reporte mensual a gerencia</h3>
+  <div class="grid g4">
+    <div class="card cream" style="font-size:9.4px"><strong>Uso</strong><br>Socios con la app activa, entrenamientos registrados, escaneos por máquina, avisos leídos, inscritos a eventos.</div>
+    <div class="card cream" style="font-size:9.4px"><strong>Retención</strong><br>Socios en riesgo, avisos enviados, recuperados, bajas del mes contra el mes anterior.</div>
+    <div class="card cream" style="font-size:9.4px"><strong>Servicio</strong><br>Incidencias por nivel con tiempos reales, horas de mejoras usadas y qué se hizo con ellas.</div>
+    <div class="card cream" style="font-size:9.4px"><strong>Costos en soles</strong><br>Consumo real de IA y de Supabase, con la factura del proveedor; alerta si algún tramo está cerca.</div>
+  </div>
+  <div class="pg-foot"><span>Propuesta de implementación y mantenimiento · Portales Gym</span><span>Página 16 de 24</span></div>
+</section>
+
+<!-- ================= PAGOS Y GARANTÍAS ================= -->
+<section id="sec-16" class="page">
+  <div class="pg-head"><div class="brand"><img src="project/uploads/pasted-1788578065021-0.png" alt="">Portales Gym · Propuesta 2026</div><div class="sec">16 · Plan de pagos y garantías</div></div>
+  <span class="kicker">Cuándo se paga y qué protege al gym</span>
+  <h2>Cada pago, después de ver el resultado</h2>
+  <p class="sub">La implementación se paga en tres partes (40 %, 30 % y 30 %) ligadas a hitos verificables por el propio gym. La cuota de mantenimiento empieza el mes siguiente a la publicación de la app. Nada se paga por adelantado sin un entregable a la vista.</p>
+
+  <table>
+    <tr><th style="width:36px">Pago</th><th style="width:70px">Cuándo</th><th>Qué recibe el gym antes de pagar</th><th class="num" style="width:70px">Monto</th></tr>
+    <tr><td><strong>40 %</strong></td><td>Semana 1</td><td>Kick-off realizado, acta de alcance firmada, cuentas de Google Play, Supabase y API de IA creadas a nombre del gym, repositorio de código abierto al gym. Con este pago arranca la producción.</td><td class="num">S/ 200</td></tr>
+    <tr><td><strong>30 %</strong></td><td>Semana 6</td><td>Panel operativo en recepción con el padrón real cargado: alta de socios, máquinas con QR generados, avisos publicables. Recepción lo usa un día completo antes de aprobar el hito.</td><td class="num">S/ 150</td></tr>
+    <tr><td><strong>30 %</strong></td><td>Semana 12</td><td>App publicada en Google Play, probada con 10 socios reales, QR en las 28 máquinas, recepción y entrenadores capacitados, manuales entregados.</td><td class="num">S/ 150</td></tr>
+    <tr class="total"><td colspan="3">Implementación</td><td class="num">S/ 500</td></tr>
+    <tr><td><strong>Cuota</strong></td><td>Mes 4 en adelante</td><td>Mantenimiento mensual (servicios, IA, soporte, 4 h de mejoras, reporte). Se factura al inicio de cada mes; primera cuota el mes siguiente a la publicación.</td><td class="num">S/ 200 / mes</td></tr>
+  </table>
+  <div style="font-size:8.8px;color:var(--muted);margin-top:4px">Si un hito se retrasa por causa del equipo, el pago correspondiente se posterga hasta cumplirlo y la cuota no empieza a correr. Si se retrasa por insumos del gym (padrón, videos, cuentas), el cronograma se reprograma de común acuerdo sin costo adicional.</div>
+
+  <div class="grid g2" style="margin-top:12px;align-items:start">
+    <div>
+      <h3 style="margin-top:0">Permanencia y total</h3>
+      <table>
+        <tr><th>Concepto</th><th class="num">Monto</th></tr>
+        <tr><td>Cuota mensual</td><td class="num">S/ 200</td></tr>
+        <tr><td>Permanencia mínima</td><td class="num">18 meses</td></tr>
+        <tr><td>Cuotas de la permanencia (18 × S/ 200)</td><td class="num">S/ 3,600</td></tr>
+        <tr class="total"><td>Total 18 meses con implementación, Google Play y QR</td><td class="num">S/ 4,340</td></tr>
+      </table>
+      <div style="font-size:9px;color:var(--muted);margin-top:4px">Terminada la permanencia, el servicio sigue mes a mes con 30 días de aviso, al mismo precio. La cuota no sube durante la permanencia salvo por tramo de socios (+S/ 150 por cada 250 sobre 500).</div>
+    </div>
+    <div>
+      <h3 style="margin-top:0">Membresía vitalicia: parte del acuerdo</h3>
+      <div class="card cream" style="font-size:9.6px">Junto con los S/ 500 de implementación, la contraprestación por los S/ 22,900 de desarrollo que no se cobran es <strong>una membresía vitalicia en Portales Gym para el desarrollador</strong>, intransferible y sujeta a las reglas de la casa. Se formaliza en el acuerdo. Para el gym su costo marginal es cercano a cero; para el equipo es la señal de que la relación es de largo plazo.</div>
+    </div>
+  </div>
+
+  <h3>Siete garantías para el gym</h3>
+  <div class="grid g2" style="gap:6px">
+    <div class="card" style="padding:7px 10px"><strong>1 · Garantía de funcionamiento de 60 días.</strong> Después de la publicación, cualquier error se corrige sin costo y sin consumir horas de mejoras.</div>
+    <div class="card" style="padding:7px 10px"><strong>2 · Pagos contra hitos.</strong> Nada se paga sin un entregable que recepción haya usado. Si el hito no llega por causa del equipo, el pago espera.</div>
+    <div class="card" style="padding:7px 10px"><strong>3 · Propiedad total desde el día 1.</strong> Código en repositorio del gym, cuentas de Google Play, Supabase e IA a nombre de Portales Gym, datos del gym.</div>
+    <div class="card" style="padding:7px 10px"><strong>4 · Sin dependencia.</strong> Exportación de todos los datos en cualquier momento (CSV). Si el servicio termina, entrega ordenada con manual técnico y 30 días de acompañamiento.</div>
+    <div class="card" style="padding:7px 10px"><strong>5 · Precio congelado.</strong> S/ 200 durante toda la permanencia; los costos de terceros se muestran con la factura real cada mes.</div>
+    <div class="card" style="padding:7px 10px"><strong>6 · Datos protegidos.</strong> Consentimiento del socio, cifrado, acceso por rol, eliminación a pedido, según la Ley N.° 29733 de protección de datos personales. Confidencialidad total del padrón.</div>
+    <div class="card" style="padding:7px 10px;grid-column:1/3"><strong>7 · Transparencia.</strong> Demo semanal de 30 minutos durante la implementación; reporte mensual con tiempos de atención reales, horas usadas y consumo en soles. Si un mes no hay mejoras que pedir, las horas se acumulan (hasta 8 h).</div>
+  </div>
+  <div class="pg-foot"><span>Propuesta de implementación y mantenimiento · Portales Gym</span><span>Página 17 de 24</span></div>
+</section>
+
+<!-- ================= CRONOGRAMA ================= -->
+<section id="sec-17" class="page">
+  <div class="pg-head"><div class="brand"><img src="project/uploads/pasted-1788578065021-0.png" alt="">Portales Gym · Propuesta 2026</div><div class="sec">17 · Cronograma semana a semana</div></div>
+  <span class="kicker">Plan de trabajo · 3 meses</span>
+  <h2>12 semanas, con lo que hace cada parte</h2>
+  <p class="sub">Dos desarrolladores en paralelo. El panel sale primero para que recepción cargue socios y máquinas; la app se prueba con 10 socios reales antes de publicarla en Google Play. Revisión semanal de 30 minutos con el gym.</p>
+
+  <div class="gantt" style="grid-template-columns:150px repeat(12,1fr)">
+    <div></div><div class="h">S1</div><div class="h">S2</div><div class="h">S3</div><div class="h">S4</div><div class="h">S5</div><div class="h">S6</div><div class="h">S7</div><div class="h">S8</div><div class="h">S9</div><div class="h">S10</div><div class="h">S11</div><div class="h">S12</div>
+    <div class="row">Kick-off, backend, padrón de socios</div><div class="b dark" style="grid-column:2/4"></div>
+    <div class="row">Panel administrador</div><div class="b blue" style="grid-column:3/7"></div>
+    <div class="row">App del socio Android</div><div class="b" style="grid-column:3/12"></div>
+    <div class="row">IA: prompts, caché, pruebas con 10 socios</div><div class="b green" style="grid-column:6/9"></div>
+    <div class="row">Máquinas: videos y QR en sala</div><div class="b cyan" style="grid-column:8/11"></div>
+    <div class="row">Pruebas en sala, capacitación, publicación</div><div class="b purple" style="grid-column:11/14"></div>
+  </div>
+  <div style="display:flex;gap:10px;margin-top:6px;font-size:9px;color:var(--muted);flex-wrap:wrap"><span>💳 S1: pago 40 %</span><span>🏁 S6: panel operativo · pago 30 %</span><span>🏁 S8: IA validada con socios reales</span><span>🏁 S10: QR activos en sala</span><span>🏁 S12: app publicada · pago 30 % · la cuota empieza el mes siguiente</span></div>
+
+  <table style="margin-top:10px">
+    <tr><th style="width:40px">Sem.</th><th>Hace el equipo</th><th style="width:170px">Hace el gym</th><th style="width:150px">Entregable o hito</th></tr>
+    <tr><td><strong>1</strong></td><td>Kick-off; acta de alcance; cuentas de Google Play, Supabase y API de IA a nombre del gym; repositorio; modelo de datos</td><td>Entrega el padrón (correo, plan, vencimiento); crea las cuentas con el equipo</td><td>💳 Acta firmada + cuentas · pago 40 %</td></tr>
+    <tr><td><strong>2</strong></td><td>Backend: tablas, roles y reglas de acceso; base de la app y del panel; login por roles</td><td>Nombra al responsable de recepción para las demos</td><td>Backend con el padrón cargado</td></tr>
+    <tr><td><strong>3</strong></td><td>Panel: socios (alta, renovación, ficha). App: login y control de membresía</td><td>Revisa el alta de socios en la demo</td><td>Alta de socios funcionando</td></tr>
+    <tr><td><strong>4</strong></td><td>Panel: máquinas y generador de QR. App: onboarding de 14 pasos</td><td>Lista de las 28 máquinas con nombre y código</td><td>QR de las 28 máquinas generados</td></tr>
+    <tr><td><strong>5</strong></td><td>Panel: avisos y eventos con push. App: inicio y rutinas con catálogo</td><td>Redacta 3 avisos reales para probar</td><td>Primer aviso enviado a celulares de prueba</td></tr>
+    <tr><td><strong>6</strong></td><td>Panel en producción con datos reales. App: modo entrenamiento. IA: prompts v1</td><td>Recepción usa el panel un día completo y aprueba el hito</td><td>🏁 Panel operativo · pago 30 %</td></tr>
+    <tr><td><strong>7</strong></td><td>IA: plan completo con formato validado y caché. App: nutrición (comidas, recetas, compras, registro)</td><td>Entrenador revisa 5 planes generados</td><td>Planes de IA aprobados por el entrenador</td></tr>
+    <tr><td><strong>8</strong></td><td>IA probada con 10 socios reales; ajustes. App: progreso. Panel: retención con WhatsApp</td><td>Elige a los 10 socios de prueba y graba los videos de máquinas (1 sesión de 2 h)</td><td>🏁 IA validada con socios reales</td></tr>
+    <tr><td><strong>9</strong></td><td>App: escaneo QR y video, historial de carga. Edición y enlace de los 28 videos</td><td>Aprueba los videos editados</td><td>Máquinas con video en la app</td></tr>
+    <tr><td><strong>10</strong></td><td>App: clases, avisos, push, modo sin señal. Pruebas cerradas en Google Play (revisión de Google: 3 a 7 días)</td><td>Pega los QR impresos en las máquinas con el equipo</td><td>🏁 QR activos en sala · app en pruebas cerradas</td></tr>
+    <tr><td><strong>11</strong></td><td>Pruebas en sala con los 10 socios; correcciones; capacitación a recepción (2 h) y a entrenadores (1 h)</td><td>Participa en las capacitaciones</td><td>Manuales y videos de uso del panel</td></tr>
+    <tr><td><strong>12</strong></td><td>Publicación en Google Play; QR de descarga en recepción; inicio del plan de adopción; entrega del repositorio actualizado</td><td>Comunica el lanzamiento a los socios (plantillas listas)</td><td>🏁 App publicada · pago 30 %</td></tr>
+  </table>
+  <div class="pg-foot"><span>Propuesta de implementación y mantenimiento · Portales Gym</span><span>Página 18 de 24</span></div>
+</section>
+
+<!-- ================= ADOPCIÓN Y KPI ================= -->
+<section id="sec-18" class="page">
+  <div class="pg-head"><div class="brand"><img src="project/uploads/pasted-1788578065021-0.png" alt="">Portales Gym · Propuesta 2026</div><div class="sec">18 · Plan de adopción y metas 30/60/90</div></div>
+  <span class="kicker">Que los socios la usen</span>
+  <h2>Cómo se logra que la app se instale y se use</h2>
+  <p class="sub">Una app que nadie instala no retiene a nadie. Por eso el lanzamiento incluye un plan de adopción de 90 días con metas medibles que aparecen en el reporte mensual. El equipo lo ejecuta junto con recepción; no requiere presupuesto adicional.</p>
+
+  <div class="grid g4">
+    <div class="card"><span class="stepnum">1</span><strong>Lanzamiento en recepción</strong><div style="font-size:9.4px;margin-top:4px">QR de descarga en el mostrador y en cada máquina; cada socio que renueva o ingresa sale con la app instalada y su plan generado (2 minutos, asistido por recepción).</div></div>
+    <div class="card"><span class="stepnum">2</span><strong>Semanas 1 y 2: alta asistida</strong><div style="font-size:9.4px;margin-top:4px">Un integrante del equipo en la sala en horas pico (17:00–21:00) durante 4 días ayudando a instalar y a escanear la primera máquina.</div></div>
+    <div class="card"><span class="stepnum">3</span><strong>Incentivo de arranque</strong><div style="font-size:9.4px;margin-top:4px">Aviso con evento: "instala y entrena 3 veces esta semana" participa por una semana de membresía; costo para el gym ≈ S/ 25 por premio, decide gerencia.</div></div>
+    <div class="card"><span class="stepnum">4</span><strong>Recordatorios y avisos</strong><div style="font-size:9.4px;margin-top:4px">Push de entrenar y de comidas activados desde el onboarding; un aviso del gym por semana; retención activa desde el día 4 sin venir.</div></div>
+  </div>
+
+  <h3>Metas a 30, 60 y 90 días (van en el reporte mensual)</h3>
+  <table>
+    <tr><th>Indicador</th><th class="num">Hoy</th><th class="num">30 días</th><th class="num">60 días</th><th class="num">90 días</th><th>Cómo se mide</th></tr>
+    <tr><td>Socios activos con la app instalada y plan generado</td><td class="num">0</td><td class="num">40 % (≈ 165)</td><td class="num">60 % (≈ 250)</td><td class="num">70 % (≈ 290)</td><td>Cuentas activas en el backend</td></tr>
+    <tr><td>Altas nuevas que salen de recepción con la app</td><td class="num">—</td><td class="num">100 %</td><td class="num">100 %</td><td class="num">100 %</td><td>Altas del panel vs cuentas creadas</td></tr>
+    <tr><td>Máquinas con QR y video activos</td><td class="num">24 de 28 con video</td><td class="num">28 de 28</td><td class="num">28 de 28</td><td class="num">28 de 28</td><td>Panel de máquinas</td></tr>
+    <tr><td>Entrenamientos registrados en la app por semana</td><td class="num">0</td><td class="num">300</td><td class="num">500</td><td class="num">650</td><td>Sesiones cerradas en modo entrenamiento</td></tr>
+    <tr><td>Avisos de retención enviados dentro de 48 h de detectado el riesgo</td><td class="num">—</td><td class="num">60 %</td><td class="num">80 %</td><td class="num">90 %</td><td>Registro de acciones en Retención</td></tr>
+    <tr><td>Lectura promedio de avisos</td><td class="num">desconocida</td><td class="num">50 %</td><td class="num">60 %</td><td class="num">65 %</td><td>Panel de avisos</td></tr>
+    <tr class="total"><td>Bajas mensuales</td><td class="num">9</td><td class="num">8</td><td class="num">7</td><td class="num">6 o menos</td><td>Bajas del mes en el panel</td></tr>
+  </table>
+
+  <div class="grid g2" style="margin-top:12px">
+    <div class="card cream"><strong>Qué pedimos al gym para que funcione</strong><ul class="check" style="font-size:9.6px;margin-top:4px"><li>Que recepción abra el panel cada mañana (5 minutos) y envíe los avisos de retención del día.</li><li>Que toda alta y renovación se registre en el panel, no en el cuaderno.</li><li>Que el entrenador revise los planes de IA de los socios nuevos la primera semana.</li><li>Un aviso o evento por semana, aunque sea corto.</li><li>30 minutos a la semana durante la implementación y una reunión al mes después.</li></ul></div>
+    <div class="card cream"><strong>Qué pasa si a los 90 días no se cumple la meta de instalación</strong><div style="font-size:9.6px;margin-top:4px">Si menos del 50 % de los socios activos tiene la app a los 90 días, el equipo dedica las 4 horas de mejoras del cuarto mes a un segundo plan de adopción (nuevos incentivos, sesión en sala, ajustes al onboarding) sin costo adicional y con una meta revisada junto con gerencia. La adopción es responsabilidad compartida y así queda escrito.</div></div>
+  </div>
+  <div class="pg-foot"><span>Propuesta de implementación y mantenimiento · Portales Gym</span><span>Página 19 de 24</span></div>
+</section>
+
+<!-- ================= RIESGOS ================= -->
+<section id="sec-19" class="page">
+  <div class="pg-head"><div class="brand"><img src="project/uploads/pasted-1788578065021-0.png" alt="">Portales Gym · Propuesta 2026</div><div class="sec">19 · Riesgos y cómo se controlan</div></div>
+  <span class="kicker">Lo que puede salir mal, y qué haremos</span>
+  <h2>Riesgos identificados y su mitigación</h2>
+  <p class="sub">Riesgos reales de un proyecto de este tipo en un gym de 412 socios. Cada uno tiene responsable y una acción concreta ya prevista en el cronograma o en el contrato.</p>
+  <table>
+    <tr><th>Riesgo</th><th style="width:74px">Probabilidad</th><th style="width:60px">Impacto</th><th>Mitigación prevista</th><th style="width:78px">Responsable</th></tr>
+    <tr><td><strong>El padrón llega incompleto</strong> (socios sin correo o con datos desactualizados)</td><td><span class="tag prob-a">Alta</span></td><td>Medio</td><td>Alta asistida en recepción: el socio completa su correo al renovar; la app también permite entrar con número de socio + DNI como respaldo.</td><td>Gym + equipo</td></tr>
+    <tr><td><strong>Los socios no instalan la app</strong></td><td><span class="tag prob-m">Media</span></td><td>Alto</td><td>Plan de adopción de 90 días con metas, alta asistida, incentivo de arranque y cláusula de segundo plan sin costo si no se llega al 50 %.</td><td>Compartido</td></tr>
+    <tr><td><strong>Los videos de máquinas no se graban a tiempo</strong></td><td><span class="tag prob-m">Media</span></td><td>Medio</td><td>Una sola sesión de 2 horas en la semana 8 con guion por máquina; si el gym no puede, el equipo graba con su celular en esa visita.</td><td>Gym</td></tr>
+    <tr><td><strong>Google Play demora la revisión</strong> (3 a 7 días, a veces más)</td><td><span class="tag prob-m">Media</span></td><td>Bajo</td><td>Publicación en pruebas cerradas desde la semana 10; la ficha y la política de privacidad se preparan en la semana 9.</td><td>Equipo</td></tr>
+    <tr><td><strong>La IA da una recomendación inadecuada</strong></td><td><span class="tag prob-b">Baja</span></td><td>Alto</td><td>Formato validado (calorías y cargas dentro de rangos), guardarraíles sin consejo médico, revisión del entrenador en la primera semana, botón "reportar este plan".</td><td>Equipo</td></tr>
+    <tr><td><strong>Mala señal en la sala</strong></td><td><span class="tag prob-a">Alta</span></td><td>Medio</td><td>Modo sin señal: rutina y videos vistos quedan en el celular; las series se sincronizan al recuperar conexión.</td><td>Equipo</td></tr>
+    <tr><td><strong>Rotación del personal de recepción</strong></td><td><span class="tag prob-m">Media</span></td><td>Medio</td><td>Manual de 4 páginas y videos de 2 minutos por tarea; capacitación de reemplazos incluida en el soporte.</td><td>Equipo</td></tr>
+    <tr><td><strong>Fuga o mal uso de datos de salud</strong></td><td><span class="tag prob-b">Baja</span></td><td>Alto</td><td>Consentimiento explícito, cifrado, acceso por rol, registro de quién ve qué, eliminación a pedido; cumplimiento de la Ley N.° 29733.</td><td>Equipo</td></tr>
+    <tr><td><strong>Los proveedores suben precios</strong> (Anthropic, Supabase, Google)</td><td><span class="tag prob-b">Baja</span></td><td>Bajo</td><td>Los costos de terceros son ≈ S/ 80 de los S/ 200; una variación del 20 % son S/ 16. El equipo la absorbe durante la permanencia salvo cambios mayores al 50 %, que se conversan con factura en mano.</td><td>Equipo</td></tr>
+    <tr><td><strong>Dependencia de un equipo de dos personas</strong></td><td><span class="tag prob-b">Baja</span></td><td>Alto</td><td>Código documentado en repositorio del gym, cuentas del gym, manual técnico y cláusula de entrega ordenada con 30 días de acompañamiento.</td><td>Equipo</td></tr>
+    <tr><td><strong>El gym crece o abre otra sede</strong></td><td><span class="tag prob-b">Baja</span></td><td>Bajo</td><td>La arquitectura escala a 2,000 socios sin cambios; la cuota sube solo por tramo (+S/ 150 por cada 250 socios). Segunda sede se cotiza como módulo.</td><td>Equipo</td></tr>
+  </table>
+  <div class="callout" style="margin-top:10px"><strong>Regla general del contrato:</strong> los riesgos técnicos los asume el equipo (precio y plazo no cambian por ellos); los riesgos de insumos (padrón, videos, cuentas, tiempo de recepción) los asume el gym y solo mueven fechas, nunca el precio.</div>
+  <div class="pg-foot"><span>Propuesta de implementación y mantenimiento · Portales Gym</span><span>Página 20 de 24</span></div>
+</section>
+
+<!-- ================= FAQ ================= -->
+<section id="sec-20" class="page">
+  <div class="pg-head"><div class="brand"><img src="project/uploads/pasted-1788578065021-0.png" alt="">Portales Gym · Propuesta 2026</div><div class="sec">20 · Preguntas frecuentes de gerencia</div></div>
+  <span class="kicker">Las dudas que suelen aparecer</span>
+  <h2>Preguntas y respuestas directas</h2>
+  <div class="grid g2" style="align-items:start">
+    <div>
+      <div class="faq"><div class="q">¿Por qué no basta con un Excel y WhatsApp?</div><div class="a">Porque depende de que alguien revise el cuaderno todos los días y no le da nada al socio. El sistema detecta solo al que dejó de venir, arma el mensaje y, sobre todo, le da al socio una razón para volver: su rutina, su progreso y el video de cada máquina.</div></div>
+      <div class="faq"><div class="q">¿Y si los socios no la usan?</div><div class="a">Es el riesgo principal y por eso hay un plan de adopción con metas a 30, 60 y 90 días, alta asistida en recepción y una cláusula: si a los 90 días no llega al 50 %, el equipo hace un segundo plan sin costo. Además, el panel de retención funciona aunque el socio nunca abra la app, porque la asistencia se registra en recepción.</div></div>
+      <div class="faq"><div class="q">¿Por qué 18 meses de permanencia?</div><div class="a">Porque el equipo pone S/ 22,900 de desarrollo y lo recupera con la cuota. 18 meses es el punto en que la relación es justa para ambos: el gym paga S/ 4,340 en total por un sistema que en una agencia cuesta entre S/ 39,000 y S/ 72,000.</div></div>
+      <div class="faq"><div class="q">¿Qué pasa si el equipo deja de dar soporte?</div><div class="a">El gym se queda con todo: el código está en su repositorio, las cuentas están a su nombre y los datos se exportan cuando quiera. Cualquier desarrollador puede continuar con el manual técnico. Hay 30 días de acompañamiento en la entrega.</div></div>
+      <div class="faq"><div class="q">¿La IA reemplaza al entrenador?</div><div class="a">No. Genera el punto de partida (rutina y comidas) en segundos y el entrenador lo revisa y corrige; su tiempo va a la técnica y al trato con el socio. La IA no da consejo médico: ante dolor o lesión deriva a un profesional.</div></div>
+    </div>
+    <div>
+      <div class="faq"><div class="q">¿Es seguro guardar peso, medidas y lesiones de los socios?</div><div class="a">Sí, con consentimiento explícito en el onboarding, cifrado en tránsito y en reposo, acceso solo del socio y del personal autorizado por rol, y eliminación a pedido. Cumple la Ley N.° 29733 de protección de datos personales del Perú. El padrón nunca sale del gym.</div></div>
+      <div class="faq"><div class="q">¿Por qué solo Android ahora?</div><div class="a">Alrededor de 9 de cada 10 celulares en Perú usan Android. Publicar en iOS cuesta US$ 99 al año más un equipo Apple para pruebas y suma tiempo de revisión; conviene hacerlo cuando la app ya esté probada con los socios. Queda como fase futura y el código se prepara para ello.</div></div>
+      <div class="faq"><div class="q">¿Puedo cobrar la membresía por la app?</div><div class="a">Todavía no, a propósito. El cobro en línea implica pasarela, comisiones del 3 al 4 % y datos de tarjeta. Primero se consolida el uso; el cobro se cotiza como módulo aparte cuando el gym lo decida.</div></div>
+      <div class="faq"><div class="q">¿Cuánto tiempo me va a tomar a mí y a mi personal?</div><div class="a">Durante la implementación: el padrón (una vez), una sesión de 2 horas para grabar los videos, 30 minutos a la semana de revisión y 3 horas de capacitación. Después: 5 minutos al día en recepción y una reunión al mes.</div></div>
+      <div class="faq"><div class="q">¿Qué pasa si crecemos o abrimos otra sede?</div><div class="a">Hasta 500 socios la cuota es la misma; después sube S/ 150 por cada 250 adicionales. La arquitectura soporta 2,000 socios sin cambios. Una segunda sede se cotiza como módulo (mismo panel, sedes separadas).</div></div>
+      <div class="faq"><div class="q">¿Por qué el precio es tan bajo? ¿Dónde está la trampa?</div><div class="a">No hay trampa: el diseño ya está resuelto y el equipo apuesta a la relación de largo plazo. Lo que sostiene el servicio es la cuota de S/ 200, de la cual ≈ S/ 80 es la IA (servicio real) y S/ 120 pagan el soporte, las mejoras y la evolución del producto. Todo está desglosado en este documento.</div></div>
+    </div>
+  </div>
+  <div class="pg-foot"><span>Propuesta de implementación y mantenimiento · Portales Gym</span><span>Página 21 de 24</span></div>
+</section>
+
+<!-- ================= CONDICIONES Y ACEPTACIÓN ================= -->
+<section id="sec-21" class="page">
+  <div class="pg-head"><div class="brand"><img src="project/uploads/pasted-1788578065021-0.png" alt="">Portales Gym · Propuesta 2026</div><div class="sec">21 · Condiciones, próximos pasos y aceptación</div></div>
+  <span class="kicker">Para cerrar</span>
+  <h2>Condiciones, supuestos y próximos pasos</h2>
+  <div class="grid g3" style="margin-top:6px">
+    <div class="card">
+      <strong>Condiciones económicas</strong>
+      <table style="margin-top:6px">
+        <tr><td>Implementación (S/ 200 + S/ 150 + S/ 150, por hitos)</td><td class="num">S/ 500</td></tr>
+        <tr><td>Cuota mensual desde el mes siguiente a la publicación</td><td class="num">S/ 200</td></tr>
+        <tr><td>Permanencia mínima</td><td class="num">18 meses</td></tr>
+        <tr><td>Membresía vitalicia para el desarrollador (parte del acuerdo)</td><td class="num">1 · vitalicia</td></tr>
+        <tr><td>Google Play + QR impresos (pago único, a nombre del gym)</td><td class="num">S/ 240</td></tr>
+      </table>
+      <div style="font-size:9px;color:var(--muted);margin-top:4px">Terminada la permanencia, mes a mes con 30 días de aviso. La membresía vitalicia es intransferible y se formaliza en el acuerdo. Recibo por honorarios. El código, las cuentas y los datos son del gym.</div>
+    </div>
+    <div class="card">
+      <strong>Supuestos</strong>
+      <ul>
+        <li>Los prototipos "Portales Gym 2026" y "Admin" son la base aprobada; cambios de alcance se cotizan aparte.</li>
+        <li>Recepción entrega el padrón de socios con correo, plan y vencimiento en la semana 1.</li>
+        <li>El gym graba con celular los videos de las 28 máquinas en una sesión; el equipo los edita y enlaza.</li>
+        <li>Cuenta de Google Play y API de IA creadas a nombre del gym en la semana 1 (el equipo acompaña).</li>
+        <li>Hasta 2 rondas de cambios por módulo; revisión semanal de 30 minutos.</li>
+        <li>Hasta 500 socios activos; +S/ 150/mes por cada 250 adicionales.</li>
+      </ul>
+    </div>
+    <div class="card">
+      <strong>Fuera de alcance (cotizable aparte)</strong>
+      <ul>
+        <li>Versión iOS en App Store (fase futura; Apple Developer US$ 99/año).</li>
+        <li>Cobro de membresías dentro de la app (pasarela de pagos).</li>
+        <li>Control de acceso físico (torniquete, lector en puerta).</li>
+        <li>Integración con relojes o pulseras (wearables).</li>
+        <li>Nutricionista o entrenador humano en línea.</li>
+        <li>Segunda sede, pauta y contenido en redes.</li>
+      </ul>
+    </div>
+  </div>
+
+  <h3>Próximos pasos</h3>
+  <div class="grid g4">
+    <div class="stat"><div class="lbl">1</div><div style="font-weight:700;margin-top:2px">Aprobar y firmar</div><div class="note">S/ 500 por hitos + S/ 200/mes · 18 meses · + membresía vitalicia</div></div>
+    <div class="stat"><div class="lbl">2</div><div style="font-weight:700;margin-top:2px">Kick-off y cuentas</div><div class="note">Google Play, Supabase y API de IA a nombre del gym · pago 40 %</div></div>
+    <div class="stat"><div class="lbl">3</div><div style="font-weight:700;margin-top:2px">Entregar padrón</div><div class="note">socios, correos, planes y vencimientos</div></div>
+    <div class="stat"><div class="lbl">4</div><div style="font-weight:700;margin-top:2px">Grabar máquinas</div><div class="note">28 videos cortos con celular, semana 8</div></div>
+  </div>
+
+  <div class="callout red" style="margin-top:12px"><strong>Validez de la propuesta:</strong> 30 días. Los precios de servicios externos (Anthropic, Supabase, Google, Vercel) son los publicados por cada proveedor a la fecha y se convierten a soles a S/ 4.00 por US$; pueden variar con el tipo de cambio y las actualizaciones de cada empresa. Las cifras del gym son de referencia del prototipo y se validan con el padrón real.</div>
+
+  <h3>Aceptación</h3>
+  <p style="font-size:9.6px">Con la firma de ambas partes se da por aprobado el alcance (secciones 05 a 08), las condiciones económicas, el plan de pagos por hitos, las garantías y el cronograma de 12 semanas. El acuerdo formal recoge este documento como anexo.</p>
+  <div class="sig">
+    <div><div class="box"><strong style="color:var(--ink)">Por Portales Gym</strong><br>Nombre y cargo · DNI · Fecha</div></div>
+    <div><div class="box"><strong style="color:var(--ink)">Por el equipo de desarrollo</strong><br>Nombre · DNI · Fecha</div></div>
+  </div>
+  <div class="pg-foot"><span>Propuesta de implementación y mantenimiento · Portales Gym</span><span>Página 22 de 24</span></div>
+</section>
+
+<!-- ================= ANEXO A · PANTALLAS ================= -->
+<section id="sec-anexo-a" class="page">
+  <div class="pg-head"><div class="brand"><img src="project/uploads/pasted-1788578065021-0.png" alt="">Portales Gym · Propuesta 2026</div><div class="sec">Anexo A · Más pantallas del prototipo aprobado</div></div>
+  <span class="kicker">Anexo A</span>
+  <h2>Socios, retención y perfil del socio</h2>
+  <div class="grid" style="grid-template-columns:1.9fr 1fr;gap:14px;align-items:start;margin-top:6px">
+    <div>
+      <div class="ashot"><img src="project/screenshots/prop_admin_socios.png" alt="Socios"><div class="cap"><strong>Socios.</strong> Búsqueda por nombre o número, plan, última visita (en rojo cuando pasan los días), adherencia a su rutina y entrenador asignado. Desde aquí recepción da de alta, renueva y abre la ficha con el progreso del socio.</div></div>
+      <div class="ashot" style="margin-top:12px"><img src="project/screenshots/prop_admin_retencion.png" alt="Retención"><div class="cap"><strong>Retención.</strong> Los 31 socios en riesgo ordenados por urgencia, con el motivo detectado y la acción sugerida (llamar o enviar aviso). Cada acción queda registrada con su resultado para saber qué mensajes funcionan.</div></div>
+    </div>
+    <div class="shot"><img src="project/screenshots/prop_app_perfil.png" alt="Perfil"><div class="cap"><strong>Perfil y carné digital</strong>Número de socio, plan y vencimiento, modo de rutina, despensa para la IA y máquinas que escaneó. El carné sirve para identificarse en recepción.</div></div>
+  </div>
+  <div class="pg-foot"><span>Propuesta de implementación y mantenimiento · Portales Gym</span><span>Página 23 de 24</span></div>
+</section>
+
+<!-- ================= ANEXO B · FUENTES Y GLOSARIO ================= -->
+<section id="sec-anexo-b" class="page">
+  <div class="pg-head"><div class="brand"><img src="project/uploads/pasted-1788578065021-0.png" alt="">Portales Gym · Propuesta 2026</div><div class="sec">Anexo B · Fuentes de precios y glosario</div></div>
+  <span class="kicker">Anexo B</span>
+  <h2>De dónde salen los números</h2>
+  <p class="sub">Todos los precios de terceros de este documento provienen de las páginas oficiales de cada proveedor, consultadas a la fecha de emisión, y se convierten a soles a S/ 4.00 por US$. Gerencia puede verificarlos en los enlaces.</p>
+  <table>
+    <tr><th style="width:150px">Servicio</th><th>Dato usado en este documento</th><th>Fuente oficial</th></tr>
+    <tr><td><strong>Claude API (Anthropic)</strong></td><td>Sonnet 5: US$ 2 / 10 por millón de tokens de entrada / salida; Haiku 4.5: US$ 1 / 5; caché de prompt al 10 % del precio de entrada</td><td>anthropic.com/pricing · docs.anthropic.com (precios de la API)</td></tr>
+    <tr><td><strong>Supabase</strong></td><td>Plan Free para arrancar (500 MB); plan Pro US$ 25/mes al crecer: 8 GB, copias diarias, sin pausas</td><td>supabase.com/pricing</td></tr>
+    <tr><td><strong>Google Play Console</strong></td><td>Registro de desarrollador: US$ 25, pago único</td><td>support.google.com/googleplay/android-developer (registro de cuenta)</td></tr>
+    <tr><td><strong>Apple Developer Program</strong></td><td>US$ 99 al año (fase futura iOS)</td><td>developer.apple.com/programs</td></tr>
+    <tr><td><strong>Vercel</strong></td><td>Plan Hobby gratuito para el panel (subdominio del proveedor)</td><td>vercel.com/pricing</td></tr>
+    <tr><td><strong>Firebase Cloud Messaging</strong></td><td>Notificaciones push sin costo</td><td>firebase.google.com/pricing</td></tr>
+    <tr><td><strong>Sentry</strong></td><td>Plan Developer gratuito para monitoreo de errores</td><td>sentry.io/pricing</td></tr>
+    <tr><td><strong>WhatsApp Business API (Meta)</strong></td><td>Opcional, no incluido: ≈ US$ 0.02 por mensaje de utilidad en Perú</td><td>developers.facebook.com/docs/whatsapp/pricing</td></tr>
+    <tr><td><strong>Protección de datos</strong></td><td>Ley N.° 29733 y su reglamento; datos de salud son datos sensibles</td><td>gob.pe · Autoridad Nacional de Protección de Datos Personales (MINJUSDH)</td></tr>
+    <tr><td><strong>Tarifa de referencia</strong></td><td>S/ 30/h desarrollador junior en Tacna; S/ 80–150/h agencia en Lima; SaaS de gimnasios US$ 40–150/mes</td><td>Rangos de mercado observados a la fecha; referenciales</td></tr>
+  </table>
+
+  <h3>Glosario</h3>
+  <div class="grid g2" style="font-size:9.4px">
+    <div>
+      <p><strong>App del socio:</strong> la aplicación que el socio instala en su celular Android desde Google Play.</p>
+      <p><strong>Panel administrador:</strong> la página web que usan recepción, entrenadores y gerencia.</p>
+      <p><strong>Backend (Supabase):</strong> la base de datos y el servidor donde viven socios, rutinas, series y avisos; alimenta a la app y al panel.</p>
+      <p><strong>API:</strong> conexión por la que un programa usa un servicio de otro (por ejemplo, la app consulta a la IA).</p>
+      <p><strong>Token:</strong> fragmento de texto (≈ 4 letras) con el que la IA cobra; un plan completo usa ≈ 12,000 tokens.</p>
+      <p><strong>Caché de prompt:</strong> guardar la parte repetida de la consulta a la IA para pagarla al 10 %.</p>
+    </div>
+    <div>
+      <p><strong>Push:</strong> notificación que llega al celular aunque la app esté cerrada.</p>
+      <p><strong>QR:</strong> código impreso que la cámara del celular lee para abrir la máquina en la app.</p>
+      <p><strong>RF / RNF:</strong> requerimientos funcionales (qué hace el sistema) y no funcionales (cómo se comporta: velocidad, seguridad, disponibilidad).</p>
+      <p><strong>Hito:</strong> resultado verificable que dispara un pago (panel operativo, app publicada).</p>
+      <p><strong>Permanencia:</strong> meses mínimos de la cuota de mantenimiento pactados en el acuerdo.</p>
+      <p><strong>Adherencia:</strong> porcentaje de la rutina que el socio realmente completa; lo muestra el panel por socio.</p>
+    </div>
+  </div>
+  <div class="pg-foot"><span>Propuesta de implementación y mantenimiento · Portales Gym</span><span>Página 24 de 24</span></div>
+</section>
+
+
+
+</body>
+</html>

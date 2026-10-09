@@ -1,0 +1,8 @@
+[
+  { "title": "Reto de sentadilla · sábado 13",        "tipo": "evento",  "estado": "Publicado", "cuando": "hace 2 h",     "alcance": 412, "leidos": 268, "inscritos": 27 },
+  { "title": "Cierre por mantenimiento el domingo",    "tipo": "horario", "estado": "Publicado", "cuando": "ayer",         "alcance": 412, "leidos": 331, "inscritos": 0 },
+  { "title": "Clase abierta de movilidad",             "tipo": "evento",  "estado": "Publicado", "cuando": "hace 2 días",  "alcance": 412, "leidos": 297, "inscritos": 25 },
+  { "title": "Trae un amigo esta semana",              "tipo": "promo",   "estado": "Publicado", "cuando": "hace 3 días",  "alcance": 412, "leidos": 245, "inscritos": 0 },
+  { "title": "Nueva prensa de piernas en sala",        "tipo": "aviso",   "estado": "Publicado", "cuando": "hace 4 días",  "alcance": 412, "leidos": 189, "inscritos": 0 },
+  { "title": "Torneo de press banca de octubre",       "tipo": "evento",  "estado": "Borrador",  "cuando": "—",            "alcance": 0,   "leidos": 0,   "inscritos": 0 }
+]

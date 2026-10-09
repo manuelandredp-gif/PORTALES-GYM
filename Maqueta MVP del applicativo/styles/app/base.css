@@ -1,0 +1,11 @@
+/* App del socio — base: lienzo, tipografía y reset mínimo (sobre tokens.css). */
+html, body { margin: 0; background: var(--bg-deep); color: var(--tx); font-family: var(--font-sans); }
+h1, h2, h3, h4 { font-family: var(--font-disp); font-weight: 800; text-transform: uppercase; letter-spacing: .004em; line-height: 1.04; margin: 0; }
+a { color: var(--acc); text-decoration: none; }
+a:hover { color: var(--acc-hover); }
+input, button, select, textarea { font-family: inherit; color: inherit; }
+input[type=number]::-webkit-inner-spin-button { display: none; }
+*::-webkit-scrollbar { width: 0; }
+
+/* Media que no cargó (lo marca MediaFallback en vez de tocar .style) */
+.is-broken { opacity: .5; }

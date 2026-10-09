@@ -1,0 +1,14 @@
+/* Panel admin — manifiesto: solo @import, un archivo por responsabilidad. */
+@import '../../src/design/tokens.css';
+@import '../../src/design/animations.css';
+@import './base.css';
+@import './layout.css';
+@import './sidebar.css';
+@import './typography.css';
+@import './cards.css';
+@import './bars.css';
+@import './buttons.css';
+@import './tables.css';
+@import './machines.css';
+@import './modal.css';
+@import './toast.css';

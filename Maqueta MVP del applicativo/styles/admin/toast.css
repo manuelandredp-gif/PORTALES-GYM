@@ -1,0 +1,2 @@
+/* Panel admin — toast de confirmación. */
+.adm-toast { position: fixed; left: 50%; bottom: 34px; transform: translateX(-50%); z-index: 80; padding: 15px 22px; border-radius: 14px; background: var(--acc); color: var(--ink); font-size: 14px; font-weight: 500; box-shadow: 0 16px 40px rgba(0, 0, 0, .6); animation: riseIn .25s ease both; }

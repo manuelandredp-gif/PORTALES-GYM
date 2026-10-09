@@ -1,0 +1,27 @@
+/* Portales Gym 2026 — alias TRANSITORIOS de nombres cortos hacia el SSOT (tokens.css).
+   Responsabilidad única: mapear los nombres que todavía usan los templates dc
+   (--mut, --disp, --el, --a22…) a sus tokens canónicos. Se elimina cuando los
+   style="" inline del template pasen a clases (PASO 5/6). Registrado en DEBT.md. */
+:root {
+  --mut: var(--tx-muted);
+  --disp: var(--font-disp);
+  --el: var(--shadow-card);
+  --el2: var(--shadow-sheet);
+  --line: var(--border);
+  --a5: var(--acc-a5);
+  --a7: var(--acc-a7);
+  --a8: var(--acc-a8);
+  --a9: var(--acc-a9);
+  --a12: var(--acc-a12);
+  --a13: var(--acc-a13);
+  --a14: var(--acc-a14);
+  --a22: var(--acc-a22);
+  --accTx: var(--acc-text);
+  --accTx2: var(--acc-text-dim);
+  --accMid: var(--acc-mid);
+  --c2a8: var(--c2-a8);
+  --c2a14: var(--c2-a14);
+  --c2tx: var(--c2-text);
+  --warnBg: var(--warn-bg);
+  --warnTx: var(--warn-text);
+}

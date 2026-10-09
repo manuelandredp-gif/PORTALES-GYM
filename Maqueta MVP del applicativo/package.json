@@ -1,0 +1,23 @@
+{
+  "name": "portales-gym-2026",
+  "version": "2.0.0",
+  "description": "Portales Gym 2026 - Plataforma de Socios & Panel Administrativo con Arquitectura Limpia",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node server.js",
+    "test": "node --test tests/**/*.test.js",
+    "test:coverage": "node --test --experimental-test-coverage tests/**/*.test.js"
+  },
+  "keywords": [
+    "gym",
+    "fitness",
+    "tacna",
+    "clean-architecture",
+    "nutrition",
+    "workout-tracking"
+  ],
+  "author": "Portales Gym Engineering",
+  "license": "UNLICENSED",
+  "type": "commonjs"
+}

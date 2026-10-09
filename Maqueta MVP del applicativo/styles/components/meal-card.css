@@ -1,0 +1,3 @@
+/* Componente: tarjeta de comida — zoom suave de la foto al pulsar. */
+.meal-card-img { transition: transform 0.35s ease; }
+.meal-card:active .meal-card-img { transform: scale(1.04); }

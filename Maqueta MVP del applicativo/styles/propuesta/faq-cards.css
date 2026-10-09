@@ -1,0 +1,27 @@
+/* Propuesta ejecutiva — acordeón FAQ y micro-interacciones de tarjetas */
+/* FAQ Interactivo */
+.faq {
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+.faq:hover {
+  background: #fbfaf5;
+  border-color: var(--acc);
+  transform: translateX(2px);
+}
+.faq.active {
+  background: var(--cream);
+  border-color: var(--acc);
+}
+
+/* Micro-interacciones en tarjetas y stats */
+.stat, .card, .pkg {
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+@media screen {
+  .stat:hover, .card:hover, .pkg:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(0,0,0,0.08);
+  }
+}
+

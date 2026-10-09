@@ -1,0 +1,58 @@
+/**
+ * Portales Gym 2026 - Simulator Hardware Frames
+ * Responsabilidad Única: Definir dimensiones, bezels y sombras de los marcos de prueba.
+ */
+.phone-container {
+  position: relative;
+  transition: all 0.3s cubic-bezier(0.2, 0.8, 0.2, 1);
+  box-shadow: var(--shadow-phone);
+  background: #000;
+  border-radius: 50px;
+  padding: 12px;
+}
+
+.phone-container.mode-iphone {
+  width: 426px;
+  height: 898px;
+}
+
+.phone-container.mode-pixel {
+  width: 404px;
+  height: 864px;
+  border-radius: 40px;
+  padding: 10px;
+}
+
+.phone-container.mode-full {
+  width: 100%;
+  max-width: 460px;
+  height: calc(100vh - 150px);
+  min-height: 720px;
+  border-radius: 20px;
+  padding: 4px;
+}
+
+.phone-screen {
+  width: 100%;
+  height: 100%;
+  border-radius: 40px;
+  overflow: hidden;
+  position: relative;
+  background: #000;
+}
+
+.phone-container.mode-pixel .phone-screen {
+  border-radius: 32px;
+}
+
+.phone-container.mode-full .phone-screen {
+  border-radius: 16px;
+}
+
+iframe#mobileAppFrame {
+  width: 100%;
+  height: 100%;
+  border: none;
+  display: block;
+  background: #000;
+}

@@ -1,0 +1,3 @@
+/* Componente: tarjeta hero (banners de inicio) — respuesta táctil al pulsar. */
+.hero-banner-card { transition: transform 0.22s cubic-bezier(0.2, 0.8, 0.2, 1), box-shadow 0.22s ease; cursor: pointer; }
+.hero-banner-card:active { transform: scale(0.975); }

@@ -1,0 +1,11 @@
+/* Simulador de dispositivo (app.html) — manifiesto: solo @import. */
+@import '../../src/design/tokens.css';
+@import '../../src/design/animations.css';
+@import '../base/reset.css';
+@import './page.css';
+@import './header.css';
+@import '../components/button.css';
+@import './device-bar.css';
+@import './frames.css';
+@import './qr-modal.css';
+@import './responsive.css';

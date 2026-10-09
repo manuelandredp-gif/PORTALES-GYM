@@ -1,0 +1,39 @@
+{
+  "Pechuga de pollo": [
+    { "name": "Filete de pescado", "qty": "200 g", "note": "casi el mismo perfil" },
+    { "name": "Carne de res magra", "qty": "180 g", "note": "más hierro, algo más de grasa" },
+    { "name": "Huevos", "qty": "4 unidades", "note": "más barato" },
+    { "name": "Pavo", "qty": "200 g", "note": "igual de magro" }
+  ],
+  "Huevos": [
+    { "name": "Queso fresco", "qty": "120 g", "note": "misma proteína" },
+    { "name": "Atún en agua", "qty": "1 lata", "note": "más proteína, menos grasa" },
+    { "name": "Yogur griego", "qty": "250 g", "note": "más rápido" }
+  ],
+  "Arroz": [
+    { "name": "Quinua", "qty": "90 g", "note": "más proteína" },
+    { "name": "Camote", "qty": "250 g", "note": "más fibra" },
+    { "name": "Fideos integrales", "qty": "90 g", "note": "igual de práctico" }
+  ],
+  "Lentejas": [
+    { "name": "Frejoles", "qty": "150 g", "note": "muy parecido" },
+    { "name": "Garbanzos", "qty": "150 g", "note": "un poco más de grasa" },
+    { "name": "Quinua", "qty": "100 g", "note": "proteína completa" }
+  ],
+  "Avena": [
+    { "name": "Pan integral", "qty": "3 rebanadas", "note": "mismos carbos" },
+    { "name": "Plátano y maní", "qty": "1 y 20 g", "note": "sin cocinar" }
+  ],
+  "Yogur griego": [
+    { "name": "Yogur natural", "qty": "250 g", "note": "más económico" },
+    { "name": "Queso fresco", "qty": "100 g", "note": "misma proteína" }
+  ],
+  "Quinua": [
+    { "name": "Arroz integral", "qty": "100 g", "note": "más barato" },
+    { "name": "Camote", "qty": "250 g", "note": "más fibra" }
+  ],
+  "Queso fresco": [
+    { "name": "Huevos", "qty": "3 unidades", "note": "misma proteína" },
+    { "name": "Yogur griego", "qty": "250 g", "note": "menos grasa" }
+  ]
+}

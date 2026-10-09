@@ -1,0 +1,8 @@
+[
+  { "name": "Fiorella Ríos Palma", "note": "Mensual · vence en 4 días",        "days": 14, "risk": "Alto" },
+  { "name": "Ana Paredes Sосa",    "note": "Renovó hace 3 semanas",            "days": 9,  "risk": "Alto" },
+  { "name": "Lucía Cárdenas Vela", "note": "Nunca abrió la app",               "days": 6,  "risk": "Medio" },
+  { "name": "Pedro Salas Quea",    "note": "Dejó Torso/Pierna en semana 2",    "days": 11, "risk": "Alto" },
+  { "name": "Renzo Flores Tapia",  "note": "Solo viene sábados",               "days": 5,  "risk": "Medio" },
+  { "name": "Karla Nina Huanca",   "note": "Alta hace 10 días",                "days": 4,  "risk": "Medio" }
+]

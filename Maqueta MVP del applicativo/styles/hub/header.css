@@ -1,0 +1,61 @@
+/* Hub landing — cabecera: marca, badge de estado y su pulso */
+
+/* Header */
+header {
+  padding: 20px 32px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 1px solid var(--border);
+  background: rgba(14, 15, 20, 0.75);
+  backdrop-filter: blur(16px);
+}
+.brand-group {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+.brand-logo {
+  width: 44px;
+  height: 44px;
+  border-radius: 12px;
+  border: 2px solid var(--acc);
+  box-shadow: 0 0 20px var(--acc-glow-strong);
+}
+.brand-text h1 {
+  font-family: 'Big Shoulders Display', sans-serif;
+  font-size: 26px;
+  font-weight: 900;
+  color: #fff;
+  letter-spacing: 0.04em;
+  line-height: 1;
+  text-transform: uppercase;
+}
+.brand-text p {
+  font-size: 11px;
+  letter-spacing: 0.16em;
+  color: var(--acc);
+  text-transform: uppercase;
+  font-weight: 700;
+  margin-top: 3px;
+}
+.status-badge {
+  background: rgba(34, 197, 94, 0.12);
+  border: 1px solid rgba(34, 197, 94, 0.35);
+  color: #4ade80;
+  padding: 6px 14px;
+  border-radius: 999px;
+  font-size: 11px;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.status-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #22c55e;
+  box-shadow: 0 0 10px #22c55e;
+  animation: pulse 2s infinite;
+}

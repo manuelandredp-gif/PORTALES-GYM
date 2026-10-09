@@ -1,0 +1,8 @@
+/* App del socio — manifiesto: solo @import, un archivo por responsabilidad. */
+@import '../../src/design/tokens.css';
+@import '../../src/design/legacy-aliases.css';
+@import '../../src/design/animations.css';
+@import './base.css';
+@import './device-responsive.css';
+@import '../components/hero-banner.css';
+@import '../components/meal-card.css';

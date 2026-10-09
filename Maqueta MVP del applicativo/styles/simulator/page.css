@@ -1,0 +1,19 @@
+/* Simulador — lienzo de página y zona principal. */
+body {
+  background: var(--bg);
+  color: var(--tx);
+  font-family: var(--font-sans);
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  overflow-x: hidden;
+}
+
+main {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px 16px 40px;
+  position: relative;
+}

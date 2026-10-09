@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Portales Gym 2026 · Vista Móvil (App del Socio)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com">
+<link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@700;800;900&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="./styles/simulator/main.css">
+<script src="./src/infrastructure/api/NetworkConfigClient.js" defer></script>
+<script src="./public/js/app-simulator.js" defer></script>
+</head>
+<body>
+<header>
+  <div class="brand">
+    <img src="project/uploads/pasted-1788578065021-0.png" alt="Portales Gym">
+    <div class="brand-title">Portales Gym 2026</div>
+    <span class="brand-badge">Vista Móvil</span>
+  </div>
+  <div class="nav-actions">
+    <button class="btn" id="openQrBtn" title="Escanear y abrir en tu smartphone">
+      📱 <span class="btn-text">Ver en Celular</span>
+    </button>
+    <button class="btn" id="reloadAppBtn" title="Reiniciar app">
+      🔄 <span>Reiniciar</span>
+    </button>
+    <a href="project/Portales%20Gym%20Admin.dc.html" class="btn" title="Ir al panel de recepción y gerencia">
+      🖥️ <span>Panel Admin</span>
+    </a>
+  </div>
+</header>
+<div class="device-bar">
+  <div class="device-toggles">
+    <span style="color:#71717a;font-weight:600">Simulador de dispositivo:</span>
+    <div class="pill-group">
+      <button class="pill-btn active" data-device="iphone">iPhone 15 Pro</button>
+      <button class="pill-btn" data-device="pixel">Pixel 8</button>
+      <button class="pill-btn" data-device="full">Pantalla Completa</button>
+    </div>
+  </div>
+  <div class="quick-tips">
+    <span>💡 Claves de prueba:</span>
+    <div class="tip-badge">Login: <strong>Cualquier correo + clave</strong></div>
+    <div class="tip-badge">Vencido: <strong>Clave 1234</strong></div>
+    <div class="tip-badge">Visitante: <strong>Sin sesión (QR máquinas)</strong></div>
+  </div>
+</div>
+<main>
+  <div class="phone-container mode-iphone" id="phoneContainer">
+    <div class="phone-screen">
+      <iframe id="mobileAppFrame" src="project/Portales%20Gym%202026.dc.html" title="Portales Gym App Móvil"></iframe>
+    </div>
+  </div>
+</main>
+<div id="qrModal">
+  <div class="modal-card">
+    <div class="modal-title">Abre en tu Celular</div>
+    <p style="font-size:12px;color:#a1a1aa">Conéctate a la misma red Wi-Fi y escanea este código con tu cámara para probar la app en tu teléfono real:</p>
+    <div class="qr-box">
+      <img id="qrImage" alt="QR Code">
+    </div>
+    <div class="ip-url" id="ipUrlText">Detectando red local…</div>
+    <button class="btn primary btn--full" id="closeQrBtn">Entendido</button>
+  </div>
+</div>
+</body>
+</html>

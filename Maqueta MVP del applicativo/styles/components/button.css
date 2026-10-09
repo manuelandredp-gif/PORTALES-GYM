@@ -1,0 +1,37 @@
+/* Componente: botón genérico (.btn, .btn.primary, .btn--full). */
+.btn {
+  background: #1e2029;
+  border: 1px solid var(--border);
+  color: var(--tx);
+  padding: 7px 14px;
+  border-radius: 8px;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  text-decoration: none;
+  transition: all 0.18s ease;
+}
+
+.btn:hover {
+  background: #282a36;
+  border-color: rgba(255, 255, 255, 0.2);
+}
+
+.btn.primary {
+  background: var(--acc);
+  color: var(--ink);
+  font-weight: 700;
+  border-color: transparent;
+}
+
+.btn.primary:hover {
+  background: var(--acc-bright);
+}
+
+.btn--full {
+  width: 100%;
+  justify-content: center;
+}

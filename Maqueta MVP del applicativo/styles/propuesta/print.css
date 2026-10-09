@@ -1,0 +1,24 @@
+/* Propuesta ejecutiva — reglas estrictas de impresión (24 páginas A4) */
+/* ===== ESTRICTO PRINT: EXACTO 24 PÁGINAS A4 ===== */
+@media print {
+  .no-print, #executive-toolbar, .screen-only {
+    display: none !important;
+  }
+  body {
+    background: #fff !important;
+    padding: 0 !important;
+    margin: 0 !important;
+  }
+  .page {
+    width: 210mm !important;
+    height: 297mm !important;
+    padding: 13mm 14mm 14mm !important;
+    margin: 0 !important;
+    box-shadow: none !important;
+    border: none !important;
+    border-radius: 0 !important;
+    page-break-after: always !important;
+    overflow: hidden !important;
+  }
+}
+

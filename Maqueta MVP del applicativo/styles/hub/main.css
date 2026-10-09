@@ -1,0 +1,9 @@
+/* Hub landing — manifiesto: solo @import, un archivo por responsabilidad. */
+@import '../../src/design/tokens.css';
+@import '../../src/design/animations.css';
+@import './base.css';
+@import './header.css';
+@import './hero.css';
+@import './cards.css';
+@import './quick-bar.css';
+@import './footer.css';

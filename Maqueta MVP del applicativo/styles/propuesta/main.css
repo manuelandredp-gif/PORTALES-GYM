@@ -1,0 +1,8 @@
+/* Propuesta ejecutiva — manifiesto: solo @import, en el orden original de la hoja. */
+@import './base-a4.css';
+@import './screen-enhancements.css';
+@import './toolbar.css';
+@import './mobile-reading.css';
+@import './roi-simulator.css';
+@import './faq-cards.css';
+@import './print.css';

@@ -1,0 +1,121 @@
+/* Propuesta ejecutiva — vista móvil responsiva y modo lectura forzado */
+/* ===== VISTA MÓVIL RESPONSIVA (AUTOMÁTICA EN MÓVILES O MANUAL POR TOGGLE) ===== */
+@media screen and (max-width: 860px) {
+  #executive-toolbar {
+    padding: 0 10px;
+    height: 52px;
+  }
+  .tb-brand span.full-title { display: none; }
+  .tb-select { max-width: 140px; font-size: 10px; padding: 5px 6px; }
+  .tb-btn { padding: 5px 8px; font-size: 10px; }
+  .tb-btn .btn-text-long { display: none; }
+  body {
+    padding-top: 58px;
+    padding-bottom: 30px;
+    background: #08080a;
+  }
+  .page {
+    width: calc(100% - 16px) !important;
+    height: auto !important;
+    min-height: auto !important;
+    padding: 20px 14px 28px !important;
+    margin: 14px auto !important;
+    overflow: visible !important;
+    border-radius: 12px !important;
+    font-size: 11.5px !important;
+    line-height: 1.5 !important;
+  }
+  .pg-foot {
+    position: static !important;
+    margin-top: 24px !important;
+    padding-top: 10px !important;
+  }
+  .cover .band {
+    height: auto !important;
+    padding: 22px 14px !important;
+  }
+  .cover h1 { font-size: 26px !important; }
+  .cover .lead { font-size: 12px !important; }
+  .cover .meta {
+    padding: 16px 14px !important;
+    grid-template-columns: 1fr !important;
+    gap: 10px !important;
+  }
+  .cover .stats {
+    position: static !important;
+    grid-template-columns: 1fr 1fr !important;
+    gap: 8px !important;
+    padding: 0 14px 20px !important;
+    margin-top: 12px !important;
+  }
+  .grid.g2, .grid.g3, .grid.g4, .arch, .shots, .sig, .toc {
+    grid-template-columns: 1fr !important;
+    gap: 12px !important;
+  }
+  .shots { flex-direction: column !important; }
+  .shot, .ashot { margin-bottom: 12px; }
+  .gantt {
+    overflow-x: auto;
+    display: grid;
+    min-width: 580px;
+  }
+  table {
+    display: block;
+    width: 100%;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    margin-bottom: 8px;
+  }
+}
+
+/* Modo Lectura Móvil Forzado (activable en cualquier pantalla) */
+body.mobile-reading-mode {
+  background: #0c0d12;
+}
+body.mobile-reading-mode .page {
+  width: 94% !important;
+  max-width: 760px !important;
+  height: auto !important;
+  min-height: auto !important;
+  padding: 26px 20px 34px !important;
+  margin: 20px auto !important;
+  overflow: visible !important;
+  border-radius: 14px !important;
+  font-size: 12.5px !important;
+  line-height: 1.55 !important;
+}
+body.mobile-reading-mode .pg-foot {
+  position: static !important;
+  margin-top: 28px !important;
+  padding-top: 10px !important;
+}
+body.mobile-reading-mode .cover .band {
+  height: auto !important;
+  padding: 26px 20px !important;
+}
+body.mobile-reading-mode .cover h1 { font-size: 32px !important; }
+body.mobile-reading-mode .cover .meta {
+  padding: 18px 20px !important;
+  grid-template-columns: 1fr 1fr !important;
+}
+body.mobile-reading-mode .cover .stats {
+  position: static !important;
+  grid-template-columns: 1fr 1fr !important;
+  padding: 0 20px 24px !important;
+  margin-top: 16px !important;
+}
+body.mobile-reading-mode .grid.g2,
+body.mobile-reading-mode .grid.g3,
+body.mobile-reading-mode .grid.g4,
+body.mobile-reading-mode .arch,
+body.mobile-reading-mode .shots,
+body.mobile-reading-mode .sig {
+  grid-template-columns: 1fr !important;
+}
+body.mobile-reading-mode table {
+  display: block;
+  width: 100%;
+  overflow-x: auto;
+  font-size: 11px !important;
+}
+

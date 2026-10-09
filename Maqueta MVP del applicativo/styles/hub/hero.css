@@ -1,0 +1,39 @@
+/* Hub landing — bloque hero */
+
+/* Hero Section */
+.hero {
+  max-width: 980px;
+  margin: 40px auto 28px;
+  padding: 0 24px;
+  text-align: center;
+}
+.hero-tag {
+  display: inline-block;
+  background: rgba(242, 211, 7, 0.12);
+  border: 1px solid var(--border-focus);
+  color: var(--acc);
+  font-size: 11px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  font-weight: 800;
+  padding: 5px 16px;
+  border-radius: 999px;
+  margin-bottom: 16px;
+}
+.hero h2 {
+  font-family: 'Big Shoulders Display', sans-serif;
+  font-size: clamp(38px, 6vw, 64px);
+  font-weight: 900;
+  line-height: 0.98;
+  text-transform: uppercase;
+  letter-spacing: 0.01em;
+  margin-bottom: 14px;
+}
+.hero h2 span { color: var(--acc); }
+.hero p {
+  font-size: 15px;
+  color: #a5a5af;
+  max-width: 620px;
+  margin: 0 auto;
+  line-height: 1.6;
+}

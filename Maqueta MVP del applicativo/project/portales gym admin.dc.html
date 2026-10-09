@@ -1,0 +1,341 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="../src/domain/services/OccupancyService.js"></script>
+<script src="../src/domain/services/MemberAdherenceService.js"></script>
+<script src="../src/domain/services/NoticeAudienceService.js"></script>
+<script src="../src/presentation/view-models/admin/QrPatternPreview.js"></script>
+<script src="../src/presentation/controllers/ToastController.js"></script>
+<script src="../src/infrastructure/api/AdminDataRepository.js"></script>
+<script src="../src/presentation/view-models/admin/AdminState.js"></script>
+<script src="../src/presentation/view-models/admin/AdminNavViewModel.js"></script>
+<script src="../src/presentation/view-models/admin/PanelViewModel.js"></script>
+<script src="../src/presentation/view-models/admin/MembersViewModel.js"></script>
+<script src="../src/presentation/view-models/admin/MachinesViewModel.js"></script>
+<script src="../src/presentation/view-models/admin/NoticesAdminViewModel.js"></script>
+<script src="../src/presentation/view-models/admin/RetentionViewModel.js"></script>
+<script src="../src/presentation/view-models/admin/AdminViewModel.js"></script>
+<script src="./vendor/dc-runtime.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@500;700;800;900&family=Inter:wght@400;500;600&display=swap">
+
+<link rel="stylesheet" href="../styles/admin/main.css">
+</helmet>
+
+<div class="adm-stage">
+<x-import component-from-global-scope="ChromeWindow" from="./vendor/browser-window.jsx" width="{{ w }}" height="{{ h }}" url="admin.portalesgym.pe/panel" tabs="{{ tabs }}" hint-size="1180px,720px">
+<div class="adm-shell">
+
+  <!-- ══ LATERAL ══ -->
+  <aside class="adm-sidebar">
+    <div class="adm-brand">
+      <img src="uploads/pasted-1788578065021-0.png" alt="" class="adm-brand__logo">
+      <div>
+        <div class="adm-brand__name">Portales Gym</div>
+        <div class="adm-brand__sub">Tacna · admin</div>
+      </div>
+    </div>
+    <nav class="adm-nav">
+      <sc-for list="{{ nav }}" as="n" hint-placeholder-count="4">
+        <button onClick="{{ n.pick }}" class="adm-nav__item {{ n.cls }}">
+          <span class="adm-nav__dot"></span>
+          <span class="adm-nav__label">{{ n.t }}</span>
+          <span class="adm-nav__badge {{ n.badgeCls }}">{{ n.badge }}</span>
+        </button>
+      </sc-for>
+    </nav>
+    <div class="adm-user">
+      <div class="adm-user__name">Rosa Portales</div>
+      <div class="adm-user__role">Administradora</div>
+      <a href="Portales Gym 2026.dc.html" class="adm-user__link">Ver la app del socio →</a>
+    </div>
+  </aside>
+
+  <!-- ══ CONTENIDO ══ -->
+  <main class="adm-content">
+
+    <!-- ── PANEL ── -->
+    <sc-if value="{{ vPanel }}" hint-placeholder-val="{{ true }}">
+      <section class="adm-view">
+        <header class="adm-head">
+          <div>
+            <h2 class="adm-title">Panel</h2>
+            <div class="adm-subtitle">Sábado 5 de septiembre · datos de hoy</div>
+          </div>
+          <div class="adm-ranges">
+            <sc-for list="{{ ranges }}" as="r" hint-placeholder-count="3">
+              <button onClick="{{ r.pick }}" class="adm-range {{ r.cls }}">{{ r.t }}</button>
+            </sc-for>
+          </div>
+        </header>
+
+        <div class="adm-grid adm-grid--4">
+          <sc-for list="{{ kpis }}" as="k" hint-placeholder-count="4">
+            <div class="adm-card adm-card--rise" style="--delay:{{ k.delay }}">
+              <div class="adm-kicker">{{ k.t }}</div>
+              <div class="adm-kpi">
+                <span class="adm-kpi__value {{ k.toneCls }}">{{ k.v }}</span>
+                <span class="adm-kpi__delta {{ k.dToneCls }}">{{ k.d }}</span>
+              </div>
+            </div>
+          </sc-for>
+        </div>
+
+        <div class="adm-grid adm-grid--chart">
+          <div class="adm-card">
+            <div class="adm-card__head">
+              <div class="adm-kicker adm-kicker--flat">Afluencia por hora</div>
+              <div class="adm-note tone-c2">Pico 19:00 — 64 socios</div>
+            </div>
+            <div class="adm-bars">
+              <sc-for list="{{ hours }}" as="b" hint-placeholder-count="14">
+                <div class="adm-bar">
+                  <div class="adm-bar__fill {{ b.levelCls }}" style="--pct:{{ b.pct }}%;--delay:{{ b.delay }}"></div>
+                  <div class="adm-bar__label">{{ b.h }}</div>
+                </div>
+              </sc-for>
+            </div>
+          </div>
+          <div class="adm-card">
+            <div class="adm-kicker adm-kicker--list">Máquinas más escaneadas</div>
+            <div class="adm-list">
+              <sc-for list="{{ topMachines }}" as="m" hint-placeholder-count="5">
+                <div>
+                  <div class="adm-list__row"><span>{{ m.t }}</span><span class="tone-mut">{{ m.n }}</span></div>
+                  <div class="adm-progress"><div class="adm-progress__fill tone-c2" style="--pct:{{ m.pct }}%"></div></div>
+                </div>
+              </sc-for>
+            </div>
+          </div>
+        </div>
+
+        <div class="adm-card">
+          <div class="adm-kicker adm-kicker--list">Rutinas más abandonadas</div>
+          <div class="adm-grid adm-grid--3">
+            <sc-for list="{{ dropped }}" as="d" hint-placeholder-count="3">
+              <div class="adm-dropped">
+                <div class="adm-dropped__name">{{ d.t }}</div>
+                <div class="adm-kpi">
+                  <span class="adm-dropped__pct">{{ d.pct }}%</span>
+                  <span class="adm-note tone-mut">la dejan antes de 3 semanas</span>
+                </div>
+              </div>
+            </sc-for>
+          </div>
+        </div>
+      </section>
+    </sc-if>
+
+    <!-- ── SOCIOS ── -->
+    <sc-if value="{{ vSocios }}" hint-placeholder-val="{{ false }}">
+      <section class="adm-view">
+        <h2 class="adm-title">Socios</h2>
+        <div class="adm-subtitle adm-subtitle--spaced">412 activos · 27 altas y 9 bajas este mes</div>
+        <input value="{{ query }}" onChange="{{ onQuery }}" placeholder="Buscar por nombre o número de socio" class="adm-search">
+        <div class="adm-table">
+          <div class="adm-table__head adm-table__cols--members">
+            <span>Socio</span><span>Plan</span><span>Última visita</span><span>Adherencia</span><span>Entrenador</span>
+          </div>
+          <sc-for list="{{ members }}" as="m" hint-placeholder-count="8">
+            <div class="adm-table__row adm-table__cols--members">
+              <div>
+                <div class="adm-cell">{{ m.name }}</div>
+                <div class="adm-cell__sub">N.º {{ m.id }} · {{ m.goal }}</div>
+              </div>
+              <div class="adm-cell adm-cell--muted">{{ m.plan }}</div>
+              <div class="adm-cell {{ m.visitCls }}">{{ m.visit }}</div>
+              <div>
+                <div class="adm-progress adm-progress--spaced"><div class="adm-progress__fill {{ m.adhCls }}" style="--pct:{{ m.adh }}%"></div></div>
+                <div class="adm-cell__sub">{{ m.adh }}%</div>
+              </div>
+              <div class="adm-cell adm-cell--muted">{{ m.coach }}</div>
+            </div>
+          </sc-for>
+        </div>
+      </section>
+    </sc-if>
+
+    <!-- ── MÁQUINAS ── -->
+    <sc-if value="{{ vMaquinas }}" hint-placeholder-val="{{ false }}">
+      <section class="adm-view">
+        <header class="adm-head">
+          <div>
+            <h2 class="adm-title">Máquinas y QR</h2>
+            <div class="adm-subtitle">28 máquinas registradas · 24 con video cargado</div>
+          </div>
+          <button onClick="{{ addMachine }}" class="adm-btn adm-btn--primary">Registrar máquina</button>
+        </header>
+        <div class="adm-grid adm-grid--3">
+          <sc-for list="{{ machines }}" as="m" hint-placeholder-count="6">
+            <div class="adm-card adm-card--rise adm-machine" style="--delay:{{ m.delay }}">
+              <div class="adm-machine__top">
+                <div class="adm-qr">
+                  <sc-for list="{{ m.qr }}" as="q" hint-placeholder-count="49">
+                    <span class="adm-qr__cell {{ q.cls }}"></span>
+                  </sc-for>
+                </div>
+                <div class="adm-machine__info">
+                  <div class="adm-machine__name">{{ m.t }}</div>
+                  <div class="adm-machine__code">{{ m.code }}</div>
+                  <div class="adm-machine__scans">{{ m.scans }} escaneos este mes</div>
+                </div>
+              </div>
+              <div class="adm-machine__actions">
+                <button onClick="{{ m.qrDown }}" class="adm-btn adm-btn--ghost">Descargar QR</button>
+                <button onClick="{{ m.video }}" class="adm-btn {{ m.vidCls }}">{{ m.vidLabel }}</button>
+              </div>
+            </div>
+          </sc-for>
+        </div>
+      </section>
+    </sc-if>
+
+    <!-- ── AVISOS ── -->
+    <sc-if value="{{ vAvisos }}" hint-placeholder-val="{{ false }}">
+      <section class="adm-view">
+        <header class="adm-head">
+          <div>
+            <h2 class="adm-title">Avisos y eventos</h2>
+            <div class="adm-subtitle">Lo que publiques aquí le llega al socio en su campana</div>
+          </div>
+          <button onClick="{{ openNuevo }}" class="adm-btn adm-btn--primary">Nuevo aviso</button>
+        </header>
+
+        <div class="adm-grid adm-grid--3 adm-grid--spaced">
+          <sc-for list="{{ avisoKpis }}" as="k" hint-placeholder-count="3">
+            <div class="adm-card">
+              <div class="adm-kicker">{{ k.t }}</div>
+              <div class="adm-kpi__value adm-kpi__value--md {{ k.toneCls }}">{{ k.v }}</div>
+              <div class="adm-note tone-mut adm-note--spaced">{{ k.d }}</div>
+            </div>
+          </sc-for>
+        </div>
+
+        <div class="adm-table">
+          <div class="adm-table__head adm-table__cols--notices">
+            <span>Aviso</span><span>Tipo</span><span>Estado</span><span>Lectura</span><span>Inscritos</span><span></span>
+          </div>
+          <sc-for list="{{ avisos }}" as="a" hint-placeholder-count="6">
+            <div class="adm-table__row adm-table__cols--notices">
+              <div>
+                <div class="adm-cell">{{ a.t }}</div>
+                <div class="adm-cell__sub">{{ a.cuando }}</div>
+              </div>
+              <div><span class="adm-tag {{ a.tipoCls }}">{{ a.tipo }}</span></div>
+              <div class="adm-cell adm-estado {{ a.estadoCls }}">{{ a.estado }}</div>
+              <div>
+                <div class="adm-progress adm-progress--spaced"><div class="adm-progress__fill tone-c2" style="--pct:{{ a.pct }}%"></div></div>
+                <div class="adm-cell__sub">{{ a.lectura }}</div>
+              </div>
+              <div class="adm-cell adm-cell--muted">{{ a.inscritos }}</div>
+              <div><button onClick="{{ a.act }}" class="adm-btn adm-btn--sm {{ a.btnCls }}">{{ a.btn }}</button></div>
+            </div>
+          </sc-for>
+        </div>
+      </section>
+    </sc-if>
+
+    <!-- ── RETENCIÓN ── -->
+    <sc-if value="{{ vRetencion }}" hint-placeholder-val="{{ false }}">
+      <section class="adm-view">
+        <h2 class="adm-title">Retención</h2>
+        <div class="adm-subtitle adm-subtitle--spaced">31 socios en riesgo · representan S/ 4 340 al mes</div>
+        <div class="adm-grid adm-grid--3 adm-grid--spaced">
+          <sc-for list="{{ riskKpis }}" as="k" hint-placeholder-count="3">
+            <div class="adm-card adm-card--tinted {{ k.toneCls }}">
+              <div class="adm-kicker adm-kicker--toned">{{ k.t }}</div>
+              <div class="adm-kpi__value adm-kpi__value--md adm-kpi__value--toned">{{ k.v }}</div>
+              <div class="adm-note tone-mut adm-note--spaced">{{ k.d }}</div>
+            </div>
+          </sc-for>
+        </div>
+        <div class="adm-table">
+          <div class="adm-table__head adm-table__cols--risk">
+            <span>Socio</span><span>Sin venir</span><span>Riesgo</span><span>Acción</span>
+          </div>
+          <sc-for list="{{ atRisk }}" as="r" hint-placeholder-count="6">
+            <div class="adm-table__row adm-table__cols--risk {{ r.riskCls }}">
+              <div>
+                <div class="adm-cell">{{ r.name }}</div>
+                <div class="adm-cell__sub">{{ r.note }}</div>
+              </div>
+              <div class="adm-days">{{ r.days }}<span class="adm-days__unit"> días</span></div>
+              <div><span class="adm-tag adm-tag--pill adm-risk-tag">{{ r.risk }}</span></div>
+              <div>
+                <button onClick="{{ r.act }}" class="adm-btn adm-btn--sm adm-risk-btn">{{ r.btn }}</button>
+              </div>
+            </div>
+          </sc-for>
+        </div>
+      </section>
+    </sc-if>
+
+  </main>
+</div>
+</x-import>
+</div>
+
+<sc-if value="{{ nuevoOpen }}" hint-placeholder-val="{{ false }}">
+<div onClick="{{ closeNuevo }}" class="adm-backdrop">
+  <div class="adm-modal">
+    <h3 class="adm-modal__title">Nuevo aviso</h3>
+    <p class="adm-modal__lead">Le llega a la campana del socio y, si es evento, abre inscripción con cupos.</p>
+
+    <div class="adm-kicker adm-kicker--field">Título</div>
+    <input value="{{ form.t }}" onChange="{{ onT }}" placeholder="ej. Torneo de press banca de octubre" class="adm-field">
+
+    <div class="adm-kicker adm-kicker--field">Tipo</div>
+    <div class="adm-options">
+      <sc-for list="{{ tipoOpts }}" as="t" hint-placeholder-count="4">
+        <button onClick="{{ t.pick }}" class="adm-option {{ t.cls }}">{{ t.t }}</button>
+      </sc-for>
+    </div>
+
+    <sc-if value="{{ esEvento }}" hint-placeholder-val="{{ true }}">
+      <div>
+        <div class="adm-kicker adm-kicker--field">Cupos</div>
+        <input value="{{ form.cupos }}" onChange="{{ onCupos }}" class="adm-field adm-field--number">
+      </div>
+    </sc-if>
+
+    <div class="adm-kicker adm-kicker--field">A quién</div>
+    <div class="adm-options adm-options--last">
+      <sc-for list="{{ publicoOpts }}" as="p" hint-placeholder-count="3">
+        <button onClick="{{ p.pick }}" class="adm-option adm-option--c2 {{ p.cls }}">{{ p.t }}</button>
+      </sc-for>
+    </div>
+
+    <div class="adm-modal__actions">
+      <button onClick="{{ publicar }}" class="adm-btn adm-btn--primary adm-btn--lg">Publicar ahora</button>
+      <button onClick="{{ guardar }}" class="adm-btn adm-btn--ghost adm-btn--lg adm-btn--fixed">Guardar borrador</button>
+    </div>
+  </div>
+</div>
+</sc-if>
+
+<sc-if value="{{ toast }}" hint-placeholder-val="{{ false }}">
+<div class="adm-toast">{{ toast }}</div>
+</sc-if>
+
+<script type="text/x-dc" data-dc-script data-props="{&quot;$preview&quot;:{&quot;width&quot;:1240,&quot;height&quot;:790}}">
+// EXCEPCIÓN FIRMADA — composition root exigido por dc-runtime: parseDcDocument() requiere este
+// <script data-dc-script> inline en el documento raíz. Solo compone módulos importados; sin lógica.
+// Autor: manuelandredp-gif (identidad git del repo, pendiente de validar) — Fecha: 2026-10-01
+class Component extends DCLogic {
+  state = AdminState.initial();
+  componentDidMount() {
+    this._toast = new ToastController(p => this.setState(p));
+    new AdminDataRepository().load().then(d => { this._data = d; this.setState({ dataReady: true }); });
+  }
+  componentWillUnmount() { if (this._toast) this._toast.dispose(); }
+  renderVals() { return AdminViewModel.build({ state: this.state, data: this._data || AdminDataRepository.EMPTY, setState: p => this.setState(p), say: m => this._toast && this._toast.say(m) }); }
+}
+</script>
+</body>
+</html>

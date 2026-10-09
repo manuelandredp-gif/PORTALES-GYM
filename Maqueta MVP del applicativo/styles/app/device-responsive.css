@@ -1,0 +1,15 @@
+/* App del socio — en pantallas <= 500px el marco iOS ocupa toda la ventana.
+   EXCEPCIÓN FIRMADA — !important: estas reglas vencen a estilos inline que escribe
+   vendor/ios-frame.jsx (React style) y el propio template (.ios-device-outer);
+   un estilo inline solo se sobrescribe con !important. Desaparece cuando el marco
+   iOS pase a CSS propio (DEBT.md). Autor: manuelandredp-gif (pendiente de validar) — 2026-10-01 */
+@media (max-width: 500px) {
+  html, body { overflow-x: hidden; width: 100vw; margin: 0; padding: 0; }
+  .ios-device-outer { padding: 0 !important; width: 100vw !important; min-height: 100vh !important; }
+  [data-om-starter="ios-frame"] {
+    width: 100vw !important; max-width: 100vw !important;
+    height: 100vh !important; height: 100dvh !important;
+    border-radius: 0 !important; box-shadow: none !important;
+  }
+  .ios-notch, .ios-status-bar, .ios-home-indicator { display: none !important; }
+}

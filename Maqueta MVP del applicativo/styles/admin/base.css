@@ -1,0 +1,14 @@
+/* Panel admin — base: lienzo y reset mínimo sobre tokens.css. Tonos de texto compartidos. */
+html, body { margin: 0; background: #0e0e10; color: var(--tx); font-family: var(--font-sans); }
+h1, h2, h3, h4 { font-family: var(--font-disp); font-weight: 800; text-transform: uppercase; letter-spacing: .004em; line-height: 1.02; margin: 0; }
+a { color: var(--acc); text-decoration: none; }
+a:hover { color: #fff; }
+input, button, select { font-family: inherit; color: inherit; }
+*::-webkit-scrollbar { width: 0; }
+
+/* Tonos (el view-model emite la clase; el color vive aquí) */
+.tone-text { color: var(--tx); }
+.tone-mut { color: var(--tx-muted); }
+.tone-c2 { color: var(--c2); }
+.tone-warn { color: var(--warn); }
+.tone-acc { color: var(--acc); }

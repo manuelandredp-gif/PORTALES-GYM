@@ -1,0 +1,10 @@
+[
+  { "name": "Diego Mamani Quispe",  "id": 1428, "goal": "Bajar grasa",   "plan": "Mensual",    "visit": "Hoy",          "adh": 92, "coach": "Sin asignar" },
+  { "name": "Rosa Ticona Flores",   "id": 1502, "goal": "Ganar músculo", "plan": "Trimestral", "visit": "Ayer",         "adh": 78, "coach": "Luis Vargas" },
+  { "name": "Carlos Chávez Núñez",  "id": 1311, "goal": "Recomposición", "plan": "Anual",      "visit": "Hace 2 días",  "adh": 84, "coach": "Luis Vargas" },
+  { "name": "Ana Paredes Sосa",     "id": 1476, "goal": "Salud",         "plan": "Mensual",    "visit": "Hace 9 días",  "adh": 41, "coach": "Sin asignar" },
+  { "name": "Julio Ayca Mendoza",   "id": 1290, "goal": "Rendimiento",   "plan": "Trimestral", "visit": "Hace 3 días",  "adh": 69, "coach": "Mia Quispe" },
+  { "name": "Fiorella Ríos Palma",  "id": 1533, "goal": "Bajar grasa",   "plan": "Mensual",    "visit": "Hace 14 días", "adh": 22, "coach": "Sin asignar" },
+  { "name": "Marco Aguilar Ríos",   "id": 1198, "goal": "Ganar músculo", "plan": "Anual",      "visit": "Hoy",          "adh": 95, "coach": "Mia Quispe" },
+  { "name": "Lucía Cárdenas Vela",  "id": 1519, "goal": "Salud",         "plan": "Mensual",    "visit": "Hace 6 días",  "adh": 55, "coach": "Luis Vargas" }
+]

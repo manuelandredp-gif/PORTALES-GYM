@@ -1,0 +1,27 @@
+/* Panel admin — tarjetas y KPIs.
+   EXCEPCIÓN FIRMADA — el retardo escalonado de entrada llega del view-model como
+   variable CSS (--delay) porque depende del índice del elemento; el estilo lo pinta esta hoja. */
+.adm-card { padding: 20px; border-radius: 18px; background: var(--s1); box-shadow: var(--shadow-card); }
+.adm-grid--chart .adm-card { padding: 22px; }
+.adm-card--rise { animation: riseIn .4s ease var(--delay, 0s) both; }
+.adm-card__head { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 20px; }
+.adm-kpi { display: flex; align-items: baseline; gap: 9px; }
+.adm-kpi__value { font-family: var(--font-disp); font-weight: 900; font-size: 44px; line-height: .86; }
+.adm-kpi__value--md { font-size: 42px; }
+.adm-kpi__delta { font-size: 12.5px; }
+
+/* KPIs de retención: tarjeta teñida por tono */
+.adm-card--tinted.tone-warn { background: rgba(255, 90, 71, .10); }
+.adm-card--tinted.tone-c2 { background: rgba(56, 225, 255, .08); }
+.adm-card--tinted.tone-acc { background: rgba(242, 211, 7, .09); }
+.adm-card--tinted .adm-kicker--toned, .adm-card--tinted .adm-kpi__value--toned { color: inherit; }
+.adm-card--tinted.tone-warn { color: var(--warn); }
+.adm-card--tinted.tone-c2 { color: var(--c2); }
+.adm-card--tinted.tone-acc { color: var(--acc); }
+
+/* Rutinas abandonadas */
+.adm-dropped { padding: 16px 18px; border-radius: 14px; background: rgba(255, 90, 71, .09); }
+.adm-dropped__name { font-size: 14.5px; margin-bottom: 6px; }
+.adm-dropped__pct { font-family: var(--font-disp); font-weight: 900; font-size: 28px; color: var(--warn); }
+.adm-dropped .adm-kpi { gap: 8px; }
+.adm-dropped .adm-note { font-size: 12px; }

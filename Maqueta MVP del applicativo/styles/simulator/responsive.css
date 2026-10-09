@@ -1,0 +1,15 @@
+/* Simulador — en pantallas <= 500px el teléfono ocupa la ventana.
+   Sin !important: los selectores repiten los de frames.css con la misma especificidad
+   y van después en la cascada, así que ganan. */
+@media (max-width: 500px) {
+  header { padding: 0 12px; }
+  .device-bar { display: none; }
+  main { padding: 0; }
+  .phone-container.mode-iphone, .phone-container.mode-pixel, .phone-container.mode-full {
+    width: 100vw; max-width: none; height: 100vh; min-height: 0;
+    border-radius: 0; padding: 0; box-shadow: none; border: none;
+  }
+  .phone-container.mode-iphone .phone-screen, .phone-container.mode-pixel .phone-screen, .phone-container.mode-full .phone-screen {
+    border-radius: 0;
+  }
+}

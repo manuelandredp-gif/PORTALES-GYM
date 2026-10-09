@@ -1,0 +1,8 @@
+{
+  "cleanUrls": false,
+  "redirects": [
+    { "source": "/app", "destination": "/app.html", "permanent": false },
+    { "source": "/admin", "destination": "/project/Portales%20Gym%20Admin.dc.html", "permanent": false },
+    { "source": "/propuesta", "destination": "/Propuesta_Portales_Gym_2026.html", "permanent": false }
+  ]
+}

@@ -1,0 +1,118 @@
+/* Propuesta ejecutiva — barra ejecutiva superior */
+/* Barra Ejecutiva Superior */
+#executive-toolbar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 56px;
+  background: rgba(14, 15, 19, 0.94);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border-bottom: 1px solid rgba(255, 214, 0, 0.25);
+  z-index: 99999;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 20px;
+  color: #f4f4f6;
+  box-shadow: 0 4px 24px rgba(0,0,0,0.45);
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+}
+.tb-brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-family: "Bahnschrift", "Segoe UI", sans-serif;
+  font-weight: 700;
+  font-size: 13.5px;
+  color: #fff;
+  white-space: nowrap;
+}
+.tb-brand img {
+  width: 28px;
+  height: 28px;
+  border-radius: 7px;
+  border: 1px solid rgba(255,214,0,0.4);
+}
+.tb-badge {
+  background: var(--acc);
+  color: var(--ink);
+  font-size: 9px;
+  font-weight: 800;
+  padding: 2px 7px;
+  border-radius: 999px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+.tb-controls {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+.tb-controls::-webkit-scrollbar { display: none; }
+.tb-select {
+  background: #181920;
+  color: #f4f4f6;
+  border: 1px solid rgba(255,255,255,0.18);
+  border-radius: 8px;
+  font-size: 11px;
+  padding: 6px 10px;
+  outline: none;
+  cursor: pointer;
+  font-weight: 500;
+  max-width: 210px;
+}
+.tb-select:focus {
+  border-color: var(--acc);
+}
+.tb-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: #1d1e26;
+  color: #f4f4f6;
+  border: 1px solid rgba(255,255,255,0.15);
+  border-radius: 8px;
+  padding: 6px 12px;
+  font-size: 11px;
+  font-weight: 600;
+  cursor: pointer;
+  text-decoration: none;
+  transition: all 0.15s ease;
+  white-space: nowrap;
+}
+.tb-btn:hover {
+  background: #272833;
+  border-color: rgba(255,214,0,0.4);
+  color: #fff;
+  transform: translateY(-1px);
+}
+.tb-btn.primary {
+  background: var(--acc);
+  color: #0b0d09;
+  border-color: var(--acc);
+  font-weight: 700;
+}
+.tb-btn.primary:hover {
+  background: #ffe033;
+  color: #000;
+  box-shadow: 0 0 16px rgba(255,214,0,0.35);
+}
+.tb-btn.active {
+  background: rgba(255, 214, 0, 0.16);
+  border-color: var(--acc);
+  color: var(--acc);
+}
+#reading-progress {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  height: 2.5px;
+  width: var(--reading-progress, 0%);
+  background: linear-gradient(90deg, var(--acc), #ffea75);
+  transition: width 0.1s linear;
+}
+

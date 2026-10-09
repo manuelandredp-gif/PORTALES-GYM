@@ -1,0 +1,31 @@
+{
+  "audiences": { "total": 412, "active": 381, "atRisk": 31 },
+  "nav": [
+    { "k": "panel",     "t": "Panel",          "badge": "" },
+    { "k": "socios",    "t": "Socios",         "badge": "412" },
+    { "k": "maquinas",  "t": "Máquinas y QR",  "badge": "28" },
+    { "k": "avisos",    "t": "Avisos",         "badge": "5" },
+    { "k": "retencion", "t": "Retención",      "badge": "31" }
+  ],
+  "kpis": [
+    { "t": "Socios activos",     "v": 412, "d": "+27 este mes",   "tone": "text",  "dTone": "c2" },
+    { "t": "Entrenamientos hoy", "v": 138, "d": "+9 vs ayer",     "tone": "c2",    "dTone": "c2" },
+    { "t": "Altas del mes",      "v": 27,  "d": "9 bajas",        "tone": "text",  "dTone": "mut" },
+    { "t": "Socios inactivos",   "v": 31,  "d": "más de 5 días",  "tone": "warn",  "dTone": "warn" }
+  ],
+  "dropped": [
+    { "t": "Torso / Pierna 5 días",    "pct": 38 },
+    { "t": "Push Pull Legs 6 días",    "pct": 31 },
+    { "t": "Cuerpo completo 3 días",   "pct": 12 }
+  ],
+  "avisoKpis": [
+    { "t": "Publicados este mes",   "v": 5,     "d": "promedio 1 cada 4 días",     "tone": "text" },
+    { "t": "Lectura promedio",      "v": "67%", "d": "de los 412 socios",          "tone": "c2" },
+    { "t": "Inscritos en eventos",  "v": 52,    "d": "en los 2 eventos abiertos",  "tone": "acc" }
+  ],
+  "riskKpis": [
+    { "t": "En riesgo alto",  "v": 12, "d": "más de 10 días sin venir", "tone": "warn" },
+    { "t": "En riesgo medio", "v": 19, "d": "entre 4 y 9 días",         "tone": "c2" },
+    { "t": "Recuperados",     "v": 8,  "d": "volvieron tras el aviso",  "tone": "acc" }
+  ]
+}

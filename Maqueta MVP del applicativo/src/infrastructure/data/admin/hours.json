@@ -1,0 +1,7 @@
+[
+  { "hour": "6", "members": 18 }, { "hour": "7", "members": 31 }, { "hour": "8", "members": 24 },
+  { "hour": "9", "members": 12 }, { "hour": "10", "members": 9 }, { "hour": "11", "members": 11 },
+  { "hour": "12", "members": 16 }, { "hour": "13", "members": 14 }, { "hour": "15", "members": 19 },
+  { "hour": "16", "members": 28 }, { "hour": "17", "members": 44 }, { "hour": "18", "members": 58 },
+  { "hour": "19", "members": 64 }, { "hour": "20", "members": 47 }, { "hour": "21", "members": 22 }
+]

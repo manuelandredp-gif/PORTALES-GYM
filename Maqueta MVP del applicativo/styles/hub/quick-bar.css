@@ -1,0 +1,39 @@
+/* Hub landing — barra de acceso rápido con la URL local */
+
+/* Sección de Accesos Rápidos */
+.quick-bar {
+  max-width: 980px;
+  margin: 40px auto 30px;
+  padding: 0 24px;
+  width: 100%;
+}
+.quick-box {
+  background: #0f1015;
+  border: 1px solid var(--border);
+  border-radius: 18px;
+  padding: 20px 26px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 16px;
+}
+.quick-info {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+.quick-info-icon { font-size: 28px; }
+.quick-info-text strong { display: block; font-size: 13px; color: #fff; }
+.quick-info-text span { font-size: 12px; color: var(--tx-muted); }
+
+.local-ip-badge {
+  background: #14151b;
+  border: 1.5px solid var(--border-focus);
+  padding: 8px 16px;
+  border-radius: 10px;
+  color: var(--acc);
+  font-family: monospace;
+  font-size: 13px;
+  font-weight: 700;
+}

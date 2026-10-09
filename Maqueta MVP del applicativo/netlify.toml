@@ -1,0 +1,17 @@
+# Portales Gym 2026 — despliegue estático (Netlify). No hay build: se publica la raíz tal cual.
+[build]
+  publish = "."
+  command = ""
+
+[[redirects]]
+  from = "/app"
+  to = "/app.html"
+  status = 301
+[[redirects]]
+  from = "/admin"
+  to = "/project/Portales%20Gym%20Admin.dc.html"
+  status = 301
+[[redirects]]
+  from = "/propuesta"
+  to = "/Propuesta_Portales_Gym_2026.html"
+  status = 301

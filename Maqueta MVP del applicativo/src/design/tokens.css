@@ -1,0 +1,66 @@
+/**
+ * Portales Gym 2026 - Design System Tokens (SSOT)
+ * Ubicación Oficial según Arquitectura Objetivo: src/design/tokens.css
+ * Origen único de verdad para colores de marca, tipografías, espaciados y sombras.
+ * Capa neutral transversal que gobierna toda la suite.
+ */
+:root {
+  /* Marca e Identidad */
+  --acc: #F2D307;
+  --acc-bright: #FFD600;
+  --acc-hover: #e8ffb0;
+  --acc-glow: rgba(242, 211, 7, 0.16);
+  --acc-glow-strong: rgba(242, 211, 7, 0.45);
+  --acc-border: rgba(242, 211, 7, 0.45);
+  --ink: #0b0d09;
+  
+  /* Superficies y Fondos Modo Oscuro */
+  --bg: #080809;
+  --bg-deep: #050506;
+  --bg-card: #0d0e12;
+  --s1: #121214;
+  --s2: #1a1a1d;
+  --s3: #222329;
+  --border: rgba(255, 255, 255, 0.08);
+  --border-focus: rgba(242, 211, 7, 0.35);
+
+  /* Jerarquía Tipográfica */
+  --tx: #f4f4f5;
+  --tx-muted: #86868c;
+  --tx-dim: #71717a;
+  --tx-light: #d1d1d6;
+
+  /* Acentos Funcionales */
+  --c2: #38E1FF;
+  --warn: #FF5A47;
+  --success: #22c55e;
+
+  /* Tipografías Oficiales */
+  --font-disp: 'Big Shoulders Display', system-ui, -apple-system, sans-serif;
+  --font-sans: 'Inter', system-ui, -apple-system, sans-serif;
+
+  /* Sombras y Elevaciones */
+  --shadow-sm: 0 4px 14px rgba(0, 0, 0, 0.5);
+  --shadow-card: 0 10px 34px rgba(0, 0, 0, 0.65);
+  --shadow-phone: 0 25px 70px rgba(0, 0, 0, 0.8), 0 0 0 1px rgba(255, 255, 255, 0.1);
+  --shadow-modal: 0 20px 50px rgba(0, 0, 0, 0.75);
+  --shadow-sheet: 0 18px 50px rgba(0, 0, 0, 0.75);
+
+  /* Derivados del acento (tintes y textos sobre fondo oscuro) */
+  --acc-a5: color-mix(in srgb, var(--acc) 5%, transparent);
+  --acc-a7: color-mix(in srgb, var(--acc) 7%, transparent);
+  --acc-a8: color-mix(in srgb, var(--acc) 8%, transparent);
+  --acc-a9: color-mix(in srgb, var(--acc) 9%, transparent);
+  --acc-a12: color-mix(in srgb, var(--acc) 12%, transparent);
+  --acc-a13: color-mix(in srgb, var(--acc) 13%, transparent);
+  --acc-a14: color-mix(in srgb, var(--acc) 14%, transparent);
+  --acc-a22: color-mix(in srgb, var(--acc) 22%, transparent);
+  --acc-text: color-mix(in srgb, var(--acc) 58%, #ffffff);
+  --acc-text-dim: color-mix(in srgb, var(--acc) 42%, #8f8f95);
+  --acc-mid: color-mix(in srgb, var(--acc) 55%, #1a1a1d);
+  --c2-a8: color-mix(in srgb, var(--c2) 9%, transparent);
+  --c2-a14: color-mix(in srgb, var(--c2) 15%, transparent);
+  --c2-text: color-mix(in srgb, var(--c2) 55%, #ffffff);
+  --warn-bg: color-mix(in srgb, var(--warn) 13%, #0d0a09);
+  --warn-text: color-mix(in srgb, var(--warn) 46%, #ffffff);
+}

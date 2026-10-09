@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Portales Gym 2026 · App Móvil y Panel Admin</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@700;800;900&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles/hub/main.css">
+<script defer src="src/infrastructure/api/NetworkConfigClient.js"></script>
+<script defer src="public/js/hub-network-badge.js"></script>
+</head>
+<body>
+
+<header>
+  <div class="brand-group">
+    <img src="project/uploads/pasted-1788578065021-0.png" alt="Portales Gym" class="brand-logo">
+    <div class="brand-text">
+      <h1>Portales Gym</h1>
+      <p>Tacna · Solo para socios · Plataforma 2026</p>
+    </div>
+  </div>
+
+  <div class="status-badge">
+    <div class="status-dot"></div>
+    <span>Localhost Activo :3000</span>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="hero-tag">Entorno de Demostración Localhost</div>
+  <h2>App Móvil & <span>Panel Administrador</span></h2>
+  <p>Selecciona el módulo que deseas ver y probar en vivo. Todo sincronizado y listo para evaluación de gerencia y recepción.</p>
+</section>
+
+<div class="cards-grid">
+  <!-- Card 1: App del Socio (Vista Móvil) -->
+  <div class="card featured">
+    <div class="card-pill">Vista Móvil</div>
+    <div class="card-icon">📱</div>
+    <div class="card-title">App del Socio</div>
+    <div class="card-desc">Simulador móvil con marco de smartphone y modo pantalla completa responsive. Incluye login de socios, rutina con IA, catálogo de 28 máquinas con video QR, nutrición y progreso.</div>
+    <ul class="card-features">
+      <li>Simulador iPhone 15 Pro, Pixel 8 y Fullscreen</li>
+      <li>Rutinas y planes de comidas generados con IA</li>
+      <li>Escáner QR de sala (Máquina 14: Prensa de piernas)</li>
+      <li>Modo demostración de membresía vencida (clave 1234)</li>
+    </ul>
+    <a href="app.html" class="card-btn primary">
+      🚀 Abrir App Móvil
+    </a>
+  </div>
+
+  <!-- Card 2: Panel Administrador -->
+  <div class="card">
+    <div class="card-pill">Recepción & Gerencia</div>
+    <div class="card-icon">🖥️</div>
+    <div class="card-title">Panel Administrador</div>
+    <div class="card-desc">Panel web operativo para laptop y tablet de recepción. Control de afluencia en tiempo real, altas de socios, generador e impresión de QR para las 28 máquinas y retención con WhatsApp.</div>
+    <ul class="card-features">
+      <li>Métricas en vivo y afluencia por hora (pico 19:00)</li>
+      <li>Módulo de retención: aviso directo por WhatsApp</li>
+      <li>Catálogo y generador de códigos QR para máquinas</li>
+      <li>Gestión de avisos y eventos con notificaciones push</li>
+    </ul>
+    <a href="project/Portales%20Gym%20Admin.dc.html" class="card-btn secondary">
+      ⚙️ Abrir Panel Admin
+    </a>
+  </div>
+</div>
+
+<div class="quick-bar">
+  <div class="quick-box">
+    <div class="quick-info">
+      <div class="quick-info-icon">📲</div>
+      <div class="quick-info-text">
+        <strong>¿Quieres probar la App directamente en tu smartphone?</strong>
+        <span>Conéctate a la misma red Wi-Fi y abre esta URL en el navegador de tu celular:</span>
+      </div>
+    </div>
+    <div class="local-ip-badge" id="localIpBadge">Detectando red local…</div>
+  </div>
+</div>
+
+<footer>
+  <div>Portales Gym · Tacna, Perú · Proyecto 2026</div>
+  <div>Servidor local en puerto 3000</div>
+</footer>
+
+
+</body>
+</html>

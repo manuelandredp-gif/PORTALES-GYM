@@ -1,0 +1,69 @@
+/**
+ * Portales Gym 2026 - QR Modal Component
+ * Responsabilidad Única: Ventana modal de conexión para smartphones en red local.
+ */
+#qrModal {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.82);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  z-index: 999;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+}
+
+#qrModal.is-open {
+  display: flex;
+}
+
+.modal-card {
+  background: var(--s1);
+  border: 1.5px solid var(--acc);
+  border-radius: 20px;
+  padding: 24px;
+  max-width: 400px;
+  width: 100%;
+  text-align: center;
+  box-shadow: var(--shadow-modal);
+  animation: modalPop 0.22s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+
+.modal-title {
+  font-family: var(--font-disp);
+  font-size: 24px;
+  color: var(--acc);
+  margin-bottom: 8px;
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+}
+
+.qr-box {
+  background: #fff;
+  padding: 14px;
+  border-radius: 14px;
+  display: inline-block;
+  margin: 16px 0;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.3);
+}
+
+.qr-box img {
+  display: block;
+  width: 180px;
+  height: 180px;
+}
+
+.ip-url {
+  background: var(--bg-deep);
+  padding: 8px 12px;
+  border-radius: 8px;
+  font-family: ui-monospace, SFMono-Regular, monospace;
+  font-size: 13px;
+  color: var(--acc);
+  word-break: break-all;
+  margin-bottom: 16px;
+  border: 1px solid var(--border);
+}

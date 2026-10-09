@@ -1,0 +1,39 @@
+# --- Secretos y claves (NUNCA al repositorio) ---
+SETUP.md
+.env
+.env.*
+*.env.json
+**/config/*.json
+!**/config/example.json
+*.jks
+*.keystore
+key.properties
+*.p8
+*.p12
+*.mobileprovision
+google-services.json
+GoogleService-Info.plist
+supabase/.env
+supabase/functions/.env
+
+# --- Archivos pesados que no van al repositorio ---
+deploy-*.zip
+fotos_maquinas/
+
+# --- Dart / Flutter (raíz del workspace) ---
+.dart_tool/
+build/
+.flutter-plugins
+.flutter-plugins-dependencies
+pubspec_overrides.yaml
+
+# --- Supabase local ---
+supabase/.branches/
+supabase/.temp/
+
+# --- Editores y sistema ---
+.idea/
+*.iml
+.DS_Store
+Thumbs.db
+desktop.ini

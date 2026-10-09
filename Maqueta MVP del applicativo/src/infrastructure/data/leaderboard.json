@@ -1,0 +1,7 @@
+[
+  { "pos": 1, "name": "Marco Aguilar", "sessions": 18, "isCurrentUser": false, "medal": "🥇" },
+  { "pos": 2, "name": "Diego Mamani", "sessions": 16, "isCurrentUser": true, "medal": "🥈" },
+  { "pos": 3, "name": "Carlos Chávez", "sessions": 15, "isCurrentUser": false, "medal": "🥉" },
+  { "pos": 4, "name": "Rosa Ticona", "sessions": 12, "isCurrentUser": false, "medal": null },
+  { "pos": 5, "name": "Julio Ayca", "sessions": 11, "isCurrentUser": false, "medal": null }
+]

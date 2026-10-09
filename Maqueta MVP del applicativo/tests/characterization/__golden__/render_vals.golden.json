@@ -1,0 +1,5164 @@
+{
+  "login": {
+    "screen": "login",
+    "step": "welcome",
+    "stepNum": "01",
+    "obCount": "1/14",
+    "obPct": 7,
+    "stepPills": [
+      "22px",
+      "7px",
+      "7px",
+      "7px",
+      "7px",
+      "7px",
+      "7px",
+      "7px",
+      "7px",
+      "7px",
+      "7px",
+      "7px",
+      "7px",
+      "7px"
+    ],
+    "loginLabel": "Entrar",
+    "email": "diego.mamani@gmail.com",
+    "liveBmr": 2448,
+    "kcal": 2450,
+    "actFactor": 1.375,
+    "actLabel": "Ligero",
+    "adjText": "· sin ajuste",
+    "macros": [
+      {
+        "t": "Proteína",
+        "g": 152,
+        "pct": 25
+      },
+      {
+        "t": "Carbohidratos",
+        "g": 319,
+        "pct": 52
+      },
+      {
+        "t": "Grasas",
+        "g": 63,
+        "pct": 23
+      }
+    ],
+    "goals": [
+      {
+        "t": "Bajar grasa",
+        "selected": false
+      },
+      {
+        "t": "Ganar músculo",
+        "selected": false
+      },
+      {
+        "t": "Recomposición",
+        "selected": false
+      },
+      {
+        "t": "Rendimiento",
+        "selected": false
+      },
+      {
+        "t": "Salud",
+        "selected": false
+      }
+    ],
+    "pantryCount": 0,
+    "pantryHint": "Marca lo que tengas; el resto va a la lista de compras.",
+    "pantryLabel": "No tengo casi nada",
+    "pantryGroups": [
+      {
+        "cat": "Proteínas",
+        "n": 8
+      },
+      {
+        "cat": "Carbohidratos",
+        "n": 8
+      },
+      {
+        "cat": "Verduras",
+        "n": 8
+      },
+      {
+        "cat": "Lácteos",
+        "n": 3
+      },
+      {
+        "cat": "Despensa",
+        "n": 6
+      }
+    ],
+    "zonesLabel": "No tengo prioridad",
+    "dayLetters": [
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false
+    ],
+    "summaryRows": [
+      [
+        "Objetivo",
+        "—"
+      ],
+      [
+        "Cuerpo",
+        "84.5 kg · 172 cm · 29 años"
+      ],
+      [
+        "Actividad",
+        "Ligero"
+      ],
+      [
+        "Entrenamiento",
+        "Generada por la app"
+      ],
+      [
+        "Experiencia",
+        "—"
+      ],
+      [
+        "Frecuencia",
+        "— días · — min"
+      ],
+      [
+        "Prioridad",
+        "Sin prioridad"
+      ],
+      [
+        "Evitar",
+        "Nada"
+      ],
+      [
+        "Comida",
+        "Plan generado"
+      ],
+      [
+        "En casa",
+        "Nada marcado"
+      ],
+      [
+        "Detalles",
+        "—"
+      ]
+    ],
+    "previewDay": [
+      "Bench Press (Barbell)",
+      "Lat Pulldown (Cable)",
+      "Seated Cable Row - Bar Grip",
+      "Seated Shoulder Press (Machine)",
+      "Triceps Rope Pushdown"
+    ],
+    "previewMeals": [
+      "Desayuno: Avena con plátano y huevos revueltos",
+      "Almuerzo: Pollo a la plancha con arroz y ensalada criolla",
+      "Snack: Yogur griego con maní",
+      "Cena: Lentejas guisadas con arroz"
+    ],
+    "summary": [
+      "4 días de 60 min, torso / pierna.",
+      "Volumen repartido parejo entre grupos.",
+      "Sin movimientos excluidos.",
+      "Plan de comidas base; puedes decirme qué tienes en casa luego."
+    ],
+    "genSteps": [
+      "",
+      "",
+      "",
+      ""
+    ],
+    "genMsg": "",
+    "kcalTarget": 2010,
+    "pName": "Diego"
+  },
+  "diego/00-welcome": {
+    "screen": "ob",
+    "step": "welcome",
+    "stepNum": "01",
+    "obCount": "1/14",
+    "obPct": 7,
+    "stepPills": [
+      "22px",
+      "7px",
+      "7px",
+      "7px",
+      "7px",
+      "7px",
+      "7px",
+      "7px",
+      "7px",
+      "7px",
+      "7px",
+      "7px",
+      "7px",
+      "7px"
+    ],
+    "loginLabel": "Entrar",
+    "email": "diego.mamani@gmail.com",
+    "liveBmr": 2448,
+    "kcal": 1960,
+    "actFactor": 1.375,
+    "actLabel": "Ligero",
+    "adjText": "· ajustado −20 % por tu objetivo",
+    "macros": [
+      {
+        "t": "Proteína",
+        "g": 169,
+        "pct": 34
+      },
+      {
+        "t": "Carbohidratos",
+        "g": 179,
+        "pct": 37
+      },
+      {
+        "t": "Grasas",
+        "g": 63,
+        "pct": 29
+      }
+    ],
+    "goals": [
+      {
+        "t": "Bajar grasa",
+        "selected": true
+      },
+      {
+        "t": "Ganar músculo",
+        "selected": false
+      },
+      {
+        "t": "Recomposición",
+        "selected": false
+      },
+      {
+        "t": "Rendimiento",
+        "selected": false
+      },
+      {
+        "t": "Salud",
+        "selected": false
+      }
+    ],
+    "pantryCount": 6,
+    "pantryHint": "Alcanza para armar la semana completa.",
+    "pantryLabel": "Tengo 6 cosas · Continuar",
+    "pantryGroups": [
+      {
+        "cat": "Proteínas",
+        "n": 8
+      },
+      {
+        "cat": "Carbohidratos",
+        "n": 8
+      },
+      {
+        "cat": "Verduras",
+        "n": 8
+      },
+      {
+        "cat": "Lácteos",
+        "n": 3
+      },
+      {
+        "cat": "Despensa",
+        "n": 6
+      }
+    ],
+    "zonesLabel": "Continuar",
+    "dayLetters": [
+      true,
+      true,
+      true,
+      true,
+      false,
+      false,
+      false
+    ],
+    "summaryRows": [
+      [
+        "Objetivo",
+        "Bajar grasa"
+      ],
+      [
+        "Cuerpo",
+        "84.5 kg · 172 cm · 29 años"
+      ],
+      [
+        "Actividad",
+        "Ligero"
+      ],
+      [
+        "Entrenamiento",
+        "Generada por la app"
+      ],
+      [
+        "Experiencia",
+        "De 6 meses a 2 años"
+      ],
+      [
+        "Frecuencia",
+        "4 días · 60 min"
+      ],
+      [
+        "Prioridad",
+        "Espalda"
+      ],
+      [
+        "Evitar",
+        "Rodilla"
+      ],
+      [
+        "Comida",
+        "Plan generado"
+      ],
+      [
+        "En casa",
+        "Pollo, Huevos, Arroz, Avena, Palta, Lentejas"
+      ],
+      [
+        "Detalles",
+        "presupuesto medio · Lo básico"
+      ]
+    ],
+    "previewDay": [
+      "Bench Press (Barbell)",
+      "Lat Pulldown (Cable)",
+      "Seated Cable Row - Bar Grip",
+      "Seated Shoulder Press (Machine)",
+      "Triceps Rope Pushdown"
+    ],
+    "previewMeals": [
+      "Desayuno: Avena con plátano y huevos revueltos",
+      "Almuerzo: Pollo a la plancha con arroz y ensalada criolla",
+      "Snack: Yogur griego con maní",
+      "Cena: Lentejas guisadas con arroz"
+    ],
+    "summary": [
+      "4 días de 60 min, torso / pierna.",
+      "Volumen extra en espalda.",
+      "Sustituí los movimientos que cargan rodilla.",
+      "Comidas armadas con 6 ingredientes que ya tienes."
+    ],
+    "genSteps": [
+      "",
+      "",
+      "",
+      ""
+    ],
+    "genMsg": "",
+    "kcalTarget": 2010,
+    "pName": "Diego"
+  },
+  "diego/01-goal": {
+    "screen": "ob",
+    "step": "goal",
+    "stepNum": "02",
+    "obCount": "2/14",
+    "obPct": 14,
+    "stepPills": [
+      "7px",
+      "22px",
+      "7px",
+      "7px",
+      "7px",
+      "7px",
+      "7px",
+      "7px",
+      "7px",
+      "7px",
+      "7px",
+      "7px",
+      "7px",
+      "7px"
+    ],
+    "loginLabel": "Entrar",
+    "email": "diego.mamani@gmail.com",
+    "liveBmr": 2448,
+    "kcal": 1960,
+    "actFactor": 1.375,
+    "actLabel": "Ligero",
+    "adjText": "· ajustado −20 % por tu objetivo",
+    "macros": [
+      {
+        "t": "Proteína",
+        "g": 169,
+        "pct": 34
+      },
+      {
+        "t": "Carbohidratos",
+        "g": 179,
+        "pct": 37
+      },
+      {
+        "t": "Grasas",
+        "g": 63,
+        "pct": 29
+      }
+    ],
+    "goals": [
+      {
+        "t": "Bajar grasa",
+        "selected": true
+      },
+      {
+        "t": "Ganar músculo",
+        "selected": false
+      },
+      {
+        "t": "Recomposición",
+        "selected": false
+      },
+      {
+        "t": "Rendimiento",
+        "selected": false
+      },
+      {
+        "t": "Salud",
+        "selected": false
+      }
+    ],
+    "pantryCount": 6,
+    "pantryHint": "Alcanza para armar la semana completa.",
+    "pantryLabel": "Tengo 6 cosas · Continuar",
+    "pantryGroups": [
+      {
+        "cat": "Proteínas",
+        "n": 8
+      },
+      {
+        "cat": "Carbohidratos",
+        "n": 8
+      },
+      {
+        "cat": "Verduras",
+        "n": 8
+      },
+      {
+        "cat": "Lácteos",
+        "n": 3
+      },
+      {
+        "cat": "Despensa",
+        "n": 6
+      }
+    ],
+    "zonesLabel": "Continuar",
+    "dayLetters": [
+      true,
+      true,
+      true,
+      true,
+      false,
+      false,
+      false
+    ],
+    "summaryRows": [
+      [
+        "Objetivo",
+        "Bajar grasa"
+      ],
+      [
+        "Cuerpo",
+        "84.5 kg · 172 cm · 29 años"
+      ],
+      [
+        "Actividad",
+        "Ligero"
+      ],
+      [
+        "Entrenamiento",
+        "Generada por la app"
+      ],
+      [
+        "Experiencia",
+        "De 6 meses a 2 años"
+      ],
+      [
+        "Frecuencia",
+        "4 días · 60 min"
+      ],
+      [
+        "Prioridad",
+        "Espalda"
+      ],
+      [
+        "Evitar",
+        "Rodilla"
+      ],
+      [
+        "Comida",
+        "Plan generado"
+      ],
+      [
+        "En casa",
+        "Pollo, Huevos, Arroz, Avena, Palta, Lentejas"
+      ],
+      [
+        "Detalles",
+        "presupuesto medio · Lo básico"
+      ]
+    ],
+    "previewDay": [
+      "Bench Press (Barbell)",
+      "Lat Pulldown (Cable)",
+      "Seated Cable Row - Bar Grip",
+      "Seated Shoulder Press (Machine)",
+      "Triceps Rope Pushdown"
+    ],
+    "previewMeals": [
+      "Desayuno: Avena con plátano y huevos revueltos",
+      "Almuerzo: Pollo a la plancha con arroz y ensalada criolla",
+      "Snack: Yogur griego con maní",
+      "Cena: Lentejas guisadas con arroz"
+    ],
+    "summary": [
+      "4 días de 60 min, torso / pierna.",
+      "Volumen extra en espalda.",
+      "Sustituí los movimientos que cargan rodilla.",
+      "Comidas armadas con 6 ingredientes que ya tienes."
+    ],
+    "genSteps": [
+      "",
+      "",
+      "",
+      ""
+    ],
+    "genMsg": "",
+    "kcalTarget": 2010,
+    "pName": "Diego"
+  },
+  "diego/02-body": {
+    "screen": "ob",
+    "step": "body",
+    "stepNum": "03",
+    "obCount": "3/14",
+    "obPct": 21,
+    "stepPills": [
+      "7px",
+      "7px",
+      "22px",
+      "7px",
+      "7px",
+      "7px",
+      "7px",
+      "7px",
+      "7px",
+      "7px",
+      "7px",
+      "7px",
+      "7px",
+      "7px"
+    ],
+    "loginLabel": "Entrar",
+    "email": "diego.mamani@gmail.com",
+    "liveBmr": 2448,
+    "kcal": 1960,
+    "actFactor": 1.375,
+    "actLabel": "Ligero",
+    "adjText": "· ajustado −20 % por tu objetivo",
+    "macros": [
+      {
+        "t": "Proteína",
+        "g": 169,
+        "pct": 34
+      },
+      {
+        "t": "Carbohidratos",
+        "g": 179,
+        "pct": 37
+      },
+      {
+        "t": "Grasas",
+        "g": 63,
+        "pct": 29
+      }
+    ],
+    "goals": [
+      {
+        "t": "Bajar grasa",
+        "selected": true
+      },
+      {
+        "t": "Ganar músculo",
+        "selected": false
+      },
+      {
+        "t": "Recomposición",
+        "selected": false
+      },
+      {
+        "t": "Rendimiento",
+        "selected": false
+      },
+      {
+        "t": "Salud",
+        "selected": false
+      }
+    ],
+    "pantryCount": 6,
+    "pantryHint": "Alcanza para armar la semana completa.",
+    "pantryLabel": "Tengo 6 cosas · Continuar",
+    "pantryGroups": [
+      {
+        "cat": "Proteínas",
+        "n": 8
+      },
+      {
+        "cat": "Carbohidratos",
+        "n": 8
+      },
+      {
+        "cat": "Verduras",
+        "n": 8
+      },
+      {
+        "cat": "Lácteos",
+        "n": 3
+      },
+      {
+        "cat": "Despensa",
+        "n": 6
+      }
+    ],
+    "zonesLabel": "Continuar",
+    "dayLetters": [
+      true,
+      true,
+      true,
+      true,
+      false,
+      false,
+      false
+    ],
+    "summaryRows": [
+      [
+        "Objetivo",
+        "Bajar grasa"
+      ],
+      [
+        "Cuerpo",
+        "84.5 kg · 172 cm · 29 años"
+      ],
+      [
+        "Actividad",
+        "Ligero"
+      ],
+      [
+        "Entrenamiento",
+        "Generada por la app"
+      ],
+      [
+        "Experiencia",
+        "De 6 meses a 2 años"
+      ],
+      [
+        "Frecuencia",
+        "4 días · 60 min"
+      ],
+      [
+        "Prioridad",
+        "Espalda"
+      ],
+      [
+        "Evitar",
+        "Rodilla"
+      ],
+      [
+        "Comida",
+        "Plan generado"
+      ],
+      [
+        "En casa",
+        "Pollo, Huevos, Arroz, Avena, Palta, Lentejas"
+      ],
+      [
+        "Detalles",
+        "presupuesto medio · Lo básico"
+      ]
+    ],
+    "previewDay": [
+      "Bench Press (Barbell)",
+      "Lat Pulldown (Cable)",
+      "Seated Cable Row - Bar Grip",
+      "Seated Shoulder Press (Machine)",
+      "Triceps Rope Pushdown"
+    ],
+    "previewMeals": [
+      "Desayuno: Avena con plátano y huevos revueltos",
+      "Almuerzo: Pollo a la plancha con arroz y ensalada criolla",
+      "Snack: Yogur griego con maní",
+      "Cena: Lentejas guisadas con arroz"
+    ],
+    "summary": [
+      "4 días de 60 min, torso / pierna.",
+      "Volumen extra en espalda.",
+      "Sustituí los movimientos que cargan rodilla.",
+      "Comidas armadas con 6 ingredientes que ya tienes."
+    ],
+    "genSteps": [
+      "",
+      "",
+      "",
+      ""
+    ],
+    "genMsg": "",
+    "kcalTarget": 2010,
+    "pName": "Diego"
+  },
+  "diego/03-trainMode": {
+    "screen": "ob",
+    "step": "trainMode",
+    "stepNum": "04",
+    "obCount": "4/14",
+    "obPct": 29,
+    "stepPills": [
+      "7px",
+      "7px",
+      "7px",
+      "22px",
+      "7px",
+      "7px",
+      "7px",
+      "7px",
+      "7px",
+      "7px",
+      "7px",
+      "7px",
+      "7px",
+      "7px"
+    ],
+    "loginLabel": "Entrar",
+    "email": "diego.mamani@gmail.com",
+    "liveBmr": 2448,
+    "kcal": 1960,
+    "actFactor": 1.375,
+    "actLabel": "Ligero",
+    "adjText": "· ajustado −20 % por tu objetivo",
+    "macros": [
+      {
+        "t": "Proteína",
+        "g": 169,
+        "pct": 34
+      },
+      {
+        "t": "Carbohidratos",
+        "g": 179,
+        "pct": 37
+      },
+      {
+        "t": "Grasas",
+        "g": 63,
+        "pct": 29
+      }
+    ],
+    "goals": [
+      {
+        "t": "Bajar grasa",
+        "selected": true
+      },
+      {
+        "t": "Ganar músculo",
+        "selected": false
+      },
+      {
+        "t": "Recomposición",
+        "selected": false
+      },
+      {
+        "t": "Rendimiento",
+        "selected": false
+      },
+      {
+        "t": "Salud",
+        "selected": false
+      }
+    ],
+    "pantryCount": 6,
+    "pantryHint": "Alcanza para armar la semana completa.",
+    "pantryLabel": "Tengo 6 cosas · Continuar",
+    "pantryGroups": [
+      {
+        "cat": "Proteínas",
+        "n": 8
+      },
+      {
+        "cat": "Carbohidratos",
+        "n": 8
+      },
+      {
+        "cat": "Verduras",
+        "n": 8
+      },
+      {
+        "cat": "Lácteos",
+        "n": 3
+      },
+      {
+        "cat": "Despensa",
+        "n": 6
+      }
+    ],
+    "zonesLabel": "Continuar",
+    "dayLetters": [
+      true,
+      true,
+      true,
+      true,
+      false,
+      false,
+      false
+    ],
+    "summaryRows": [
+      [
+        "Objetivo",
+        "Bajar grasa"
+      ],
+      [
+        "Cuerpo",
+        "84.5 kg · 172 cm · 29 años"
+      ],
+      [
+        "Actividad",
+        "Ligero"
+      ],
+      [
+        "Entrenamiento",
+        "Generada por la app"
+      ],
+      [
+        "Experiencia",
+        "De 6 meses a 2 años"
+      ],
+      [
+        "Frecuencia",
+        "4 días · 60 min"
+      ],
+      [
+        "Prioridad",
+        "Espalda"
+      ],
+      [
+        "Evitar",
+        "Rodilla"
+      ],
+      [
+        "Comida",
+        "Plan generado"
+      ],
+      [
+        "En casa",
+        "Pollo, Huevos, Arroz, Avena, Palta, Lentejas"
+      ],
+      [
+        "Detalles",
+        "presupuesto medio · Lo básico"
+      ]
+    ],
+    "previewDay": [
+      "Bench Press (Barbell)",
+      "Lat Pulldown (Cable)",
+      "Seated Cable Row - Bar Grip",
+      "Seated Shoulder Press (Machine)",
+      "Triceps Rope Pushdown"
+    ],
+    "previewMeals": [
+      "Desayuno: Avena con plátano y huevos revueltos",
+      "Almuerzo: Pollo a la plancha con arroz y ensalada criolla",
+      "Snack: Yogur griego con maní",
+      "Cena: Lentejas guisadas con arroz"
+    ],
+    "summary": [
+      "4 días de 60 min, torso / pierna.",
+      "Volumen extra en espalda.",
+      "Sustituí los movimientos que cargan rodilla.",
+      "Comidas armadas con 6 ingredientes que ya tienes."
+    ],
+    "genSteps": [
+      "",
+      "",
+      "",
+      ""
+    ],
+    "genMsg": "",
+    "kcalTarget": 2010,
+    "pName": "Diego"
+  },
+  "diego/04-level": {
+    "screen": "ob",
+    "step": "level",
+    "stepNum": "05",
+    "obCount": "5/14",
+    "obPct": 36,
+    "stepPills": [
+      "7px",
+      "7px",
+      "7px",
+      "7px",
+      "22px",
+      "7px",
+      "7px",
+      "7px",
+      "7px",
+      "7px",
+      "7px",
+      "7px",
+      "7px",
+      "7px"
+    ],
+    "loginLabel": "Entrar",
+    "email": "diego.mamani@gmail.com",
+    "liveBmr": 2448,
+    "kcal": 1960,
+    "actFactor": 1.375,
+    "actLabel": "Ligero",
+    "adjText": "· ajustado −20 % por tu objetivo",
+    "macros": [
+      {
+        "t": "Proteína",
+        "g": 169,
+        "pct": 34
+      },
+      {
+        "t": "Carbohidratos",
+        "g": 179,
+        "pct": 37
+      },
+      {
+        "t": "Grasas",
+        "g": 63,
+        "pct": 29
+      }
+    ],
+    "goals": [
+      {
+        "t": "Bajar grasa",
+        "selected": true
+      },
+      {
+        "t": "Ganar músculo",
+        "selected": false
+      },
+      {
+        "t": "Recomposición",
+        "selected": false
+      },
+      {
+        "t": "Rendimiento",
+        "selected": false
+      },
+      {
+        "t": "Salud",
+        "selected": false
+      }
+    ],
+    "pantryCount": 6,
+    "pantryHint": "Alcanza para armar la semana completa.",
+    "pantryLabel": "Tengo 6 cosas · Continuar",
+    "pantryGroups": [
+      {
+        "cat": "Proteínas",
+        "n": 8
+      },
+      {
+        "cat": "Carbohidratos",
+        "n": 8
+      },
+      {
+        "cat": "Verduras",
+        "n": 8
+      },
+      {
+        "cat": "Lácteos",
+        "n": 3
+      },
+      {
+        "cat": "Despensa",
+        "n": 6
+      }
+    ],
+    "zonesLabel": "Continuar",
+    "dayLetters": [
+      true,
+      true,
+      true,
+      true,
+      false,
+      false,
+      false
+    ],
+    "summaryRows": [
+      [
+        "Objetivo",
+        "Bajar grasa"
+      ],
+      [
+        "Cuerpo",
+        "84.5 kg · 172 cm · 29 años"
+      ],
+      [
+        "Actividad",
+        "Ligero"
+      ],
+      [
+        "Entrenamiento",
+        "Generada por la app"
+      ],
+      [
+        "Experiencia",
+        "De 6 meses a 2 años"
+      ],
+      [
+        "Frecuencia",
+        "4 días · 60 min"
+      ],
+      [
+        "Prioridad",
+        "Espalda"
+      ],
+      [
+        "Evitar",
+        "Rodilla"
+      ],
+      [
+        "Comida",
+        "Plan generado"
+      ],
+      [
+        "En casa",
+        "Pollo, Huevos, Arroz, Avena, Palta, Lentejas"
+      ],
+      [
+        "Detalles",
+        "presupuesto medio · Lo básico"
+      ]
+    ],
+    "previewDay": [
+      "Bench Press (Barbell)",
+      "Lat Pulldown (Cable)",
+      "Seated Cable Row - Bar Grip",
+      "Seated Shoulder Press (Machine)",
+      "Triceps Rope Pushdown"
+    ],
+    "previewMeals": [
+      "Desayuno: Avena con plátano y huevos revueltos",
+      "Almuerzo: Pollo a la plancha con arroz y ensalada criolla",
+      "Snack: Yogur griego con maní",
+      "Cena: Lentejas guisadas con arroz"
+    ],
+    "summary": [
+      "4 días de 60 min, torso / pierna.",
+      "Volumen extra en espalda.",
+      "Sustituí los movimientos que cargan rodilla.",
+      "Comidas armadas con 6 ingredientes que ya tienes."
+    ],
+    "genSteps": [
+      "",
+      "",
+      "",
+      ""
+    ],
+    "genMsg": "",
+    "kcalTarget": 2010,
+    "pName": "Diego"
+  },
+  "diego/05-days": {
+    "screen": "ob",
+    "step": "days",
+    "stepNum": "06",
+    "obCount": "6/14",
+    "obPct": 43,
+    "stepPills": [
+      "7px",
+      "7px",
+      "7px",
+      "7px",
+      "7px",
+      "22px",
+      "7px",
+      "7px",
+      "7px",
+      "7px",
+      "7px",
+      "7px",
+      "7px",
+      "7px"
+    ],
+    "loginLabel": "Entrar",
+    "email": "diego.mamani@gmail.com",
+    "liveBmr": 2448,
+    "kcal": 1960,
+    "actFactor": 1.375,
+    "actLabel": "Ligero",
+    "adjText": "· ajustado −20 % por tu objetivo",
+    "macros": [
+      {
+        "t": "Proteína",
+        "g": 169,
+        "pct": 34
+      },
+      {
+        "t": "Carbohidratos",
+        "g": 179,
+        "pct": 37
+      },
+      {
+        "t": "Grasas",
+        "g": 63,
+        "pct": 29
+      }
+    ],
+    "goals": [
+      {
+        "t": "Bajar grasa",
+        "selected": true
+      },
+      {
+        "t": "Ganar músculo",
+        "selected": false
+      },
+      {
+        "t": "Recomposición",
+        "selected": false
+      },
+      {
+        "t": "Rendimiento",
+        "selected": false
+      },
+      {
+        "t": "Salud",
+        "selected": false
+      }
+    ],
+    "pantryCount": 6,
+    "pantryHint": "Alcanza para armar la semana completa.",
+    "pantryLabel": "Tengo 6 cosas · Continuar",
+    "pantryGroups": [
+      {
+        "cat": "Proteínas",
+        "n": 8
+      },
+      {
+        "cat": "Carbohidratos",
+        "n": 8
+      },
+      {
+        "cat": "Verduras",
+        "n": 8
+      },
+      {
+        "cat": "Lácteos",
+        "n": 3
+      },
+      {
+        "cat": "Despensa",
+        "n": 6
+      }
+    ],
+    "zonesLabel": "Continuar",
+    "dayLetters": [
+      true,
+      true,
+      true,
+      true,
+      false,
+      false,
+      false
+    ],
+    "summaryRows": [
+      [
+        "Objetivo",
+        "Bajar grasa"
+      ],
+      [
+        "Cuerpo",
+        "84.5 kg · 172 cm · 29 años"
+      ],
+      [
+        "Actividad",
+        "Ligero"
+      ],
+      [
+        "Entrenamiento",
+        "Generada por la app"
+      ],
+      [
+        "Experiencia",
+        "De 6 meses a 2 años"
+      ],
+      [
+        "Frecuencia",
+        "4 días · 60 min"
+      ],
+      [
+        "Prioridad",
+        "Espalda"
+      ],
+      [
+        "Evitar",
+        "Rodilla"
+      ],
+      [
+        "Comida",
+        "Plan generado"
+      ],
+      [
+        "En casa",
+        "Pollo, Huevos, Arroz, Avena, Palta, Lentejas"
+      ],
+      [
+        "Detalles",
+        "presupuesto medio · Lo básico"
+      ]
+    ],
+    "previewDay": [
+      "Bench Press (Barbell)",
+      "Lat Pulldown (Cable)",
+      "Seated Cable Row - Bar Grip",
+      "Seated Shoulder Press (Machine)",
+      "Triceps Rope Pushdown"
+    ],
+    "previewMeals": [
+      "Desayuno: Avena con plátano y huevos revueltos",
+      "Almuerzo: Pollo a la plancha con arroz y ensalada criolla",
+      "Snack: Yogur griego con maní",
+      "Cena: Lentejas guisadas con arroz"
+    ],
+    "summary": [
+      "4 días de 60 min, torso / pierna.",
+      "Volumen extra en espalda.",
+      "Sustituí los movimientos que cargan rodilla.",
+      "Comidas armadas con 6 ingredientes que ya tienes."
+    ],
+    "genSteps": [
+      "",
+      "",
+      "",
+      ""
+    ],
+    "genMsg": "",
+    "kcalTarget": 2010,
+    "pName": "Diego"
+  },
+  "diego/06-zones": {
+    "screen": "ob",
+    "step": "zones",
+    "stepNum": "07",
+    "obCount": "7/14",
+    "obPct": 50,
+    "stepPills": [
+      "7px",
+      "7px",
+      "7px",
+      "7px",
+      "7px",
+      "7px",
+      "22px",
+      "7px",
+      "7px",
+      "7px",
+      "7px",
+      "7px",
+      "7px",
+      "7px"
+    ],
+    "loginLabel": "Entrar",
+    "email": "diego.mamani@gmail.com",
+    "liveBmr": 2448,
+    "kcal": 1960,
+    "actFactor": 1.375,
+    "actLabel": "Ligero",
+    "adjText": "· ajustado −20 % por tu objetivo",
+    "macros": [
+      {
+        "t": "Proteína",
+        "g": 169,
+        "pct": 34
+      },
+      {
+        "t": "Carbohidratos",
+        "g": 179,
+        "pct": 37
+      },
+      {
+        "t": "Grasas",
+        "g": 63,
+        "pct": 29
+      }
+    ],
+    "goals": [
+      {
+        "t": "Bajar grasa",
+        "selected": true
+      },
+      {
+        "t": "Ganar músculo",
+        "selected": false
+      },
+      {
+        "t": "Recomposición",
+        "selected": false
+      },
+      {
+        "t": "Rendimiento",
+        "selected": false
+      },
+      {
+        "t": "Salud",
+        "selected": false
+      }
+    ],
+    "pantryCount": 6,
+    "pantryHint": "Alcanza para armar la semana completa.",
+    "pantryLabel": "Tengo 6 cosas · Continuar",
+    "pantryGroups": [
+      {
+        "cat": "Proteínas",
+        "n": 8
+      },
+      {
+        "cat": "Carbohidratos",
+        "n": 8
+      },
+      {
+        "cat": "Verduras",
+        "n": 8
+      },
+      {
+        "cat": "Lácteos",
+        "n": 3
+      },
+      {
+        "cat": "Despensa",
+        "n": 6
+      }
+    ],
+    "zonesLabel": "Continuar",
+    "dayLetters": [
+      true,
+      true,
+      true,
+      true,
+      false,
+      false,
+      false
+    ],
+    "summaryRows": [
+      [
+        "Objetivo",
+        "Bajar grasa"
+      ],
+      [
+        "Cuerpo",
+        "84.5 kg · 172 cm · 29 años"
+      ],
+      [
+        "Actividad",
+        "Ligero"
+      ],
+      [
+        "Entrenamiento",
+        "Generada por la app"
+      ],
+      [
+        "Experiencia",
+        "De 6 meses a 2 años"
+      ],
+      [
+        "Frecuencia",
+        "4 días · 60 min"
+      ],
+      [
+        "Prioridad",
+        "Espalda"
+      ],
+      [
+        "Evitar",
+        "Rodilla"
+      ],
+      [
+        "Comida",
+        "Plan generado"
+      ],
+      [
+        "En casa",
+        "Pollo, Huevos, Arroz, Avena, Palta, Lentejas"
+      ],
+      [
+        "Detalles",
+        "presupuesto medio · Lo básico"
+      ]
+    ],
+    "previewDay": [
+      "Bench Press (Barbell)",
+      "Lat Pulldown (Cable)",
+      "Seated Cable Row - Bar Grip",
+      "Seated Shoulder Press (Machine)",
+      "Triceps Rope Pushdown"
+    ],
+    "previewMeals": [
+      "Desayuno: Avena con plátano y huevos revueltos",
+      "Almuerzo: Pollo a la plancha con arroz y ensalada criolla",
+      "Snack: Yogur griego con maní",
+      "Cena: Lentejas guisadas con arroz"
+    ],
+    "summary": [
+      "4 días de 60 min, torso / pierna.",
+      "Volumen extra en espalda.",
+      "Sustituí los movimientos que cargan rodilla.",
+      "Comidas armadas con 6 ingredientes que ya tienes."
+    ],
+    "genSteps": [
+      "",
+      "",
+      "",
+      ""
+    ],
+    "genMsg": "",
+    "kcalTarget": 2010,
+    "pName": "Diego"
+  },
+  "diego/07-limits": {
+    "screen": "ob",
+    "step": "limits",
+    "stepNum": "08",
+    "obCount": "8/14",
+    "obPct": 57,
+    "stepPills": [
+      "7px",
+      "7px",
+      "7px",
+      "7px",
+      "7px",
+      "7px",
+      "7px",
+      "22px",
+      "7px",
+      "7px",
+      "7px",
+      "7px",
+      "7px",
+      "7px"
+    ],
+    "loginLabel": "Entrar",
+    "email": "diego.mamani@gmail.com",
+    "liveBmr": 2448,
+    "kcal": 1960,
+    "actFactor": 1.375,
+    "actLabel": "Ligero",
+    "adjText": "· ajustado −20 % por tu objetivo",
+    "macros": [
+      {
+        "t": "Proteína",
+        "g": 169,
+        "pct": 34
+      },
+      {
+        "t": "Carbohidratos",
+        "g": 179,
+        "pct": 37
+      },
+      {
+        "t": "Grasas",
+        "g": 63,
+        "pct": 29
+      }
+    ],
+    "goals": [
+      {
+        "t": "Bajar grasa",
+        "selected": true
+      },
+      {
+        "t": "Ganar músculo",
+        "selected": false
+      },
+      {
+        "t": "Recomposición",
+        "selected": false
+      },
+      {
+        "t": "Rendimiento",
+        "selected": false
+      },
+      {
+        "t": "Salud",
+        "selected": false
+      }
+    ],
+    "pantryCount": 6,
+    "pantryHint": "Alcanza para armar la semana completa.",
+    "pantryLabel": "Tengo 6 cosas · Continuar",
+    "pantryGroups": [
+      {
+        "cat": "Proteínas",
+        "n": 8
+      },
+      {
+        "cat": "Carbohidratos",
+        "n": 8
+      },
+      {
+        "cat": "Verduras",
+        "n": 8
+      },
+      {
+        "cat": "Lácteos",
+        "n": 3
+      },
+      {
+        "cat": "Despensa",
+        "n": 6
+      }
+    ],
+    "zonesLabel": "Continuar",
+    "dayLetters": [
+      true,
+      true,
+      true,
+      true,
+      false,
+      false,
+      false
+    ],
+    "summaryRows": [
+      [
+        "Objetivo",
+        "Bajar grasa"
+      ],
+      [
+        "Cuerpo",
+        "84.5 kg · 172 cm · 29 años"
+      ],
+      [
+        "Actividad",
+        "Ligero"
+      ],
+      [
+        "Entrenamiento",
+        "Generada por la app"
+      ],
+      [
+        "Experiencia",
+        "De 6 meses a 2 años"
+      ],
+      [
+        "Frecuencia",
+        "4 días · 60 min"
+      ],
+      [
+        "Prioridad",
+        "Espalda"
+      ],
+      [
+        "Evitar",
+        "Rodilla"
+      ],
+      [
+        "Comida",
+        "Plan generado"
+      ],
+      [
+        "En casa",
+        "Pollo, Huevos, Arroz, Avena, Palta, Lentejas"
+      ],
+      [
+        "Detalles",
+        "presupuesto medio · Lo básico"
+      ]
+    ],
+    "previewDay": [
+      "Bench Press (Barbell)",
+      "Lat Pulldown (Cable)",
+      "Seated Cable Row - Bar Grip",
+      "Seated Shoulder Press (Machine)",
+      "Triceps Rope Pushdown"
+    ],
+    "previewMeals": [
+      "Desayuno: Avena con plátano y huevos revueltos",
+      "Almuerzo: Pollo a la plancha con arroz y ensalada criolla",
+      "Snack: Yogur griego con maní",
+      "Cena: Lentejas guisadas con arroz"
+    ],
+    "summary": [
+      "4 días de 60 min, torso / pierna.",
+      "Volumen extra en espalda.",
+      "Sustituí los movimientos que cargan rodilla.",
+      "Comidas armadas con 6 ingredientes que ya tienes."
+    ],
+    "genSteps": [
+      "",
+      "",
+      "",
+      ""
+    ],
+    "genMsg": "",
+    "kcalTarget": 2010,
+    "pName": "Diego"
+  },
+  "diego/08-dietMode": {
+    "screen": "ob",
+    "step": "dietMode",
+    "stepNum": "09",
+    "obCount": "9/14",
+    "obPct": 64,
+    "stepPills": [
+      "7px",
+      "7px",
+      "7px",
+      "7px",
+      "7px",
+      "7px",
+      "7px",
+      "7px",
+      "22px",
+      "7px",
+      "7px",
+      "7px",
+      "7px",
+      "7px"
+    ],
+    "loginLabel": "Entrar",
+    "email": "diego.mamani@gmail.com",
+    "liveBmr": 2448,
+    "kcal": 1960,
+    "actFactor": 1.375,
+    "actLabel": "Ligero",
+    "adjText": "· ajustado −20 % por tu objetivo",
+    "macros": [
+      {
+        "t": "Proteína",
+        "g": 169,
+        "pct": 34
+      },
+      {
+        "t": "Carbohidratos",
+        "g": 179,
+        "pct": 37
+      },
+      {
+        "t": "Grasas",
+        "g": 63,
+        "pct": 29
+      }
+    ],
+    "goals": [
+      {
+        "t": "Bajar grasa",
+        "selected": true
+      },
+      {
+        "t": "Ganar músculo",
+        "selected": false
+      },
+      {
+        "t": "Recomposición",
+        "selected": false
+      },
+      {
+        "t": "Rendimiento",
+        "selected": false
+      },
+      {
+        "t": "Salud",
+        "selected": false
+      }
+    ],
+    "pantryCount": 6,
+    "pantryHint": "Alcanza para armar la semana completa.",
+    "pantryLabel": "Tengo 6 cosas · Continuar",
+    "pantryGroups": [
+      {
+        "cat": "Proteínas",
+        "n": 8
+      },
+      {
+        "cat": "Carbohidratos",
+        "n": 8
+      },
+      {
+        "cat": "Verduras",
+        "n": 8
+      },
+      {
+        "cat": "Lácteos",
+        "n": 3
+      },
+      {
+        "cat": "Despensa",
+        "n": 6
+      }
+    ],
+    "zonesLabel": "Continuar",
+    "dayLetters": [
+      true,
+      true,
+      true,
+      true,
+      false,
+      false,
+      false
+    ],
+    "summaryRows": [
+      [
+        "Objetivo",
+        "Bajar grasa"
+      ],
+      [
+        "Cuerpo",
+        "84.5 kg · 172 cm · 29 años"
+      ],
+      [
+        "Actividad",
+        "Ligero"
+      ],
+      [
+        "Entrenamiento",
+        "Generada por la app"
+      ],
+      [
+        "Experiencia",
+        "De 6 meses a 2 años"
+      ],
+      [
+        "Frecuencia",
+        "4 días · 60 min"
+      ],
+      [
+        "Prioridad",
+        "Espalda"
+      ],
+      [
+        "Evitar",
+        "Rodilla"
+      ],
+      [
+        "Comida",
+        "Plan generado"
+      ],
+      [
+        "En casa",
+        "Pollo, Huevos, Arroz, Avena, Palta, Lentejas"
+      ],
+      [
+        "Detalles",
+        "presupuesto medio · Lo básico"
+      ]
+    ],
+    "previewDay": [
+      "Bench Press (Barbell)",
+      "Lat Pulldown (Cable)",
+      "Seated Cable Row - Bar Grip",
+      "Seated Shoulder Press (Machine)",
+      "Triceps Rope Pushdown"
+    ],
+    "previewMeals": [
+      "Desayuno: Avena con plátano y huevos revueltos",
+      "Almuerzo: Pollo a la plancha con arroz y ensalada criolla",
+      "Snack: Yogur griego con maní",
+      "Cena: Lentejas guisadas con arroz"
+    ],
+    "summary": [
+      "4 días de 60 min, torso / pierna.",
+      "Volumen extra en espalda.",
+      "Sustituí los movimientos que cargan rodilla.",
+      "Comidas armadas con 6 ingredientes que ya tienes."
+    ],
+    "genSteps": [
+      "",
+      "",
+      "",
+      ""
+    ],
+    "genMsg": "",
+    "kcalTarget": 2010,
+    "pName": "Diego"
+  },
+  "diego/09-pantry": {
+    "screen": "ob",
+    "step": "pantry",
+    "stepNum": "10",
+    "obCount": "10/14",
+    "obPct": 71,
+    "stepPills": [
+      "7px",
+      "7px",
+      "7px",
+      "7px",
+      "7px",
+      "7px",
+      "7px",
+      "7px",
+      "7px",
+      "22px",
+      "7px",
+      "7px",
+      "7px",
+      "7px"
+    ],
+    "loginLabel": "Entrar",
+    "email": "diego.mamani@gmail.com",
+    "liveBmr": 2448,
+    "kcal": 1960,
+    "actFactor": 1.375,
+    "actLabel": "Ligero",
+    "adjText": "· ajustado −20 % por tu objetivo",
+    "macros": [
+      {
+        "t": "Proteína",
+        "g": 169,
+        "pct": 34
+      },
+      {
+        "t": "Carbohidratos",
+        "g": 179,
+        "pct": 37
+      },
+      {
+        "t": "Grasas",
+        "g": 63,
+        "pct": 29
+      }
+    ],
+    "goals": [
+      {
+        "t": "Bajar grasa",
+        "selected": true
+      },
+      {
+        "t": "Ganar músculo",
+        "selected": false
+      },
+      {
+        "t": "Recomposición",
+        "selected": false
+      },
+      {
+        "t": "Rendimiento",
+        "selected": false
+      },
+      {
+        "t": "Salud",
+        "selected": false
+      }
+    ],
+    "pantryCount": 6,
+    "pantryHint": "Alcanza para armar la semana completa.",
+    "pantryLabel": "Tengo 6 cosas · Continuar",
+    "pantryGroups": [
+      {
+        "cat": "Proteínas",
+        "n": 8
+      },
+      {
+        "cat": "Carbohidratos",
+        "n": 8
+      },
+      {
+        "cat": "Verduras",
+        "n": 8
+      },
+      {
+        "cat": "Lácteos",
+        "n": 3
+      },
+      {
+        "cat": "Despensa",
+        "n": 6
+      }
+    ],
+    "zonesLabel": "Continuar",
+    "dayLetters": [
+      true,
+      true,
+      true,
+      true,
+      false,
+      false,
+      false
+    ],
+    "summaryRows": [
+      [
+        "Objetivo",
+        "Bajar grasa"
+      ],
+      [
+        "Cuerpo",
+        "84.5 kg · 172 cm · 29 años"
+      ],
+      [
+        "Actividad",
+        "Ligero"
+      ],
+      [
+        "Entrenamiento",
+        "Generada por la app"
+      ],
+      [
+        "Experiencia",
+        "De 6 meses a 2 años"
+      ],
+      [
+        "Frecuencia",
+        "4 días · 60 min"
+      ],
+      [
+        "Prioridad",
+        "Espalda"
+      ],
+      [
+        "Evitar",
+        "Rodilla"
+      ],
+      [
+        "Comida",
+        "Plan generado"
+      ],
+      [
+        "En casa",
+        "Pollo, Huevos, Arroz, Avena, Palta, Lentejas"
+      ],
+      [
+        "Detalles",
+        "presupuesto medio · Lo básico"
+      ]
+    ],
+    "previewDay": [
+      "Bench Press (Barbell)",
+      "Lat Pulldown (Cable)",
+      "Seated Cable Row - Bar Grip",
+      "Seated Shoulder Press (Machine)",
+      "Triceps Rope Pushdown"
+    ],
+    "previewMeals": [
+      "Desayuno: Avena con plátano y huevos revueltos",
+      "Almuerzo: Pollo a la plancha con arroz y ensalada criolla",
+      "Snack: Yogur griego con maní",
+      "Cena: Lentejas guisadas con arroz"
+    ],
+    "summary": [
+      "4 días de 60 min, torso / pierna.",
+      "Volumen extra en espalda.",
+      "Sustituí los movimientos que cargan rodilla.",
+      "Comidas armadas con 6 ingredientes que ya tienes."
+    ],
+    "genSteps": [
+      "",
+      "",
+      "",
+      ""
+    ],
+    "genMsg": "",
+    "kcalTarget": 2010,
+    "pName": "Diego"
+  },
+  "diego/10-food": {
+    "screen": "ob",
+    "step": "food",
+    "stepNum": "11",
+    "obCount": "11/14",
+    "obPct": 79,
+    "stepPills": [
+      "7px",
+      "7px",
+      "7px",
+      "7px",
+      "7px",
+      "7px",
+      "7px",
+      "7px",
+      "7px",
+      "7px",
+      "22px",
+      "7px",
+      "7px",
+      "7px"
+    ],
+    "loginLabel": "Entrar",
+    "email": "diego.mamani@gmail.com",
+    "liveBmr": 2448,
+    "kcal": 1960,
+    "actFactor": 1.375,
+    "actLabel": "Ligero",
+    "adjText": "· ajustado −20 % por tu objetivo",
+    "macros": [
+      {
+        "t": "Proteína",
+        "g": 169,
+        "pct": 34
+      },
+      {
+        "t": "Carbohidratos",
+        "g": 179,
+        "pct": 37
+      },
+      {
+        "t": "Grasas",
+        "g": 63,
+        "pct": 29
+      }
+    ],
+    "goals": [
+      {
+        "t": "Bajar grasa",
+        "selected": true
+      },
+      {
+        "t": "Ganar músculo",
+        "selected": false
+      },
+      {
+        "t": "Recomposición",
+        "selected": false
+      },
+      {
+        "t": "Rendimiento",
+        "selected": false
+      },
+      {
+        "t": "Salud",
+        "selected": false
+      }
+    ],
+    "pantryCount": 6,
+    "pantryHint": "Alcanza para armar la semana completa.",
+    "pantryLabel": "Tengo 6 cosas · Continuar",
+    "pantryGroups": [
+      {
+        "cat": "Proteínas",
+        "n": 8
+      },
+      {
+        "cat": "Carbohidratos",
+        "n": 8
+      },
+      {
+        "cat": "Verduras",
+        "n": 8
+      },
+      {
+        "cat": "Lácteos",
+        "n": 3
+      },
+      {
+        "cat": "Despensa",
+        "n": 6
+      }
+    ],
+    "zonesLabel": "Continuar",
+    "dayLetters": [
+      true,
+      true,
+      true,
+      true,
+      false,
+      false,
+      false
+    ],
+    "summaryRows": [
+      [
+        "Objetivo",
+        "Bajar grasa"
+      ],
+      [
+        "Cuerpo",
+        "84.5 kg · 172 cm · 29 años"
+      ],
+      [
+        "Actividad",
+        "Ligero"
+      ],
+      [
+        "Entrenamiento",
+        "Generada por la app"
+      ],
+      [
+        "Experiencia",
+        "De 6 meses a 2 años"
+      ],
+      [
+        "Frecuencia",
+        "4 días · 60 min"
+      ],
+      [
+        "Prioridad",
+        "Espalda"
+      ],
+      [
+        "Evitar",
+        "Rodilla"
+      ],
+      [
+        "Comida",
+        "Plan generado"
+      ],
+      [
+        "En casa",
+        "Pollo, Huevos, Arroz, Avena, Palta, Lentejas"
+      ],
+      [
+        "Detalles",
+        "presupuesto medio · Lo básico"
+      ]
+    ],
+    "previewDay": [
+      "Bench Press (Barbell)",
+      "Lat Pulldown (Cable)",
+      "Seated Cable Row - Bar Grip",
+      "Seated Shoulder Press (Machine)",
+      "Triceps Rope Pushdown"
+    ],
+    "previewMeals": [
+      "Desayuno: Avena con plátano y huevos revueltos",
+      "Almuerzo: Pollo a la plancha con arroz y ensalada criolla",
+      "Snack: Yogur griego con maní",
+      "Cena: Lentejas guisadas con arroz"
+    ],
+    "summary": [
+      "4 días de 60 min, torso / pierna.",
+      "Volumen extra en espalda.",
+      "Sustituí los movimientos que cargan rodilla.",
+      "Comidas armadas con 6 ingredientes que ya tienes."
+    ],
+    "genSteps": [
+      "",
+      "",
+      "",
+      ""
+    ],
+    "genMsg": "",
+    "kcalTarget": 2010,
+    "pName": "Diego"
+  },
+  "diego/11-summary": {
+    "screen": "ob",
+    "step": "summary",
+    "stepNum": "12",
+    "obCount": "12/14",
+    "obPct": 86,
+    "stepPills": [
+      "7px",
+      "7px",
+      "7px",
+      "7px",
+      "7px",
+      "7px",
+      "7px",
+      "7px",
+      "7px",
+      "7px",
+      "7px",
+      "22px",
+      "7px",
+      "7px"
+    ],
+    "loginLabel": "Entrar",
+    "email": "diego.mamani@gmail.com",
+    "liveBmr": 2448,
+    "kcal": 1960,
+    "actFactor": 1.375,
+    "actLabel": "Ligero",
+    "adjText": "· ajustado −20 % por tu objetivo",
+    "macros": [
+      {
+        "t": "Proteína",
+        "g": 169,
+        "pct": 34
+      },
+      {
+        "t": "Carbohidratos",
+        "g": 179,
+        "pct": 37
+      },
+      {
+        "t": "Grasas",
+        "g": 63,
+        "pct": 29
+      }
+    ],
+    "goals": [
+      {
+        "t": "Bajar grasa",
+        "selected": true
+      },
+      {
+        "t": "Ganar músculo",
+        "selected": false
+      },
+      {
+        "t": "Recomposición",
+        "selected": false
+      },
+      {
+        "t": "Rendimiento",
+        "selected": false
+      },
+      {
+        "t": "Salud",
+        "selected": false
+      }
+    ],
+    "pantryCount": 6,
+    "pantryHint": "Alcanza para armar la semana completa.",
+    "pantryLabel": "Tengo 6 cosas · Continuar",
+    "pantryGroups": [
+      {
+        "cat": "Proteínas",
+        "n": 8
+      },
+      {
+        "cat": "Carbohidratos",
+        "n": 8
+      },
+      {
+        "cat": "Verduras",
+        "n": 8
+      },
+      {
+        "cat": "Lácteos",
+        "n": 3
+      },
+      {
+        "cat": "Despensa",
+        "n": 6
+      }
+    ],
+    "zonesLabel": "Continuar",
+    "dayLetters": [
+      true,
+      true,
+      true,
+      true,
+      false,
+      false,
+      false
+    ],
+    "summaryRows": [
+      [
+        "Objetivo",
+        "Bajar grasa"
+      ],
+      [
+        "Cuerpo",
+        "84.5 kg · 172 cm · 29 años"
+      ],
+      [
+        "Actividad",
+        "Ligero"
+      ],
+      [
+        "Entrenamiento",
+        "Generada por la app"
+      ],
+      [
+        "Experiencia",
+        "De 6 meses a 2 años"
+      ],
+      [
+        "Frecuencia",
+        "4 días · 60 min"
+      ],
+      [
+        "Prioridad",
+        "Espalda"
+      ],
+      [
+        "Evitar",
+        "Rodilla"
+      ],
+      [
+        "Comida",
+        "Plan generado"
+      ],
+      [
+        "En casa",
+        "Pollo, Huevos, Arroz, Avena, Palta, Lentejas"
+      ],
+      [
+        "Detalles",
+        "presupuesto medio · Lo básico"
+      ]
+    ],
+    "previewDay": [
+      "Bench Press (Barbell)",
+      "Lat Pulldown (Cable)",
+      "Seated Cable Row - Bar Grip",
+      "Seated Shoulder Press (Machine)",
+      "Triceps Rope Pushdown"
+    ],
+    "previewMeals": [
+      "Desayuno: Avena con plátano y huevos revueltos",
+      "Almuerzo: Pollo a la plancha con arroz y ensalada criolla",
+      "Snack: Yogur griego con maní",
+      "Cena: Lentejas guisadas con arroz"
+    ],
+    "summary": [
+      "4 días de 60 min, torso / pierna.",
+      "Volumen extra en espalda.",
+      "Sustituí los movimientos que cargan rodilla.",
+      "Comidas armadas con 6 ingredientes que ya tienes."
+    ],
+    "genSteps": [
+      "",
+      "",
+      "",
+      ""
+    ],
+    "genMsg": "",
+    "kcalTarget": 2010,
+    "pName": "Diego"
+  },
+  "diego/12-gen": {
+    "screen": "ob",
+    "step": "gen",
+    "stepNum": "13",
+    "obCount": "13/14",
+    "obPct": 93,
+    "stepPills": [
+      "7px",
+      "7px",
+      "7px",
+      "7px",
+      "7px",
+      "7px",
+      "7px",
+      "7px",
+      "7px",
+      "7px",
+      "7px",
+      "7px",
+      "22px",
+      "7px"
+    ],
+    "loginLabel": "Entrar",
+    "email": "diego.mamani@gmail.com",
+    "liveBmr": 2448,
+    "kcal": 1960,
+    "actFactor": 1.375,
+    "actLabel": "Ligero",
+    "adjText": "· ajustado −20 % por tu objetivo",
+    "macros": [
+      {
+        "t": "Proteína",
+        "g": 169,
+        "pct": 34
+      },
+      {
+        "t": "Carbohidratos",
+        "g": 179,
+        "pct": 37
+      },
+      {
+        "t": "Grasas",
+        "g": 63,
+        "pct": 29
+      }
+    ],
+    "goals": [
+      {
+        "t": "Bajar grasa",
+        "selected": true
+      },
+      {
+        "t": "Ganar músculo",
+        "selected": false
+      },
+      {
+        "t": "Recomposición",
+        "selected": false
+      },
+      {
+        "t": "Rendimiento",
+        "selected": false
+      },
+      {
+        "t": "Salud",
+        "selected": false
+      }
+    ],
+    "pantryCount": 6,
+    "pantryHint": "Alcanza para armar la semana completa.",
+    "pantryLabel": "Tengo 6 cosas · Continuar",
+    "pantryGroups": [
+      {
+        "cat": "Proteínas",
+        "n": 8
+      },
+      {
+        "cat": "Carbohidratos",
+        "n": 8
+      },
+      {
+        "cat": "Verduras",
+        "n": 8
+      },
+      {
+        "cat": "Lácteos",
+        "n": 3
+      },
+      {
+        "cat": "Despensa",
+        "n": 6
+      }
+    ],
+    "zonesLabel": "Continuar",
+    "dayLetters": [
+      true,
+      true,
+      true,
+      true,
+      false,
+      false,
+      false
+    ],
+    "summaryRows": [
+      [
+        "Objetivo",
+        "Bajar grasa"
+      ],
+      [
+        "Cuerpo",
+        "84.5 kg · 172 cm · 29 años"
+      ],
+      [
+        "Actividad",
+        "Ligero"
+      ],
+      [
+        "Entrenamiento",
+        "Generada por la app"
+      ],
+      [
+        "Experiencia",
+        "De 6 meses a 2 años"
+      ],
+      [
+        "Frecuencia",
+        "4 días · 60 min"
+      ],
+      [
+        "Prioridad",
+        "Espalda"
+      ],
+      [
+        "Evitar",
+        "Rodilla"
+      ],
+      [
+        "Comida",
+        "Plan generado"
+      ],
+      [
+        "En casa",
+        "Pollo, Huevos, Arroz, Avena, Palta, Lentejas"
+      ],
+      [
+        "Detalles",
+        "presupuesto medio · Lo básico"
+      ]
+    ],
+    "previewDay": [
+      "Bench Press (Barbell)",
+      "Lat Pulldown (Cable)",
+      "Seated Cable Row - Bar Grip",
+      "Seated Shoulder Press (Machine)",
+      "Triceps Rope Pushdown"
+    ],
+    "previewMeals": [
+      "Desayuno: Avena con plátano y huevos revueltos",
+      "Almuerzo: Pollo a la plancha con arroz y ensalada criolla",
+      "Snack: Yogur griego con maní",
+      "Cena: Lentejas guisadas con arroz"
+    ],
+    "summary": [
+      "4 días de 60 min, torso / pierna.",
+      "Volumen extra en espalda.",
+      "Sustituí los movimientos que cargan rodilla.",
+      "Comidas armadas con 6 ingredientes que ya tienes."
+    ],
+    "genSteps": [
+      "",
+      "",
+      "",
+      ""
+    ],
+    "genMsg": "",
+    "kcalTarget": 2010,
+    "pName": "Diego"
+  },
+  "diego/13-result": {
+    "screen": "ob",
+    "step": "result",
+    "stepNum": "14",
+    "obCount": "14/14",
+    "obPct": 100,
+    "stepPills": [
+      "7px",
+      "7px",
+      "7px",
+      "7px",
+      "7px",
+      "7px",
+      "7px",
+      "7px",
+      "7px",
+      "7px",
+      "7px",
+      "7px",
+      "7px",
+      "22px"
+    ],
+    "loginLabel": "Entrar",
+    "email": "diego.mamani@gmail.com",
+    "liveBmr": 2448,
+    "kcal": 1960,
+    "actFactor": 1.375,
+    "actLabel": "Ligero",
+    "adjText": "· ajustado −20 % por tu objetivo",
+    "macros": [
+      {
+        "t": "Proteína",
+        "g": 169,
+        "pct": 34
+      },
+      {
+        "t": "Carbohidratos",
+        "g": 179,
+        "pct": 37
+      },
+      {
+        "t": "Grasas",
+        "g": 63,
+        "pct": 29
+      }
+    ],
+    "goals": [
+      {
+        "t": "Bajar grasa",
+        "selected": true
+      },
+      {
+        "t": "Ganar músculo",
+        "selected": false
+      },
+      {
+        "t": "Recomposición",
+        "selected": false
+      },
+      {
+        "t": "Rendimiento",
+        "selected": false
+      },
+      {
+        "t": "Salud",
+        "selected": false
+      }
+    ],
+    "pantryCount": 6,
+    "pantryHint": "Alcanza para armar la semana completa.",
+    "pantryLabel": "Tengo 6 cosas · Continuar",
+    "pantryGroups": [
+      {
+        "cat": "Proteínas",
+        "n": 8
+      },
+      {
+        "cat": "Carbohidratos",
+        "n": 8
+      },
+      {
+        "cat": "Verduras",
+        "n": 8
+      },
+      {
+        "cat": "Lácteos",
+        "n": 3
+      },
+      {
+        "cat": "Despensa",
+        "n": 6
+      }
+    ],
+    "zonesLabel": "Continuar",
+    "dayLetters": [
+      true,
+      true,
+      true,
+      true,
+      false,
+      false,
+      false
+    ],
+    "summaryRows": [
+      [
+        "Objetivo",
+        "Bajar grasa"
+      ],
+      [
+        "Cuerpo",
+        "84.5 kg · 172 cm · 29 años"
+      ],
+      [
+        "Actividad",
+        "Ligero"
+      ],
+      [
+        "Entrenamiento",
+        "Generada por la app"
+      ],
+      [
+        "Experiencia",
+        "De 6 meses a 2 años"
+      ],
+      [
+        "Frecuencia",
+        "4 días · 60 min"
+      ],
+      [
+        "Prioridad",
+        "Espalda"
+      ],
+      [
+        "Evitar",
+        "Rodilla"
+      ],
+      [
+        "Comida",
+        "Plan generado"
+      ],
+      [
+        "En casa",
+        "Pollo, Huevos, Arroz, Avena, Palta, Lentejas"
+      ],
+      [
+        "Detalles",
+        "presupuesto medio · Lo básico"
+      ]
+    ],
+    "previewDay": [
+      "Bench Press (Barbell)",
+      "Lat Pulldown (Cable)",
+      "Seated Cable Row - Bar Grip",
+      "Seated Shoulder Press (Machine)",
+      "Triceps Rope Pushdown"
+    ],
+    "previewMeals": [
+      "Desayuno: Avena con plátano y huevos revueltos",
+      "Almuerzo: Pollo a la plancha con arroz y ensalada criolla",
+      "Snack: Yogur griego con maní",
+      "Cena: Lentejas guisadas con arroz"
+    ],
+    "summary": [
+      "4 días de 60 min, torso / pierna.",
+      "Volumen extra en espalda.",
+      "Sustituí los movimientos que cargan rodilla.",
+      "Comidas armadas con 6 ingredientes que ya tienes."
+    ],
+    "genSteps": [
+      "",
+      "",
+      "",
+      ""
+    ],
+    "genMsg": "",
+    "kcalTarget": 2010,
+    "pName": "Diego"
+  },
+  "rosa/00-welcome": {
+    "screen": "ob",
+    "step": "welcome",
+    "stepNum": "01",
+    "obCount": "1/14",
+    "obPct": 7,
+    "stepPills": [
+      "22px",
+      "7px",
+      "7px",
+      "7px",
+      "7px",
+      "7px",
+      "7px",
+      "7px",
+      "7px",
+      "7px",
+      "7px",
+      "7px",
+      "7px",
+      "7px"
+    ],
+    "loginLabel": "Entrar",
+    "email": "diego.mamani@gmail.com",
+    "liveBmr": 1520,
+    "kcal": 1700,
+    "actFactor": 1.2,
+    "actLabel": "Sentado",
+    "adjText": "· ajustado +12 % por tu objetivo",
+    "macros": [
+      {
+        "t": "Proteína",
+        "g": 110,
+        "pct": 26
+      },
+      {
+        "t": "Carbohidratos",
+        "g": 212,
+        "pct": 50
+      },
+      {
+        "t": "Grasas",
+        "g": 46,
+        "pct": 24
+      }
+    ],
+    "goals": [
+      {
+        "t": "Bajar grasa",
+        "selected": false
+      },
+      {
+        "t": "Ganar músculo",
+        "selected": true
+      },
+      {
+        "t": "Recomposición",
+        "selected": false
+      },
+      {
+        "t": "Rendimiento",
+        "selected": false
+      },
+      {
+        "t": "Salud",
+        "selected": false
+      }
+    ],
+    "pantryCount": 3,
+    "pantryHint": "Con esto ya armo varias comidas.",
+    "pantryLabel": "Tengo 3 cosas · Continuar",
+    "pantryGroups": [
+      {
+        "cat": "Proteínas",
+        "n": 8
+      },
+      {
+        "cat": "Carbohidratos",
+        "n": 8
+      },
+      {
+        "cat": "Verduras",
+        "n": 8
+      },
+      {
+        "cat": "Lácteos",
+        "n": 3
+      },
+      {
+        "cat": "Despensa",
+        "n": 6
+      }
+    ],
+    "zonesLabel": "Continuar",
+    "dayLetters": [
+      true,
+      true,
+      true,
+      false,
+      false,
+      false,
+      false
+    ],
+    "summaryRows": [
+      [
+        "Objetivo",
+        "Ganar músculo"
+      ],
+      [
+        "Cuerpo",
+        "61 kg · 158 cm · 34 años"
+      ],
+      [
+        "Actividad",
+        "Sentado"
+      ],
+      [
+        "Entrenamiento",
+        "Generada por la app"
+      ],
+      [
+        "Experiencia",
+        "Nunca he entrenado"
+      ],
+      [
+        "Frecuencia",
+        "3 días · 45 min"
+      ],
+      [
+        "Prioridad",
+        "Piernas"
+      ],
+      [
+        "Evitar",
+        "Nada"
+      ],
+      [
+        "Comida",
+        "Plan generado"
+      ],
+      [
+        "En casa",
+        "Lentejas, Quinua, Huevos"
+      ],
+      [
+        "Detalles",
+        "presupuesto bajo · Nada, algo rápido"
+      ]
+    ],
+    "previewDay": [
+      "Leg Press (Machine)",
+      "Chest Press (Machine)",
+      "Lat Pulldown (Cable)",
+      "Seated Shoulder Press (Machine)",
+      "Plank"
+    ],
+    "previewMeals": [
+      "Desayuno: Avena con plátano y yogur",
+      "Almuerzo: Quinua con queso fresco y palta",
+      "Snack: Plátano con maní",
+      "Cena: Lentejas guisadas con huevo"
+    ],
+    "summary": [
+      "3 días de 45 min, cuerpo completo con máquinas.",
+      "Volumen extra en piernas.",
+      "Sin movimientos excluidos.",
+      "Comidas armadas con 3 ingredientes que ya tienes."
+    ],
+    "genSteps": [
+      "",
+      "",
+      "",
+      ""
+    ],
+    "genMsg": "",
+    "kcalTarget": 1950,
+    "pName": "Rosa"
+  },
+  "rosa/01-goal": {
+    "screen": "ob",
+    "step": "goal",
+    "stepNum": "02",
+    "obCount": "2/14",
+    "obPct": 14,
+    "stepPills": [
+      "7px",
+      "22px",
+      "7px",
+      "7px",
+      "7px",
+      "7px",
+      "7px",
+      "7px",
+      "7px",
+      "7px",
+      "7px",
+      "7px",
+      "7px",
+      "7px"
+    ],
+    "loginLabel": "Entrar",
+    "email": "diego.mamani@gmail.com",
+    "liveBmr": 1520,
+    "kcal": 1700,
+    "actFactor": 1.2,
+    "actLabel": "Sentado",
+    "adjText": "· ajustado +12 % por tu objetivo",
+    "macros": [
+      {
+        "t": "Proteína",
+        "g": 110,
+        "pct": 26
+      },
+      {
+        "t": "Carbohidratos",
+        "g": 212,
+        "pct": 50
+      },
+      {
+        "t": "Grasas",
+        "g": 46,
+        "pct": 24
+      }
+    ],
+    "goals": [
+      {
+        "t": "Bajar grasa",
+        "selected": false
+      },
+      {
+        "t": "Ganar músculo",
+        "selected": true
+      },
+      {
+        "t": "Recomposición",
+        "selected": false
+      },
+      {
+        "t": "Rendimiento",
+        "selected": false
+      },
+      {
+        "t": "Salud",
+        "selected": false
+      }
+    ],
+    "pantryCount": 3,
+    "pantryHint": "Con esto ya armo varias comidas.",
+    "pantryLabel": "Tengo 3 cosas · Continuar",
+    "pantryGroups": [
+      {
+        "cat": "Proteínas",
+        "n": 8
+      },
+      {
+        "cat": "Carbohidratos",
+        "n": 8
+      },
+      {
+        "cat": "Verduras",
+        "n": 8
+      },
+      {
+        "cat": "Lácteos",
+        "n": 3
+      },
+      {
+        "cat": "Despensa",
+        "n": 6
+      }
+    ],
+    "zonesLabel": "Continuar",
+    "dayLetters": [
+      true,
+      true,
+      true,
+      false,
+      false,
+      false,
+      false
+    ],
+    "summaryRows": [
+      [
+        "Objetivo",
+        "Ganar músculo"
+      ],
+      [
+        "Cuerpo",
+        "61 kg · 158 cm · 34 años"
+      ],
+      [
+        "Actividad",
+        "Sentado"
+      ],
+      [
+        "Entrenamiento",
+        "Generada por la app"
+      ],
+      [
+        "Experiencia",
+        "Nunca he entrenado"
+      ],
+      [
+        "Frecuencia",
+        "3 días · 45 min"
+      ],
+      [
+        "Prioridad",
+        "Piernas"
+      ],
+      [
+        "Evitar",
+        "Nada"
+      ],
+      [
+        "Comida",
+        "Plan generado"
+      ],
+      [
+        "En casa",
+        "Lentejas, Quinua, Huevos"
+      ],
+      [
+        "Detalles",
+        "presupuesto bajo · Nada, algo rápido"
+      ]
+    ],
+    "previewDay": [
+      "Leg Press (Machine)",
+      "Chest Press (Machine)",
+      "Lat Pulldown (Cable)",
+      "Seated Shoulder Press (Machine)",
+      "Plank"
+    ],
+    "previewMeals": [
+      "Desayuno: Avena con plátano y yogur",
+      "Almuerzo: Quinua con queso fresco y palta",
+      "Snack: Plátano con maní",
+      "Cena: Lentejas guisadas con huevo"
+    ],
+    "summary": [
+      "3 días de 45 min, cuerpo completo con máquinas.",
+      "Volumen extra en piernas.",
+      "Sin movimientos excluidos.",
+      "Comidas armadas con 3 ingredientes que ya tienes."
+    ],
+    "genSteps": [
+      "",
+      "",
+      "",
+      ""
+    ],
+    "genMsg": "",
+    "kcalTarget": 1950,
+    "pName": "Rosa"
+  },
+  "rosa/02-body": {
+    "screen": "ob",
+    "step": "body",
+    "stepNum": "03",
+    "obCount": "3/14",
+    "obPct": 21,
+    "stepPills": [
+      "7px",
+      "7px",
+      "22px",
+      "7px",
+      "7px",
+      "7px",
+      "7px",
+      "7px",
+      "7px",
+      "7px",
+      "7px",
+      "7px",
+      "7px",
+      "7px"
+    ],
+    "loginLabel": "Entrar",
+    "email": "diego.mamani@gmail.com",
+    "liveBmr": 1520,
+    "kcal": 1700,
+    "actFactor": 1.2,
+    "actLabel": "Sentado",
+    "adjText": "· ajustado +12 % por tu objetivo",
+    "macros": [
+      {
+        "t": "Proteína",
+        "g": 110,
+        "pct": 26
+      },
+      {
+        "t": "Carbohidratos",
+        "g": 212,
+        "pct": 50
+      },
+      {
+        "t": "Grasas",
+        "g": 46,
+        "pct": 24
+      }
+    ],
+    "goals": [
+      {
+        "t": "Bajar grasa",
+        "selected": false
+      },
+      {
+        "t": "Ganar músculo",
+        "selected": true
+      },
+      {
+        "t": "Recomposición",
+        "selected": false
+      },
+      {
+        "t": "Rendimiento",
+        "selected": false
+      },
+      {
+        "t": "Salud",
+        "selected": false
+      }
+    ],
+    "pantryCount": 3,
+    "pantryHint": "Con esto ya armo varias comidas.",
+    "pantryLabel": "Tengo 3 cosas · Continuar",
+    "pantryGroups": [
+      {
+        "cat": "Proteínas",
+        "n": 8
+      },
+      {
+        "cat": "Carbohidratos",
+        "n": 8
+      },
+      {
+        "cat": "Verduras",
+        "n": 8
+      },
+      {
+        "cat": "Lácteos",
+        "n": 3
+      },
+      {
+        "cat": "Despensa",
+        "n": 6
+      }
+    ],
+    "zonesLabel": "Continuar",
+    "dayLetters": [
+      true,
+      true,
+      true,
+      false,
+      false,
+      false,
+      false
+    ],
+    "summaryRows": [
+      [
+        "Objetivo",
+        "Ganar músculo"
+      ],
+      [
+        "Cuerpo",
+        "61 kg · 158 cm · 34 años"
+      ],
+      [
+        "Actividad",
+        "Sentado"
+      ],
+      [
+        "Entrenamiento",
+        "Generada por la app"
+      ],
+      [
+        "Experiencia",
+        "Nunca he entrenado"
+      ],
+      [
+        "Frecuencia",
+        "3 días · 45 min"
+      ],
+      [
+        "Prioridad",
+        "Piernas"
+      ],
+      [
+        "Evitar",
+        "Nada"
+      ],
+      [
+        "Comida",
+        "Plan generado"
+      ],
+      [
+        "En casa",
+        "Lentejas, Quinua, Huevos"
+      ],
+      [
+        "Detalles",
+        "presupuesto bajo · Nada, algo rápido"
+      ]
+    ],
+    "previewDay": [
+      "Leg Press (Machine)",
+      "Chest Press (Machine)",
+      "Lat Pulldown (Cable)",
+      "Seated Shoulder Press (Machine)",
+      "Plank"
+    ],
+    "previewMeals": [
+      "Desayuno: Avena con plátano y yogur",
+      "Almuerzo: Quinua con queso fresco y palta",
+      "Snack: Plátano con maní",
+      "Cena: Lentejas guisadas con huevo"
+    ],
+    "summary": [
+      "3 días de 45 min, cuerpo completo con máquinas.",
+      "Volumen extra en piernas.",
+      "Sin movimientos excluidos.",
+      "Comidas armadas con 3 ingredientes que ya tienes."
+    ],
+    "genSteps": [
+      "",
+      "",
+      "",
+      ""
+    ],
+    "genMsg": "",
+    "kcalTarget": 1950,
+    "pName": "Rosa"
+  },
+  "rosa/03-trainMode": {
+    "screen": "ob",
+    "step": "trainMode",
+    "stepNum": "04",
+    "obCount": "4/14",
+    "obPct": 29,
+    "stepPills": [
+      "7px",
+      "7px",
+      "7px",
+      "22px",
+      "7px",
+      "7px",
+      "7px",
+      "7px",
+      "7px",
+      "7px",
+      "7px",
+      "7px",
+      "7px",
+      "7px"
+    ],
+    "loginLabel": "Entrar",
+    "email": "diego.mamani@gmail.com",
+    "liveBmr": 1520,
+    "kcal": 1700,
+    "actFactor": 1.2,
+    "actLabel": "Sentado",
+    "adjText": "· ajustado +12 % por tu objetivo",
+    "macros": [
+      {
+        "t": "Proteína",
+        "g": 110,
+        "pct": 26
+      },
+      {
+        "t": "Carbohidratos",
+        "g": 212,
+        "pct": 50
+      },
+      {
+        "t": "Grasas",
+        "g": 46,
+        "pct": 24
+      }
+    ],
+    "goals": [
+      {
+        "t": "Bajar grasa",
+        "selected": false
+      },
+      {
+        "t": "Ganar músculo",
+        "selected": true
+      },
+      {
+        "t": "Recomposición",
+        "selected": false
+      },
+      {
+        "t": "Rendimiento",
+        "selected": false
+      },
+      {
+        "t": "Salud",
+        "selected": false
+      }
+    ],
+    "pantryCount": 3,
+    "pantryHint": "Con esto ya armo varias comidas.",
+    "pantryLabel": "Tengo 3 cosas · Continuar",
+    "pantryGroups": [
+      {
+        "cat": "Proteínas",
+        "n": 8
+      },
+      {
+        "cat": "Carbohidratos",
+        "n": 8
+      },
+      {
+        "cat": "Verduras",
+        "n": 8
+      },
+      {
+        "cat": "Lácteos",
+        "n": 3
+      },
+      {
+        "cat": "Despensa",
+        "n": 6
+      }
+    ],
+    "zonesLabel": "Continuar",
+    "dayLetters": [
+      true,
+      true,
+      true,
+      false,
+      false,
+      false,
+      false
+    ],
+    "summaryRows": [
+      [
+        "Objetivo",
+        "Ganar músculo"
+      ],
+      [
+        "Cuerpo",
+        "61 kg · 158 cm · 34 años"
+      ],
+      [
+        "Actividad",
+        "Sentado"
+      ],
+      [
+        "Entrenamiento",
+        "Generada por la app"
+      ],
+      [
+        "Experiencia",
+        "Nunca he entrenado"
+      ],
+      [
+        "Frecuencia",
+        "3 días · 45 min"
+      ],
+      [
+        "Prioridad",
+        "Piernas"
+      ],
+      [
+        "Evitar",
+        "Nada"
+      ],
+      [
+        "Comida",
+        "Plan generado"
+      ],
+      [
+        "En casa",
+        "Lentejas, Quinua, Huevos"
+      ],
+      [
+        "Detalles",
+        "presupuesto bajo · Nada, algo rápido"
+      ]
+    ],
+    "previewDay": [
+      "Leg Press (Machine)",
+      "Chest Press (Machine)",
+      "Lat Pulldown (Cable)",
+      "Seated Shoulder Press (Machine)",
+      "Plank"
+    ],
+    "previewMeals": [
+      "Desayuno: Avena con plátano y yogur",
+      "Almuerzo: Quinua con queso fresco y palta",
+      "Snack: Plátano con maní",
+      "Cena: Lentejas guisadas con huevo"
+    ],
+    "summary": [
+      "3 días de 45 min, cuerpo completo con máquinas.",
+      "Volumen extra en piernas.",
+      "Sin movimientos excluidos.",
+      "Comidas armadas con 3 ingredientes que ya tienes."
+    ],
+    "genSteps": [
+      "",
+      "",
+      "",
+      ""
+    ],
+    "genMsg": "",
+    "kcalTarget": 1950,
+    "pName": "Rosa"
+  },
+  "rosa/04-level": {
+    "screen": "ob",
+    "step": "level",
+    "stepNum": "05",
+    "obCount": "5/14",
+    "obPct": 36,
+    "stepPills": [
+      "7px",
+      "7px",
+      "7px",
+      "7px",
+      "22px",
+      "7px",
+      "7px",
+      "7px",
+      "7px",
+      "7px",
+      "7px",
+      "7px",
+      "7px",
+      "7px"
+    ],
+    "loginLabel": "Entrar",
+    "email": "diego.mamani@gmail.com",
+    "liveBmr": 1520,
+    "kcal": 1700,
+    "actFactor": 1.2,
+    "actLabel": "Sentado",
+    "adjText": "· ajustado +12 % por tu objetivo",
+    "macros": [
+      {
+        "t": "Proteína",
+        "g": 110,
+        "pct": 26
+      },
+      {
+        "t": "Carbohidratos",
+        "g": 212,
+        "pct": 50
+      },
+      {
+        "t": "Grasas",
+        "g": 46,
+        "pct": 24
+      }
+    ],
+    "goals": [
+      {
+        "t": "Bajar grasa",
+        "selected": false
+      },
+      {
+        "t": "Ganar músculo",
+        "selected": true
+      },
+      {
+        "t": "Recomposición",
+        "selected": false
+      },
+      {
+        "t": "Rendimiento",
+        "selected": false
+      },
+      {
+        "t": "Salud",
+        "selected": false
+      }
+    ],
+    "pantryCount": 3,
+    "pantryHint": "Con esto ya armo varias comidas.",
+    "pantryLabel": "Tengo 3 cosas · Continuar",
+    "pantryGroups": [
+      {
+        "cat": "Proteínas",
+        "n": 8
+      },
+      {
+        "cat": "Carbohidratos",
+        "n": 8
+      },
+      {
+        "cat": "Verduras",
+        "n": 8
+      },
+      {
+        "cat": "Lácteos",
+        "n": 3
+      },
+      {
+        "cat": "Despensa",
+        "n": 6
+      }
+    ],
+    "zonesLabel": "Continuar",
+    "dayLetters": [
+      true,
+      true,
+      true,
+      false,
+      false,
+      false,
+      false
+    ],
+    "summaryRows": [
+      [
+        "Objetivo",
+        "Ganar músculo"
+      ],
+      [
+        "Cuerpo",
+        "61 kg · 158 cm · 34 años"
+      ],
+      [
+        "Actividad",
+        "Sentado"
+      ],
+      [
+        "Entrenamiento",
+        "Generada por la app"
+      ],
+      [
+        "Experiencia",
+        "Nunca he entrenado"
+      ],
+      [
+        "Frecuencia",
+        "3 días · 45 min"
+      ],
+      [
+        "Prioridad",
+        "Piernas"
+      ],
+      [
+        "Evitar",
+        "Nada"
+      ],
+      [
+        "Comida",
+        "Plan generado"
+      ],
+      [
+        "En casa",
+        "Lentejas, Quinua, Huevos"
+      ],
+      [
+        "Detalles",
+        "presupuesto bajo · Nada, algo rápido"
+      ]
+    ],
+    "previewDay": [
+      "Leg Press (Machine)",
+      "Chest Press (Machine)",
+      "Lat Pulldown (Cable)",
+      "Seated Shoulder Press (Machine)",
+      "Plank"
+    ],
+    "previewMeals": [
+      "Desayuno: Avena con plátano y yogur",
+      "Almuerzo: Quinua con queso fresco y palta",
+      "Snack: Plátano con maní",
+      "Cena: Lentejas guisadas con huevo"
+    ],
+    "summary": [
+      "3 días de 45 min, cuerpo completo con máquinas.",
+      "Volumen extra en piernas.",
+      "Sin movimientos excluidos.",
+      "Comidas armadas con 3 ingredientes que ya tienes."
+    ],
+    "genSteps": [
+      "",
+      "",
+      "",
+      ""
+    ],
+    "genMsg": "",
+    "kcalTarget": 1950,
+    "pName": "Rosa"
+  },
+  "rosa/05-days": {
+    "screen": "ob",
+    "step": "days",
+    "stepNum": "06",
+    "obCount": "6/14",
+    "obPct": 43,
+    "stepPills": [
+      "7px",
+      "7px",
+      "7px",
+      "7px",
+      "7px",
+      "22px",
+      "7px",
+      "7px",
+      "7px",
+      "7px",
+      "7px",
+      "7px",
+      "7px",
+      "7px"
+    ],
+    "loginLabel": "Entrar",
+    "email": "diego.mamani@gmail.com",
+    "liveBmr": 1520,
+    "kcal": 1700,
+    "actFactor": 1.2,
+    "actLabel": "Sentado",
+    "adjText": "· ajustado +12 % por tu objetivo",
+    "macros": [
+      {
+        "t": "Proteína",
+        "g": 110,
+        "pct": 26
+      },
+      {
+        "t": "Carbohidratos",
+        "g": 212,
+        "pct": 50
+      },
+      {
+        "t": "Grasas",
+        "g": 46,
+        "pct": 24
+      }
+    ],
+    "goals": [
+      {
+        "t": "Bajar grasa",
+        "selected": false
+      },
+      {
+        "t": "Ganar músculo",
+        "selected": true
+      },
+      {
+        "t": "Recomposición",
+        "selected": false
+      },
+      {
+        "t": "Rendimiento",
+        "selected": false
+      },
+      {
+        "t": "Salud",
+        "selected": false
+      }
+    ],
+    "pantryCount": 3,
+    "pantryHint": "Con esto ya armo varias comidas.",
+    "pantryLabel": "Tengo 3 cosas · Continuar",
+    "pantryGroups": [
+      {
+        "cat": "Proteínas",
+        "n": 8
+      },
+      {
+        "cat": "Carbohidratos",
+        "n": 8
+      },
+      {
+        "cat": "Verduras",
+        "n": 8
+      },
+      {
+        "cat": "Lácteos",
+        "n": 3
+      },
+      {
+        "cat": "Despensa",
+        "n": 6
+      }
+    ],
+    "zonesLabel": "Continuar",
+    "dayLetters": [
+      true,
+      true,
+      true,
+      false,
+      false,
+      false,
+      false
+    ],
+    "summaryRows": [
+      [
+        "Objetivo",
+        "Ganar músculo"
+      ],
+      [
+        "Cuerpo",
+        "61 kg · 158 cm · 34 años"
+      ],
+      [
+        "Actividad",
+        "Sentado"
+      ],
+      [
+        "Entrenamiento",
+        "Generada por la app"
+      ],
+      [
+        "Experiencia",
+        "Nunca he entrenado"
+      ],
+      [
+        "Frecuencia",
+        "3 días · 45 min"
+      ],
+      [
+        "Prioridad",
+        "Piernas"
+      ],
+      [
+        "Evitar",
+        "Nada"
+      ],
+      [
+        "Comida",
+        "Plan generado"
+      ],
+      [
+        "En casa",
+        "Lentejas, Quinua, Huevos"
+      ],
+      [
+        "Detalles",
+        "presupuesto bajo · Nada, algo rápido"
+      ]
+    ],
+    "previewDay": [
+      "Leg Press (Machine)",
+      "Chest Press (Machine)",
+      "Lat Pulldown (Cable)",
+      "Seated Shoulder Press (Machine)",
+      "Plank"
+    ],
+    "previewMeals": [
+      "Desayuno: Avena con plátano y yogur",
+      "Almuerzo: Quinua con queso fresco y palta",
+      "Snack: Plátano con maní",
+      "Cena: Lentejas guisadas con huevo"
+    ],
+    "summary": [
+      "3 días de 45 min, cuerpo completo con máquinas.",
+      "Volumen extra en piernas.",
+      "Sin movimientos excluidos.",
+      "Comidas armadas con 3 ingredientes que ya tienes."
+    ],
+    "genSteps": [
+      "",
+      "",
+      "",
+      ""
+    ],
+    "genMsg": "",
+    "kcalTarget": 1950,
+    "pName": "Rosa"
+  },
+  "rosa/06-zones": {
+    "screen": "ob",
+    "step": "zones",
+    "stepNum": "07",
+    "obCount": "7/14",
+    "obPct": 50,
+    "stepPills": [
+      "7px",
+      "7px",
+      "7px",
+      "7px",
+      "7px",
+      "7px",
+      "22px",
+      "7px",
+      "7px",
+      "7px",
+      "7px",
+      "7px",
+      "7px",
+      "7px"
+    ],
+    "loginLabel": "Entrar",
+    "email": "diego.mamani@gmail.com",
+    "liveBmr": 1520,
+    "kcal": 1700,
+    "actFactor": 1.2,
+    "actLabel": "Sentado",
+    "adjText": "· ajustado +12 % por tu objetivo",
+    "macros": [
+      {
+        "t": "Proteína",
+        "g": 110,
+        "pct": 26
+      },
+      {
+        "t": "Carbohidratos",
+        "g": 212,
+        "pct": 50
+      },
+      {
+        "t": "Grasas",
+        "g": 46,
+        "pct": 24
+      }
+    ],
+    "goals": [
+      {
+        "t": "Bajar grasa",
+        "selected": false
+      },
+      {
+        "t": "Ganar músculo",
+        "selected": true
+      },
+      {
+        "t": "Recomposición",
+        "selected": false
+      },
+      {
+        "t": "Rendimiento",
+        "selected": false
+      },
+      {
+        "t": "Salud",
+        "selected": false
+      }
+    ],
+    "pantryCount": 3,
+    "pantryHint": "Con esto ya armo varias comidas.",
+    "pantryLabel": "Tengo 3 cosas · Continuar",
+    "pantryGroups": [
+      {
+        "cat": "Proteínas",
+        "n": 8
+      },
+      {
+        "cat": "Carbohidratos",
+        "n": 8
+      },
+      {
+        "cat": "Verduras",
+        "n": 8
+      },
+      {
+        "cat": "Lácteos",
+        "n": 3
+      },
+      {
+        "cat": "Despensa",
+        "n": 6
+      }
+    ],
+    "zonesLabel": "Continuar",
+    "dayLetters": [
+      true,
+      true,
+      true,
+      false,
+      false,
+      false,
+      false
+    ],
+    "summaryRows": [
+      [
+        "Objetivo",
+        "Ganar músculo"
+      ],
+      [
+        "Cuerpo",
+        "61 kg · 158 cm · 34 años"
+      ],
+      [
+        "Actividad",
+        "Sentado"
+      ],
+      [
+        "Entrenamiento",
+        "Generada por la app"
+      ],
+      [
+        "Experiencia",
+        "Nunca he entrenado"
+      ],
+      [
+        "Frecuencia",
+        "3 días · 45 min"
+      ],
+      [
+        "Prioridad",
+        "Piernas"
+      ],
+      [
+        "Evitar",
+        "Nada"
+      ],
+      [
+        "Comida",
+        "Plan generado"
+      ],
+      [
+        "En casa",
+        "Lentejas, Quinua, Huevos"
+      ],
+      [
+        "Detalles",
+        "presupuesto bajo · Nada, algo rápido"
+      ]
+    ],
+    "previewDay": [
+      "Leg Press (Machine)",
+      "Chest Press (Machine)",
+      "Lat Pulldown (Cable)",
+      "Seated Shoulder Press (Machine)",
+      "Plank"
+    ],
+    "previewMeals": [
+      "Desayuno: Avena con plátano y yogur",
+      "Almuerzo: Quinua con queso fresco y palta",
+      "Snack: Plátano con maní",
+      "Cena: Lentejas guisadas con huevo"
+    ],
+    "summary": [
+      "3 días de 45 min, cuerpo completo con máquinas.",
+      "Volumen extra en piernas.",
+      "Sin movimientos excluidos.",
+      "Comidas armadas con 3 ingredientes que ya tienes."
+    ],
+    "genSteps": [
+      "",
+      "",
+      "",
+      ""
+    ],
+    "genMsg": "",
+    "kcalTarget": 1950,
+    "pName": "Rosa"
+  },
+  "rosa/07-limits": {
+    "screen": "ob",
+    "step": "limits",
+    "stepNum": "08",
+    "obCount": "8/14",
+    "obPct": 57,
+    "stepPills": [
+      "7px",
+      "7px",
+      "7px",
+      "7px",
+      "7px",
+      "7px",
+      "7px",
+      "22px",
+      "7px",
+      "7px",
+      "7px",
+      "7px",
+      "7px",
+      "7px"
+    ],
+    "loginLabel": "Entrar",
+    "email": "diego.mamani@gmail.com",
+    "liveBmr": 1520,
+    "kcal": 1700,
+    "actFactor": 1.2,
+    "actLabel": "Sentado",
+    "adjText": "· ajustado +12 % por tu objetivo",
+    "macros": [
+      {
+        "t": "Proteína",
+        "g": 110,
+        "pct": 26
+      },
+      {
+        "t": "Carbohidratos",
+        "g": 212,
+        "pct": 50
+      },
+      {
+        "t": "Grasas",
+        "g": 46,
+        "pct": 24
+      }
+    ],
+    "goals": [
+      {
+        "t": "Bajar grasa",
+        "selected": false
+      },
+      {
+        "t": "Ganar músculo",
+        "selected": true
+      },
+      {
+        "t": "Recomposición",
+        "selected": false
+      },
+      {
+        "t": "Rendimiento",
+        "selected": false
+      },
+      {
+        "t": "Salud",
+        "selected": false
+      }
+    ],
+    "pantryCount": 3,
+    "pantryHint": "Con esto ya armo varias comidas.",
+    "pantryLabel": "Tengo 3 cosas · Continuar",
+    "pantryGroups": [
+      {
+        "cat": "Proteínas",
+        "n": 8
+      },
+      {
+        "cat": "Carbohidratos",
+        "n": 8
+      },
+      {
+        "cat": "Verduras",
+        "n": 8
+      },
+      {
+        "cat": "Lácteos",
+        "n": 3
+      },
+      {
+        "cat": "Despensa",
+        "n": 6
+      }
+    ],
+    "zonesLabel": "Continuar",
+    "dayLetters": [
+      true,
+      true,
+      true,
+      false,
+      false,
+      false,
+      false
+    ],
+    "summaryRows": [
+      [
+        "Objetivo",
+        "Ganar músculo"
+      ],
+      [
+        "Cuerpo",
+        "61 kg · 158 cm · 34 años"
+      ],
+      [
+        "Actividad",
+        "Sentado"
+      ],
+      [
+        "Entrenamiento",
+        "Generada por la app"
+      ],
+      [
+        "Experiencia",
+        "Nunca he entrenado"
+      ],
+      [
+        "Frecuencia",
+        "3 días · 45 min"
+      ],
+      [
+        "Prioridad",
+        "Piernas"
+      ],
+      [
+        "Evitar",
+        "Nada"
+      ],
+      [
+        "Comida",
+        "Plan generado"
+      ],
+      [
+        "En casa",
+        "Lentejas, Quinua, Huevos"
+      ],
+      [
+        "Detalles",
+        "presupuesto bajo · Nada, algo rápido"
+      ]
+    ],
+    "previewDay": [
+      "Leg Press (Machine)",
+      "Chest Press (Machine)",
+      "Lat Pulldown (Cable)",
+      "Seated Shoulder Press (Machine)",
+      "Plank"
+    ],
+    "previewMeals": [
+      "Desayuno: Avena con plátano y yogur",
+      "Almuerzo: Quinua con queso fresco y palta",
+      "Snack: Plátano con maní",
+      "Cena: Lentejas guisadas con huevo"
+    ],
+    "summary": [
+      "3 días de 45 min, cuerpo completo con máquinas.",
+      "Volumen extra en piernas.",
+      "Sin movimientos excluidos.",
+      "Comidas armadas con 3 ingredientes que ya tienes."
+    ],
+    "genSteps": [
+      "",
+      "",
+      "",
+      ""
+    ],
+    "genMsg": "",
+    "kcalTarget": 1950,
+    "pName": "Rosa"
+  },
+  "rosa/08-dietMode": {
+    "screen": "ob",
+    "step": "dietMode",
+    "stepNum": "09",
+    "obCount": "9/14",
+    "obPct": 64,
+    "stepPills": [
+      "7px",
+      "7px",
+      "7px",
+      "7px",
+      "7px",
+      "7px",
+      "7px",
+      "7px",
+      "22px",
+      "7px",
+      "7px",
+      "7px",
+      "7px",
+      "7px"
+    ],
+    "loginLabel": "Entrar",
+    "email": "diego.mamani@gmail.com",
+    "liveBmr": 1520,
+    "kcal": 1700,
+    "actFactor": 1.2,
+    "actLabel": "Sentado",
+    "adjText": "· ajustado +12 % por tu objetivo",
+    "macros": [
+      {
+        "t": "Proteína",
+        "g": 110,
+        "pct": 26
+      },
+      {
+        "t": "Carbohidratos",
+        "g": 212,
+        "pct": 50
+      },
+      {
+        "t": "Grasas",
+        "g": 46,
+        "pct": 24
+      }
+    ],
+    "goals": [
+      {
+        "t": "Bajar grasa",
+        "selected": false
+      },
+      {
+        "t": "Ganar músculo",
+        "selected": true
+      },
+      {
+        "t": "Recomposición",
+        "selected": false
+      },
+      {
+        "t": "Rendimiento",
+        "selected": false
+      },
+      {
+        "t": "Salud",
+        "selected": false
+      }
+    ],
+    "pantryCount": 3,
+    "pantryHint": "Con esto ya armo varias comidas.",
+    "pantryLabel": "Tengo 3 cosas · Continuar",
+    "pantryGroups": [
+      {
+        "cat": "Proteínas",
+        "n": 8
+      },
+      {
+        "cat": "Carbohidratos",
+        "n": 8
+      },
+      {
+        "cat": "Verduras",
+        "n": 8
+      },
+      {
+        "cat": "Lácteos",
+        "n": 3
+      },
+      {
+        "cat": "Despensa",
+        "n": 6
+      }
+    ],
+    "zonesLabel": "Continuar",
+    "dayLetters": [
+      true,
+      true,
+      true,
+      false,
+      false,
+      false,
+      false
+    ],
+    "summaryRows": [
+      [
+        "Objetivo",
+        "Ganar músculo"
+      ],
+      [
+        "Cuerpo",
+        "61 kg · 158 cm · 34 años"
+      ],
+      [
+        "Actividad",
+        "Sentado"
+      ],
+      [
+        "Entrenamiento",
+        "Generada por la app"
+      ],
+      [
+        "Experiencia",
+        "Nunca he entrenado"
+      ],
+      [
+        "Frecuencia",
+        "3 días · 45 min"
+      ],
+      [
+        "Prioridad",
+        "Piernas"
+      ],
+      [
+        "Evitar",
+        "Nada"
+      ],
+      [
+        "Comida",
+        "Plan generado"
+      ],
+      [
+        "En casa",
+        "Lentejas, Quinua, Huevos"
+      ],
+      [
+        "Detalles",
+        "presupuesto bajo · Nada, algo rápido"
+      ]
+    ],
+    "previewDay": [
+      "Leg Press (Machine)",
+      "Chest Press (Machine)",
+      "Lat Pulldown (Cable)",
+      "Seated Shoulder Press (Machine)",
+      "Plank"
+    ],
+    "previewMeals": [
+      "Desayuno: Avena con plátano y yogur",
+      "Almuerzo: Quinua con queso fresco y palta",
+      "Snack: Plátano con maní",
+      "Cena: Lentejas guisadas con huevo"
+    ],
+    "summary": [
+      "3 días de 45 min, cuerpo completo con máquinas.",
+      "Volumen extra en piernas.",
+      "Sin movimientos excluidos.",
+      "Comidas armadas con 3 ingredientes que ya tienes."
+    ],
+    "genSteps": [
+      "",
+      "",
+      "",
+      ""
+    ],
+    "genMsg": "",
+    "kcalTarget": 1950,
+    "pName": "Rosa"
+  },
+  "rosa/09-pantry": {
+    "screen": "ob",
+    "step": "pantry",
+    "stepNum": "10",
+    "obCount": "10/14",
+    "obPct": 71,
+    "stepPills": [
+      "7px",
+      "7px",
+      "7px",
+      "7px",
+      "7px",
+      "7px",
+      "7px",
+      "7px",
+      "7px",
+      "22px",
+      "7px",
+      "7px",
+      "7px",
+      "7px"
+    ],
+    "loginLabel": "Entrar",
+    "email": "diego.mamani@gmail.com",
+    "liveBmr": 1520,
+    "kcal": 1700,
+    "actFactor": 1.2,
+    "actLabel": "Sentado",
+    "adjText": "· ajustado +12 % por tu objetivo",
+    "macros": [
+      {
+        "t": "Proteína",
+        "g": 110,
+        "pct": 26
+      },
+      {
+        "t": "Carbohidratos",
+        "g": 212,
+        "pct": 50
+      },
+      {
+        "t": "Grasas",
+        "g": 46,
+        "pct": 24
+      }
+    ],
+    "goals": [
+      {
+        "t": "Bajar grasa",
+        "selected": false
+      },
+      {
+        "t": "Ganar músculo",
+        "selected": true
+      },
+      {
+        "t": "Recomposición",
+        "selected": false
+      },
+      {
+        "t": "Rendimiento",
+        "selected": false
+      },
+      {
+        "t": "Salud",
+        "selected": false
+      }
+    ],
+    "pantryCount": 3,
+    "pantryHint": "Con esto ya armo varias comidas.",
+    "pantryLabel": "Tengo 3 cosas · Continuar",
+    "pantryGroups": [
+      {
+        "cat": "Proteínas",
+        "n": 8
+      },
+      {
+        "cat": "Carbohidratos",
+        "n": 8
+      },
+      {
+        "cat": "Verduras",
+        "n": 8
+      },
+      {
+        "cat": "Lácteos",
+        "n": 3
+      },
+      {
+        "cat": "Despensa",
+        "n": 6
+      }
+    ],
+    "zonesLabel": "Continuar",
+    "dayLetters": [
+      true,
+      true,
+      true,
+      false,
+      false,
+      false,
+      false
+    ],
+    "summaryRows": [
+      [
+        "Objetivo",
+        "Ganar músculo"
+      ],
+      [
+        "Cuerpo",
+        "61 kg · 158 cm · 34 años"
+      ],
+      [
+        "Actividad",
+        "Sentado"
+      ],
+      [
+        "Entrenamiento",
+        "Generada por la app"
+      ],
+      [
+        "Experiencia",
+        "Nunca he entrenado"
+      ],
+      [
+        "Frecuencia",
+        "3 días · 45 min"
+      ],
+      [
+        "Prioridad",
+        "Piernas"
+      ],
+      [
+        "Evitar",
+        "Nada"
+      ],
+      [
+        "Comida",
+        "Plan generado"
+      ],
+      [
+        "En casa",
+        "Lentejas, Quinua, Huevos"
+      ],
+      [
+        "Detalles",
+        "presupuesto bajo · Nada, algo rápido"
+      ]
+    ],
+    "previewDay": [
+      "Leg Press (Machine)",
+      "Chest Press (Machine)",
+      "Lat Pulldown (Cable)",
+      "Seated Shoulder Press (Machine)",
+      "Plank"
+    ],
+    "previewMeals": [
+      "Desayuno: Avena con plátano y yogur",
+      "Almuerzo: Quinua con queso fresco y palta",
+      "Snack: Plátano con maní",
+      "Cena: Lentejas guisadas con huevo"
+    ],
+    "summary": [
+      "3 días de 45 min, cuerpo completo con máquinas.",
+      "Volumen extra en piernas.",
+      "Sin movimientos excluidos.",
+      "Comidas armadas con 3 ingredientes que ya tienes."
+    ],
+    "genSteps": [
+      "",
+      "",
+      "",
+      ""
+    ],
+    "genMsg": "",
+    "kcalTarget": 1950,
+    "pName": "Rosa"
+  },
+  "rosa/10-food": {
+    "screen": "ob",
+    "step": "food",
+    "stepNum": "11",
+    "obCount": "11/14",
+    "obPct": 79,
+    "stepPills": [
+      "7px",
+      "7px",
+      "7px",
+      "7px",
+      "7px",
+      "7px",
+      "7px",
+      "7px",
+      "7px",
+      "7px",
+      "22px",
+      "7px",
+      "7px",
+      "7px"
+    ],
+    "loginLabel": "Entrar",
+    "email": "diego.mamani@gmail.com",
+    "liveBmr": 1520,
+    "kcal": 1700,
+    "actFactor": 1.2,
+    "actLabel": "Sentado",
+    "adjText": "· ajustado +12 % por tu objetivo",
+    "macros": [
+      {
+        "t": "Proteína",
+        "g": 110,
+        "pct": 26
+      },
+      {
+        "t": "Carbohidratos",
+        "g": 212,
+        "pct": 50
+      },
+      {
+        "t": "Grasas",
+        "g": 46,
+        "pct": 24
+      }
+    ],
+    "goals": [
+      {
+        "t": "Bajar grasa",
+        "selected": false
+      },
+      {
+        "t": "Ganar músculo",
+        "selected": true
+      },
+      {
+        "t": "Recomposición",
+        "selected": false
+      },
+      {
+        "t": "Rendimiento",
+        "selected": false
+      },
+      {
+        "t": "Salud",
+        "selected": false
+      }
+    ],
+    "pantryCount": 3,
+    "pantryHint": "Con esto ya armo varias comidas.",
+    "pantryLabel": "Tengo 3 cosas · Continuar",
+    "pantryGroups": [
+      {
+        "cat": "Proteínas",
+        "n": 8
+      },
+      {
+        "cat": "Carbohidratos",
+        "n": 8
+      },
+      {
+        "cat": "Verduras",
+        "n": 8
+      },
+      {
+        "cat": "Lácteos",
+        "n": 3
+      },
+      {
+        "cat": "Despensa",
+        "n": 6
+      }
+    ],
+    "zonesLabel": "Continuar",
+    "dayLetters": [
+      true,
+      true,
+      true,
+      false,
+      false,
+      false,
+      false
+    ],
+    "summaryRows": [
+      [
+        "Objetivo",
+        "Ganar músculo"
+      ],
+      [
+        "Cuerpo",
+        "61 kg · 158 cm · 34 años"
+      ],
+      [
+        "Actividad",
+        "Sentado"
+      ],
+      [
+        "Entrenamiento",
+        "Generada por la app"
+      ],
+      [
+        "Experiencia",
+        "Nunca he entrenado"
+      ],
+      [
+        "Frecuencia",
+        "3 días · 45 min"
+      ],
+      [
+        "Prioridad",
+        "Piernas"
+      ],
+      [
+        "Evitar",
+        "Nada"
+      ],
+      [
+        "Comida",
+        "Plan generado"
+      ],
+      [
+        "En casa",
+        "Lentejas, Quinua, Huevos"
+      ],
+      [
+        "Detalles",
+        "presupuesto bajo · Nada, algo rápido"
+      ]
+    ],
+    "previewDay": [
+      "Leg Press (Machine)",
+      "Chest Press (Machine)",
+      "Lat Pulldown (Cable)",
+      "Seated Shoulder Press (Machine)",
+      "Plank"
+    ],
+    "previewMeals": [
+      "Desayuno: Avena con plátano y yogur",
+      "Almuerzo: Quinua con queso fresco y palta",
+      "Snack: Plátano con maní",
+      "Cena: Lentejas guisadas con huevo"
+    ],
+    "summary": [
+      "3 días de 45 min, cuerpo completo con máquinas.",
+      "Volumen extra en piernas.",
+      "Sin movimientos excluidos.",
+      "Comidas armadas con 3 ingredientes que ya tienes."
+    ],
+    "genSteps": [
+      "",
+      "",
+      "",
+      ""
+    ],
+    "genMsg": "",
+    "kcalTarget": 1950,
+    "pName": "Rosa"
+  },
+  "rosa/11-summary": {
+    "screen": "ob",
+    "step": "summary",
+    "stepNum": "12",
+    "obCount": "12/14",
+    "obPct": 86,
+    "stepPills": [
+      "7px",
+      "7px",
+      "7px",
+      "7px",
+      "7px",
+      "7px",
+      "7px",
+      "7px",
+      "7px",
+      "7px",
+      "7px",
+      "22px",
+      "7px",
+      "7px"
+    ],
+    "loginLabel": "Entrar",
+    "email": "diego.mamani@gmail.com",
+    "liveBmr": 1520,
+    "kcal": 1700,
+    "actFactor": 1.2,
+    "actLabel": "Sentado",
+    "adjText": "· ajustado +12 % por tu objetivo",
+    "macros": [
+      {
+        "t": "Proteína",
+        "g": 110,
+        "pct": 26
+      },
+      {
+        "t": "Carbohidratos",
+        "g": 212,
+        "pct": 50
+      },
+      {
+        "t": "Grasas",
+        "g": 46,
+        "pct": 24
+      }
+    ],
+    "goals": [
+      {
+        "t": "Bajar grasa",
+        "selected": false
+      },
+      {
+        "t": "Ganar músculo",
+        "selected": true
+      },
+      {
+        "t": "Recomposición",
+        "selected": false
+      },
+      {
+        "t": "Rendimiento",
+        "selected": false
+      },
+      {
+        "t": "Salud",
+        "selected": false
+      }
+    ],
+    "pantryCount": 3,
+    "pantryHint": "Con esto ya armo varias comidas.",
+    "pantryLabel": "Tengo 3 cosas · Continuar",
+    "pantryGroups": [
+      {
+        "cat": "Proteínas",
+        "n": 8
+      },
+      {
+        "cat": "Carbohidratos",
+        "n": 8
+      },
+      {
+        "cat": "Verduras",
+        "n": 8
+      },
+      {
+        "cat": "Lácteos",
+        "n": 3
+      },
+      {
+        "cat": "Despensa",
+        "n": 6
+      }
+    ],
+    "zonesLabel": "Continuar",
+    "dayLetters": [
+      true,
+      true,
+      true,
+      false,
+      false,
+      false,
+      false
+    ],
+    "summaryRows": [
+      [
+        "Objetivo",
+        "Ganar músculo"
+      ],
+      [
+        "Cuerpo",
+        "61 kg · 158 cm · 34 años"
+      ],
+      [
+        "Actividad",
+        "Sentado"
+      ],
+      [
+        "Entrenamiento",
+        "Generada por la app"
+      ],
+      [
+        "Experiencia",
+        "Nunca he entrenado"
+      ],
+      [
+        "Frecuencia",
+        "3 días · 45 min"
+      ],
+      [
+        "Prioridad",
+        "Piernas"
+      ],
+      [
+        "Evitar",
+        "Nada"
+      ],
+      [
+        "Comida",
+        "Plan generado"
+      ],
+      [
+        "En casa",
+        "Lentejas, Quinua, Huevos"
+      ],
+      [
+        "Detalles",
+        "presupuesto bajo · Nada, algo rápido"
+      ]
+    ],
+    "previewDay": [
+      "Leg Press (Machine)",
+      "Chest Press (Machine)",
+      "Lat Pulldown (Cable)",
+      "Seated Shoulder Press (Machine)",
+      "Plank"
+    ],
+    "previewMeals": [
+      "Desayuno: Avena con plátano y yogur",
+      "Almuerzo: Quinua con queso fresco y palta",
+      "Snack: Plátano con maní",
+      "Cena: Lentejas guisadas con huevo"
+    ],
+    "summary": [
+      "3 días de 45 min, cuerpo completo con máquinas.",
+      "Volumen extra en piernas.",
+      "Sin movimientos excluidos.",
+      "Comidas armadas con 3 ingredientes que ya tienes."
+    ],
+    "genSteps": [
+      "",
+      "",
+      "",
+      ""
+    ],
+    "genMsg": "",
+    "kcalTarget": 1950,
+    "pName": "Rosa"
+  },
+  "rosa/12-gen": {
+    "screen": "ob",
+    "step": "gen",
+    "stepNum": "13",
+    "obCount": "13/14",
+    "obPct": 93,
+    "stepPills": [
+      "7px",
+      "7px",
+      "7px",
+      "7px",
+      "7px",
+      "7px",
+      "7px",
+      "7px",
+      "7px",
+      "7px",
+      "7px",
+      "7px",
+      "22px",
+      "7px"
+    ],
+    "loginLabel": "Entrar",
+    "email": "diego.mamani@gmail.com",
+    "liveBmr": 1520,
+    "kcal": 1700,
+    "actFactor": 1.2,
+    "actLabel": "Sentado",
+    "adjText": "· ajustado +12 % por tu objetivo",
+    "macros": [
+      {
+        "t": "Proteína",
+        "g": 110,
+        "pct": 26
+      },
+      {
+        "t": "Carbohidratos",
+        "g": 212,
+        "pct": 50
+      },
+      {
+        "t": "Grasas",
+        "g": 46,
+        "pct": 24
+      }
+    ],
+    "goals": [
+      {
+        "t": "Bajar grasa",
+        "selected": false
+      },
+      {
+        "t": "Ganar músculo",
+        "selected": true
+      },
+      {
+        "t": "Recomposición",
+        "selected": false
+      },
+      {
+        "t": "Rendimiento",
+        "selected": false
+      },
+      {
+        "t": "Salud",
+        "selected": false
+      }
+    ],
+    "pantryCount": 3,
+    "pantryHint": "Con esto ya armo varias comidas.",
+    "pantryLabel": "Tengo 3 cosas · Continuar",
+    "pantryGroups": [
+      {
+        "cat": "Proteínas",
+        "n": 8
+      },
+      {
+        "cat": "Carbohidratos",
+        "n": 8
+      },
+      {
+        "cat": "Verduras",
+        "n": 8
+      },
+      {
+        "cat": "Lácteos",
+        "n": 3
+      },
+      {
+        "cat": "Despensa",
+        "n": 6
+      }
+    ],
+    "zonesLabel": "Continuar",
+    "dayLetters": [
+      true,
+      true,
+      true,
+      false,
+      false,
+      false,
+      false
+    ],
+    "summaryRows": [
+      [
+        "Objetivo",
+        "Ganar músculo"
+      ],
+      [
+        "Cuerpo",
+        "61 kg · 158 cm · 34 años"
+      ],
+      [
+        "Actividad",
+        "Sentado"
+      ],
+      [
+        "Entrenamiento",
+        "Generada por la app"
+      ],
+      [
+        "Experiencia",
+        "Nunca he entrenado"
+      ],
+      [
+        "Frecuencia",
+        "3 días · 45 min"
+      ],
+      [
+        "Prioridad",
+        "Piernas"
+      ],
+      [
+        "Evitar",
+        "Nada"
+      ],
+      [
+        "Comida",
+        "Plan generado"
+      ],
+      [
+        "En casa",
+        "Lentejas, Quinua, Huevos"
+      ],
+      [
+        "Detalles",
+        "presupuesto bajo · Nada, algo rápido"
+      ]
+    ],
+    "previewDay": [
+      "Leg Press (Machine)",
+      "Chest Press (Machine)",
+      "Lat Pulldown (Cable)",
+      "Seated Shoulder Press (Machine)",
+      "Plank"
+    ],
+    "previewMeals": [
+      "Desayuno: Avena con plátano y yogur",
+      "Almuerzo: Quinua con queso fresco y palta",
+      "Snack: Plátano con maní",
+      "Cena: Lentejas guisadas con huevo"
+    ],
+    "summary": [
+      "3 días de 45 min, cuerpo completo con máquinas.",
+      "Volumen extra en piernas.",
+      "Sin movimientos excluidos.",
+      "Comidas armadas con 3 ingredientes que ya tienes."
+    ],
+    "genSteps": [
+      "",
+      "",
+      "",
+      ""
+    ],
+    "genMsg": "",
+    "kcalTarget": 1950,
+    "pName": "Rosa"
+  },
+  "rosa/13-result": {
+    "screen": "ob",
+    "step": "result",
+    "stepNum": "14",
+    "obCount": "14/14",
+    "obPct": 100,
+    "stepPills": [
+      "7px",
+      "7px",
+      "7px",
+      "7px",
+      "7px",
+      "7px",
+      "7px",
+      "7px",
+      "7px",
+      "7px",
+      "7px",
+      "7px",
+      "7px",
+      "22px"
+    ],
+    "loginLabel": "Entrar",
+    "email": "diego.mamani@gmail.com",
+    "liveBmr": 1520,
+    "kcal": 1700,
+    "actFactor": 1.2,
+    "actLabel": "Sentado",
+    "adjText": "· ajustado +12 % por tu objetivo",
+    "macros": [
+      {
+        "t": "Proteína",
+        "g": 110,
+        "pct": 26
+      },
+      {
+        "t": "Carbohidratos",
+        "g": 212,
+        "pct": 50
+      },
+      {
+        "t": "Grasas",
+        "g": 46,
+        "pct": 24
+      }
+    ],
+    "goals": [
+      {
+        "t": "Bajar grasa",
+        "selected": false
+      },
+      {
+        "t": "Ganar músculo",
+        "selected": true
+      },
+      {
+        "t": "Recomposición",
+        "selected": false
+      },
+      {
+        "t": "Rendimiento",
+        "selected": false
+      },
+      {
+        "t": "Salud",
+        "selected": false
+      }
+    ],
+    "pantryCount": 3,
+    "pantryHint": "Con esto ya armo varias comidas.",
+    "pantryLabel": "Tengo 3 cosas · Continuar",
+    "pantryGroups": [
+      {
+        "cat": "Proteínas",
+        "n": 8
+      },
+      {
+        "cat": "Carbohidratos",
+        "n": 8
+      },
+      {
+        "cat": "Verduras",
+        "n": 8
+      },
+      {
+        "cat": "Lácteos",
+        "n": 3
+      },
+      {
+        "cat": "Despensa",
+        "n": 6
+      }
+    ],
+    "zonesLabel": "Continuar",
+    "dayLetters": [
+      true,
+      true,
+      true,
+      false,
+      false,
+      false,
+      false
+    ],
+    "summaryRows": [
+      [
+        "Objetivo",
+        "Ganar músculo"
+      ],
+      [
+        "Cuerpo",
+        "61 kg · 158 cm · 34 años"
+      ],
+      [
+        "Actividad",
+        "Sentado"
+      ],
+      [
+        "Entrenamiento",
+        "Generada por la app"
+      ],
+      [
+        "Experiencia",
+        "Nunca he entrenado"
+      ],
+      [
+        "Frecuencia",
+        "3 días · 45 min"
+      ],
+      [
+        "Prioridad",
+        "Piernas"
+      ],
+      [
+        "Evitar",
+        "Nada"
+      ],
+      [
+        "Comida",
+        "Plan generado"
+      ],
+      [
+        "En casa",
+        "Lentejas, Quinua, Huevos"
+      ],
+      [
+        "Detalles",
+        "presupuesto bajo · Nada, algo rápido"
+      ]
+    ],
+    "previewDay": [
+      "Leg Press (Machine)",
+      "Chest Press (Machine)",
+      "Lat Pulldown (Cable)",
+      "Seated Shoulder Press (Machine)",
+      "Plank"
+    ],
+    "previewMeals": [
+      "Desayuno: Avena con plátano y yogur",
+      "Almuerzo: Quinua con queso fresco y palta",
+      "Snack: Plátano con maní",
+      "Cena: Lentejas guisadas con huevo"
+    ],
+    "summary": [
+      "3 días de 45 min, cuerpo completo con máquinas.",
+      "Volumen extra en piernas.",
+      "Sin movimientos excluidos.",
+      "Comidas armadas con 3 ingredientes que ya tienes."
+    ],
+    "genSteps": [
+      "",
+      "",
+      "",
+      ""
+    ],
+    "genMsg": "",
+    "kcalTarget": 1950,
+    "pName": "Rosa"
+  }
+}

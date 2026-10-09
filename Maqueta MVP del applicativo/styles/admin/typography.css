@@ -1,0 +1,13 @@
+/* Panel admin — títulos, subtítulos, kickers y notas. */
+.adm-title { font-size: 38px; margin-bottom: 6px; }
+.adm-subtitle { font-size: 13px; color: var(--tx-muted); }
+.adm-subtitle--spaced { margin-bottom: 22px; }
+.adm-kicker { font-size: 10.5px; letter-spacing: .18em; text-transform: uppercase; color: var(--tx-muted); margin-bottom: 12px; }
+.adm-kicker--flat { margin-bottom: 0; }
+.adm-kicker--list { margin-bottom: 18px; }
+.adm-kicker--field { margin-bottom: 9px; }
+.adm-note { font-size: 12.5px; }
+.adm-note--spaced { margin-top: 8px; }
+.adm-cell { font-size: 14px; }
+.adm-cell--muted { font-size: 13px; color: var(--tx-muted); }
+.adm-cell__sub { font-size: 11.5px; color: var(--tx-muted); margin-top: 2px; }

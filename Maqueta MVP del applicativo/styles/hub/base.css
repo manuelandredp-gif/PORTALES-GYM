@@ -1,0 +1,11 @@
+/* Hub landing — reset mínimo y lienzo de la página */
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body {
+  background: radial-gradient(130% 90% at 50% 0%, #161822 0%, #070709 72%);
+  color: var(--tx);
+  font-family: 'Inter', system-ui, sans-serif;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  overflow-x: hidden;
+}
