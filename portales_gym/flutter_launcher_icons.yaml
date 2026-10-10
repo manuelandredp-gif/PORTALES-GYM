@@ -1,0 +1,20 @@
+# Ícono de la app en el teléfono.
+# Regenerar después de cambiar el logo:  dart run flutter_launcher_icons
+# Pendiente S9: reemplazar branding/logo.png por el original del gym en 1024x1024 (hoy viene de 447x447).
+flutter_launcher_icons:
+  image_path: "branding/logo.png"
+
+  android: true
+  min_sdk_android: 21
+  # Android 8+ recorta el ícono en círculo/óvalo: el logo va dentro de la zona segura sobre fondo de marca.
+  adaptive_icon_background: "#080809"
+  adaptive_icon_foreground: "branding/icono_foreground.png"
+
+  ios: true
+  remove_alpha_ios: true # Apple rechaza íconos con transparencia
+
+  web:
+    generate: true
+    image_path: "branding/logo.png"
+    background_color: "#080809"
+    theme_color: "#080809"

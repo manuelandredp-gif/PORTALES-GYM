@@ -1,5 +1,6 @@
-# Arquitectura de producción — Portales Gym 2026 (v2.3, detallada)
+# Arquitectura de producción — Portales Gym 2026 (v2.4, detallada)
 
+> **Cambios v2.4 (2026-10-09):** nueva sección 16 "Optimización y rendimiento" (metas medibles y calendario); las secciones siguientes suben un número.
 > **Cambios v2.3 (2026-10-09):** nueva sección 3.8 con el inventario de todos los archivos previstos, por carpeta y semana del plan.
 > **Cambios v2.2 (2026-10-09):** sección 3 rehecha: un solo proyecto Flutter con dos entradas y diagrama de carpetas detallado.
 > **Cambios v2.1 (2026-10-09):** nueva sección 15 (fuentes de datos, repositorios recomendados y licencias); códigos QR con el formato del MVP (`GYM-001`…`GYM-028`); campos de licencia en `exercises` y de foto/marca en `machines`; proceso de catálogo con fotos del equipo real.
@@ -29,10 +30,11 @@
 13. Publicación en Google Play y App Store
 14. Paquetes de Flutter a usar
 15. Fuentes de datos y repositorios de referencia (ejercicios, alimentos, apps para estudiar, licencias)
-16. Pruebas y calidad
-17. Costos y riesgos
-18. Glosario
-19. Preguntas abiertas para ti
+16. Optimización y rendimiento (metas medibles, entorno, tamaño, ejecución, base de datos, IA)
+17. Pruebas y calidad
+18. Costos y riesgos
+19. Glosario
+20. Preguntas abiertas para ti
 
 ---
 
@@ -110,7 +112,7 @@
 | RNF-04 | Idioma | Español (Perú), formatos de fecha `dd/mm/aaaa`, kg, cm, kcal |
 | RNF-05 | Seguridad | Ningún socio puede leer datos de otro; ningún gimnasio ve datos de otro |
 | RNF-06 | Privacidad | Datos de salud tratados como **datos sensibles** (ver sección 11) |
-| RNF-07 | Capacidad | 500 socios por gimnasio sin cambiar de plan de infraestructura (ver sección 17) |
+| RNF-07 | Capacidad | 500 socios por gimnasio sin cambiar de plan de infraestructura (ver sección 18) |
 | RNF-08 | Accesibilidad | Texto escalable, contraste mínimo 4.5:1, botones de 48×48 px |
 
 ---
@@ -156,7 +158,7 @@
 ```
 
 ### 2.2 Reglas de frontera (no se rompen nunca)
-1. La app solo usa la **clave pública** (`anon key`) de Supabase. Es segura porque RLS decide qué filas ve cada usuario.
+1. La app solo usa la **clave pública** de Supabase (`publishable key`, antes llamada `anon key`). Es segura porque RLS decide qué filas ve cada usuario.
 2. La **clave de servicio** (`service_role`), la de **Claude** y la de **Firebase** viven solo en Edge Functions.
 3. La app del socio **no** calcula métricas del gimnasio. El panel **no** recalcula: lee vistas SQL.
 4. Todo lo que borra o crea cuentas pasa por una Edge Function (nunca directo desde la app).
@@ -266,8 +268,8 @@ portales_gym/
 │
 ├── config/           ← configuración por entorno (sección 12)
 │   ├── example.json    plantilla SIN claves (sí va a Git)
-│   ├── dev.json        URL y anon key de Supabase dev (NO va a Git)
-│   └── prod.json       URL y anon key de Supabase prod (NO va a Git)
+│   ├── dev.json        URL y publishable key de Supabase dev (NO va a Git)
+│   └── prod.json       URL y publishable key de Supabase prod (NO va a Git)
 │
 ├── lib/              ← TODO EL CÓDIGO DART
 │   │
@@ -452,7 +454,7 @@ portales_gym/
 ├── README.md                  [S1] cómo instalar, configurar y ejecutar el proyecto
 │
 ├── config/
-│   ├── example.json           [S1] plantilla SIN claves: SUPABASE_URL, SUPABASE_ANON_KEY,
+│   ├── example.json           [S1] plantilla SIN claves: SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY,
 │   │                                SENTRY_DSN, ENTORNO (dev|prod)          → sí va a Git
 │   ├── dev.json               [S1] valores reales del proyecto Supabase dev   → NO va a Git
 │   └── prod.json              [S9] valores reales del proyecto Supabase prod  → NO va a Git
@@ -546,7 +548,7 @@ core/
 ```
 data/
 ├── supabase/
-│   ├── supabase_init.dart             [S1] arranca el cliente con la URL y la anon key de config
+│   ├── supabase_init.dart             [S1] arranca el cliente con la URL y la publishable key de config
 │   └── nombres_backend.dart           [S2] nombres de tablas, vistas, buckets y Edge Functions
 │                                            en un solo lugar (evita errores de tipeo)
 ├── dto/                       traducen el JSON de Supabase ↔ modelos de core (uno por modelo)
@@ -1095,7 +1097,7 @@ Todas filtran por el `gym_id` del admin que consulta (vistas con `security_invok
 | ai_generations | leer los suyos | — | leer su gym (costos) | — |
 | audit_log | — | — | leer su gym | — |
 
-**Prueba obligatoria:** con 2 gimnasios y 2 socios de prueba, cada combinación de la tabla se comprueba (sección 16).
+**Prueba obligatoria:** con 2 gimnasios y 2 socios de prueba, cada combinación de la tabla se comprueba (sección 17).
 
 ### 4.7 Storage (archivos)
 | Bucket | Privado | Ruta | Límite | Quién sube |
@@ -1347,8 +1349,8 @@ Antifraude simple: 1 check-in cada 3 horas; opcionalmente comprobar que el QR de
 ### 11.1 Secretos (dónde vive cada uno)
 | Secreto | Dónde | Nunca en |
 |---|---|---|
-| Supabase `anon key` | En la app (es pública por diseño) | — |
-| Supabase `service_role` | Secretos de Edge Functions | App, Git |
+| Supabase `publishable key` (antes `anon key`) | En la app (es pública por diseño) | — |
+| Supabase `secret key` (`sb_secret_…`, antes `service_role`) | Secretos de Edge Functions | App, Git |
 | Clave API de Claude | Secretos de Edge Functions | App, Git |
 | Cuenta de servicio Firebase | Secretos de Edge Functions | App, Git |
 | Keystore Android + contraseña | Codemagic (variables cifradas) + copia en tu gestor de contraseñas y un USB | Git |
@@ -1574,7 +1576,86 @@ En **Perfil → Acerca de → Licencias** se muestran:
 
 ---
 
-## 16. Pruebas y calidad
+## 16. Optimización y rendimiento
+
+> Principio: **medir antes de optimizar**. Toda medición de rendimiento se hace en un **teléfono real en modo `profile`**, nunca en modo debug ni en el emulador (el emulador de esta laptop dibuja por software y es mucho más lento que un teléfono).
+
+### 16.1 Metas medibles (se revisan antes de publicar, semana 9)
+| Métrica | Meta | Cómo se mide |
+|---|---|---|
+| Arranque en frío (Android gama media) | < 2 s hasta la primera pantalla útil | DevTools → *App start*; o `adb shell am start -W` |
+| Fluidez | 60 fps; < 1 % de cuadros > 16 ms | DevTools → *Performance* (modo profile) |
+| Tamaño de descarga en Google Play | < 25 MB | Play Console → *Tamaño de la app* |
+| Datos consumidos por una sesión de entrenamiento | < 1 MB (sin videos) | DevTools → *Network* |
+| Consultas a Supabase | p95 < 300 ms | Panel de Supabase → *Query performance* |
+| Uso del plan gratuito de Supabase | < 70 % de cada límite | Panel de Supabase → *Usage* |
+| Costo de IA por socio al mes | Se fija con el costo real del primer mes (sección 8.1) | Tabla `ai_generations` (`cost_usd`) |
+| Compilación en la laptop de desarrollo | Incremental < 1 min · completa < 5 min | Tiempo que muestra la consola *Run* |
+
+### 16.2 Entorno de desarrollo
+**Aplicado el 2026-10-09:**
+- `android/gradle.properties`: caché de Gradle y compilación en paralelo activadas; memoria de Gradle 6 GB y de Kotlin 2 GB (antes 8 GB, que competía con el emulador y Android Studio en 22 GB de RAM).
+- Emulador `Medium Phone API 37.0`: dibujo por software (`swiftshader_indirect`) y arranque siempre en frío, porque con la GPU AMD Radeon Vega integrada se colgaba.
+- Imágenes: las fuentes del ícono y de la pantalla de carga se movieron a `branding/` (fuera de la app).
+
+**Recomendado (lo hace el desarrollador):**
+- Para diseñar pantallas, usar **Chrome** o el **celular por USB**; el emulador solo para probar funciones nativas.
+- Trabajar con el **cargador conectado** (con batería Windows reduce la velocidad del procesador).
+- **Excluir del antivirus de Windows** las carpetas de trabajo (proyecto, Flutter, Android SDK, Gradle, paquetes de Dart). Suele acelerar las compilaciones 30–50 %. Excluir solo carpetas propias y de confianza.
+- Los comandos `flutter pub get/add` se ejecutan **en el equipo real** (terminal de Android Studio). Lección del 2026-10-09: paquetes descargados desde un entorno aislado no son visibles para Android Studio y causan errores falsos de compilación ("no se encuentra la ruta", "'X' isn't a type").
+
+### 16.3 Tamaño de la app
+| Medida | Estado |
+|---|---|
+| Dentro de la app solo van las imágenes que se muestran; las fuentes de branding quedan en `branding/` | ✅ Aplicado: de 1 980 KB a 20 KB |
+| Imágenes en **WebP** y al tamaño de uso (ej. logo de 160 px lógicos → 480 px reales para pantallas 3x) | ✅ Aplicado al logo; regla para toda imagen nueva |
+| Íconos de Material: solo los usados (Flutter lo hace solo al compilar en release) | ✅ Automático |
+| Tipografías incluidas en la app solo con los pesos usados (Inter 400/500/600/700, Big Shoulders 700/800/900) en vez de descargarlas | S9 |
+| Publicar como **App Bundle (AAB)**: cada teléfono descarga solo su arquitectura | S9 |
+| Compilar release con `--obfuscate --split-debug-info=build/symbols` (código más pequeño y protegido; símbolos a Sentry) | S9 |
+| Revisar qué ocupa espacio con `flutter build appbundle --analyze-size` | S9 |
+| Antes de agregar un paquete nuevo: revisar su tamaño y si de verdad hace falta | Siempre |
+
+### 16.4 Rendimiento en ejecución
+- **Arranque:** primero se muestra la primera pantalla; Firebase, Sentry y la base local se inician después, sin bloquear. La conexión a Supabase ya tiene un límite de espera de 8 s.
+- **Reconstrucciones:** widgets fijos con `const`; en Riverpod, escuchar solo el dato que la pantalla usa (`select`).
+- **Listas largas** (socios, alimentos, historial, avisos): `ListView.builder` y carga por páginas de 20 elementos.
+- **Imágenes de red:** caché local (`cached_network_image`) y decodificadas al tamaño en que se muestran (`memCacheWidth`).
+- **Fotos de progreso:** se comprimen en el teléfono antes de subir (máx. 1080 px, ~300 KB).
+- **Videos de máquinas:** reproducción por streaming a 720p, sin descargarlos completos.
+- **Cálculos del dominio** (calorías, sobrecarga, discos): son livianos y van en el hilo principal; si alguno superara 16 ms, se pasa a `compute()` (otro hilo).
+
+### 16.5 Base de datos (Supabase)
+- **Índices:** `gym_id` en todas las tablas de datos; compuestos `(member_id, fecha)` en `workout_sets`, `progress_entries` y `check_ins`; único en `machines.qr_code`.
+- **Reglas de seguridad (RLS) rápidas:** usar `(select auth.uid())` y los datos del token (gym y rol) en vez de subconsultas que se repiten por cada fila.
+- **Consultas:** pedir solo las columnas necesarias y por páginas (`range`).
+- **Métricas del panel:** vistas materializadas (adherencia, riesgo, ocupación) que se recalculan cada 15 minutos con `pg_cron`, en vez de calcularlas en cada visita del admin.
+- **Realtime** solo para avisos y estado de la IA.
+- **Storage:** miniaturas para listas; borrar archivos huérfanos (de cuentas eliminadas) con una tarea programada.
+- **Sincronización sin internet:** la cola sube los registros en lotes, no uno por uno.
+
+### 16.6 Costo de IA
+- *Prompt caching*: el catálogo del gimnasio (ejercicios, máquinas, alimentos) va en la parte fija del mensaje, que se reutiliza entre llamadas.
+- Usar el modelo más barato que apruebe el checklist de calidad del entrenador (sección 8).
+- Máximo 2 regeneraciones extra por socio al mes y tope de gasto mensual por gimnasio (sección 8.1).
+- Las regeneraciones mensuales programadas se hacen de noche con la Batch API (más barata).
+- Respuestas en JSON compacto (sin explicaciones largas), que cuestan menos tokens de salida.
+
+### 16.7 Calendario de optimización
+| Semana | Tareas |
+|---|---|
+| S1 | ✅ Entorno de desarrollo y tamaño de imágenes |
+| S2 | Índices y reglas RLS rápidas en todas las tablas |
+| S3 | Paginación en las listas del panel admin |
+| S5 | Caché local (Drift) · *prompt caching* y topes de la IA |
+| S6 | Streaming de videos de máquinas |
+| S7 | Compresión de fotos y miniaturas · vistas materializadas de métricas |
+| S8 | Arranque diferido · Sentry · primera medición contra las metas de 16.1 |
+| S9 | Tipografías incluidas · AAB + ofuscación · `--analyze-size` · revisión final de metas |
+
+---
+
+## 17. Pruebas y calidad
 
 | Nivel | Qué | Herramienta | Meta |
 |---|---|---|---|
@@ -1592,9 +1673,9 @@ En **Perfil → Acerca de → Licencias** se muestran:
 
 ---
 
-## 17. Costos y riesgos
+## 18. Costos y riesgos
 
-### 17.1 Costos (precios a confirmar el día de pagar)
+### 18.1 Costos (precios a confirmar el día de pagar)
 | Concepto | Año 1 | Año 2 en adelante |
 |---|---|---|
 | Google Play | US$25 (único) | — |
@@ -1611,14 +1692,14 @@ En **Perfil → Acerca de → Licencias** se muestran:
 
 **Comparación con la propuesta:** la cuota de S/ 200/mes incluye IA, soporte y "Supabase plan gratuito". Si el uso obliga a pasar a Supabase Pro (~US$25 ≈ S/ 95) y la IA cuesta más de lo previsto, el margen se reduce mucho. **Revisa el costo real de IA del primer mes antes de comprometer precio con un segundo gimnasio.**
 
-### 17.2 ¿Cuándo pasar a Supabase Pro?
+### 18.2 ¿Cuándo pasar a Supabase Pro?
 Cualquiera de estas señales:
 - Base de datos > 70 % del límite del plan gratuito.
 - Storage (fotos + videos) > 70 % del límite.
 - Necesitas backups automáticos con restauración de un clic.
 - Tienes un segundo gimnasio en producción.
 
-### 17.3 Riesgos principales
+### 18.3 Riesgos principales
 | Riesgo | Prob. | Impacto | Mitigación |
 |---|---|---|---|
 | Apple rechaza la app | Alta (1.ª vez) | Medio | Checklist 13.3–13.4; reservar 1 semana extra |
@@ -1636,11 +1717,11 @@ Cualquiera de estas señales:
 
 ---
 
-## 18. Glosario
+## 19. Glosario
 - **AAB (Android App Bundle):** formato del archivo que se sube a Google Play.
 - **ADR:** registro corto de una decisión técnica y su porqué.
 - **AGPL / GPL:** licencias "copyleft": si usas ese código en tu app, debes publicar el código de toda tu app con la misma licencia (AGPL incluye además el código del servidor).
-- **anon key:** clave pública de Supabase; segura en la app porque RLS limita lo que se ve.
+- **publishable key (antes "anon key"):** clave pública de Supabase (empieza con `sb_publishable_`); segura en la app porque RLS limita lo que se ve.
 - **APNs:** servicio de Apple que entrega las notificaciones a los iPhone.
 - **ARCO:** derechos de Acceso, Rectificación, Cancelación y Oposición sobre los datos personales.
 - **Bundle ID / ID de paquete:** nombre único de la app en las tiendas (ej. `pe.portalesgym.app`).
@@ -1669,7 +1750,7 @@ Cualquiera de estas señales:
 
 ---
 
-## 19. Preguntas abiertas para ti
+## 20. Preguntas abiertas para ti
 1. ¿Las cuentas de Google Play y Apple irán **a nombre del gimnasio** (organización, con RUC y D-U-N-S) o **a tu nombre**?
 2. ¿Qué **dominio** usaremos (para los QR, la política de privacidad y el panel)?
 3. ¿El gym tiene **socios menores de 18 años**?

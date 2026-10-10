@@ -58,7 +58,7 @@
 
 ### Miércoles — Cuentas y servicios
 - **B1.1 (tú)** Crear cuenta y proyecto en **Supabase** (región más cercana a Perú). ⏱30m
-  - **PA:** tienes `Project URL` y `anon key` copiadas en `SETUP.md` (NO en Git).
+  - **PA:** tienes `Project URL` y `publishable key` copiadas en `SETUP.md` (NO en Git).
 - **B1.2 (tú)** Crear cuenta **Google Play Developer** (US$25) + verificación de identidad. ⏱40m
   - **PA:** la consola de Play Console abre tu cuenta activa.
 - **B2.1 (tú)** Registrar **dominio** + crear **correo de soporte**. ⏱40m

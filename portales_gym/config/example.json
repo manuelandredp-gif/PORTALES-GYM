@@ -1,0 +1,6 @@
+{
+  "ENTORNO": "dev",
+  "SUPABASE_URL": "https://TU-PROYECTO.supabase.co",
+  "SUPABASE_PUBLISHABLE_KEY": "PEGA-AQUI-LA-PUBLISHABLE-KEY",
+  "SENTRY_DSN": ""
+}

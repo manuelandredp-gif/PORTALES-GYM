@@ -1,11 +1,11 @@
 {
-    "name": "portales_gym",
-    "short_name": "portales_gym",
+    "name": "Portales Gym",
+    "short_name": "Portales Gym",
     "start_url": ".",
     "display": "standalone",
-    "background_color": "#0175C2",
-    "theme_color": "#0175C2",
-    "description": "A new Flutter project.",
+    "background_color": "#080809",
+    "theme_color": "#080809",
+    "description": "App del socio de Portales Gym",
     "orientation": "portrait-primary",
     "prefer_related_applications": false,
     "icons": [

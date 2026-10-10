@@ -1,0 +1,15 @@
+# Pantalla de carga (la que se ve mientras la app arranca).
+# Regenerar después de cambiar el logo:  dart run flutter_native_splash:create
+flutter_native_splash:
+  color: "#080809" # fondo oscuro del MVP (--bg)
+  image: branding/splash_logo.png
+
+  # Android 12+ usa su propio formato: ícono redondo al centro sobre el color de fondo.
+  android_12:
+    color: "#080809"
+    image: branding/icono_foreground.png
+
+  android: true
+  ios: true
+  web: true
+  fullscreen: false
