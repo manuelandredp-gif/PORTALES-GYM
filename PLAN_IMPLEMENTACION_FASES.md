@@ -133,7 +133,7 @@
 - [ ] Logo original del gimnasio en **1024×1024**, ideal con fondo transparente → Fase IX.
 - [x] ~~Tipografías incluidas dentro de la app~~ → resuelto en I.11.
 - [x] ~~Versiones fijadas de `path_provider`~~ → resuelto en I.11 (el paquete ya no está en el proyecto).
-- [ ] Repositorio remoto en GitHub (respaldo) → Fase II.
+- [x] ~~Repositorio remoto en GitHub~~ → hecho el 2026-10-10 (privado).
 - [ ] iOS aún no probado (se hará con Codemagic y TestFlight) → Fase IX.
 
 ---
@@ -145,7 +145,7 @@
 ## II.1 Cuentas y servicios
 - [ ] (tú) Cuenta de Supabase y proyecto **`portales-dev`** en la región **São Paulo**; guardar la contraseña de la base de datos en un gestor.
 - [ ] (tú) Pegar la URL y la **publishable key** en `config/dev.json` → la app muestra **"Conectado a Supabase ✓"**.
-- [ ] (tú) Repositorio **privado** en GitHub y primer `git push`.
+- [x] (tú) Repositorio **privado** en GitHub (`manuelandredp-gif/PORTALES-GYM`) y primer `git push` (2026-10-10).
 - [ ] (tú) Decidir **a nombre de quién** irán las cuentas de Google Play y Apple (gimnasio u organización) — §13.1.
 - [ ] (tú) Cuenta de Google Play Developer (US$25).
 - [ ] (tú) Dominio y correo de soporte.
