@@ -1,35 +1,32 @@
 import 'package:flutter/material.dart';
-import 'package:google_fonts/google_fonts.dart';
 
 import 'colores.dart';
 
-/// Tipografías del MVP:
-/// - Títulos y números grandes: Big Shoulders (en el MVP, "Big Shoulders Display").
-/// - Texto y botones: Inter.
+/// Tipografías del MVP, incluidas en la app (`assets/fonts/`, licencia SIL OFL):
+/// - Títulos y números grandes: Big Shoulders (700, 800, 900).
+/// - Texto y botones: Inter (400, 600, 700).
 ///
 /// Los tamaños siguen los más usados en la maqueta (11–15 px en texto).
 abstract final class AppTipografia {
-  /// `true`: descarga las fuentes de Google Fonts (desarrollo).
-  /// Las pruebas lo ponen en `false` porque no tienen internet.
-  /// Pendiente S9: incluir las fuentes en assets/fonts para que funcionen sin conexión.
-  static bool descargarFuentes = true;
+  static const familiaTitulos = 'Big Shoulders';
+  static const familiaTexto = 'Inter';
 
-  static TextStyle _titulo(double tamano, FontWeight peso) {
-    final estilo = TextStyle(
-      fontSize: tamano,
-      fontWeight: peso,
-      color: AppColores.texto,
-      height: 1.05,
-    );
-    return descargarFuentes
-        ? GoogleFonts.bigShoulders(textStyle: estilo)
-        : estilo.copyWith(fontFamily: 'Big Shoulders');
-  }
+  static TextStyle _titulo(double tamano, FontWeight peso) => TextStyle(
+        fontFamily: familiaTitulos,
+        fontSize: tamano,
+        fontWeight: peso,
+        color: AppColores.texto,
+        height: 1.05,
+      );
 
-  static TextStyle _texto(double tamano, FontWeight peso, {Color color = AppColores.texto}) {
-    final estilo = TextStyle(fontSize: tamano, fontWeight: peso, color: color, height: 1.4);
-    return descargarFuentes ? GoogleFonts.inter(textStyle: estilo) : estilo.copyWith(fontFamily: 'Inter');
-  }
+  static TextStyle _texto(double tamano, FontWeight peso, {Color color = AppColores.texto}) =>
+      TextStyle(
+        fontFamily: familiaTexto,
+        fontSize: tamano,
+        fontWeight: peso,
+        color: color,
+        height: 1.4,
+      );
 
   static TextTheme get textTheme => TextTheme(
         displayLarge: _titulo(40, FontWeight.w900), // cifras grandes (kcal, peso)

@@ -1610,14 +1610,14 @@ En **Perfil → Acerca de → Licencias** se muestran:
 | Dentro de la app solo van las imágenes que se muestran; las fuentes de branding quedan en `branding/` | ✅ Aplicado: de 1 980 KB a 20 KB |
 | Imágenes en **WebP** y al tamaño de uso (ej. logo de 160 px lógicos → 480 px reales para pantallas 3x) | ✅ Aplicado al logo; regla para toda imagen nueva |
 | Íconos de Material: solo los usados (Flutter lo hace solo al compilar en release) | ✅ Automático |
-| Tipografías incluidas en la app solo con los pesos usados (Inter 400/500/600/700, Big Shoulders 700/800/900) en vez de descargarlas | S9 |
+| Tipografías incluidas en la app solo con los pesos usados (Inter 400/600/700, Big Shoulders 700/800/900) en vez de descargarlas; se eliminó `google_fonts` y con él `path_provider` | ✅ Aplicado (2026-10-10) |
 | Publicar como **App Bundle (AAB)**: cada teléfono descarga solo su arquitectura | S9 |
 | Compilar release con `--obfuscate --split-debug-info=build/symbols` (código más pequeño y protegido; símbolos a Sentry) | S9 |
 | Revisar qué ocupa espacio con `flutter build appbundle --analyze-size` | S9 |
-| Antes de agregar un paquete nuevo: revisar su tamaño y si de verdad hace falta | Siempre |
+| Antes de agregar un paquete nuevo: revisar su tamaño y si de verdad hace falta. **Un paquete se agrega en la fase en que se usa**, no antes (se quitaron `go_router` y `cupertino_icons`, que no se usaban) | Siempre |
 
 ### 16.4 Rendimiento en ejecución
-- **Arranque:** primero se muestra la primera pantalla; Firebase, Sentry y la base local se inician después, sin bloquear. La conexión a Supabase ya tiene un límite de espera de 8 s.
+- **Arranque:** `main()` no espera nada antes de `runApp`. ✅ La conexión con Supabase se verifica en segundo plano (`estadoConexionProvider`) y la pantalla muestra "Conectando…". Firebase, Sentry y la base local seguirán la misma regla.
 - **Reconstrucciones:** widgets fijos con `const`; en Riverpod, escuchar solo el dato que la pantalla usa (`select`).
 - **Listas largas** (socios, alimentos, historial, avisos): `ListView.builder` y carga por páginas de 20 elementos.
 - **Imágenes de red:** caché local (`cached_network_image`) y decodificadas al tamaño en que se muestran (`memCacheWidth`).
@@ -1666,6 +1666,10 @@ En **Perfil → Acerca de → Licencias** se muestran:
 | Widgets | Login, cuestionario, sesión de entrenamiento, eliminar cuenta | `flutter_test` | Flujos críticos |
 | Integración | Recorrido completo en dispositivo real | `integration_test` | Antes de cada versión |
 | Beta | 10–15 socios reales durante 2 semanas | Prueba interna Play + TestFlight | Bugs críticos = 0 |
+
+**Accesibilidad (obligatoria en cada pantalla):** prueba con `meetsGuideline` (`androidTapTargetGuideline`, `iOSTapTargetGuideline`, `labeledTapTargetGuideline`, `textContrastGuideline`) y una prueba con letra al 200 % en 320×568 sin desbordes. Base: `test/socio/accesibilidad_test.dart`. Color `textoApagado` solo para elementos desactivados o texto grande.
+
+**Pruebas de punta a punta manejadas por IA:** opción evaluada `flutter-skill` (MIT); se considera desde la Fase IV y solo mediante una entrada aparte (`lib/main_e2e.dart`), nunca modificando `main.dart`.
 
 **Severidad de bugs:** crítico (pierde datos, no deja entrar, fuga de datos) → se arregla antes que nada · alto (función principal rota) → esa semana · medio/bajo → lista para después.
 

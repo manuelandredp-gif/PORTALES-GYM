@@ -23,7 +23,9 @@ abstract final class AppColores {
   // Texto
   static const texto = Color(0xFFF4F4F5); // --tx
   static const textoTenue = Color(0xFF86868C); // --tx-muted
-  static const textoApagado = Color(0xFF71717A); // --tx-dim
+  /// --tx-dim. Contraste 3.6–4.1:1: solo para elementos desactivados o texto grande
+  /// (≥ 18 px). Para texto normal usar [textoTenue] (≥ 4.8:1).
+  static const textoApagado = Color(0xFF71717A);
   static const textoClaro = Color(0xFFD1D1D6); // --tx-light
 
   // Acentos funcionales

@@ -2,7 +2,7 @@
 
 > App del socio (Android + iOS) + panel admin (web) · Flutter + Supabase · desarrollo en Windows, iOS vía Codemagic.
 > Referencias: [ARQUITECTURA.md](ARQUITECTURA.md) (qué se construye) · [PLAN_9_SEMANAS.md](PLAN_9_SEMANAS.md) (ritmo diario).
-> Última actualización: **2026-10-09** · Último commit: `171d828`.
+> Última actualización: **2026-10-10**.
 
 ## Leyenda
 - `[x]` hecho · `[ ]` pendiente · `[~]` en curso o parcial
@@ -82,7 +82,7 @@
 - [x] Configuración de ejecución compartida **"Socio (dev)"** (`.run/Socio_dev.run.xml`).
 
 ## I.6 Código base
-- [x] Paquetes: `supabase_flutter`, `flutter_riverpod`, `go_router`, `google_fonts`, `http`.
+- [x] Paquetes: `supabase_flutter`, `flutter_riverpod`, `http` (se quitaron `go_router`, `google_fonts` y `cupertino_icons` en I.11).
 - [x] Configuración por entorno con `--dart-define-from-file` (`config/example.json` en Git; `config/dev.json` fuera).
 - [x] Clave pública de Supabase con el nombre nuevo: **publishable key** (antes "anon key").
 - [x] `lib/shared/config/` (`AppConfig`, `Entorno`).
@@ -116,10 +116,23 @@
 | Compilación lanzada en "Windows (desktop)" | Destino equivocado en el selector | Usar siempre "Socio (dev)" + el teléfono |
 | Comandos que no funcionaban en la terminal | Se abría `cmd` en lugar de PowerShell | Usar las versiones de los comandos para `cmd` |
 
-## I.11 Pendientes heredados (pasan a fases siguientes)
+## I.11 Optimización y limpieza (2026-10-10)
+- [x] Auditoría de dependencias: se quitaron `go_router` y `cupertino_icons` (no se usaban) y `google_fonts`.
+- [x] Letras **incluidas en la app** (Inter 400/600/700, Big Shoulders 700/800/900), verificadas por huella SHA-256, con su licencia OFL registrada → sin descargas al arrancar y funcionan sin internet.
+- [x] Al salir `google_fonts` también salieron `path_provider`, `path_provider_android` y `path_provider_foundation` (la causa de los problemas del 9 de octubre) y 4 paquetes más.
+- [x] **Arranque inmediato:** `main()` ya no espera la verificación de Supabase (hasta 8 s); se hace en segundo plano (`lib/data/providers.dart`) con el estado "Conectando…".
+- [x] Imágenes de la pantalla de carga regeneradas cerca de su tamaño real: recursos de Android de ~2,7 MB a ~1,8 MB.
+- [x] 10 pruebas en verde (nueva: "se dibuja de inmediato y muestra Conectando…"); análisis sin problemas; comprobado en la versión web.
+- [x] Regla nueva: **un paquete se agrega en la fase en que se usa**, no antes.
+- [x] **Auditoría de accesibilidad** (`test/socio/accesibilidad_test.dart`) con las pautas de Flutter: botones de 48×48 / 44×44, etiquetas para lectores de pantalla y contraste → pasa en los 3 estados.
+- [x] Hallazgo y corrección: con letra al 200 % en un teléfono de 320×568 la pantalla se **desbordaba 389 px** → ahora se desplaza (`CustomScrollView` + `SliverFillRemaining`).
+- [x] Hallazgo y corrección: `textoApagado` (#71717A) da 3,6–4,1:1, bajo el mínimo AA de 4,5:1 → el texto de ayuda de los formularios usa `textoTenue` (4,8:1). Resto de la paleta del MVP: OK.
+- [x] Evaluado `flutter-skill` (ai-dashboad, MIT): es para pruebas de punta a punta manejadas por IA, no trae checklist de auditoría y exige instalar un paquete global, agregar una dependencia y modificar `main.dart` → **se pospone a la Fase IV** con una entrada aparte (`lib/main_e2e.dart`). 14 pruebas en verde.
+
+## I.12 Pendientes heredados (pasan a fases siguientes)
 - [ ] Logo original del gimnasio en **1024×1024**, ideal con fondo transparente → Fase IX.
-- [ ] Tipografías incluidas dentro de la app (hoy se descargan) → Fase VIII.
-- [ ] `path_provider_android` 2.2.23 y `path_provider_foundation` 2.5.1 quedaron fijadas en `pubspec.lock`; probar actualizar a las últimas → Fase VIII.
+- [x] ~~Tipografías incluidas dentro de la app~~ → resuelto en I.11.
+- [x] ~~Versiones fijadas de `path_provider`~~ → resuelto en I.11 (el paquete ya no está en el proyecto).
 - [ ] Repositorio remoto en GitHub (respaldo) → Fase II.
 - [ ] iOS aún no probado (se hará con Codemagic y TestFlight) → Fase IX.
 
@@ -210,6 +223,8 @@
 - [ ] Textos en español (`app_es.arb`) y formatos (fechas, kg, kcal).
 - [ ] Widgets: tarjeta, hero banner, chips, barra de progreso, estados de carga, vacío y error, toast.
 - [ ] Pruebas del flujo del cuestionario.
+- [ ] (opcional, con tu aprobación) Pruebas de punta a punta con `flutter-skill`: instalar la herramienta, agregar `flutter_skill` como dependencia **solo en `lib/main_e2e.dart`** (sin tocar `main.dart`) y recorrer login → cuestionario → inicio.
+- [ ] Ampliar la auditoría de accesibilidad a cada pantalla nueva (mismas pautas + letra al 200 %).
 
 **Criterios de salida:** un socio nuevo completa el cuestionario, lo cierra a mitad y retoma donde quedó; el perfil persiste tras reiniciar la app.
 
@@ -275,7 +290,7 @@
 - [ ] Inscripción del banco de datos ante la ANPDP (a nombre del gimnasio) — §11.2.
 - [ ] Estados de carga, error y sin conexión en todas las pantallas.
 - [ ] **Sentry** para errores (sin datos personales).
-- [ ] Optimización: arranque diferido, tipografías incluidas en la app, actualizar los paquetes fijados de `path_provider`, primera medición contra las metas de §16.1.
+- [ ] Optimización: arranque diferido de Firebase/Sentry, primera medición contra las metas de §16.1 en un teléfono real.
 - [ ] QA completo con checklist y `BUGS.md` → 0 bugs críticos.
 
 **Criterios de salida:** llega un push de prueba al teléfono; las URLs legales están publicadas; 0 bugs críticos; metas de rendimiento medidas en un teléfono real.

@@ -1,43 +1,67 @@
+import 'dart:async';
+
 import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:portales_gym/data/providers.dart';
 import 'package:portales_gym/data/supabase/supabase_init.dart';
 import 'package:portales_gym/design_system/design_system.dart';
 import 'package:portales_gym/socio/socio_app.dart';
 
-void main() {
-  setUpAll(() => AppTipografia.descargarFuentes = false);
+/// Monta la app reemplazando la conexión real por un resultado fijo (sin red).
+Widget _app(Future<EstadoConexion> Function() conexion) => ProviderScope(
+      overrides: [estadoConexionProvider.overrideWith((ref) => conexion())],
+      child: const SocioApp(),
+    );
 
-  testWidgets('muestra el logo y el aviso de configuración pendiente', (tester) async {
-    await tester.pumpWidget(const SocioApp(estadoConexion: EstadoConexion.sinConfigurar));
+void main() {
+  testWidgets('se dibuja de inmediato y muestra "Conectando…" mientras verifica', (tester) async {
+    final pendiente = Completer<EstadoConexion>();
+    await tester.pumpWidget(_app(() => pendiente.future));
 
     expect(find.bySemanticsLabel('Portales Gym'), findsOneWidget);
-    expect(find.text('Falta configurar Supabase'), findsOneWidget);
+    expect(find.text('Conectando…'), findsOneWidget);
+    final entrar = tester.widget<FilledButton>(find.widgetWithText(FilledButton, 'Entrar'));
+    expect(entrar.onPressed, isNull);
 
-    // Sin conexión, el botón "Entrar" está desactivado.
+    pendiente.complete(EstadoConexion.conectado);
+    await tester.pump();
+    expect(find.text('Conectado a Supabase'), findsOneWidget);
+  });
+
+  testWidgets('avisa que falta configurar Supabase y deja "Entrar" desactivado', (tester) async {
+    await tester.pumpWidget(_app(() async => EstadoConexion.sinConfigurar));
+    await tester.pump();
+
+    expect(find.text('Falta configurar Supabase'), findsOneWidget);
     final entrar = tester.widget<FilledButton>(find.widgetWithText(FilledButton, 'Entrar'));
     expect(entrar.onPressed, isNull);
   });
 
-  testWidgets('con conexión activa "Entrar" y muestra el estado conectado', (tester) async {
-    await tester.pumpWidget(const SocioApp(estadoConexion: EstadoConexion.conectado));
+  testWidgets('con conexión activa "Entrar"', (tester) async {
+    await tester.pumpWidget(_app(() async => EstadoConexion.conectado));
+    await tester.pump();
 
-    expect(find.text('Conectado a Supabase'), findsOneWidget);
     final entrar = tester.widget<FilledButton>(find.widgetWithText(FilledButton, 'Entrar'));
     expect(entrar.onPressed, isNotNull);
   });
 
   testWidgets('avisa cuando Supabase no responde', (tester) async {
-    await tester.pumpWidget(const SocioApp(estadoConexion: EstadoConexion.sinRespuesta));
+    await tester.pumpWidget(_app(() async => EstadoConexion.sinRespuesta));
+    await tester.pump();
 
     expect(find.text('Supabase no responde'), findsOneWidget);
   });
 
-  testWidgets('usa el tema oscuro con el amarillo del MVP', (tester) async {
-    await tester.pumpWidget(const SocioApp(estadoConexion: EstadoConexion.conectado));
+  testWidgets('usa el tema oscuro y las letras del MVP incluidas en la app', (tester) async {
+    await tester.pumpWidget(_app(() async => EstadoConexion.conectado));
+    await tester.pump();
 
     final tema = Theme.of(tester.element(find.text('Tacna · Solo para socios')));
     expect(tema.brightness, Brightness.dark);
     expect(tema.colorScheme.primary, AppColores.acento);
     expect(tema.scaffoldBackgroundColor, AppColores.fondo);
+    expect(tema.textTheme.bodyMedium?.fontFamily, AppTipografia.familiaTexto);
+    expect(tema.textTheme.displayLarge?.fontFamily, AppTipografia.familiaTitulos);
   });
 }

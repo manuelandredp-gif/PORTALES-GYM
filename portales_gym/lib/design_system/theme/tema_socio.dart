@@ -89,7 +89,8 @@ abstract final class TemaSocio {
           horizontal: AppEspaciado.ml,
           vertical: AppEspaciado.ml,
         ),
-        hintStyle: textos.bodyMedium?.copyWith(color: AppColores.textoApagado),
+        // textoTenue: 4.8:1 sobre superficie2 (textoApagado solo daba 3.6:1, bajo el mínimo AA).
+        hintStyle: textos.bodyMedium?.copyWith(color: AppColores.textoTenue),
         labelStyle: textos.bodyMedium?.copyWith(color: AppColores.textoTenue),
         border: bordeCampo,
         enabledBorder: bordeCampo,
