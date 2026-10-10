@@ -1,0 +1,333 @@
+# Plan de implementación por fases — Portales Gym 2026
+
+> App del socio (Android + iOS) + panel admin (web) · Flutter + Supabase · desarrollo en Windows, iOS vía Codemagic.
+> Referencias: [ARQUITECTURA.md](ARQUITECTURA.md) (qué se construye) · [PLAN_9_SEMANAS.md](PLAN_9_SEMANAS.md) (ritmo diario).
+> Última actualización: **2026-10-09** · Último commit: `171d828`.
+
+## Leyenda
+- `[x]` hecho · `[ ]` pendiente · `[~]` en curso o parcial
+- **(tú)** lo hace el desarrollador · **(juntos)** en sesión con Claude
+- `Sx` = semana del plan de 9 semanas · `§N` = sección de ARQUITECTURA.md
+
+## Tablero general
+
+| Fase | Nombre | Semanas | Estado |
+|---|---|---|---|
+| **I** | Planificación, entorno y base del proyecto | S1 | ✅ **Completada** (2026-10-08 → 10-09) |
+| II | Cuentas, backend y seguridad | S1–S2 | ⏳ Siguiente |
+| III | Catálogos reales y panel admin base | S3 | Pendiente |
+| IV | App del socio: navegación, inicio, cuestionario y perfil | S4 | Pendiente |
+| V | IA de rutinas y nutrición + entrenamiento | S5 | Pendiente |
+| VI | QR de máquinas, asistencia y nutrición detallada | S6 | Pendiente |
+| VII | Progreso, avisos, retención y eliminación de cuenta | S7 | Pendiente |
+| VIII | Notificaciones, legal, robustez y optimización | S8 | Pendiente |
+| IX | Beta y publicación (Google Play → App Store) | S9 (+S10 colchón) | Pendiente |
+| X | Operación y mejora continua (post-lanzamiento) | Continuo | Pendiente |
+
+## Reglas que aplican a todas las fases
+1. Una fase se cierra solo cuando cumple **todos** sus criterios de salida.
+2. Cada día termina con commit; cada viernes, `git push` al remoto.
+3. `flutter analyze` sin problemas y `flutter test` en verde antes de cada commit.
+4. Los comandos `flutter pub ...` se ejecutan en el equipo real (terminal de Android Studio); la app Android se compila desde Android Studio (§16.2).
+5. Nada de claves en Git: `config/dev.json`, `config/prod.json`, keystore y llaves de Apple/Firebase quedan fuera.
+
+---
+
+# FASE I — Planificación, entorno y base del proyecto ✅ COMPLETADA
+
+**Objetivo:** pasar de una maqueta web a un proyecto Flutter real, funcionando en un teléfono, con la arquitectura definida.
+**Fechas:** 2026-10-08 → 2026-10-09 · **Commits:** `256e72e`, `171d828`
+
+## I.1 Análisis y planificación
+- [x] Análisis completo del MVP (`Maqueta MVP del applicativo`): app del socio, panel admin, propuesta comercial, servicios de dominio, datos JSON y sistema de diseño.
+- [x] Plan general: `PLAN_APP_OFICIAL.md` (stack, cuentas, costos, requisitos de tiendas).
+- [x] Plan de 9 semanas día por día con bloques, tiempos, pruebas de aceptación y commits: `PLAN_9_SEMANAS.md`.
+- [x] Aclaraciones resueltas: una sola cuenta de desarrollador sirve para muchas apps; se puede publicar en App Store sin Mac (Codemagic).
+
+## I.2 Decisiones de arquitectura (firmadas)
+- [x] Flutter para Android, iOS y panel web.
+- [x] Supabase como backend (Auth, Postgres, Storage, Realtime, Edge Functions).
+- [x] **Multi-gimnasio** desde el día 1 (`gym_id` + RLS).
+- [x] Cálculos del socio en Dart (offline); métricas de gestión en SQL.
+- [x] Panel admin en Flutter Web.
+- [x] IA con la API de Claude solo desde Edge Functions.
+- [x] iOS sin Mac con Codemagic.
+- [x] **Un solo proyecto Flutter con dos entradas** (`main.dart` app · `main_admin.dart` panel) en lugar de monorepo.
+
+## I.3 Documento de arquitectura (`ARQUITECTURA.md` v2.4)
+- [x] §0–2 Decisiones, alcance v1, requisitos no funcionales, diagrama y 6 flujos principales.
+- [x] §3 Organización del código: diagrama de carpetas, capas, reglas de importación, convenciones e **inventario de ~280 archivos** por semana.
+- [x] §4 Modelo de datos: ~25 tablas, enums, vistas de métricas, RLS por rol, Storage, borrado de cuenta.
+- [x] §5–13 Dominio en Dart, pantallas de la app y del panel, IA, push, QR y asistencia, seguridad y Ley 29733, CI/CD y firma, publicación en tiendas.
+- [x] §15 Fuentes de datos y repositorios: exercises-dataset (MIT), free-exercise-db (dominio público), wger (CC-BY-SA), Tablas Peruanas INS 2023, apps para estudiar (wger, Nexc, GRIT…), reglas de licencias (GPL/AGPL no se copia).
+- [x] §16 Optimización y rendimiento: metas medibles y calendario.
+- [x] §17–20 Pruebas, costos y riesgos, glosario, preguntas abiertas.
+
+## I.4 Entorno de desarrollo
+- [x] Ya existían: Git 2.51, VS Code, Node 24.
+- [x] Flutter 3.47.6 (Dart 3.13.5) en `C:\Users\Manuel_Dongo\Documents\flutter` + PATH de usuario.
+- [x] Android Studio + plugins Flutter y Dart.
+- [x] Android SDK 36/37 + **Command-line Tools**.
+- [x] `flutter doctor`: **No issues found**.
+- [x] Hipervisor de Windows activo (`hypervisorlaunchtype auto`) y aceleración WHPX verificada.
+- [x] Emulador **Medium Phone API 37.0** (Android 17) con dibujo por software y arranque en frío (la GPU AMD Vega se colgaba).
+- [x] **NDK 28.2.13676358** instalado con la herramienta nueva de Android (Gradle no lograba descargarlo solo).
+- [x] Exclusiones del antivirus de Windows para proyecto, Flutter, Android SDK, Gradle y paquetes de Dart.
+
+## I.5 Repositorio y proyecto
+- [x] Repositorio Git propio en `APP Portales Gym` (rama `main`), separado del de `Pictures`.
+- [x] `.gitignore` (claves, config por entorno, zip, fotos, capturas) y `.gitattributes` (fin de línea LF).
+- [x] Proyecto Flutter `portales_gym` (Android, iOS, web), organización `pe.portalesgym`.
+- [x] Nombre visible **"Portales Gym"** en Android, iOS y web.
+- [x] Configuración de ejecución compartida **"Socio (dev)"** (`.run/Socio_dev.run.xml`).
+
+## I.6 Código base
+- [x] Paquetes: `supabase_flutter`, `flutter_riverpod`, `go_router`, `google_fonts`, `http`.
+- [x] Configuración por entorno con `--dart-define-from-file` (`config/example.json` en Git; `config/dev.json` fuera).
+- [x] Clave pública de Supabase con el nombre nuevo: **publishable key** (antes "anon key").
+- [x] `lib/shared/config/` (`AppConfig`, `Entorno`).
+- [x] `lib/data/supabase/supabase_init.dart`: inicia Supabase y **verifica que responda** (límite de 8 s).
+- [x] `lib/design_system/`: colores, tipografía (Big Shoulders + Inter), espaciado, radios, sombras y animaciones tomados de `tokens.css`; tema oscuro de la app.
+- [x] `lib/socio/socio_app.dart`: pantalla de arranque provisional con el estado de conexión.
+- [x] `lib/main.dart`: nuevo arranque.
+
+## I.7 Identidad visual
+- [x] Logo oficial (tomado de la maqueta) como **ícono** en Android (adaptativo), iOS y web.
+- [x] **Pantalla de carga** con fondo de marca y logo (Android, Android 12+, iOS, web).
+- [x] Logo en la pantalla de inicio (WebP de 20 KB).
+- [x] Imágenes fuente en `branding/` con su `LEEME.md`.
+
+## I.8 Calidad y verificación
+- [x] 9 pruebas automáticas (configuración, pantalla de arranque, tema) en verde.
+- [x] `flutter analyze`: sin problemas.
+- [x] **App corriendo en el emulador de Android Studio** con logo, ícono y pantalla de carga (captura en `capturas/`).
+
+## I.9 Optimización inicial
+- [x] Gradle: caché y compilación en paralelo; memoria 6 GB (Kotlin 2 GB).
+- [x] Imágenes dentro de la app: de 1 980 KB a 20 KB.
+
+## I.10 Problemas resueltos y lecciones
+| Problema | Causa | Solución |
+|---|---|---|
+| El emulador no arrancaba ("hipervisor no habilitado") tras 3 reinicios | La función estaba instalada, pero el arranque de Windows la tenía apagada | `bcdedit /set hypervisorlaunchtype auto` y reinicio |
+| Emulador "offline", colgado o que se cerraba | Estado guardado dañado y fallas de la GPU integrada AMD | Dibujo por software + arranque en frío + limpiar bloqueos |
+| Gradle: "Package 28.2.13676358 not found" | La herramienta nueva de Android nombra los paquetes con `/` y Gradle los pide con `;` | Instalar el NDK manualmente con `android sdk install ndk/…` |
+| Errores falsos: "'NSString'/'Pointer' isn't a type", "no se encuentra ProviderScope" | Paquetes descargados desde el entorno aislado de Claude, invisibles para Android Studio | Ejecutar `flutter pub get` en el equipo real |
+| Compilación lanzada en "Windows (desktop)" | Destino equivocado en el selector | Usar siempre "Socio (dev)" + el teléfono |
+| Comandos que no funcionaban en la terminal | Se abría `cmd` en lugar de PowerShell | Usar las versiones de los comandos para `cmd` |
+
+## I.11 Pendientes heredados (pasan a fases siguientes)
+- [ ] Logo original del gimnasio en **1024×1024**, ideal con fondo transparente → Fase IX.
+- [ ] Tipografías incluidas dentro de la app (hoy se descargan) → Fase VIII.
+- [ ] `path_provider_android` 2.2.23 y `path_provider_foundation` 2.5.1 quedaron fijadas en `pubspec.lock`; probar actualizar a las últimas → Fase VIII.
+- [ ] Repositorio remoto en GitHub (respaldo) → Fase II.
+- [ ] iOS aún no probado (se hará con Codemagic y TestFlight) → Fase IX.
+
+---
+
+# FASE II — Cuentas, backend y seguridad
+**Semanas:** resto de S1 + S2 · **Objetivo:** base de datos real, segura y con login funcionando.
+**Depende de:** Fase I · **Arquitectura:** §4, §11
+
+## II.1 Cuentas y servicios
+- [ ] (tú) Cuenta de Supabase y proyecto **`portales-dev`** en la región **São Paulo**; guardar la contraseña de la base de datos en un gestor.
+- [ ] (tú) Pegar la URL y la **publishable key** en `config/dev.json` → la app muestra **"Conectado a Supabase ✓"**.
+- [ ] (tú) Repositorio **privado** en GitHub y primer `git push`.
+- [ ] (tú) Decidir **a nombre de quién** irán las cuentas de Google Play y Apple (gimnasio u organización) — §13.1.
+- [ ] (tú) Cuenta de Google Play Developer (US$25).
+- [ ] (tú) Dominio y correo de soporte.
+- [ ] (juntos) Instalar la **Supabase CLI** y enlazar el proyecto (`supabase/` en la raíz del repositorio).
+
+## II.2 Esquema de base de datos (migraciones)
+- [ ] Enums (§4.4).
+- [ ] Tablas núcleo: `gyms`, `profiles`, `membership_plans`, `memberships`.
+- [ ] Catálogos: `exercises`, `machines`, `machine_exercises`, `foods`, `food_substitutes`, `pantry_items`.
+- [ ] Tablas del socio: `onboarding_responses`, `routines`, `routine_days`, `routine_items`, `workout_sessions`, `workout_sets`, `personal_records`, `nutrition_plans`, `meals`, `meal_items`, `progress_entries`, `progress_photos`, `check_ins`.
+- [ ] Comunicación: `notices`, `notice_reads`, `push_tokens`, `notification_preferences`.
+- [ ] Control: `ai_generations`, `audit_log`.
+- [ ] Triggers de `updated_at`.
+- [ ] **Índices** de `gym_id` y compuestos `(member_id, fecha)` (§16.5).
+
+## II.3 Seguridad
+- [ ] Custom Access Token Hook: `gym_id` y `rol` dentro del token.
+- [ ] Políticas **RLS** tabla por tabla según §4.6, con `(select auth.uid())`.
+- [ ] Buckets de Storage y sus políticas (§4.7).
+- [ ] Prueba `supabase/tests/rls_matriz_test.sql` con 2 gimnasios y 2 socios: **0 fugas**.
+- [ ] Datos semilla mínimos: 1 gimnasio y 2 perfiles de prueba.
+
+## II.4 Login real en la app
+- [ ] `core/errors/` (`Failure`, `Result`) y `core/repositories/auth_repository.dart`.
+- [ ] `data/repositories/supabase_auth_repository.dart` y `data/providers.dart`.
+- [ ] Pantallas: `login_screen`, `recuperar_clave_screen`, `nueva_clave_screen`.
+- [ ] `auth_controller` y `sesion_provider`.
+- [ ] Widgets base: `boton_primario`, `boton_secundario`, `campo_texto`; `shared/utils/validadores.dart`.
+- [ ] Pruebas del repositorio de autenticación (con repositorio falso) y de la pantalla de login.
+
+**Criterios de salida:** la app muestra "Conectado a Supabase ✓"; un socio de prueba entra, cierra sesión y recupera su clave por correo; la matriz RLS pasa; esquema completo con migraciones en Git.
+**Riesgos:** RLS mal configurada (o se ve todo o no se ve nada) → probar siempre con 2 gimnasios.
+
+---
+
+# FASE III — Catálogos reales y panel admin base
+**Semana:** S3 · **Objetivo:** datos del gimnasio cargados y un panel donde el admin ve a sus socios.
+**Depende de:** Fase II · **Arquitectura:** §4.9, §7, §15
+
+## III.1 Catálogo de máquinas y ejercicios
+- [ ] (tú) Fotos de cada máquina y del equipo libre en `fotos_maquinas/` (de frente, de costado, placa de marca) + `nombres.txt`.
+- [ ] (juntos) Identificar el equipo y asignar códigos `GYM-001…GYM-028` y zona.
+- [ ] (juntos) Filtrar `hasaneyldrm/exercises-dataset` (datos MIT, instrucciones en español) por el equipo real.
+- [ ] (juntos) Cruzar con las plantillas `TPL` del MVP y proponer reemplazos.
+- [ ] (juntos) Imágenes con licencia (free-exercise-db / wger) con `media_license` y `media_author`.
+- [ ] (tú) Revisar y aprobar la tabla final.
+- [ ] `supabase/seed/datos/ejercicios.csv`, `maquinas.csv`.
+
+## III.2 Catálogo de alimentos
+- [ ] Extraer 150–200 alimentos comunes de las **Tablas Peruanas INS 2023** + los 14 del MVP.
+- [ ] Sustitutos y despensa (`substitutes.json`, `PANTRY`).
+- [ ] `alimentos.csv`, `sustitutos.csv`, `planes.csv` y `seed.sql`.
+
+## III.3 Panel admin (Flutter Web)
+- [ ] `main_admin.dart`, `admin_app`, `admin_router`, `admin_shell` (menú lateral), `tema_admin`.
+- [ ] Login del admin con verificación de rol.
+- [ ] Sección **Socios**: tabla, búsqueda, filtros, detalle, alta (Edge Function `alta-socio` que invita por correo) y membresías.
+- [ ] Configuración de ejecución **"Admin (dev)"** para Chrome.
+- [ ] Paginación de listas (§16.5).
+
+**Criterios de salida:** el catálogo real está cargado en Supabase; el admin entra al panel, da de alta un socio y el socio recibe la invitación; un socio no puede entrar al panel.
+
+---
+
+# FASE IV — App del socio: navegación, inicio, cuestionario y perfil
+**Semana:** S4 · **Objetivo:** el socio entra, recorre la app y completa el cuestionario.
+**Depende de:** Fases II y III · **Arquitectura:** §6
+
+- [ ] `socio_router` con redirecciones (sin sesión, membresía vencida, cuestionario pendiente) y `socio_shell` (5 pestañas).
+- [ ] Pantalla de **membresía vencida** (reemplaza la simulación con clave `1234` del MVP).
+- [ ] **Inicio**: saludo, entrenamiento de hoy, kcal del día, último aviso, banners.
+- [ ] **Consentimiento de datos de salud** antes del cuestionario (§11.2).
+- [ ] **Cuestionario de 14 pasos** del MVP con guardado parcial y validaciones (`onboarding_validator`).
+- [ ] **Perfil**: ver y editar datos, cerrar sesión.
+- [ ] Textos en español (`app_es.arb`) y formatos (fechas, kg, kcal).
+- [ ] Widgets: tarjeta, hero banner, chips, barra de progreso, estados de carga, vacío y error, toast.
+- [ ] Pruebas del flujo del cuestionario.
+
+**Criterios de salida:** un socio nuevo completa el cuestionario, lo cierra a mitad y retoma donde quedó; el perfil persiste tras reiniciar la app.
+
+---
+
+# FASE V — IA de rutinas y nutrición + entrenamiento
+**Semana:** S5 · **Objetivo:** la IA genera rutina y dieta reales, y el socio registra sus series.
+**Depende de:** Fase IV · **Arquitectura:** §5, §8, §16.6
+
+- [ ] (tú) Cuenta y clave de la API de Claude, guardada como secreto en Supabase.
+- [ ] Portar a Dart los cálculos del MVP con sus pruebas: `MetabolicCalculator`, `Macros`, `WeightKg`, `MemberCode`, `HydrationService`, `ProgressiveOverloadService`, `BarbellPlateCalculator`.
+- [ ] Edge Functions `generar-rutina` y `generar-nutricion`: prompts, JSON con esquema, validación contra el catálogo, respaldo con las plantillas del MVP, *prompt caching*, topes de uso.
+- [ ] Flujo asíncrono: `ai_generations` + Realtime + pantalla "Generando tu plan".
+- [ ] Pantallas **Rutinas**, **Día**, **Sesión** (registro de series, peso sugerido, discos, descanso) y **Récords**.
+- [ ] Plan de **nutrición** (comidas del día, kcal y macros).
+- [ ] Base local (Drift) y cola de sincronización: registrar series sin internet.
+
+**Criterios de salida:** al terminar el cuestionario se crea una rutina real (o la plantilla si la IA falla); el socio registra series sin internet y se sincronizan al volver la conexión; todas las pruebas de los cálculos portados pasan.
+
+---
+
+# FASE VI — QR de máquinas, asistencia y nutrición detallada
+**Semana:** S6 · **Objetivo:** escanear máquinas, ver su video y marcar asistencia.
+**Depende de:** Fases III y V · **Arquitectura:** §10
+
+- [ ] Escáner QR (permiso de cámara con su texto de justificación).
+- [ ] Ficha de máquina con **video** (streaming 720p) y "registrar series aquí".
+- [ ] Consulta de máquina **sin sesión** (visitante) + invitación a registrarse.
+- [ ] **Check-in** con el QR de la entrada (1 cada 3 horas) y check-in manual desde el panel.
+- [ ] (tú) Grabar los videos de las máquinas (30–45 s, 720p).
+- [ ] Panel: máquinas (alta, edición, video) e **impresión de QR** en hoja A4.
+- [ ] Nutrición detallada: detalle de comida y **sustituciones** con recálculo de macros.
+- [ ] Deep links: `assetlinks.json` y `apple-app-site-association` en el dominio.
+
+**Criterios de salida:** un QR impreso abre la ficha correcta en la app y, sin app, en la web; los check-ins aparecen en el panel.
+
+---
+
+# FASE VII — Progreso, avisos, retención y eliminación de cuenta
+**Semana:** S7 · **Objetivo:** cerrar los módulos del socio y las métricas del gimnasio.
+**Depende de:** Fase VI · **Arquitectura:** §4.5, §4.8, §6, §7
+
+- [ ] **Progreso**: peso y medidas, historial, gráfico y **fotos privadas** (comprimidas, URLs firmadas).
+- [ ] **Avisos, eventos y clases** en la app, con detalle y estado de leído.
+- [ ] Panel: crear, editar y programar avisos con audiencia.
+- [ ] Vistas de métricas (`v_member_adherence`, `v_churn_risk`, `v_occupancy_hourly`, `v_dashboard_kpis`) materializadas y refrescadas con `pg_cron`.
+- [ ] Panel: **dashboard**, **retención** y **asistencia**.
+- [ ] (tú) Validar con el dueño las reglas de riesgo de abandono (10 días = alto, 5 = medio).
+- [ ] **Eliminar cuenta** dentro de la app (Edge Function `eliminar-cuenta`): borra, anonimiza y cierra sesión.
+
+**Criterios de salida:** el admin publica un aviso y aparece en la app; el dashboard muestra métricas reales; una cuenta de prueba eliminada no puede volver a entrar y sus fotos ya no existen.
+
+---
+
+# FASE VIII — Notificaciones, legal, robustez y optimización
+**Semana:** S8 · **Objetivo:** app estable, con push y lista legalmente.
+**Depende de:** Fase VII · **Arquitectura:** §9, §11, §16
+
+- [ ] (tú) Proyecto Firebase; `google-services.json` (fuera de Git).
+- [ ] Push en Android: tokens, preferencias, horario silencioso; Edge Function `enviar-push` (FCM HTTP v1).
+- [ ] Push al publicar un aviso; recordatorios y "plan listo".
+- [ ] (tú) Política de privacidad y términos publicados en el dominio; enlazados en la app (pantallas legal y licencias).
+- [ ] Inscripción del banco de datos ante la ANPDP (a nombre del gimnasio) — §11.2.
+- [ ] Estados de carga, error y sin conexión en todas las pantallas.
+- [ ] **Sentry** para errores (sin datos personales).
+- [ ] Optimización: arranque diferido, tipografías incluidas en la app, actualizar los paquetes fijados de `path_provider`, primera medición contra las metas de §16.1.
+- [ ] QA completo con checklist y `BUGS.md` → 0 bugs críticos.
+
+**Criterios de salida:** llega un push de prueba al teléfono; las URLs legales están publicadas; 0 bugs críticos; metas de rendimiento medidas en un teléfono real.
+
+---
+
+# FASE IX — Beta y publicación (Google Play → App Store)
+**Semana:** S9 (+S10 de colchón) · **Objetivo:** app enviada a las dos tiendas.
+**Depende de:** Fase VIII · **Arquitectura:** §12, §13
+
+## IX.1 Preparación
+- [ ] (tú) Logo original en 1024×1024 → regenerar ícono y pantalla de carga.
+- [ ] Capturas de pantalla y textos de las fichas (es-PE).
+- [ ] Proyecto Supabase **`portales-prod`** + `config/prod.json` + migraciones aplicadas.
+- [ ] Versión `1.0.0+1`; compilación release con `--obfuscate --split-debug-info`; revisión con `--analyze-size` (< 25 MB).
+
+## IX.2 Google Play
+- [ ] Keystore creado y respaldado en 3 lugares; Play App Signing activado.
+- [ ] AAB en **pruebas internas**; instalación en un teléfono real.
+- [ ] Si la cuenta es personal y nueva: **prueba cerrada** (12 testers durante 14 días) **[verificar]**.
+- [ ] Formulario de seguridad de datos, clasificación IARC, permisos, eliminación de cuenta.
+- [ ] Beta con 10–15 socios reales durante 2 semanas.
+- [ ] Envío a producción con lanzamiento por etapas.
+
+## IX.3 App Store (sin Mac)
+- [ ] (tú) Apple Developer Program (US$99/año) y app creada en App Store Connect.
+- [ ] Codemagic: API key de App Store Connect, firma automática, build iOS.
+- [ ] TestFlight en un iPhone (prestado si hace falta).
+- [ ] Etiquetas de privacidad, cuenta demo y notas para el revisor.
+- [ ] Envío a revisión; iterar los rechazos (semana 10 de colchón).
+
+**Criterios de salida:** Google Play publicada (o en revisión final); App Store enviada a revisión.
+
+---
+
+# FASE X — Operación y mejora continua (post-lanzamiento)
+**Desde el lanzamiento · Objetivo:** sostener la app y hacerla crecer según la propuesta comercial.
+
+## X.1 Operación
+- [ ] Monitoreo semanal: errores (Sentry), uso de Supabase (< 70 %), costo de IA, valoraciones en las tiendas.
+- [ ] Respaldo nocturno de la base de datos y prueba mensual de restauración.
+- [ ] Soporte según el SLA de la propuesta; 4 h de mejoras al mes.
+- [ ] Revisión anual: renovación de Apple, dominio y nivel de API exigido por Google.
+
+## X.2 Versión 1.1
+- [ ] Ranking y gamificación (con consentimiento).
+- [ ] Referidos.
+- [ ] Lectura de **códigos de barras** de alimentos (Open Food Facts).
+- [ ] GIFs de ejercicios (solo con permiso escrito de Gym visual — §15.3).
+
+## X.3 Versión 2
+- [ ] Pagos de membresías dentro de la app.
+- [ ] Reserva de cupos en clases.
+- [ ] Integración con relojes (Health Connect / Apple Health).
+- [ ] **Segundo gimnasio** (multi-tenant ya preparado): alta del gimnasio, catálogo y marca propios.
