@@ -4,6 +4,8 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../data/providers.dart';
 import '../data/supabase/supabase_init.dart';
 import '../design_system/design_system.dart';
+import 'features/auth/presentation/login_screen.dart';
+import 'features/home/presentation/home_screen.dart';
 
 /// Raíz visual de la app del socio: tema e (desde la semana 4) rutas.
 class SocioApp extends StatelessWidget {
@@ -63,13 +65,28 @@ class _PantallaArranque extends ConsumerWidget {
                     const Spacer(),
                     FilledButton(
                       onPressed: estadoConexion == EstadoConexion.conectado
-                          ? () {}
+                          ? () {
+                              // Si ya hay sesión guardada, entra directo al inicio.
+                              final haySesion =
+                                  ref.read(authRepositoryProvider).haySesion;
+                              Navigator.of(context).push(
+                                MaterialPageRoute(
+                                  builder: (_) => haySesion
+                                      ? const HomeScreen()
+                                      : const LoginScreen(),
+                                ),
+                              );
+                            }
                           : null,
                       child: const Text('Entrar'),
                     ),
                     const SizedBox(height: AppEspaciado.m),
                     OutlinedButton(
-                      onPressed: () {},
+                      onPressed: () => ScaffoldMessenger.of(context).showSnackBar(
+                        const SnackBar(
+                          content: Text('La consulta de máquinas llega en la Fase VI.'),
+                        ),
+                      ),
                       child: const Text('Consultar una máquina sin sesión'),
                     ),
                   ],

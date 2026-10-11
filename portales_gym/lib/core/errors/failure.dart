@@ -1,0 +1,49 @@
+/// Errores del negocio, con un mensaje en español listo para mostrar al socio.
+///
+/// La capa de datos traduce las excepciones técnicas (de Supabase, red, etc.)
+/// a uno de estos `Failure`; la UI solo lee `mensaje`.
+sealed class Failure {
+  const Failure(this.mensaje);
+
+  /// Texto en español para enseñar al usuario.
+  final String mensaje;
+
+  @override
+  String toString() => '$runtimeType: $mensaje';
+}
+
+/// Correo o contraseña incorrectos.
+class CredencialesInvalidas extends Failure {
+  const CredencialesInvalidas()
+      : super('Correo o contraseña incorrectos.');
+}
+
+/// La cuenta existe pero el correo aún no fue verificado.
+class CorreoNoVerificado extends Failure {
+  const CorreoNoVerificado()
+      : super('Revisa tu correo y confirma tu cuenta antes de entrar.');
+}
+
+/// No hay internet o el servidor no respondió.
+class SinConexion extends Failure {
+  const SinConexion()
+      : super('Sin conexión. Revisa tu internet e inténtalo de nuevo.');
+}
+
+/// Demasiados intentos seguidos; Supabase pide esperar.
+class DemasiadosIntentos extends Failure {
+  const DemasiadosIntentos()
+      : super('Demasiados intentos. Espera un momento e inténtalo de nuevo.');
+}
+
+/// Cualquier otro error inesperado. Lleva un detalle técnico para registrar,
+/// pero muestra un mensaje genérico.
+class FallaDesconocida extends Failure {
+  const FallaDesconocida([this.detalle])
+      : super('Ocurrió un error. Inténtalo de nuevo.');
+
+  final String? detalle;
+
+  @override
+  String toString() => 'FallaDesconocida: $mensaje${detalle == null ? '' : ' ($detalle)'}';
+}

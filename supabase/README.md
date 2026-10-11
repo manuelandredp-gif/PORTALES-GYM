@@ -1,0 +1,76 @@
+# Backend Supabase — Portales Gym
+
+Esquema, seguridad (RLS) y Storage de la Fase II. Todo está en migraciones
+versionadas; **nunca** se cambian tablas a mano en prod (§12.2).
+
+## Estructura
+```
+supabase/
+├── migrations/   ← esquema por pasos (se aplican en orden por su fecha)
+├── seed/         ← datos de desarrollo (seed.sql) y, en Fase III, datos/*.csv
+└── tests/        ← prueba de seguridad RLS (pgTAP)
+```
+
+## Migraciones (en orden)
+| Archivo | Qué crea |
+|---|---|
+| `…120000_enums_and_helpers` | Enums (§4.4), `set_updated_at()` y lectores de claims del JWT |
+| `…120100_core` | `gyms`, `profiles`, `membership_plans`, `memberships` |
+| `…120200_catalogs` | `exercises`, `machines`, `machine_exercises`, `foods`, `food_substitutes`, `pantry_items` |
+| `…120300_member` | onboarding, rutinas, sesiones, PR, nutrición, progreso, check-ins |
+| `…120400_comms_control` | avisos, tokens push, preferencias, `ai_generations`, `audit_log` |
+| `…120500_triggers` | `updated_at` en todas las tablas + récord personal automático |
+| `…120600_indexes` | índices de `gym_id` y compuestos `(member_id, fecha)` (§16.5) |
+| `…120700_auth_hook` | Custom Access Token Hook (mete `gym_id` y `user_role` en el JWT) |
+| `…120800_rls` | políticas RLS tabla por tabla (§4.6) + `machine_by_qr()` para visitantes |
+| `…120900_storage` | buckets `progress-photos` (privado), `avatars`, `notice-banners`, `machine-videos` |
+
+## Cómo aplicarlo (CLI vía `npx`, Node ya instalado)
+`config.toml` ya está generado y `project_id = portales-gym`. Proyecto dev:
+ref `qvfjbrertdkamahnxugt` (Ohio).
+
+```bash
+# Autenticarse y enlazar (una vez). Pide la contraseña de la BD al enlazar.
+npx supabase@latest login
+npx supabase@latest link --project-ref qvfjbrertdkamahnxugt
+
+# Aplicar las migraciones al proyecto dev
+npx supabase@latest db push
+```
+
+Validación local opcional (requiere Docker Desktop corriendo; la primera vez
+descarga imágenes):
+```bash
+npx supabase@latest db reset   # migraciones + seed/seed.sql en local
+npx supabase@latest test db    # prueba RLS: debe dar 0 fugas
+```
+
+## Paso manual tras aplicar: habilitar el hook
+El Custom Access Token Hook no se activa solo. Dos opciones:
+
+- **Local:** en `supabase/config.toml` agregar
+  ```toml
+  [auth.hook.custom_access_token]
+  enabled = true
+  uri = "pg-functions://postgres/public/custom_access_token_hook"
+  ```
+- **Dev/prod (Dashboard):** Authentication → Hooks → *Custom Access Token* →
+  elegir `public.custom_access_token_hook` y habilitar.
+
+Sin este paso, `gym_id` y `user_role` **no** entran al token y todas las
+políticas RLS devuelven vacío (es la señal típica de que falta activarlo).
+
+## Semilla de desarrollo (`seed/seed.sql`)
+Solo para `dev`/local. Crea Portales Gym, sus 3 planes y 2 socios de prueba:
+
+| Correo | Rol | Contraseña |
+|---|---|---|
+| `diego@portales.test` | socio | `portales123` |
+| `rosa@portales.test`  | admin | `portales123` |
+
+Los catálogos reales (ejercicios, alimentos, máquinas) se cargan en la Fase III.
+
+## Prueba de seguridad (`tests/rls_matriz_test.sql`)
+Monta 2 gimnasios y 4 usuarios (socio, admin y coach del Gym A; socio del Gym B)
+y verifica 16 casos de la matriz §4.6: que ningún rol vea ni edite datos de otro
+gimnasio ni de otro socio, y que las fotos de progreso sean privadas.

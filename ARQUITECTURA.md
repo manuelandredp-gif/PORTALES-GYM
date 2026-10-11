@@ -243,11 +243,12 @@ APP Portales Gym/                  ← REPOSITORIO GIT (rama main)
 │   └── tests/                       pruebas de seguridad RLS
 │
 ├── Maqueta MVP del applicativo/   ← REFERENCIA de diseño y lógica (no se modifica)
-├── fotos_maquinas/                ← fotos del equipo (NO va a Git)
+├── fotos_maquinas/                ← fotos del equipo, se crea en la Fase III (NO va a Git)
 │
+├── CONTEXTO.md                    ← punto de entrada: de qué trata y mapa de carpetas
+├── CLAUDE.md                      ← instrucciones para Claude (lee CONTEXTO.md primero)
 ├── ARQUITECTURA.md                ← este documento
-├── PLAN_9_SEMANAS.md
-├── PLAN_APP_OFICIAL.md
+├── PLAN_IMPLEMENTACION_FASES.md   ← plan por fases y estado de cada tarea
 ├── codemagic.yaml                 ← compilación en la nube (semana 9)
 └── .gitignore
 ```

@@ -1,0 +1,131 @@
+# CONTEXTO — Portales Gym 2026
+
+> **Léeme primero.** Este archivo resume el proyecto y dice dónde está cada cosa, para no tener que leer archivo por archivo.
+> Detalle técnico: [ARQUITECTURA.md](ARQUITECTURA.md) · Plan y estado: [PLAN_IMPLEMENTACION_FASES.md](PLAN_IMPLEMENTACION_FASES.md)
+> Actualizado: 2026-10-11 · Repositorio privado: `github.com/manuelandredp-gif/PORTALES-GYM`
+
+## 1. De qué trata
+
+App para **Portales Gym** (Tacna, Perú; ~412 socios), preparada para venderse a **varios gimnasios**:
+
+- **App del socio** (Android + iOS): login, cuestionario inicial, **rutina y dieta generadas por IA**, registro de series, escaneo **QR de máquinas** con video, progreso (peso, medidas, fotos), avisos y clases.
+- **Panel admin** (web): socios y membresías, máquinas e impresión de QR, avisos con notificaciones, asistencia, retención y métricas.
+
+Parte de una **maqueta web** ya aprobada por la gerencia (`Maqueta MVP del applicativo/`), que se está reconstruyendo como app real.
+
+**Stack:** Flutter (Dart) para la app y el panel · Supabase (login, base de datos, archivos, funciones) · API de Claude para la IA (solo desde el servidor) · Codemagic para compilar iOS sin Mac · Firebase para notificaciones.
+
+## 2. Estado actual
+
+| Fase | Estado |
+|---|---|
+| **I** Planificación, entorno y base del proyecto | ✅ Completada |
+| **II** Cuentas, backend y seguridad (Supabase + login real) | ⏳ Casi lista: proyecto dev (`qvfjbrertdkamahnxugt`, Ohio) con esquema+RLS+Storage+hook aplicados; **login real de la app escrito y probado** (II.4, 25 tests en verde). Falta: **activar el hook en el Dashboard**, probar login en Android Studio con un socio real, y correr la prueba RLS en local |
+| III a X | Pendientes (ver el plan por fases) |
+
+**Lo que ya existe en la app:** pantalla de arranque con el logo, tema oscuro del MVP (colores, letras Big Shoulders + Inter incluidas), verificación de conexión con Supabase en segundo plano, **login real** (entrar, recuperar clave), ícono y pantalla de carga del gimnasio, 25 pruebas automáticas (incluye auditoría de accesibilidad). Funciona en el emulador de Android y en Chrome.
+
+## 3. Qué se hizo (resumen)
+
+1. **Análisis** de la maqueta y de la propuesta comercial.
+2. **Decisiones:** Flutter, Supabase, multi-gimnasio (`gym_id` + seguridad por filas), cálculos del socio en Dart, métricas en SQL, panel en Flutter Web, un solo proyecto con dos entradas (`main.dart` = app, `main_admin.dart` = panel).
+3. **Arquitectura** completa: base de datos, pantallas, IA, seguridad y ley peruana, publicación en tiendas, optimización, pruebas.
+4. **Entorno:** Flutter 3.47.6, Android Studio, emulador, NDK, hipervisor de Windows, exclusiones del antivirus.
+5. **Proyecto Flutter** con la base de la app, el logo y las pruebas.
+6. **Optimización:** paquetes innecesarios fuera, letras incluidas, arranque inmediato, imágenes livianas, auditoría de accesibilidad.
+7. **Repositorio** Git privado en GitHub.
+
+## 4. Mapa de carpetas
+
+```
+APP Portales Gym/                      ← repositorio Git (rama main)
+├── CONTEXTO.md                        ← este archivo (empezar aquí)
+├── CLAUDE.md                          ← reglas para Claude en este proyecto
+├── ARQUITECTURA.md                    ← especificación completa (≈1 800 líneas; leer solo la sección que haga falta)
+├── PLAN_IMPLEMENTACION_FASES.md       ← 10 fases con casillas [x]/[ ]; la Fase I registra todo lo hecho
+├── Maqueta MVP del applicativo/       ← REFERENCIA, no se modifica (ver 4.2)
+├── deploy-….zip                       ← copia de despliegue de la maqueta (fuera de Git)
+├── supabase/                          ← BACKEND: migraciones, semilla y pruebas RLS (ver 4.3)
+└── portales_gym/                      ← EL PROYECTO FLUTTER (ver 4.1)
+```
+
+### 4.1 `portales_gym/` — la app
+
+| Ruta | Qué contiene |
+|---|---|
+| `lib/main.dart` | Arranque: registra las licencias de las letras y dibuja la app al instante |
+| `lib/socio/socio_app.dart` | Tema + pantalla de arranque **provisional**; "Entrar" lleva al login |
+| `lib/socio/features/auth/` | Login real: pantallas (login, recuperar/nueva clave), `auth_controller` |
+| `lib/socio/features/home/` | Inicio **provisional** tras login (solo saludo + cerrar sesión; el real es Fase IV) |
+| `lib/core/errors/`, `lib/core/repositories/` | Dart puro: `Failure`/`Result` y el contrato `AuthRepository` |
+| `lib/data/repositories/` | Implementaciones de los contratos (`SupabaseAuthRepository`) |
+| `lib/shared/utils/validadores.dart` | Validaciones de formularios (correo, contraseña) |
+| `lib/design_system/widgets/` | Widgets base: `boton_primario`, `boton_secundario`, `campo_texto` |
+| `lib/data/providers.dart` | Providers de Riverpod: config, conexión, `authRepositoryProvider`, `sesionProvider` |
+| `lib/data/supabase/supabase_init.dart` | Inicia Supabase y comprueba que responda (máx. 8 s) |
+| `lib/shared/config/` | `AppConfig` y `Entorno`: leen las claves pasadas al compilar |
+| `lib/design_system/tokens/` | Colores, tipografía, espaciado, radios, sombras y animaciones del MVP |
+| `lib/design_system/theme/tema_socio.dart` | Tema oscuro de la app |
+| `test/` | 14 pruebas: configuración, pantalla de arranque y accesibilidad |
+| `config/example.json` | Plantilla de configuración (sí va a Git) |
+| `config/dev.json` | Claves reales de Supabase dev (**NO va a Git**) |
+| `assets/fonts/` | Inter (400/600/700) y Big Shoulders (700/800/900) + sus licencias OFL |
+| `assets/images/logo.webp` | Logo que se ve dentro de la app (20 KB) |
+| `branding/` | Imágenes fuente del ícono y de la pantalla de carga (no van dentro de la app) |
+| `flutter_launcher_icons.yaml` / `flutter_native_splash.yaml` | Configuración para regenerar ícono y pantalla de carga |
+| `.run/Socio_dev.run.xml` | Configuración "Socio (dev)" de Android Studio |
+| `pubspec.yaml` | Paquetes: `supabase_flutter`, `flutter_riverpod`, `http` |
+| `android/`, `ios/`, `web/` | Generados por Flutter; solo se tocan para ID, ícono, permisos y firma |
+| `build/`, `.dart_tool/`, `.idea/` | Generados automáticamente; **no leer** |
+
+Carpetas que todavía no existen y se crearán por fase (`core/`, `admin/`, `features/`, `supabase/`, etc.): ver el inventario en ARQUITECTURA.md §3.8.
+
+### 4.2 `Maqueta MVP del applicativo/` — referencia
+
+| Ruta | Qué contiene |
+|---|---|
+| `project/portales gym 2026.dc.html` | App del socio completa (≈3 300 líneas) |
+| `project/portales gym admin.dc.html` | Panel admin |
+| `project/data/gymdata.js` | Catálogos: ejercicios y plantillas de rutina, alimentos, objetivos, zonas, pasos del cuestionario |
+| `src/domain/services/` | Cálculos a portar a Dart: metabólico, sobrecarga progresiva, discos, hidratación, adherencia, ocupación |
+| `src/domain/value-objects/` | `macros`, `weightkg`, `membercode` |
+| `src/infrastructure/data/*.json` | Datos de ejemplo: socios, máquinas, avisos, riesgo, alimentos, sustitutos |
+| `src/design/tokens.css` | Colores y tipografías originales |
+| `tests/` | Pruebas JS de los cálculos (casos a replicar en Dart) |
+| `propuesta_portales_gym_2026.html/.pdf` | Propuesta comercial (precios, requisitos, cronograma, SLA) |
+| `project/uploads/pasted-1788578065021-0.png` | Logo original del gimnasio (447×447) |
+| `project/vendor/`, `styles/`, `scripts/` | Código de la maqueta; **no hace falta leerlo** |
+
+### 4.3 `supabase/` — el backend
+
+| Ruta | Qué contiene |
+|---|---|
+| `migrations/` | Esquema por pasos: enums, tablas, triggers, índices, hook de token, RLS y Storage (10 archivos, orden por fecha) |
+| `seed/seed.sql` | Datos de desarrollo: Portales Gym, planes y 2 socios de prueba (`diego`/`rosa` @portales.test, clave `portales123`) |
+| `tests/rls_matriz_test.sql` | Prueba pgTAP de seguridad: 2 gimnasios, 16 casos, objetivo 0 fugas |
+| `README.md` | Cómo aplicar las migraciones y **activar el hook** (paso manual imprescindible) |
+
+> Para aplicar/validar hace falta la **Supabase CLI** (tarea conjunta de II.1). Ver `supabase/README.md`.
+
+## 5. Cómo trabajar
+
+| Para… | Hacer |
+|---|---|
+| Ver la app rápido | Android Studio → **Chrome (web)** + **Socio (dev)** → Run ▶ |
+| Ver la app en el teléfono virtual | Device Manager → ▶ Medium Phone API 37.0 → elegirlo arriba → Run ▶ |
+| Probar | `flutter analyze` y `flutter test` (desde `portales_gym/`) |
+| Descargar paquetes | `flutter pub get` en la terminal de Android Studio |
+| Guardar | commit + `git push` al terminar cada sesión |
+
+**Reglas que no se rompen:**
+1. Nada de claves en Git (`config/dev.json`, `prod.json`, keystore, llaves de Apple/Firebase).
+2. Un paquete se agrega **en la fase en que se usa**, no antes.
+3. `main()` no espera nada antes de mostrar la app.
+4. Cada pantalla nueva pasa la auditoría de accesibilidad (`test/socio/accesibilidad_test.dart`).
+5. La clave de la IA vive solo en el servidor (Edge Functions), nunca en la app.
+
+## 6. Pendientes importantes
+- Crear Supabase `portales-dev` (región São Paulo) y pegar URL + *publishable key* en `config/dev.json`.
+- Decidir a nombre de quién irán las cuentas de Google Play y Apple.
+- Pedir al gimnasio su logo original en 1024×1024 (ideal con fondo transparente).
+- Fotos de las máquinas para armar el catálogo (Fase III).

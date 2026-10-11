@@ -1,7 +1,7 @@
 # Plan de implementación por fases — Portales Gym 2026
 
 > App del socio (Android + iOS) + panel admin (web) · Flutter + Supabase · desarrollo en Windows, iOS vía Codemagic.
-> Referencias: [ARQUITECTURA.md](ARQUITECTURA.md) (qué se construye) · [PLAN_9_SEMANAS.md](PLAN_9_SEMANAS.md) (ritmo diario).
+> Referencias: [CONTEXTO.md](CONTEXTO.md) (punto de entrada) · [ARQUITECTURA.md](ARQUITECTURA.md) (qué se construye).
 > Última actualización: **2026-10-10**.
 
 ## Leyenda
@@ -40,8 +40,8 @@
 
 ## I.1 Análisis y planificación
 - [x] Análisis completo del MVP (`Maqueta MVP del applicativo`): app del socio, panel admin, propuesta comercial, servicios de dominio, datos JSON y sistema de diseño.
-- [x] Plan general: `PLAN_APP_OFICIAL.md` (stack, cuentas, costos, requisitos de tiendas).
-- [x] Plan de 9 semanas día por día con bloques, tiempos, pruebas de aceptación y commits: `PLAN_9_SEMANAS.md`.
+- [x] Plan general (stack, cuentas, costos, requisitos de tiendas) — integrado en `ARQUITECTURA.md`.
+- [x] Plan de 9 semanas día por día — integrado en este documento (cada fase = una semana).
 - [x] Aclaraciones resueltas: una sola cuenta de desarrollador sirve para muchas apps; se puede publicar en App Store sin Mac (Codemagic).
 
 ## I.2 Decisiones de arquitectura (firmadas)
@@ -143,38 +143,41 @@
 **Depende de:** Fase I · **Arquitectura:** §4, §11
 
 ## II.1 Cuentas y servicios
-- [ ] (tú) Cuenta de Supabase y proyecto **`portales-dev`** en la región **São Paulo**; guardar la contraseña de la base de datos en un gestor.
-- [ ] (tú) Pegar la URL y la **publishable key** en `config/dev.json` → la app muestra **"Conectado a Supabase ✓"**.
+- [x] (tú) Cuenta de Supabase y proyecto **"Portales Gym"** (ref `qvfjbrertdkamahnxugt`, región **East US / Ohio**). Decisión 2026-10-11: dev se queda en Ohio (proyecto ya creado y vacío); **producción se creará en São Paulo** (más cerca de Tacna, §11.2). Guardar la contraseña de la BD en un gestor.
+- [x] (juntos) Pegar la URL y la **publishable key** en `config/dev.json` (2026-10-11). Falta que corras **"Socio (dev)"** en Android Studio y confirmes **"Conectado a Supabase ✓"**.
 - [x] (tú) Repositorio **privado** en GitHub (`manuelandredp-gif/PORTALES-GYM`) y primer `git push` (2026-10-10).
 - [ ] (tú) Decidir **a nombre de quién** irán las cuentas de Google Play y Apple (gimnasio u organización) — §13.1.
 - [ ] (tú) Cuenta de Google Play Developer (US$25).
 - [ ] (tú) Dominio y correo de soporte.
-- [ ] (juntos) Instalar la **Supabase CLI** y enlazar el proyecto (`supabase/` en la raíz del repositorio).
+- [x] (juntos) **Supabase CLI** vía `npx` (Node ya instalado); `supabase init` + `login` + `link` + **`db push` aplicado a dev** (2026-10-11): las 10 migraciones corrieron sin errores en `qvfjbrertdkamahnxugt`.
 
 ## II.2 Esquema de base de datos (migraciones)
-- [ ] Enums (§4.4).
-- [ ] Tablas núcleo: `gyms`, `profiles`, `membership_plans`, `memberships`.
-- [ ] Catálogos: `exercises`, `machines`, `machine_exercises`, `foods`, `food_substitutes`, `pantry_items`.
-- [ ] Tablas del socio: `onboarding_responses`, `routines`, `routine_days`, `routine_items`, `workout_sessions`, `workout_sets`, `personal_records`, `nutrition_plans`, `meals`, `meal_items`, `progress_entries`, `progress_photos`, `check_ins`.
-- [ ] Comunicación: `notices`, `notice_reads`, `push_tokens`, `notification_preferences`.
-- [ ] Control: `ai_generations`, `audit_log`.
-- [ ] Triggers de `updated_at`.
-- [ ] **Índices** de `gym_id` y compuestos `(member_id, fecha)` (§16.5).
+> Escrito y **aplicado a dev con `db push` sin errores** (2026-10-11).
+- [x] Enums (§4.4) → `…120000_enums_and_helpers.sql`.
+- [x] Tablas núcleo: `gyms`, `profiles`, `membership_plans`, `memberships` → `…120100_core.sql`.
+- [x] Catálogos: `exercises`, `machines`, `machine_exercises`, `foods`, `food_substitutes`, `pantry_items` → `…120200_catalogs.sql`.
+- [x] Tablas del socio: `onboarding_responses`, `routines`, `routine_days`, `routine_items`, `workout_sessions`, `workout_sets`, `personal_records`, `nutrition_plans`, `meals`, `meal_items`, `progress_entries`, `progress_photos`, `check_ins` → `…120300_member.sql`.
+- [x] Comunicación: `notices`, `notice_reads`, `push_tokens`, `notification_preferences` → `…120400_comms_control.sql`.
+- [x] Control: `ai_generations`, `audit_log` → `…120400_comms_control.sql`.
+- [x] Triggers de `updated_at` (+ récord personal automático) → `…120500_triggers.sql`.
+- [x] **Índices** de `gym_id` y compuestos `(member_id, fecha)` (§16.5) → `…120600_indexes.sql`.
 
 ## II.3 Seguridad
-- [ ] Custom Access Token Hook: `gym_id` y `rol` dentro del token.
-- [ ] Políticas **RLS** tabla por tabla según §4.6, con `(select auth.uid())`.
-- [ ] Buckets de Storage y sus políticas (§4.7).
-- [ ] Prueba `supabase/tests/rls_matriz_test.sql` con 2 gimnasios y 2 socios: **0 fugas**.
-- [ ] Datos semilla mínimos: 1 gimnasio y 2 perfiles de prueba.
+> Aplicado a dev (2026-10-11). Falta **activar el hook en el Dashboard** y **ejecutar la prueba de 0 fugas** en local (`db reset` + `test db`, requiere Docker).
+- [x] Custom Access Token Hook: `gym_id` y `rol` dentro del token → `…120700_auth_hook.sql` (requiere activarlo, ver `supabase/README.md`).
+- [x] Políticas **RLS** tabla por tabla según §4.6, con `(select auth.uid())` → `…120800_rls.sql`.
+- [x] Buckets de Storage y sus políticas (§4.7) → `…120900_storage.sql`.
+- [x] Prueba `supabase/tests/rls_matriz_test.sql` con 2 gimnasios y 2 socios: **0 fugas** (escrita, 16 casos; falta ejecutarla).
+- [x] Datos semilla mínimos: 1 gimnasio y 2 perfiles de prueba → `supabase/seed/seed.sql`.
 
 ## II.4 Login real en la app
-- [ ] `core/errors/` (`Failure`, `Result`) y `core/repositories/auth_repository.dart`.
-- [ ] `data/repositories/supabase_auth_repository.dart` y `data/providers.dart`.
-- [ ] Pantallas: `login_screen`, `recuperar_clave_screen`, `nueva_clave_screen`.
-- [ ] `auth_controller` y `sesion_provider`.
-- [ ] Widgets base: `boton_primario`, `boton_secundario`, `campo_texto`; `shared/utils/validadores.dart`.
-- [ ] Pruebas del repositorio de autenticación (con repositorio falso) y de la pantalla de login.
+> Escrito y verificado (2026-10-11): `flutter analyze` limpio y `flutter test` en verde (25 pruebas).
+- [x] `core/errors/` (`Failure`, `Result`) y `core/repositories/auth_repository.dart`.
+- [x] `data/repositories/supabase_auth_repository.dart` y `data/providers.dart` (`authRepositoryProvider`, `sesionProvider`).
+- [x] Pantallas: `login_screen`, `recuperar_clave_screen`, `nueva_clave_screen` (+ inicio provisional `home_screen`).
+- [x] `auth_controller` y `sesionProvider`. *Pendiente:* abrir `nueva_clave` desde el enlace del correo (deep link) → se cablea con la robustez de la Fase VIII.
+- [x] Widgets base: `boton_primario`, `boton_secundario`, `campo_texto`; `shared/utils/validadores.dart`.
+- [x] Pruebas del repositorio de autenticación (repositorio falso), del controlador, de la pantalla de login y accesibilidad de las pantallas nuevas.
 
 **Criterios de salida:** la app muestra "Conectado a Supabase ✓"; un socio de prueba entra, cierra sesión y recupera su clave por correo; la matriz RLS pasa; esquema completo con migraciones en Git.
 **Riesgos:** RLS mal configurada (o se ve todo o no se ve nada) → probar siempre con 2 gimnasios.
