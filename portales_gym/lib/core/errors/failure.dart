@@ -36,6 +36,13 @@ class DemasiadosIntentos extends Failure {
       : super('Demasiados intentos. Espera un momento e inténtalo de nuevo.');
 }
 
+/// La cuenta es válida pero no tiene permiso para entrar al panel admin
+/// (p. ej. un socio que intenta abrir el panel). Se cierra su sesión.
+class SinAccesoAlPanel extends Failure {
+  const SinAccesoAlPanel()
+      : super('Esta cuenta no tiene acceso al panel. Usa la app del socio.');
+}
+
 /// Cualquier otro error inesperado. Lleva un detalle técnico para registrar,
 /// pero muestra un mensaje genérico.
 class FallaDesconocida extends Failure {

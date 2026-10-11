@@ -2,8 +2,12 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 
 import '../core/repositories/auth_repository.dart';
+import '../core/repositories/perfil_repository.dart';
+import '../core/repositories/socios_repository.dart';
 import '../shared/config/app_config.dart';
 import 'repositories/supabase_auth_repository.dart';
+import 'repositories/supabase_perfil_repository.dart';
+import 'repositories/supabase_socios_repository.dart';
 import 'supabase/supabase_init.dart';
 
 /// "El enchufe" de la app: aquí se decide qué implementación usa cada pantalla
@@ -29,3 +33,14 @@ final sesionProvider = StreamProvider<bool>((ref) {
   final repo = ref.watch(authRepositoryProvider);
   return repo.cambiosSesion;
 });
+
+/// Perfil del usuario con sesión (hoy solo el rol). Lo usa el panel admin para
+/// verificar que quien entra sea staff. Las pruebas lo reemplazan.
+final perfilRepositoryProvider = Provider<PerfilRepository>(
+  (ref) => SupabasePerfilRepository(Supabase.instance.client),
+);
+
+/// Socios del gimnasio para la tabla del panel admin. Las pruebas lo reemplazan.
+final sociosRepositoryProvider = Provider<SociosRepository>(
+  (ref) => SupabaseSociosRepository(Supabase.instance.client),
+);

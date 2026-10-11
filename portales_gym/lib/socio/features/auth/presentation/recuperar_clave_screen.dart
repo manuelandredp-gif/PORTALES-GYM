@@ -4,7 +4,6 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../../../design_system/design_system.dart';
 import '../../../../shared/utils/validadores.dart';
 import '../application/auth_controller.dart';
-import 'widgets/caja_error.dart';
 
 /// Pantalla para pedir el correo de recuperación de contraseña (§6.2).
 class RecuperarClaveScreen extends ConsumerStatefulWidget {

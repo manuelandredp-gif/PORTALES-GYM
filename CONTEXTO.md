@@ -20,10 +20,15 @@ Parte de una **maqueta web** ya aprobada por la gerencia (`Maqueta MVP del appli
 | Fase | Estado |
 |---|---|
 | **I** Planificación, entorno y base del proyecto | ✅ Completada |
-| **II** Cuentas, backend y seguridad (Supabase + login real) | ⏳ Casi lista: proyecto dev (`qvfjbrertdkamahnxugt`, Ohio) con esquema+RLS+Storage+hook aplicados; **login real de la app escrito y probado** (II.4, 25 tests en verde). Falta: **activar el hook en el Dashboard**, probar login en Android Studio con un socio real, y correr la prueba RLS en local |
-| III a X | Pendientes (ver el plan por fases) |
+| **II** Cuentas, backend y seguridad (Supabase + login real) | ⏳ Casi lista: proyecto dev (`qvfjbrertdkamahnxugt`, Ohio) con esquema+RLS+Storage+hook aplicados; **login real de la app escrito y probado** (II.4). Falta: **activar el hook en el Dashboard**, probar login en Android Studio con un socio real, y correr la prueba RLS en local |
+| **III** Catálogos reales y panel admin base | ⏳ En curso: **base del panel admin lista** (III.3): entrada web `main_admin.dart`, login con verificación de rol (solo staff), menú lateral y tabla de socios con búsqueda. Pendientes: catálogos (III.1 máquinas/ejercicios, III.2 alimentos), alta de socio y membresías |
+| IV a X | Pendientes (ver el plan por fases) |
 
-**Lo que ya existe en la app:** pantalla de arranque con el logo, tema oscuro del MVP (colores, letras Big Shoulders + Inter incluidas), verificación de conexión con Supabase en segundo plano, **login real** (entrar, recuperar clave), ícono y pantalla de carga del gimnasio, 25 pruebas automáticas (incluye auditoría de accesibilidad). Funciona en el emulador de Android y en Chrome.
+**Lo que ya existe en la app del socio:** pantalla de arranque con el logo, tema oscuro del MVP (colores, letras Big Shoulders + Inter incluidas), verificación de conexión con Supabase en segundo plano, **login real** (entrar, recuperar clave), ícono y pantalla de carga del gimnasio. Funciona en el emulador de Android y en Chrome.
+
+**Lo que ya existe en el panel admin (web):** login solo para staff (owner/admin/coach; a un socio se le niega y se cierra su sesión), menú lateral (Socios activo; Dashboard/Máquinas/Avisos marcados "próximamente"), tabla de socios con búsqueda. Arranca con `main_admin.dart`.
+
+**Pruebas:** 34 automáticas en verde (25 del socio + 9 del panel), incluida la auditoría de accesibilidad de cada pantalla.
 
 ## 3. Qué se hizo (resumen)
 
@@ -53,20 +58,27 @@ APP Portales Gym/                      ← repositorio Git (rama main)
 
 | Ruta | Qué contiene |
 |---|---|
-| `lib/main.dart` | Arranque: registra las licencias de las letras y dibuja la app al instante |
+| `lib/main.dart` | Arranque de la **app del socio**: registra licencias de letras y dibuja al instante |
+| `lib/main_admin.dart` | Arranque del **panel admin** (Flutter Web): `flutter run -d chrome -t lib/main_admin.dart` |
 | `lib/socio/socio_app.dart` | Tema + pantalla de arranque **provisional**; "Entrar" lleva al login |
 | `lib/socio/features/auth/` | Login real: pantallas (login, recuperar/nueva clave), `auth_controller` |
 | `lib/socio/features/home/` | Inicio **provisional** tras login (solo saludo + cerrar sesión; el real es Fase IV) |
-| `lib/core/errors/`, `lib/core/repositories/` | Dart puro: `Failure`/`Result` y el contrato `AuthRepository` |
-| `lib/data/repositories/` | Implementaciones de los contratos (`SupabaseAuthRepository`) |
+| `lib/admin/admin_app.dart` | Raíz del panel + "gate" (conexión → sesión → rol decide qué mostrar) |
+| `lib/admin/admin_shell.dart` | Menú lateral + barra superior (rol y "salir"); navegación por estado |
+| `lib/admin/features/auth/` | Login del panel con **verificación de rol** (`admin_auth_controller`, `rol_panel`) |
+| `lib/admin/features/socios/` | Tabla de socios con búsqueda (`socios_screen`, `socios_controller`) |
+| `lib/admin/widgets/proximamente.dart` | Marcador para secciones que llegan en fases siguientes |
+| `lib/core/errors/`, `lib/core/repositories/` | Dart puro: `Failure`/`Result` y contratos (`AuthRepository`, `PerfilRepository`, `SociosRepository`) |
+| `lib/core/models/` | Modelos simples (`SocioResumen`) |
+| `lib/data/repositories/` | Implementaciones Supabase (`SupabaseAuthRepository`, `SupabasePerfilRepository`, `SupabaseSociosRepository`) |
 | `lib/shared/utils/validadores.dart` | Validaciones de formularios (correo, contraseña) |
-| `lib/design_system/widgets/` | Widgets base: `boton_primario`, `boton_secundario`, `campo_texto` |
-| `lib/data/providers.dart` | Providers de Riverpod: config, conexión, `authRepositoryProvider`, `sesionProvider` |
+| `lib/design_system/widgets/` | Widgets base: `boton_primario`, `boton_secundario`, `campo_texto`, `caja_error` |
+| `lib/data/providers.dart` | Providers de Riverpod: config, conexión, `authRepositoryProvider`, `sesionProvider`, `perfilRepositoryProvider`, `sociosRepositoryProvider` |
 | `lib/data/supabase/supabase_init.dart` | Inicia Supabase y comprueba que responda (máx. 8 s) |
 | `lib/shared/config/` | `AppConfig` y `Entorno`: leen las claves pasadas al compilar |
 | `lib/design_system/tokens/` | Colores, tipografía, espaciado, radios, sombras y animaciones del MVP |
-| `lib/design_system/theme/tema_socio.dart` | Tema oscuro de la app |
-| `test/` | 14 pruebas: configuración, pantalla de arranque y accesibilidad |
+| `lib/design_system/theme/` | `tema_socio.dart` (app, oscuro) y `tema_admin.dart` (panel web) |
+| `test/socio/`, `test/admin/`, `test/support/` | 34 pruebas: config, arranque, auth del socio, panel admin, fakes compartidos y accesibilidad |
 | `config/example.json` | Plantilla de configuración (sí va a Git) |
 | `config/dev.json` | Claves reales de Supabase dev (**NO va a Git**) |
 | `assets/fonts/` | Inter (400/600/700) y Big Shoulders (700/800/900) + sus licencias OFL |

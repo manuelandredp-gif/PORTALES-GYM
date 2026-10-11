@@ -1,9 +1,11 @@
 import 'package:flutter/material.dart';
 
-import '../../../../../design_system/design_system.dart';
+import '../tokens/colores.dart';
+import '../tokens/espaciado.dart';
+import '../tokens/radios.dart';
 
-/// Recuadro rojo para mostrar un error de autenticación encima del formulario.
-/// Si [mensaje] es `null` no ocupa espacio.
+/// Recuadro rojo para mostrar un error encima de un formulario.
+/// Si [mensaje] es `null` no ocupa espacio. Lo usan el login del socio y el del panel.
 class CajaError extends StatelessWidget {
   const CajaError({super.key, required this.mensaje});
 

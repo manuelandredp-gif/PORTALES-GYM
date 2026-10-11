@@ -2,6 +2,7 @@
 /// `import 'package:portales_gym/design_system/design_system.dart';`
 library;
 
+export 'theme/tema_admin.dart';
 export 'theme/tema_socio.dart';
 export 'tokens/animaciones.dart';
 export 'tokens/colores.dart';

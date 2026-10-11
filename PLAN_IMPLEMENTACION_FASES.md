@@ -203,11 +203,14 @@
 - [ ] `alimentos.csv`, `sustitutos.csv`, `planes.csv` y `seed.sql`.
 
 ## III.3 Panel admin (Flutter Web)
-- [ ] `main_admin.dart`, `admin_app`, `admin_router`, `admin_shell` (menú lateral), `tema_admin`.
-- [ ] Login del admin con verificación de rol.
-- [ ] Sección **Socios**: tabla, búsqueda, filtros, detalle, alta (Edge Function `alta-socio` que invita por correo) y membresías.
+> Base del panel escrita y probada (2026-10-11): `flutter analyze` limpio, `flutter test` en verde (34 pruebas, +9 del panel) y compila a web.
+- [x] `main_admin.dart`, `admin_app` (gate conexión→sesión→rol), `admin_shell` (menú lateral + barra con rol y "salir"), `tema_admin`. *Nota:* la navegación es por estado; `admin_router` (go_router, URLs/favoritos) se pospone a cuando haga falta deep-link.
+- [x] Login del admin con **verificación de rol** (`admin_auth_controller` + `perfil_repository`): solo entran owner/admin/coach; a un socio se le cierra la sesión y se le avisa.
+- [~] Sección **Socios**: tabla + búsqueda **hechas** (`socios_screen`, `socios_controller`, `socios_repository`). Faltan: filtros, detalle, alta (Edge Function `alta-socio`) y membresías.
 - [ ] Configuración de ejecución **"Admin (dev)"** para Chrome.
 - [ ] Paginación de listas (§16.5).
+
+> **Pendiente ligado a la Fase II:** hasta activar el hook del token en el Dashboard, la lista de socios sale vacía (RLS no tiene `gym_id` en el token). La verificación de rol del login ya funciona porque lee el rol de `profiles`, no del token.
 
 **Criterios de salida:** el catálogo real está cargado en Supabase; el admin entra al panel, da de alta un socio y el socio recibe la invitación; un socio no puede entrar al panel.
 

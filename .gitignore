@@ -41,5 +41,6 @@ desktop.ini
 # --- Configuración local de Claude Code ---
 .claude/
 
-# Capturas de pantalla de pruebas
+# Capturas de pantalla y reportes generados (PDF, PNG)
 capturas/
+reportes/

@@ -5,7 +5,6 @@ import '../../../../design_system/design_system.dart';
 import '../../../../shared/utils/validadores.dart';
 import '../application/auth_controller.dart';
 import '../../home/presentation/home_screen.dart';
-import 'widgets/caja_error.dart';
 
 /// Pantalla para definir una nueva contraseña tras abrir el enlace de
 /// recuperación (evento passwordRecovery de Supabase) (§6.2).

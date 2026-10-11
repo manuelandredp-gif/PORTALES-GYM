@@ -6,7 +6,6 @@ import '../../../../shared/utils/validadores.dart';
 import '../application/auth_controller.dart';
 import '../../home/presentation/home_screen.dart';
 import 'recuperar_clave_screen.dart';
-import 'widgets/caja_error.dart';
 
 /// Pantalla de inicio de sesión del socio (§6.2, feature auth).
 class LoginScreen extends ConsumerStatefulWidget {
