@@ -173,8 +173,10 @@ class MachineScreen extends ConsumerWidget {
                         ),
                       ),
                     FilledButton(
-                      onPressed: () => context.go('/rutinas'),
-                      child: const Text('Ver mi rutina y registrar series'),
+                      onPressed: () => context.go(
+                        '/m/${Uri.encodeComponent(code)}/entrenar',
+                      ),
+                      child: const Text('Registrar ejercicios de esta máquina'),
                     ),
                     TextButton(
                       onPressed: () => context.go('/login'),

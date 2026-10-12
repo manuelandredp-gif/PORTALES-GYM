@@ -51,6 +51,20 @@ final sesionProvider = StreamProvider<bool>((ref) async* {
   yield* repo.cambiosSesion;
 });
 
+/// Identidad autenticada: también cambia cuando dos cuentas tienen sesión.
+final identidadSesionProvider = StreamProvider<String?>((ref) async* {
+  final connection = await ref.watch(estadoConexionProvider.future);
+  if (connection == EstadoConexion.sinConfigurar) {
+    yield null;
+    return;
+  }
+  final repo = ref.watch(authRepositoryProvider);
+  yield repo.userId;
+  await for (final _ in repo.cambiosSesion) {
+    yield repo.userId;
+  }
+});
+
 /// Perfil del usuario con sesión (hoy solo el rol). Lo usa el panel admin para
 /// verificar que quien entra sea staff. Las pruebas lo reemplazan.
 final perfilRepositoryProvider = Provider<PerfilRepository>(

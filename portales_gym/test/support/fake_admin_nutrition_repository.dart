@@ -1,13 +1,17 @@
+import 'dart:async';
+
 import 'package:portales_gym/core/errors/failure.dart';
 import 'package:portales_gym/core/errors/result.dart';
 import 'package:portales_gym/core/repositories/admin_nutrition_repository.dart';
 
-/// Repositorio de nutrición admin falso para pruebas. Registra las escrituras y
-/// permite inyectar fallos (p. ej. simular el 42501 del backend para coach).
+/// Repositorio de nutrición admin falso para pruebas. Registra las escrituras,
+/// permite inyectar fallos y, en modo [manual], controlar cuándo responde cada
+/// `cargar` (para probar respuestas tardías / cambio de sesión).
 class FakeAdminNutritionRepository implements AdminNutritionRepository {
   FakeAdminNutritionRepository({
     NutricionAdminDatos? datos,
     this.falloEscritura,
+    this.manual = false,
   }) : datos = datos ?? _demo();
 
   NutricionAdminDatos datos;
@@ -15,11 +19,24 @@ class FakeAdminNutritionRepository implements AdminNutritionRepository {
   /// Si no es null, toda escritura falla con este Failure.
   final Failure? falloEscritura;
 
+  /// Si es true, cada `cargar` devuelve un future que la prueba resuelve.
+  final bool manual;
+
+  final List<Completer<Result<NutricionAdminDatos>>> cargasPendientes = [];
+  int cargas = 0;
   final List<({String recetaId, bool habilitada})> toggles = [];
   final List<String> politicasFijadas = [];
 
   @override
-  Future<Result<NutricionAdminDatos>> cargar() async => Exito(datos);
+  Future<Result<NutricionAdminDatos>> cargar() {
+    cargas++;
+    if (manual) {
+      final c = Completer<Result<NutricionAdminDatos>>();
+      cargasPendientes.add(c);
+      return c.future;
+    }
+    return Future.value(Exito(datos));
+  }
 
   @override
   Future<Result<void>> habilitarReceta(
@@ -29,7 +46,6 @@ class FakeAdminNutritionRepository implements AdminNutritionRepository {
     toggles.add((recetaId: recetaId, habilitada: habilitada));
     final f = falloEscritura;
     if (f != null) return Fallo(f);
-    // Refleja el cambio para la siguiente carga.
     datos = NutricionAdminDatos(
       politicas: datos.politicas,
       politicaActual: datos.politicaActual,

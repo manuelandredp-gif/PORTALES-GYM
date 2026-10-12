@@ -35,28 +35,28 @@ class _AdminShellState extends ConsumerState<AdminShell> {
   // Getter de instancia (no estático) para poder pasar el rol a las secciones
   // que lo necesitan (p. ej. Nutrición, que oculta controles al coach).
   List<_Seccion> get _secciones => [
-        _Seccion('Socios', Icons.groups_outlined, () => const SociosScreen()),
-        _Seccion(
-          'Nutrición',
-          Icons.restaurant_menu_outlined,
-          () => NutritionAdminScreen(rol: widget.rol),
-        ),
-        _Seccion(
-          'Dashboard',
-          Icons.dashboard_outlined,
-          () => const Proximamente(titulo: 'Dashboard', fase: 'Fase VII'),
-        ),
-        _Seccion(
-          'Máquinas',
-          Icons.fitness_center_outlined,
-          () => const AdminMachinesScreen(),
-        ),
-        _Seccion(
-          'Avisos',
-          Icons.campaign_outlined,
-          () => const Proximamente(titulo: 'Avisos', fase: 'Fase VII'),
-        ),
-      ];
+    _Seccion('Socios', Icons.groups_outlined, () => const SociosScreen()),
+    _Seccion(
+      'Nutrición',
+      Icons.restaurant_menu_outlined,
+      () => NutritionAdminScreen(rol: widget.rol),
+    ),
+    _Seccion(
+      'Dashboard',
+      Icons.dashboard_outlined,
+      () => const Proximamente(titulo: 'Dashboard', fase: 'Fase VII'),
+    ),
+    _Seccion(
+      'Máquinas',
+      Icons.fitness_center_outlined,
+      () => AdminMachinesScreen(rol: widget.rol),
+    ),
+    _Seccion(
+      'Avisos',
+      Icons.campaign_outlined,
+      () => const Proximamente(titulo: 'Avisos', fase: 'Fase VII'),
+    ),
+  ];
 
   Future<void> _salir() async {
     await ref.read(authRepositoryProvider).cerrarSesion();

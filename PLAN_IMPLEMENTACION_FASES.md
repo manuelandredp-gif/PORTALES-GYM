@@ -223,15 +223,15 @@
 **Semana:** S4 · **Objetivo:** el socio entra, recorre la app y completa el cuestionario.
 **Depende de:** Fases II y III · **Arquitectura:** §6
 
-- [ ] `socio_router` con redirecciones (sin sesión, membresía vencida, cuestionario pendiente) y `socio_shell` (5 pestañas).
+- [x] `socio_router` con redirecciones y shell de 5 pestañas; retorno QR probado con el router real y repositorios falsos (2026-10-12).
 - [ ] Pantalla de **membresía vencida** (reemplaza la simulación con clave `1234` del MVP).
 - [ ] **Inicio**: saludo, entrenamiento de hoy, kcal del día, último aviso, banners.
-- [ ] **Consentimiento de datos de salud** antes del cuestionario (§11.2).
-- [ ] **Cuestionario de 14 pasos** del MVP con guardado parcial y validaciones (`onboarding_validator`).
+- [x] **Consentimiento de datos de salud** antes del cuestionario, con RPC autorizada.
+- [x] **Cuestionario de 14 pasos** con guardado parcial, reanudación y validaciones; cierre probado mediante controlador con fallo/reintento y logout durante guardado.
 - [ ] **Perfil**: ver y editar datos, cerrar sesión.
 - [ ] Textos en español (`app_es.arb`) y formatos (fechas, kg, kcal).
 - [ ] Widgets: tarjeta, hero banner, chips, barra de progreso, estados de carga, vacío y error, toast.
-- [ ] Pruebas del flujo del cuestionario.
+- [x] Pruebas del flujo del cuestionario y navegación de acceso (repositorios falsos y SQLite local; prueba móvil/backend real pendiente).
 - [ ] (opcional, con tu aprobación) Pruebas de punta a punta con `flutter-skill`: instalar la herramienta, agregar `flutter_skill` como dependencia **solo en `lib/main_e2e.dart`** (sin tocar `main.dart`) y recorrer login → cuestionario → inicio.
 - [ ] Ampliar la auditoría de accesibilidad a cada pantalla nueva (mismas pautas + letra al 200 %).
 
@@ -260,7 +260,7 @@
 **Depende de:** Fases III y V · **Arquitectura:** §10
 
 - [ ] Escáner QR (permiso de cámara con su texto de justificación).
-- [ ] Ficha de máquina con **video** (streaming 720p) y "registrar series aquí".
+- [~] Ficha de máquina con video y acceso a ejercicios de la rutina vigente por QR. Vínculos máquina–ejercicio editables por owner/admin, con control SQL de gimnasio/estado. Videos reales y comprobación de cámara/streaming en teléfono pendientes.
 - [ ] Consulta de máquina **sin sesión** (visitante) + invitación a registrarse.
 - [ ] **Check-in** con el QR de la entrada (1 cada 3 horas) y check-in manual desde el panel.
 - [ ] (tú) Grabar los videos de las máquinas (30–45 s, 720p).

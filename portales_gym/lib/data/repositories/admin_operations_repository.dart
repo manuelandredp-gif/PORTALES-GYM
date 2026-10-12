@@ -10,6 +10,29 @@ import '../../core/errors/result.dart';
 class AdminOperationsRepository {
   AdminOperationsRepository(this.client);
   final SupabaseClient client;
+  Future<Result<List<Map<String, dynamic>>>> machineExercises(
+    String machineId,
+  ) async {
+    final uid = client.auth.currentUser?.id;
+    if (uid == null) return const Fallo(SesionNecesaria());
+    try {
+      final Object? rows = await client.rpc(
+        'admin_machine_exercise_options',
+        params: {'p_machine': machineId},
+      );
+      if (client.auth.currentUser?.id != uid) {
+        return const Fallo(SesionNecesaria());
+      }
+      return Exito((rows as List).cast<Map<String, dynamic>>());
+    } catch (_) {
+      return const Fallo(
+        DatosInvalidos(
+          'No se pudieron consultar los ejercicios de esta máquina.',
+        ),
+      );
+    }
+  }
+
   Future<Result<String>> uploadVideo(Uint8List bytes) async {
     final uid = client.auth.currentUser?.id;
     if (uid == null) return const Fallo(SesionNecesaria());

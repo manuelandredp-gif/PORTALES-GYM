@@ -13,6 +13,7 @@ import '../socio/features/auth/presentation/recuperar_clave_screen.dart';
 import '../socio/features/auth/presentation/nueva_clave_screen.dart';
 import '../socio/features/home/presentation/home_screen.dart';
 import '../socio/features/machines/machine_screens.dart';
+import '../socio/features/machines/machine_training_screen.dart';
 import '../socio/features/nutrition/nutrition_screen.dart';
 import '../socio/features/nutrition/recipe_catalog_screen.dart';
 import '../socio/features/onboarding/presentation/onboarding_screen.dart';
@@ -32,6 +33,7 @@ final socioRouterProvider = Provider<GoRouter>((ref) {
   final refresh = RouterRefresh();
   ref.listen(estadoConexionProvider, (_, _) => refresh.refresh());
   ref.listen(sesionProvider, (_, _) => refresh.refresh());
+  ref.listen(identidadSesionProvider, (_, _) => refresh.refresh());
   ref.listen(memberContextProvider, (_, _) => refresh.refresh());
   final router = GoRouter(
     initialLocation: '/',
@@ -124,6 +126,11 @@ final socioRouterProvider = Provider<GoRouter>((ref) {
       ),
       GoRoute(path: '/escanear', builder: (_, _) => const QrScannerScreen()),
       GoRoute(
+        path: '/m/:code/entrenar',
+        builder: (_, s) =>
+            MachineTrainingScreen(code: s.pathParameters['code']!),
+      ),
+      GoRoute(
         path: '/m/:code',
         builder: (_, s) => MachineScreen(code: s.pathParameters['code']!),
       ),
@@ -147,7 +154,10 @@ final socioRouterProvider = Provider<GoRouter>((ref) {
       ),
       GoRoute(
         path: '/rutinas/sesion/:id',
-        builder: (_, s) => WorkoutScreen(dayId: s.pathParameters['id']!),
+        builder: (_, s) => WorkoutScreen(
+          dayId: s.pathParameters['id']!,
+          exerciseId: s.uri.queryParameters['ejercicio'],
+        ),
       ),
       GoRoute(path: '/records', builder: (_, _) => const RecordsScreen()),
       StatefulShellRoute.indexedStack(

@@ -49,9 +49,11 @@ final memberSyncProvider = Provider.autoDispose<void>((ref) {
 });
 
 final memberContextProvider = FutureProvider<MemberContext>((ref) async {
-  if (!await ref.watch(sesionProvider.future)) throw const SesionNecesaria();
+  final uid = await ref.watch(identidadSesionProvider.future);
+  if (uid == null) throw const SesionNecesaria();
   final result = await ref.watch(memberRepositoryProvider).loadContext();
   final context = result.valorOnull;
   if (context == null) throw result.falloOnull!;
+  if (context.id != uid) throw const SesionNecesaria();
   return context;
 });

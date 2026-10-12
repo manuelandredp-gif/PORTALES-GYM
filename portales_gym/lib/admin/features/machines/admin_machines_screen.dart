@@ -6,9 +6,12 @@ import 'package:printing/printing.dart';
 
 import '../operations/admin_operations_providers.dart';
 import 'machine_editor.dart';
+import 'machine_exercises_dialog.dart';
+import '../auth/rol_panel.dart';
 
 class AdminMachinesScreen extends ConsumerStatefulWidget {
-  const AdminMachinesScreen({super.key});
+  const AdminMachinesScreen({super.key, required this.rol});
+  final RolPanel rol;
   @override
   ConsumerState<AdminMachinesScreen> createState() =>
       _AdminMachinesScreenState();
@@ -114,7 +117,7 @@ class _AdminMachinesScreenState extends ConsumerState<AdminMachinesScreen> {
         'Carga las máquinas reales de tu gimnasio. El QR es único en toda la plataforma; usa un prefijo propio.',
       ),
       FilledButton.icon(
-        onPressed: () => _edit(null),
+        onPressed: widget.rol == RolPanel.coach ? null : () => _edit(null),
         icon: const Icon(Icons.add),
         label: const Text('Agregar máquina'),
       ),
@@ -169,10 +172,29 @@ class _AdminMachinesScreenState extends ConsumerState<AdminMachinesScreen> {
                     child: ListTile(
                       title: Text(row['name']),
                       subtitle: Text('${row['qr_code']} · ${row['status']}'),
-                      trailing: IconButton(
-                        tooltip: 'Editar máquina',
-                        icon: const Icon(Icons.edit),
-                        onPressed: () => _edit(row),
+                      trailing: Row(
+                        mainAxisSize: MainAxisSize.min,
+                        children: [
+                          IconButton(
+                            tooltip: 'Vincular ejercicios',
+                            icon: const Icon(Icons.fitness_center),
+                            onPressed: widget.rol == RolPanel.coach
+                                ? null
+                                : () => showDialog<void>(
+                                    context: context,
+                                    builder: (_) => MachineExercisesDialog(
+                                      machineId: row['id'] as String,
+                                    ),
+                                  ),
+                          ),
+                          IconButton(
+                            tooltip: 'Editar máquina',
+                            icon: const Icon(Icons.edit),
+                            onPressed: widget.rol == RolPanel.coach
+                                ? null
+                                : () => _edit(row),
+                          ),
+                        ],
                       ),
                     ),
                   ),

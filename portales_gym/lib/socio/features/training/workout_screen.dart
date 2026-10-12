@@ -11,8 +11,9 @@ import 'training_screens.dart';
 import 'training_tools.dart';
 
 class WorkoutScreen extends ConsumerStatefulWidget {
-  const WorkoutScreen({super.key, required this.dayId});
+  const WorkoutScreen({super.key, required this.dayId, this.exerciseId});
   final String dayId;
+  final String? exerciseId;
   @override
   ConsumerState<WorkoutScreen> createState() => _WorkoutScreenState();
 }
@@ -26,6 +27,13 @@ class _WorkoutScreenState extends ConsumerState<WorkoutScreen> {
   final _weight = TextEditingController(text: '0'),
       _reps = TextEditingController(text: '10');
   String? _exercise;
+  String _selected(TrainingDay day) {
+    final requested = _exercise ?? widget.exerciseId;
+    return day.items.any((i) => i.exerciseId == requested)
+        ? requested!
+        : day.items.first.exerciseId;
+  }
+
   @override
   void initState() {
     super.initState();
@@ -62,7 +70,7 @@ class _WorkoutScreenState extends ConsumerState<WorkoutScreen> {
   }
 
   Future<void> _save(WorkoutLog next) async {
-    if(_busy)return;
+    if (_busy) return;
     setState(() => _busy = true);
     final result = await ref.read(trainingRepositoryProvider).saveWorkout(next);
     if (!mounted) return;
@@ -74,7 +82,7 @@ class _WorkoutScreenState extends ConsumerState<WorkoutScreen> {
   }
 
   Future<void> _record(TrainingDay day) async {
-    if(_busy)return;
+    if (_busy) return;
     final weight = double.tryParse(_weight.text.replaceAll(',', '.'));
     final reps = int.tryParse(_reps.text);
     if (weight == null ||
@@ -89,7 +97,7 @@ class _WorkoutScreenState extends ConsumerState<WorkoutScreen> {
       );
       return;
     }
-    final exercise = _exercise ?? day.items.first.exerciseId;
+    final exercise = _selected(day);
     final now = ref.read(clockProvider).now();
     final current =
         _workout ??
@@ -178,7 +186,7 @@ class _WorkoutScreenState extends ConsumerState<WorkoutScreen> {
                     ),
                   ] else ...[
                     DropdownButtonFormField<String>(
-                      initialValue: _exercise ?? day.items.first.exerciseId,
+                      initialValue: _selected(day),
                       isExpanded: true,
                       decoration: const InputDecoration(labelText: 'Ejercicio'),
                       items: day.items

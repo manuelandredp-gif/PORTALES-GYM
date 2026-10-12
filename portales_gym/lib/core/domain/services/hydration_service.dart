@@ -5,7 +5,7 @@ abstract final class HydrationService {
   /// Meta diaria por defecto en mililitros.
   static const int defaultGoalMl = 3000;
 
-  /// Tope seguro de ingesta en mililitros.
+  /// Tope del contador del producto; no representa una ingesta clínica segura.
   static const int maxSafeIntakeMl = 6000;
 
   /// Suma [deltaMl] al registro actual, acotando a [0, maxSafeIntakeMl].

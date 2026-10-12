@@ -6,6 +6,27 @@ import '../../core/errors/result.dart';
 class MachineRepository {
   MachineRepository(this.client);
   final SupabaseClient client;
+  Future<Result<List<Map<String, dynamic>>>> workoutTargets(String code) async {
+    final uid = client.auth.currentUser?.id;
+    if (uid == null) return const Fallo(SesionNecesaria());
+    try {
+      final Object? rows = await client.rpc(
+        'machine_workout_targets',
+        params: {'p_member': uid, 'p_qr': code},
+      );
+      if (client.auth.currentUser?.id != uid) {
+        return const Fallo(SesionNecesaria());
+      }
+      return Exito((rows as List).cast<Map<String, dynamic>>());
+    } on PostgrestException catch (_) {
+      return const Fallo(
+        DatosInvalidos('Esta máquina no está disponible en tu gimnasio.'),
+      );
+    } catch (_) {
+      return const Fallo(SinConexion());
+    }
+  }
+
   Future<Result<Map<String, dynamic>?>> byCode(String code) async {
     try {
       final rows = await client.rpc('machine_by_qr', params: {'p_qr': code});

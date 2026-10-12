@@ -17,6 +17,10 @@ class SupabaseAdminNutritionRepository implements AdminNutritionRepository {
 
   @override
   Future<Result<NutricionAdminDatos>> cargar() async {
+    // Captura la cuenta actual; si cambia durante los awaits, se descarta el
+    // resultado para no mezclar los ajustes del gimnasio anterior.
+    final uid = _client.auth.currentUser?.id;
+    if (uid == null) return const Fallo(SesionNecesaria());
     try {
       final List<Map<String, dynamic>> recetasRaw = await _client
           .from('recipe_nutrients')
@@ -24,10 +28,16 @@ class SupabaseAdminNutritionRepository implements AdminNutritionRepository {
             'id,name,meal_types,kcal,protein_g,carbs_g,fat_g,nutrients_complete',
           )
           .order('name');
+      if (_client.auth.currentUser?.id != uid) {
+        return const Fallo(SesionNecesaria());
+      }
       // Ajustes por gimnasio (RLS lo limita al gimnasio del usuario).
       final List<Map<String, dynamic>> ajustes = await _client
           .from('gym_recipe_settings')
           .select('recipe_id,enabled');
+      if (_client.auth.currentUser?.id != uid) {
+        return const Fallo(SesionNecesaria());
+      }
       final deshabilitadas = <String>{
         for (final a in ajustes)
           if (a['enabled'] == false) a['recipe_id'] as String,
@@ -37,6 +47,9 @@ class SupabaseAdminNutritionRepository implements AdminNutritionRepository {
           .select('id,label,version')
           .eq('active', true)
           .order('label');
+      if (_client.auth.currentUser?.id != uid) {
+        return const Fallo(SesionNecesaria());
+      }
       final actual = await _client
           .from('gym_nutrition_settings')
           .select('policy_id')
@@ -66,11 +79,17 @@ class SupabaseAdminNutritionRepository implements AdminNutritionRepository {
           ),
       ];
 
-      return Exito(NutricionAdminDatos(
-        politicas: politicas,
-        politicaActual: actual?['policy_id'] as String?,
-        recetas: recetas,
-      ));
+      // Si la cuenta cambió mientras se cargaba, no entregues estos datos.
+      if (_client.auth.currentUser?.id != uid) {
+        return const Fallo(SesionNecesaria());
+      }
+      return Exito(
+        NutricionAdminDatos(
+          politicas: politicas,
+          politicaActual: actual?['policy_id'] as String?,
+          recetas: recetas,
+        ),
+      );
     } on PostgrestException catch (e) {
       return Fallo(_mapear(e));
     } on SocketException {
@@ -99,8 +118,15 @@ class SupabaseAdminNutritionRepository implements AdminNutritionRepository {
   }
 
   Future<Result<void>> _rpc(String name, Map<String, Object?> params) async {
+    final uid = _client.auth.currentUser?.id;
+    if (uid == null) return const Fallo(SesionNecesaria());
     try {
-      await _client.rpc(name, params: params).timeout(const Duration(seconds: 15));
+      await _client
+          .rpc(name, params: params)
+          .timeout(const Duration(seconds: 15));
+      if (_client.auth.currentUser?.id != uid) {
+        return const Fallo(SesionNecesaria());
+      }
       return Result.ok();
     } on PostgrestException catch (e) {
       return Fallo(_mapear(e));

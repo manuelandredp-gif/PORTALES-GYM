@@ -28,7 +28,9 @@ Parte de una **maqueta web** ya aprobada por la gerencia (`Maqueta MVP del appli
 
 **Lo que ya existe en el panel admin (web):** login solo para staff (owner/admin/coach; a un socio se le niega y se cierra su sesión), menú lateral (Socios activo; Dashboard/Máquinas/Avisos marcados "próximamente"), tabla de socios con búsqueda. Arranca con `main_admin.dart`.
 
-**Pruebas (2026-10-12):** `flutter analyze` limpio · **89 pruebas Flutter en verde** (dominio, auth, panel —socios, nutrición, máquinas—, cuestionario/offline, redirección/QR, cambio de cuenta, accesibilidad). Backend: **25 migraciones + 6 suites SQL** pasan en el harness **PGlite** (`npm test --prefix scripts`). Ambas entradas web compilan.
+**Actualización Codex (2026-10-12, tras agotarse la cuota de Claude):** corrección de identidad de cuenta y respuestas fuera de orden en nutrición admin; cierre del cuestionario protegido ante logout; prueba real de navegación QR → login → consentimiento → cuestionario → destino; vínculos máquina–ejercicio desde el panel y acceso QR al ejercicio de la rutina vigente. Coach no puede editar máquinas ni vínculos. Despensa precalculada por receta y reimportación del catálogo verificada con datos alterados y segunda ejecución idempotente.
+
+**Pruebas locales:** 101 pruebas Flutter, análisis limpio y **29 migraciones + 8 suites SQL** en PGlite (más prueba de reimportación). Las compilaciones web se verifican por separado; no equivalen a una prueba contra el backend remoto.
 
 > ⚠️ **PGlite ≠ Supabase real.** El harness usa PostgreSQL WASM con *stubs* de auth/storage/grants; valida sintaxis y lógica, **no** RLS/Auth/Storage reales, pgTAP, ni la API de IA (sin despliegue ni credenciales). Validación real pendiente de Docker/dev. Ver `supabase/README.md`.
 

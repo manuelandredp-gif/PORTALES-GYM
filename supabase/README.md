@@ -72,6 +72,19 @@ Solo para `dev`/local. Crea Portales Gym, sus 3 planes y 2 socios de prueba:
 Los catálogos reales (ejercicios, alimentos, máquinas) se cargan en la Fase III.
 
 ## Prueba de seguridad (`tests/rls_matriz_test.sql` + `tests/rls_escrituras_test.sql`)
+
+Validación local adicional (2026-10-12): `npm test --prefix scripts` desde la raíz
+usa PGlite en memoria, con stubs de Auth/Storage y un adaptador estricto de
+assertions. Aplica las 29 migraciones, carga 1125 alimentos y 50 recetas, prueba
+reimportación idempotente y ejecuta ocho suites SQL, incluyendo selección por
+despensa y vínculos/registro desde QR. No conecta al proyecto remoto ni reemplaza
+`supabase test db` con Auth/Storage reales.
+
+Migraciones nuevas pendientes de aplicar al entorno de desarrollo: `0015`
+precalcula despensa; `0016` añade RPC de vínculos máquina–ejercicio y destinos
+de entrenamiento; `0017` valida el modo de entrenamiento del cuestionario y
+normaliza `cuerpo_completo` a `full_body`. La aplicación muestra fallback si
+el backend aún no dispone de esas RPC.
 `rls_matriz_test.sql` monta 2 gimnasios y 4 usuarios (socio, admin y coach del
 Gym A; socio del Gym B) y verifica 16 casos de LECTURA de la matriz §4.6.
 `rls_escrituras_test.sql` (nuevo, 4 casos) comprueba las ESCRITURAS: que un socio

@@ -26,7 +26,7 @@ String? memberRedirect({
   if (path == '/' ||
       path == '/recuperar' ||
       path == '/nueva-clave' ||
-      path.startsWith('/m/') ||
+      RegExp(r'^/m/[^/]+$').hasMatch(path) ||
       path == '/maquinas' ||
       path == '/escanear') {
     return null;

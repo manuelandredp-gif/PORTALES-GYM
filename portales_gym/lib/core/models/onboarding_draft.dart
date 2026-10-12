@@ -24,8 +24,11 @@ class OnboardingDraft {
 
   String text(String key) => answers[key]?.toString() ?? '';
   double? number(String key) => double.tryParse(text(key).replaceAll(',', '.'));
-  List<String> list(String key) =>
-      (answers[key] as List?)?.whereType<String>().toList() ?? [];
+  List<String> list(String key) {
+    final value = answers[key];
+    return value is List ? value.whereType<String>().toList() : [];
+  }
+
   OnboardingDraft change(String key, Object? value) =>
       OnboardingDraft(step: step, answers: {...answers, key: value});
   OnboardingDraft atStep(int value) =>
@@ -43,7 +46,10 @@ class OnboardingDraft {
           ? null
           : 'Selecciona un objetivo.',
     2 => _bodyError(),
-    3 => text('train_mode').isEmpty ? 'Selecciona cómo deseas entrenar.' : null,
+    3 =>
+      const ['full_body', 'upper_lower', 'ppl'].contains(text('train_mode'))
+          ? null
+          : 'Selecciona cómo deseas entrenar.',
     4 =>
       const ['principiante', 'intermedio', 'avanzado'].contains(text('level'))
           ? null
@@ -54,7 +60,20 @@ class OnboardingDraft {
                   number('days_per_week')!.roundToDouble()
           ? null
           : 'Selecciona de 2 a 6 días.',
-    6 => list('focus_zones').isEmpty ? 'Selecciona al menos una zona.' : null,
+    6 =>
+      list('focus_zones').isNotEmpty &&
+              list('focus_zones').every(
+                const [
+                  'pecho',
+                  'espalda',
+                  'hombros',
+                  'brazos',
+                  'core',
+                  'piernas',
+                ].contains,
+              )
+          ? null
+          : 'Selecciona zonas válidas.',
     8 =>
       const ['omnivora', 'vegetariana', 'vegana'].contains(text('diet_mode'))
           ? null
