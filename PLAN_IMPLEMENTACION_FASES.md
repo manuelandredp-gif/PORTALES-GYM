@@ -15,7 +15,7 @@
 |---|---|---|---|
 | **I** | Planificación, entorno y base del proyecto | S1 | ✅ **Completada** (2026-10-08 → 10-09) |
 | II | Cuentas, backend y seguridad | S1–S2 | ⏳ Siguiente |
-| III | Catálogos reales y panel admin base | S3 | ⏳ En curso (base del panel y semilla de catálogos desde el MVP hechas; alta-socio y catálogo real aprobado pendientes) |
+| III | Catálogos reales y panel admin base | S3 | ⏳ En curso (panel: socios, **nutrición por gimnasio**, máquinas, invitaciones; catálogo INS global + 50 recetas. Falta: validación dev, catálogo de máquinas aprobado, fotos) |
 | IV | App del socio: navegación, inicio, cuestionario y perfil | S4 | Pendiente |
 | V | IA de rutinas y nutrición + entrenamiento | S5 | ⏳ En curso (dominio del MVP portado a Dart con 24 pruebas; IA/Edge Functions pendientes de credenciales) |
 | VI | QR de máquinas, asistencia y nutrición detallada | S6 | Pendiente |

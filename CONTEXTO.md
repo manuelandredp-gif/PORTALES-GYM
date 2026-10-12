@@ -28,7 +28,11 @@ Parte de una **maqueta web** ya aprobada por la gerencia (`Maqueta MVP del appli
 
 **Lo que ya existe en el panel admin (web):** login solo para staff (owner/admin/coach; a un socio se le niega y se cierra su sesión), menú lateral (Socios activo; Dashboard/Máquinas/Avisos marcados "próximamente"), tabla de socios con búsqueda. Arranca con `main_admin.dart`.
 
-**Pruebas:** 65 automáticas en verde (socio + panel + 24 de dominio portado + búsqueda/concurrencia), incluida la auditoría de accesibilidad de cada pantalla.
+**Pruebas (2026-10-12):** `flutter analyze` limpio · **89 pruebas Flutter en verde** (dominio, auth, panel —socios, nutrición, máquinas—, cuestionario/offline, redirección/QR, cambio de cuenta, accesibilidad). Backend: **25 migraciones + 6 suites SQL** pasan en el harness **PGlite** (`npm test --prefix scripts`). Ambas entradas web compilan.
+
+> ⚠️ **PGlite ≠ Supabase real.** El harness usa PostgreSQL WASM con *stubs* de auth/storage/grants; valida sintaxis y lógica, **no** RLS/Auth/Storage reales, pgTAP, ni la API de IA (sin despliegue ni credenciales). Validación real pendiente de Docker/dev. Ver `supabase/README.md`.
+
+> **Alcance ampliado (traspaso Codex 2026-10-12):** cuestionario de 14 pasos con Drift/outbox/reanudación, navegación privada + QR, rutinas/series offline, nutrición/sustituciones, escáner/video/asistencia, panel de máquinas/QR/invitaciones/membresías, **administración nutricional por gimnasio**, catálogo global INS (1125 alimentos + 50 recetas), Edge Functions con respaldo. **No** probado contra API pagada ni Supabase real; fases III–VI **no** cerradas (faltan validaciones humanas e insumos).
 
 **Dominio portado (Fase V):** cálculos del MVP en Dart puro (`lib/core/domain/`): `WeightKg`, `Macros`, `MemberCode`, `MetabolicCalculator`, `HydrationService`, `ProgressiveOverloadService`, `BarbellPlateCalculator`, con sus 24 pruebas. Aún sin UI de entrenamiento ni IA.
 
