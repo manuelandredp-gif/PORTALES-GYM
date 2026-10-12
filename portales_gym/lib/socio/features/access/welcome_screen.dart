@@ -31,8 +31,8 @@ class WelcomeScreen extends ConsumerWidget {
             ),
             const SizedBox(height: 32),
             Text(switch (connection) {
-              null => 'Conectando…',
-              EstadoConexion.conectado => 'Conectado a Supabase',
+              null => 'Preparando tu sesión…',
+              EstadoConexion.conectado => 'Listo para entrar',
               EstadoConexion.sinRespuesta =>
                 'Sin conexión: puedes consultar tus planes guardados.',
               EstadoConexion.sinConfigurar => 'Falta configurar Supabase',

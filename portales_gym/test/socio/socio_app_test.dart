@@ -21,13 +21,13 @@ Widget _app(Future<EstadoConexion> Function() conexion) => ProviderScope(
 
 void main() {
   testWidgets(
-    'se dibuja de inmediato y muestra "Conectando…" mientras verifica',
+    'se dibuja de inmediato y muestra "Preparando tu sesión…" mientras verifica',
     (tester) async {
       final pendiente = Completer<EstadoConexion>();
       await tester.pumpWidget(_app(() => pendiente.future));
 
       expect(find.bySemanticsLabel('Portales Gym'), findsOneWidget);
-      expect(find.text('Conectando…'), findsOneWidget);
+      expect(find.text('Preparando tu sesión…'), findsOneWidget);
       final entrar = tester.widget<FilledButton>(
         find.widgetWithText(FilledButton, 'Entrar'),
       );
@@ -35,7 +35,7 @@ void main() {
 
       pendiente.complete(EstadoConexion.conectado);
       await tester.pump();
-      expect(find.text('Conectado a Supabase'), findsOneWidget);
+      expect(find.text('Listo para entrar'), findsOneWidget);
     },
   );
 

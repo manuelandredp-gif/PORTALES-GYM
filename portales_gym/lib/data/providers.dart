@@ -18,8 +18,8 @@ final appConfigProvider = Provider<AppConfig>(
   (ref) => AppConfig.desdeEntorno(),
 );
 
-/// Conexión con Supabase. Corre en segundo plano: la app se dibuja de inmediato
-/// y muestra "Conectando…" mientras tanto, en vez de esperar antes de arrancar.
+/// Inicialización local del SDK, sin comprobar la red antes de habilitar
+/// sesión y navegación. Las operaciones de cada pantalla manejan la conexión.
 final estadoConexionProvider = FutureProvider<EstadoConexion>(
   (ref) => iniciarSupabase(ref.watch(appConfigProvider)),
 );

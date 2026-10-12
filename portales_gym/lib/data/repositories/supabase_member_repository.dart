@@ -28,32 +28,8 @@ class SupabaseMemberRepository implements MemberRepository {
     final uid = _uid;
     if (uid.isEmpty) return const Fallo(SesionNecesaria());
     try {
-      final profile = await client
-          .from('profiles')
-          .select()
-          .eq('id', uid)
-          .isFilter('deleted_at', null)
-          .single();
-      final memberships = await client
-          .from('memberships')
-          .select()
-          .eq('member_id', uid)
-          .order('ends_on', ascending: false)
-          .limit(20);
-      final gym = await client
-          .from('gyms')
-          .select('name,slug,timezone')
-          .eq('id', profile['gym_id'] as String)
-          .eq('active', true)
-          .single();
-      final context = MemberContext.fromJson({
-        ...profile,
-        'gym': gym,
-        'membership': _currentMembership(
-          memberships,
-          gym['timezone'] as String,
-        ),
-      });
+      final context = await _fetchContext(uid)
+          .timeout(const Duration(seconds: 8));
       if (_uid != uid) return const Fallo(SesionNecesaria());
       await database.write(uid, 'context', context.toJson());
       return Exito(context);
@@ -66,6 +42,38 @@ class SupabaseMemberRepository implements MemberRepository {
           ? const Fallo(SinConexion())
           : Exito(MemberContext.fromJson(cached));
     }
+  }
+
+  /// Las consultas independientes no añaden viajes de red consecutivos.
+  /// No escribe caché: una respuesta posterior al timeout debe descartarse.
+  Future<MemberContext> _fetchContext(String uid) async {
+    final responses = await Future.wait<Object>([
+      client
+          .from('profiles')
+          .select()
+          .eq('id', uid)
+          .isFilter('deleted_at', null)
+          .single(),
+      client
+          .from('memberships')
+          .select()
+          .eq('member_id', uid)
+          .order('ends_on', ascending: false)
+          .limit(20),
+    ]);
+    final profile = responses[0] as Map<String, dynamic>;
+    final memberships = responses[1] as List<Map<String, dynamic>>;
+    final gym = await client
+        .from('gyms')
+        .select('name,slug,timezone')
+        .eq('id', profile['gym_id'] as String)
+        .eq('active', true)
+        .single();
+    return MemberContext.fromJson({
+      ...profile,
+      'gym': gym,
+      'membership': _currentMembership(memberships, gym['timezone'] as String),
+    });
   }
 
   @override
@@ -95,7 +103,7 @@ class SupabaseMemberRepository implements MemberRepository {
     if (uid.isEmpty) return const Fallo(SesionNecesaria());
     try {
       final local = await database.read(uid, 'onboarding');
-      if(_uid!=uid)return const Fallo(SesionNecesaria());
+      if (_uid != uid) return const Fallo(SesionNecesaria());
       // El borrador local conserva lo aún no sincronizado; nunca se pisa con red.
       if (local != null) {
         unawaited(syncDraft(uid));
@@ -109,7 +117,7 @@ class SupabaseMemberRepository implements MemberRepository {
       final draft = row == null
           ? OnboardingDraft()
           : OnboardingDraft.fromJson(row);
-      if(_uid!=uid)return const Fallo(SesionNecesaria());
+      if (_uid != uid) return const Fallo(SesionNecesaria());
       await database.write(uid, 'onboarding', draft.toJson());
       return Exito(draft);
     } catch (_) {

@@ -83,7 +83,7 @@ APP Portales Gym/                      ← repositorio Git (rama main)
 | `lib/shared/utils/validadores.dart` | Validaciones de formularios (correo, contraseña) |
 | `lib/design_system/widgets/` | Widgets base: `boton_primario`, `boton_secundario`, `campo_texto`, `caja_error` |
 | `lib/data/providers.dart` | Providers de Riverpod: config, conexión, `authRepositoryProvider`, `sesionProvider`, `perfilRepositoryProvider`, `sociosRepositoryProvider` |
-| `lib/data/supabase/supabase_init.dart` | Inicia Supabase y comprueba que responda (máx. 8 s) |
+| `lib/data/supabase/supabase_init.dart` | Inicia Supabase y restaura sesión local, sin health check bloqueante |
 | `lib/shared/config/` | `AppConfig` y `Entorno`: leen las claves pasadas al compilar |
 | `lib/design_system/tokens/` | Colores, tipografía, espaciado, radios, sombras y animaciones del MVP |
 | `lib/design_system/theme/` | `tema_socio.dart` (app, oscuro) y `tema_admin.dart` (panel web) |
@@ -151,3 +151,5 @@ Carpetas que todavía no existen y se crearán por fase (`core/`, `admin/`, `fea
 - Pedir al gimnasio su logo original en 1024×1024 (ideal con fondo transparente).
 - **Fotos de las máquinas** (`fotos_maquinas/`) y **videos** para armar el catálogo real (Fase III/VI).
 - **Clave de la API de Claude** como secreto del servidor (Fase V), **dominio** para deep links (Fase VI) y **Docker** para correr la matriz RLS en local.
+
+**Arranque (Codex, 2026-10-12):** se eliminó la espera del health check de Supabase antes del login/navegación. La disponibilidad real se comprueba al realizar cada operación; “Listo para entrar” no afirma conectividad. Perfil y membresías se consultan en paralelo; la carga completa de contexto tiene un timeout de 8 segundos y usa la caché del socio actual ante fallo de red, sin guardar respuestas tardías. Un rechazo PostgREST de autorización no permite usar esa caché. Mejora pendiente de medir en Android real; no equivale a tiempos de inicio medidos.
