@@ -28,7 +28,9 @@ Parte de una **maqueta web** ya aprobada por la gerencia (`Maqueta MVP del appli
 
 **Lo que ya existe en el panel admin (web):** login solo para staff (owner/admin/coach; a un socio se le niega y se cierra su sesión), menú lateral (Socios activo; Dashboard/Máquinas/Avisos marcados "próximamente"), tabla de socios con búsqueda. Arranca con `main_admin.dart`.
 
-**Pruebas:** 34 automáticas en verde (25 del socio + 9 del panel), incluida la auditoría de accesibilidad de cada pantalla.
+**Pruebas:** 65 automáticas en verde (socio + panel + 24 de dominio portado + búsqueda/concurrencia), incluida la auditoría de accesibilidad de cada pantalla.
+
+**Dominio portado (Fase V):** cálculos del MVP en Dart puro (`lib/core/domain/`): `WeightKg`, `Macros`, `MemberCode`, `MetabolicCalculator`, `HydrationService`, `ProgressiveOverloadService`, `BarbellPlateCalculator`, con sus 24 pruebas. Aún sin UI de entrenamiento ni IA.
 
 ## 3. Qué se hizo (resumen)
 
@@ -69,6 +71,7 @@ APP Portales Gym/                      ← repositorio Git (rama main)
 | `lib/admin/features/socios/` | Tabla de socios con búsqueda (`socios_screen`, `socios_controller`) |
 | `lib/admin/widgets/proximamente.dart` | Marcador para secciones que llegan en fases siguientes |
 | `lib/core/errors/`, `lib/core/repositories/` | Dart puro: `Failure`/`Result` y contratos (`AuthRepository`, `PerfilRepository`, `SociosRepository`) |
+| `lib/core/domain/` | Cálculos del MVP portados (value objects + servicios), con 24 pruebas |
 | `lib/core/models/` | Modelos simples (`SocioResumen`) |
 | `lib/data/repositories/` | Implementaciones Supabase (`SupabaseAuthRepository`, `SupabasePerfilRepository`, `SupabaseSociosRepository`) |
 | `lib/shared/utils/validadores.dart` | Validaciones de formularios (correo, contraseña) |
@@ -78,7 +81,7 @@ APP Portales Gym/                      ← repositorio Git (rama main)
 | `lib/shared/config/` | `AppConfig` y `Entorno`: leen las claves pasadas al compilar |
 | `lib/design_system/tokens/` | Colores, tipografía, espaciado, radios, sombras y animaciones del MVP |
 | `lib/design_system/theme/` | `tema_socio.dart` (app, oscuro) y `tema_admin.dart` (panel web) |
-| `test/socio/`, `test/admin/`, `test/support/` | 34 pruebas: config, arranque, auth del socio, panel admin, fakes compartidos y accesibilidad |
+| `test/socio/`, `test/admin/`, `test/core/domain/`, `test/shared/`, `test/support/` | 65 pruebas: config, arranque, auth, panel, dominio portado, búsqueda/concurrencia, fakes y accesibilidad |
 | `config/example.json` | Plantilla de configuración (sí va a Git) |
 | `config/dev.json` | Claves reales de Supabase dev (**NO va a Git**) |
 | `assets/fonts/` | Inter (400/600/700) y Big Shoulders (700/800/900) + sus licencias OFL |

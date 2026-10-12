@@ -197,18 +197,21 @@
 - [ ] (tú) Revisar y aprobar la tabla final.
 - [ ] `supabase/seed/datos/ejercicios.csv`, `maquinas.csv`.
 
+## III.1 Catálogo de máquinas y ejercicios
+> (sin cambios de estado) **BLOQUEADO por insumos externos:** faltan `fotos_maquinas/` y la aprobación del inventario. Se dejaron plantillas `ejercicios_PLANTILLA.csv` y `maquinas_PLANTILLA.csv` en `supabase/seed/datos/` (ver su README). No se declara catálogo real.
+
 ## III.2 Catálogo de alimentos
-- [ ] Extraer 150–200 alimentos comunes de las **Tablas Peruanas INS 2023** + los 14 del MVP.
-- [ ] Sustitutos y despensa (`substitutes.json`, `PANTRY`).
-- [ ] `alimentos.csv`, `sustitutos.csv`, `planes.csv` y `seed.sql`.
+- [~] Alimentos del MVP (14) portados como **demo** idempotente (`supabase/seed/datos/alimentos_demo.sql`), con procedencia y base **por porción** explícita. Los **150–200 de INS 2023** quedan BLOQUEADOS (falta confirmar la fuente/licencia; no se inventan filas).
+- [~] Sustitutos: 12 pares del MVP enlazados (solo donde ambos alimentos existen). Despensa (`PANTRY`): pendiente.
+- [x] `alimentos_demo.sql` + sustitutos; `planes` ya estaban en `seed.sql`. `ejercicios/maquinas` quedan como plantillas (III.1 bloqueado).
 
 ## III.3 Panel admin (Flutter Web)
-> Base del panel escrita y probada (2026-10-11): `flutter analyze` limpio, `flutter test` en verde (34 pruebas, +9 del panel) y compila a web.
+> Base del panel escrita y probada (2026-10-11): `flutter analyze` limpio, `flutter test` en verde y compila a web.
 - [x] `main_admin.dart`, `admin_app` (gate conexión→sesión→rol), `admin_shell` (menú lateral + barra con rol y "salir"), `tema_admin`. *Nota:* la navegación es por estado; `admin_router` (go_router, URLs/favoritos) se pospone a cuando haga falta deep-link.
 - [x] Login del admin con **verificación de rol** (`admin_auth_controller` + `perfil_repository`): solo entran owner/admin/coach; a un socio se le cierra la sesión y se le avisa.
-- [~] Sección **Socios**: tabla + búsqueda **hechas** (`socios_screen`, `socios_controller`, `socios_repository`). Faltan: filtros, detalle, alta (Edge Function `alta-socio`) y membresías.
+- [~] Sección **Socios**: tabla + **búsqueda segura** (no rompe filtros PostgREST) + **paginación en servidor** + **coordinación de concurrencia** (descarta respuestas viejas). Faltan: filtros por estado, **detalle**, **alta** (Edge Function `alta-socio`) y **membresías**.
 - [ ] Configuración de ejecución **"Admin (dev)"** para Chrome.
-- [ ] Paginación de listas (§16.5).
+- [x] Paginación de listas (§16.5) — hecha en Socios (`range()` + `count(exact)`).
 
 > **Pendiente ligado a la Fase II:** hasta activar el hook del token en el Dashboard, la lista de socios sale vacía (RLS no tiene `gym_id` en el token). La verificación de rol del login ya funciona porque lee el rol de `profiles`, no del token.
 
@@ -240,9 +243,9 @@
 **Semana:** S5 · **Objetivo:** la IA genera rutina y dieta reales, y el socio registra sus series.
 **Depende de:** Fase IV · **Arquitectura:** §5, §8, §16.6
 
-- [ ] (tú) Cuenta y clave de la API de Claude, guardada como secreto en Supabase.
-- [ ] Portar a Dart los cálculos del MVP con sus pruebas: `MetabolicCalculator`, `Macros`, `WeightKg`, `MemberCode`, `HydrationService`, `ProgressiveOverloadService`, `BarbellPlateCalculator`.
-- [ ] Edge Functions `generar-rutina` y `generar-nutricion`: prompts, JSON con esquema, validación contra el catálogo, respaldo con las plantillas del MVP, *prompt caching*, topes de uso.
+- [ ] (tú) Cuenta y clave de la API de Claude, guardada como secreto en Supabase. **BLOQUEADO** (sin esta clave no se puede probar la generación real).
+- [x] Portar a Dart los cálculos del MVP con sus pruebas: `MetabolicCalculator`, `Macros`, `WeightKg`, `MemberCode`, `HydrationService`, `ProgressiveOverloadService`, `BarbellPlateCalculator` → `lib/core/domain/` con **24 pruebas portadas** de los tests JS (fórmulas, constantes y redondeos conservados). En verde.
+- [ ] Edge Functions `generar-rutina` y `generar-nutricion`: prompts, JSON con esquema, validación contra el catálogo, respaldo con las plantillas del MVP, *prompt caching*, topes de uso. **Pendiente** (depende de la clave de IA y de acceso dev para desplegar/probar).
 - [ ] Flujo asíncrono: `ai_generations` + Realtime + pantalla "Generando tu plan".
 - [ ] Pantallas **Rutinas**, **Día**, **Sesión** (registro de series, peso sugerido, discos, descanso) y **Récords**.
 - [ ] Plan de **nutrición** (comidas del día, kcal y macros).
