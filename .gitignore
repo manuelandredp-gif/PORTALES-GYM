@@ -10,6 +10,7 @@ SETUP.md
 key.properties
 *.p8
 *.p12
+*.pem
 *.mobileprovision
 google-services.json
 GoogleService-Info.plist
