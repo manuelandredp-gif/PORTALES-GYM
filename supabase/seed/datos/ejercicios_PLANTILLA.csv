@@ -1,0 +1,4 @@
+name,zone,equipment,instructions,media_url,media_license,media_author,source
+# PLANTILLA — no son datos reales. Llenar tras identificar el equipo real del gimnasio (fotos_maquinas/).
+# zone: pecho|espalda|hombros|brazos|core|piernas · equipment: barra|mancuerna|maquina|cable|peso_corporal
+# instructions: en español. media_license/media_author/source: obligatorios si la imagen viene de un tercero (free-exercise-db / wger).

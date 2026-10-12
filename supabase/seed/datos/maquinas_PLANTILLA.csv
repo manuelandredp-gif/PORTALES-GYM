@@ -1,0 +1,5 @@
+qr_code,name,brand_model,zone,status,photo_url,video_url,instructions
+# PLANTILLA — no son datos reales. Llenar tras fotografiar e identificar cada máquina.
+# qr_code: ver nota sobre multi-gimnasio en README (hoy UNIQUE global; usar prefijo por gym, p. ej. PORTALES-GYM-001).
+# zone: pecho|espalda|hombros|brazos|core|piernas · status: operativa|mantenimiento
+# video_url: vacío si aún no hay video (la app muestra "sin video", no un video cualquiera).
