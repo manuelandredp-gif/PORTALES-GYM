@@ -7,6 +7,7 @@ import '../../core/errors/failure.dart';
 import '../../core/errors/result.dart';
 import '../../core/models/socio_resumen.dart';
 import '../../core/repositories/socios_repository.dart';
+import '../../shared/utils/busqueda.dart';
 
 /// Implementación de [SociosRepository] con Supabase.
 ///
@@ -19,7 +20,11 @@ class SupabaseSociosRepository implements SociosRepository {
   final SupabaseClient _client;
 
   @override
-  Future<Result<List<SocioResumen>>> listarSocios({String? busqueda}) async {
+  Future<Result<PaginaSocios>> listarSocios({
+    String? busqueda,
+    int pagina = 0,
+    int porPagina = 20,
+  }) async {
     try {
       var consulta = _client
           .from('profiles')
@@ -27,17 +32,30 @@ class SupabaseSociosRepository implements SociosRepository {
           .eq('role', 'socio')
           .isFilter('deleted_at', null);
 
-      final texto = busqueda?.trim() ?? '';
-      if (texto.isNotEmpty) {
-        final patron = '%$texto%';
+      final patron = Busqueda.patronIlikeSeguro(busqueda);
+      if (patron != null) {
+        // Nombre O código. El patrón ya viene saneado (Busqueda.patronIlikeSeguro).
         consulta = consulta.or('full_name.ilike.$patron,member_code.ilike.$patron');
       }
 
-      final filas = await consulta.order('full_name');
-      final socios = (filas as List)
-          .map((f) => SocioResumen.desdeJson(f as Map<String, dynamic>))
+      final desde = pagina * porPagina;
+      final hasta = desde + porPagina - 1;
+
+      final respuesta = await consulta
+          .order('full_name')
+          .range(desde, hasta)
+          .count(CountOption.exact);
+
+      final socios = respuesta.data
+          .map((f) => SocioResumen.desdeJson(f))
           .toList();
-      return Exito<List<SocioResumen>>(socios);
+
+      return Exito<PaginaSocios>(PaginaSocios(
+        socios: socios,
+        total: respuesta.count,
+        pagina: pagina,
+        porPagina: porPagina,
+      ));
     } on PostgrestException catch (e) {
       return Fallo(FallaDesconocida(e.message));
     } on SocketException {

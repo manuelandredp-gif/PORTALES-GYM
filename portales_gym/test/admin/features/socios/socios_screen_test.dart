@@ -2,7 +2,6 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:portales_gym/admin/features/socios/socios_screen.dart';
-import 'package:portales_gym/core/errors/result.dart';
 import 'package:portales_gym/core/models/socio_resumen.dart';
 import 'package:portales_gym/data/providers.dart';
 import 'package:portales_gym/design_system/design_system.dart';
@@ -28,7 +27,7 @@ const _socios = [
 void main() {
   testWidgets('muestra los socios en la tabla', (tester) async {
     final fake = FakeSociosRepository(
-      resultado: const Exito<List<SocioResumen>>(_socios),
+      resultado: FakeSociosRepository.pagina(_socios),
     );
     await tester.pumpWidget(_app(fake));
     await tester.pumpAndSettle();
@@ -40,7 +39,7 @@ void main() {
 
   testWidgets('sin socios muestra el mensaje de vacío', (tester) async {
     final fake = FakeSociosRepository(
-      resultado: const Exito<List<SocioResumen>>([]),
+      resultado: FakeSociosRepository.pagina(const []),
     );
     await tester.pumpWidget(_app(fake));
     await tester.pumpAndSettle();
@@ -50,7 +49,7 @@ void main() {
 
   testWidgets('la búsqueda llega al repositorio', (tester) async {
     final fake = FakeSociosRepository(
-      resultado: const Exito<List<SocioResumen>>(_socios),
+      resultado: FakeSociosRepository.pagina(_socios),
     );
     await tester.pumpWidget(_app(fake));
     await tester.pumpAndSettle();
@@ -59,6 +58,6 @@ void main() {
     await tester.testTextInput.receiveAction(TextInputAction.done);
     await tester.pumpAndSettle();
 
-    expect(fake.ultimaBusqueda, 'Diego');
+    expect(fake.busquedas.last, 'Diego');
   });
 }

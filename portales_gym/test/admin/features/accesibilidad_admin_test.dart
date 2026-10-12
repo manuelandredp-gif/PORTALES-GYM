@@ -3,7 +3,6 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:portales_gym/admin/features/auth/admin_login_screen.dart';
 import 'package:portales_gym/admin/features/socios/socios_screen.dart';
-import 'package:portales_gym/core/errors/result.dart';
 import 'package:portales_gym/core/models/socio_resumen.dart';
 import 'package:portales_gym/data/providers.dart';
 import 'package:portales_gym/design_system/design_system.dart';
@@ -47,7 +46,7 @@ void main() {
       overrides: [
         sociosRepositoryProvider.overrideWithValue(
           FakeSociosRepository(
-            resultado: const Exito<List<SocioResumen>>([
+            resultado: FakeSociosRepository.pagina(const [
               SocioResumen(id: '1', nombreCompleto: 'Diego Mamani', codigo: 'PG-001'),
             ]),
           ),

@@ -65,6 +65,42 @@ class _SociosScreenState extends ConsumerState<SociosScreen> {
           const SizedBox(height: AppEspaciado.l),
           CajaError(mensaje: estado.error?.mensaje),
           Expanded(child: _Contenido(estado: estado)),
+          if (estado.total > 0) _PiegPaginacion(estado: estado, controlador: controlador),
+        ],
+      ),
+    );
+  }
+}
+
+/// Pie con el rango mostrado y los botones de página.
+class _PiegPaginacion extends StatelessWidget {
+  const _PiegPaginacion({required this.estado, required this.controlador});
+
+  final SociosEstado estado;
+  final SociosController controlador;
+
+  @override
+  Widget build(BuildContext context) {
+    final textos = Theme.of(context).textTheme;
+    return Padding(
+      padding: const EdgeInsets.only(top: AppEspaciado.m),
+      child: Row(
+        children: [
+          Text(
+            '${estado.desde}–${estado.hasta} de ${estado.total}',
+            style: textos.bodySmall,
+          ),
+          const Spacer(),
+          IconButton(
+            tooltip: 'Página anterior',
+            onPressed: estado.hayPrevia ? controlador.paginaPrevia : null,
+            icon: const Icon(Icons.chevron_left),
+          ),
+          IconButton(
+            tooltip: 'Página siguiente',
+            onPressed: estado.hayMas ? controlador.siguientePagina : null,
+            icon: const Icon(Icons.chevron_right),
+          ),
         ],
       ),
     );

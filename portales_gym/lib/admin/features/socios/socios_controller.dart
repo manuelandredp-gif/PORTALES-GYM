@@ -5,20 +5,32 @@ import '../../../core/errors/result.dart';
 import '../../../core/models/socio_resumen.dart';
 import '../../../data/providers.dart';
 
-/// Estado de la pantalla de socios: la búsqueda escrita, si está cargando, la
-/// lista y el último error.
+/// Estado de la pantalla de socios: búsqueda, página, total, carga y error.
 class SociosEstado {
   const SociosEstado({
     this.cargando = true,
     this.socios = const [],
     this.error,
     this.busqueda = '',
+    this.pagina = 0,
+    this.total = 0,
+    this.porPagina = 20,
   });
 
   final bool cargando;
   final List<SocioResumen> socios;
   final Failure? error;
   final String busqueda;
+  final int pagina;
+  final int total;
+  final int porPagina;
+
+  bool get hayMas => (pagina + 1) * porPagina < total;
+  bool get hayPrevia => pagina > 0;
+
+  /// Número de la primera y última fila mostradas (1-based) para el pie "X–Y de Z".
+  int get desde => total == 0 ? 0 : pagina * porPagina + 1;
+  int get hasta => (pagina * porPagina + socios.length);
 
   SociosEstado copiarCon({
     bool? cargando,
@@ -26,42 +38,82 @@ class SociosEstado {
     Failure? error,
     bool limpiarError = false,
     String? busqueda,
+    int? pagina,
+    int? total,
   }) {
     return SociosEstado(
       cargando: cargando ?? this.cargando,
       socios: socios ?? this.socios,
       error: limpiarError ? null : (error ?? this.error),
       busqueda: busqueda ?? this.busqueda,
+      pagina: pagina ?? this.pagina,
+      total: total ?? this.total,
+      porPagina: porPagina,
     );
   }
 }
 
 /// Carga y filtra los socios del gimnasio para la tabla del panel.
+///
+/// Coordina solicitudes concurrentes: cada carga lleva un número de secuencia y
+/// solo la más reciente actualiza el estado, para que una respuesta lenta de una
+/// búsqueda anterior no reemplace a una búsqueda más nueva.
 class SociosController extends Notifier<SociosEstado> {
+  int _solicitud = 0;
+
   @override
   SociosEstado build() {
-    // Primera carga al entrar a la pantalla.
-    Future.microtask(cargar);
+    Future.microtask(() => cargar(pagina: 0));
     return const SociosEstado();
   }
 
-  Future<void> cargar() async {
+  Future<void> cargar({int? pagina}) async {
+    final req = ++_solicitud;
+    final p = pagina ?? state.pagina;
     state = state.copiarCon(cargando: true, limpiarError: true);
-    final resultado = await ref
-        .read(sociosRepositoryProvider)
-        .listarSocios(busqueda: state.busqueda);
+
+    final resultado = await ref.read(sociosRepositoryProvider).listarSocios(
+          busqueda: state.busqueda,
+          pagina: p,
+          porPagina: state.porPagina,
+        );
+
+    // Descarta respuestas de solicitudes ya superadas por otra más reciente.
+    if (req != _solicitud) return;
+
     switch (resultado) {
       case Exito(:final valor):
-        state = state.copiarCon(cargando: false, socios: valor, limpiarError: true);
+        state = state.copiarCon(
+          cargando: false,
+          socios: valor.socios,
+          total: valor.total,
+          pagina: valor.pagina,
+          limpiarError: true,
+        );
       case Fallo(:final failure):
-        state = state.copiarCon(cargando: false, error: failure, socios: const []);
+        state = state.copiarCon(
+          cargando: false,
+          error: failure,
+          socios: const [],
+          total: 0,
+        );
     }
   }
 
-  /// Cambia el texto de búsqueda y recarga.
+  /// Cambia el texto de búsqueda y recarga desde la primera página.
   Future<void> buscar(String texto) async {
-    state = state.copiarCon(busqueda: texto);
-    await cargar();
+    state = state.copiarCon(busqueda: texto, pagina: 0);
+    await cargar(pagina: 0);
+  }
+
+  /// Va a la página siguiente, si la hay.
+  Future<void> siguientePagina() async {
+    if (state.hayMas) await cargar(pagina: state.pagina + 1);
+  }
+
+  /// Va a la página anterior, si la hay.
+  Future<void> paginaPrevia() async {
+    if (state.hayPrevia) await cargar(pagina: state.pagina - 1);
   }
 }
 
