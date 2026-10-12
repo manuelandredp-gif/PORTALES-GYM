@@ -24,6 +24,7 @@ supabase/
 | `…120700_auth_hook` | Custom Access Token Hook (mete `gym_id` y `user_role` en el JWT) |
 | `…120800_rls` | políticas RLS tabla por tabla (§4.6) + `machine_by_qr()` para visitantes |
 | `…120900_storage` | buckets `progress-photos` (privado), `avatars`, `notice-banners`, `machine-videos` |
+| `…121000_rls_gym_id_escrituras` | **(nueva)** añade `gym_id = auth_gym_id()` a las escrituras del socio para que no pueda escribir filas con el `gym_id` de otro gimnasio. Aditiva (solo endurece). **Pendiente de aplicar/validar en dev** |
 
 ## Cómo aplicarlo (CLI vía `npx`, Node ya instalado)
 `config.toml` ya está generado y `project_id = portales-gym`. Proyecto dev:
@@ -70,7 +71,21 @@ Solo para `dev`/local. Crea Portales Gym, sus 3 planes y 2 socios de prueba:
 
 Los catálogos reales (ejercicios, alimentos, máquinas) se cargan en la Fase III.
 
-## Prueba de seguridad (`tests/rls_matriz_test.sql`)
-Monta 2 gimnasios y 4 usuarios (socio, admin y coach del Gym A; socio del Gym B)
-y verifica 16 casos de la matriz §4.6: que ningún rol vea ni edite datos de otro
-gimnasio ni de otro socio, y que las fotos de progreso sean privadas.
+## Prueba de seguridad (`tests/rls_matriz_test.sql` + `tests/rls_escrituras_test.sql`)
+`rls_matriz_test.sql` monta 2 gimnasios y 4 usuarios (socio, admin y coach del
+Gym A; socio del Gym B) y verifica 16 casos de LECTURA de la matriz §4.6.
+`rls_escrituras_test.sql` (nuevo, 4 casos) comprueba las ESCRITURAS: que un socio
+no pueda crear/mover filas propias con el `gym_id` de otro gimnasio (valida la
+migración `…121000`).
+
+### Validación BLOQUEADA (falta Docker Desktop)
+`supabase db reset` y `supabase test db` necesitan Docker, que no está instalado
+en el entorno actual. Para retomarlo en un equipo con Docker:
+```bash
+# 1) Aplicar la migración nueva al proyecto dev
+npx supabase@latest db push                 # aplica …121000_rls_gym_id_escrituras
+
+# 2) Correr la matriz RLS + las escrituras en local (requiere Docker corriendo)
+npx supabase@latest db reset                # migraciones + seed en local
+npx supabase@latest test db                 # debe dar 0 fallos (lecturas y escrituras)
+```
