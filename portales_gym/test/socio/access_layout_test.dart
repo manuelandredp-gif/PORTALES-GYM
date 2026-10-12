@@ -1,9 +1,4 @@
-import 'dart:io';
-import 'dart:ui' as ui;
-
 import 'package:flutter/material.dart';
-import 'package:flutter/rendering.dart';
-import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:portales_gym/data/providers.dart';
@@ -13,21 +8,7 @@ import 'package:portales_gym/socio/features/access/access_screens.dart';
 import 'package:portales_gym/socio/features/access/welcome_screen.dart';
 
 import '../support/fake_auth_repository.dart';
-
-Future<void> _capture(WidgetTester tester, String name) async {
-  if (!const bool.fromEnvironment('SAVE_LAYOUT_PREVIEWS')) return;
-  final boundary = tester.renderObject<RenderRepaintBoundary>(
-    find.byKey(const ValueKey('preview')),
-  );
-  await tester.runAsync(() async {
-    final image = await boundary.toImage();
-    final data = await image.toByteData(format: ui.ImageByteFormat.png);
-    await File(
-      'C:/Users/Manuel_Dongo/Documents/Codex/2026-10-11/ac/work/$name.png',
-    ).writeAsBytes(data!.buffer.asUint8List());
-    image.dispose();
-  });
-}
+import '../support/layout_previews.dart';
 
 Widget _app(Widget screen, FakeAuthRepository auth) => ProviderScope(
   overrides: [
@@ -47,19 +28,7 @@ Widget _app(Widget screen, FakeAuthRepository auth) => ProviderScope(
 );
 
 void main() {
-  setUpAll(() async {
-    for (final family in ['Inter', 'Big Shoulders']) {
-      final loader = FontLoader(family);
-      loader.addFont(
-        rootBundle.load(
-          family == 'Inter'
-              ? 'assets/fonts/Inter-Regular.ttf'
-              : 'assets/fonts/BigShoulders-Bold.ttf',
-        ),
-      );
-      await loader.load();
-    }
-  });
+  setUpAll(loadPreviewFonts);
 
   for (final (size, scale) in [
     (const Size(360, 800), 1.0),
@@ -87,7 +56,9 @@ void main() {
         );
         expect(tester.getRect(exit).top, greaterThanOrEqualTo(24));
         expect(tester.takeException(), isNull);
-        if (scale == 1) await _capture(tester, 'consentimiento-margen-android');
+        if (scale == 1) {
+          await captureLayoutPreview(tester, 'consentimiento-margen-android');
+        }
         await tester.tap(exit);
         await tester.pump();
         expect(auth.haySesion, false);
@@ -114,13 +85,13 @@ void main() {
     );
     await tester.pumpAndSettle();
     final logo = tester.getRect(find.byType(Image));
-    final heading = tester.getRect(find.text('Tu gimnasio contigo'));
+    final heading = tester.getRect(find.text('Entrena a tu ritmo.'));
     final primary = tester.getRect(find.byType(FilledButton));
     final secondary = tester.getRect(find.byType(OutlinedButton));
     expect(heading.top - logo.bottom, greaterThanOrEqualTo(24));
     expect(secondary.top - primary.bottom, greaterThanOrEqualTo(16));
     expect(secondary.bottom, lessThanOrEqualTo(766));
     expect(tester.takeException(), isNull);
-    await _capture(tester, 'bienvenida-pesas-amarillas');
+    await captureLayoutPreview(tester, 'bienvenida-pesas-amarillas');
   });
 }

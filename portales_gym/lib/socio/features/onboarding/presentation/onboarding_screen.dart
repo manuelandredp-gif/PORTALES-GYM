@@ -36,10 +36,15 @@ class OnboardingScreen extends ConsumerWidget {
                     value: (current.draft.step + 1) / 14,
                     semanticsLabel: 'Paso ${current.draft.step + 1} de 14',
                   ),
-                  const SizedBox(height: 20),
+                  const SizedBox(height: 16),
                   Text(
-                    '${current.draft.step + 1}/14 · ${OnboardingDraft.steps[current.draft.step]}',
-                    style: Theme.of(context).textTheme.headlineSmall,
+                    'Paso ${current.draft.step + 1} de 14',
+                    style: Theme.of(context).textTheme.bodySmall,
+                  ),
+                  const SizedBox(height: 12),
+                  Text(
+                    OnboardingDraft.steps[current.draft.step],
+                    style: Theme.of(context).textTheme.headlineLarge,
                   ),
                   const SizedBox(height: 24),
                   ExcludeFocus(
@@ -80,7 +85,7 @@ class OnboardingScreen extends ConsumerWidget {
                               child: const Text('Anterior'),
                             ),
                           ),
-                        const SizedBox(width: 12),
+                        if (current.draft.step > 0) const SizedBox(width: 12),
                         Expanded(
                           child: FilledButton(
                             onPressed: current.saving
@@ -113,8 +118,9 @@ class OnboardingScreen extends ConsumerWidget {
                     ),
                   const SizedBox(height: 12),
                   const Text(
-                    'El borrador se conserva en tu cuenta y dispositivo. El cierre necesita conexión.',
+                    'Guardamos tu borrador mientras avanzas. Para finalizar necesitas conexión.',
                   ),
+                  const SizedBox(height: 32),
                 ],
               ),
             ),

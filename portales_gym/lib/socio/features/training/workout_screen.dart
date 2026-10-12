@@ -1,6 +1,9 @@
 import 'dart:async';
 
 import 'package:flutter/material.dart';
+
+import '../../../design_system/design_system.dart';
+
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:uuid/uuid.dart';
 
@@ -154,11 +157,11 @@ class _WorkoutScreenState extends ConsumerState<WorkoutScreen> {
                               .inSeconds ??
                           0)
                       .clamp(0, 600);
-              return ListView(
-                padding: const EdgeInsets.all(24),
+              return MobilePage(
                 children: [
-                  const Text(
-                    'Cada serie se guarda en tu dispositivo y se sincroniza al recuperar conexión.',
+                  MobileHeading(
+                    title: day.name,
+                    description: 'Registra cada serie. Se guarda en tu dispositivo y se sincroniza al recuperar conexión.',
                   ),
                   if (_error != null) Text(_error!),
                   const SizedBox(height: 16),
@@ -186,6 +189,7 @@ class _WorkoutScreenState extends ConsumerState<WorkoutScreen> {
                     ),
                   ] else ...[
                     DropdownButtonFormField<String>(
+                      itemHeight: null,
                       initialValue: _selected(day),
                       isExpanded: true,
                       decoration: const InputDecoration(labelText: 'Ejercicio'),
@@ -208,7 +212,10 @@ class _WorkoutScreenState extends ConsumerState<WorkoutScreen> {
                         decimal: true,
                       ),
                       decoration: const InputDecoration(
-                        labelText: 'Peso (kg); 0 para peso corporal',
+                        labelText: 'Peso (kg)',
+                        helperText:
+                            'Escribe 0 para ejercicios con tu peso corporal.',
+                        helperMaxLines: 3,
                       ),
                     ),
                     const SizedBox(height: 16),
@@ -219,11 +226,20 @@ class _WorkoutScreenState extends ConsumerState<WorkoutScreen> {
                         labelText: 'Repeticiones',
                       ),
                     ),
+                    const SizedBox(height: 24),
                     FilledButton(
                       onPressed: _busy ? null : () => _record(day),
                       child: Text(_busy ? 'Guardando…' : 'Guardar serie'),
                     ),
-                    if (remaining > 0) Text('Descanso: $remaining segundos'),
+                    if (remaining > 0)
+                      Padding(
+                        padding: const EdgeInsets.symmetric(vertical: 24),
+                        child: Text(
+                          'Descanso: $remaining segundos',
+                          style: Theme.of(context).textTheme.headlineSmall,
+                        ),
+                      ),
+                    const SizedBox(height: 16),
                     if (_workout != null)
                       OutlinedButton(
                         onPressed: _busy

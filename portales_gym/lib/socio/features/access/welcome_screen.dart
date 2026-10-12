@@ -5,6 +5,7 @@ import 'package:go_router/go_router.dart';
 import '../../../data/providers.dart';
 import '../../../data/supabase/supabase_init.dart';
 import 'welcome_background.dart';
+import '../../../design_system/design_system.dart';
 
 class WelcomeScreen extends StatelessWidget {
   const WelcomeScreen({super.key});
@@ -57,9 +58,10 @@ class _WelcomeContent extends ConsumerWidget {
               EstadoConexion.conectado => 'Listo para entrar',
               EstadoConexion.sinRespuesta =>
                 'Sin conexión: puedes consultar tus planes guardados.',
-              EstadoConexion.sinConfigurar => 'Falta configurar Supabase',
+              EstadoConexion.sinConfigurar =>
+                'Tu gimnasio aún no ha habilitado el acceso.',
             },
-            textAlign: TextAlign.center,
+            textAlign: TextAlign.start,
             style: Theme.of(context).textTheme.bodyMedium,
           ),
           const SizedBox(height: 28),
@@ -114,32 +116,65 @@ class _WelcomeActions extends StatelessWidget {
 
 class _WelcomeHeading extends StatelessWidget {
   const _WelcomeHeading();
-
   @override
   Widget build(BuildContext context) => Column(
+    crossAxisAlignment: CrossAxisAlignment.stretch,
     children: [
-      ClipRRect(
-        borderRadius: BorderRadius.circular(20),
-        child: Image.asset(
-          'assets/images/logo.webp',
-          height: 144,
-          width: 144,
-          fit: BoxFit.cover,
-          semanticLabel: 'Portales Gym',
-        ),
+      Row(
+        children: [
+          ClipRRect(
+            borderRadius: BorderRadius.circular(
+              MobileStyle.of(context).cardRadius,
+            ),
+            child: Image.asset(
+              'assets/images/logo.webp',
+              height: 64,
+              width: 64,
+              fit: BoxFit.cover,
+              semanticLabel: 'Portales Gym',
+            ),
+          ),
+          const SizedBox(width: 16),
+          Expanded(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                ExcludeSemantics(
+                  child: Text(
+                    'Portales Gym',
+                    style: Theme.of(context).textTheme.titleLarge,
+                  ),
+                ),
+                const SizedBox(height: 4),
+                Text(
+                  'Tu gimnasio contigo',
+                  style: Theme.of(context).textTheme.bodySmall,
+                ),
+              ],
+            ),
+          ),
+        ],
       ),
-      const SizedBox(height: 24),
+      const SizedBox(height: 32),
+      MobileFeaturePanel(calm: true, child: const _WelcomeStatement()),
+    ],
+  );
+}
+
+class _WelcomeStatement extends StatelessWidget {
+  const _WelcomeStatement();
+  @override
+  Widget build(BuildContext context) => Column(
+    crossAxisAlignment: CrossAxisAlignment.stretch,
+    children: [
       Text(
-        'Tu gimnasio contigo',
-        textAlign: TextAlign.center,
-        style: Theme.of(context).textTheme.headlineMedium,
+        'Entrena a tu ritmo.',
+        style: Theme.of(context).textTheme.displayLarge,
       ),
-      const SizedBox(height: 12),
+      const SizedBox(height: 20),
       Text(
-        'Entrena, progresa y alcanza tus objetivos.',
-        textAlign: TextAlign.center,
-        style: Theme.of(context).textTheme.bodyMedium
-            ?.copyWith(color: Theme.of(context).colorScheme.onSurfaceVariant),
+        'Encuentra tu rutina, consulta tus comidas y registra cada avance.',
+        style: Theme.of(context).textTheme.bodyLarge,
       ),
     ],
   );

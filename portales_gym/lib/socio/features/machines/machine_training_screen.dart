@@ -1,4 +1,7 @@
 import 'package:flutter/material.dart';
+
+import '../../../design_system/design_system.dart';
+
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
@@ -44,8 +47,7 @@ class MachineTrainingScreen extends ConsumerWidget {
               ],
             ),
           ),
-          data: (targets) => ListView(
-            padding: const EdgeInsets.all(24),
+          data: (targets) => MobilePage(
             children: [
               if (targets.isEmpty) ...[
                 const Text(

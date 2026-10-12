@@ -50,57 +50,55 @@ class _NuevaClaveScreenState extends ConsumerState<NuevaClaveScreen> {
     return Scaffold(
       appBar: AppBar(title: const Text('Nueva contraseña')),
       body: SafeArea(
-        child: CustomScrollView(
-          slivers: [
-            SliverFillRemaining(
-              hasScrollBody: false,
-              child: Padding(
-                padding: const EdgeInsets.all(AppEspaciado.xxl),
-                child: Form(
-                  key: _formKey,
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.stretch,
-                    children: [
-                      const SizedBox(height: AppEspaciado.l),
-                      Text(
-                        'Crea tu nueva contraseña (mínimo ${Validadores.passwordMinimo} caracteres).',
-                        style: textos.bodyMedium,
-                      ),
-                      const SizedBox(height: AppEspaciado.xxxl),
-                      CajaError(mensaje: estado.error?.mensaje),
-                      CampoTexto.password(
-                        etiqueta: 'Nueva contraseña',
-                        controller: _password,
-                        textInputAction: TextInputAction.next,
-                        autofillHints: const [AutofillHints.newPassword],
-                        validator: Validadores.password,
-                        onChanged: (_) => ref
-                            .read(authControllerProvider.notifier)
-                            .limpiarError(),
-                      ),
-                      const SizedBox(height: AppEspaciado.l),
-                      CampoTexto.password(
-                        etiqueta: 'Repite la contraseña',
-                        controller: _confirmar,
-                        textInputAction: TextInputAction.done,
-                        autofillHints: const [AutofillHints.newPassword],
-                        validator: (v) =>
-                            Validadores.confirmarPassword(v, _password.text),
-                        onSubmitted: (_) => _guardar(),
-                      ),
-                      const Spacer(),
-                      BotonPrimario(
-                        texto: 'Guardar contraseña',
-                        cargando: estado.cargando,
-                        onPressed: _guardar,
-                      ),
-                      const SizedBox(height: AppEspaciado.l),
-                    ],
+        child: SingleChildScrollView(
+          child: Padding(
+            padding: const EdgeInsets.all(AppEspaciado.xxl),
+            child: Form(
+              key: _formKey,
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.stretch,
+                children: [
+                  const MobileHeading(
+                    title: 'Protege tu cuenta',
+                    description: 'Elige una contraseña que solo tú conozcas.',
                   ),
-                ),
+                  Text(
+                    'Crea tu nueva contraseña (mínimo ${Validadores.passwordMinimo} caracteres).',
+                    style: textos.bodyMedium,
+                  ),
+                  const SizedBox(height: AppEspaciado.xxxl),
+                  CajaError(mensaje: estado.error?.mensaje),
+                  CampoTexto.password(
+                    etiqueta: 'Nueva contraseña',
+                    controller: _password,
+                    textInputAction: TextInputAction.next,
+                    autofillHints: const [AutofillHints.newPassword],
+                    validator: Validadores.password,
+                    onChanged: (_) => ref
+                        .read(authControllerProvider.notifier)
+                        .limpiarError(),
+                  ),
+                  const SizedBox(height: AppEspaciado.l),
+                  CampoTexto.password(
+                    etiqueta: 'Repite la contraseña',
+                    controller: _confirmar,
+                    textInputAction: TextInputAction.done,
+                    autofillHints: const [AutofillHints.newPassword],
+                    validator: (v) =>
+                        Validadores.confirmarPassword(v, _password.text),
+                    onSubmitted: (_) => _guardar(),
+                  ),
+                  const SizedBox(height: 28),
+                  BotonPrimario(
+                    texto: 'Guardar contraseña',
+                    cargando: estado.cargando,
+                    onPressed: _guardar,
+                  ),
+                  const SizedBox(height: AppEspaciado.l),
+                ],
               ),
             ),
-          ],
+          ),
         ),
       ),
     );

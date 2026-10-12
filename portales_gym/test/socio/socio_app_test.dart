@@ -45,7 +45,10 @@ void main() {
       await tester.pumpWidget(_app(() async => EstadoConexion.sinConfigurar));
       await tester.pump();
 
-      expect(find.text('Falta configurar Supabase'), findsOneWidget);
+      expect(
+        find.text('Tu gimnasio aún no ha habilitado el acceso.'),
+        findsOneWidget,
+      );
       final entrar = tester.widget<FilledButton>(
         find.widgetWithText(FilledButton, 'Entrar'),
       );
@@ -73,7 +76,7 @@ void main() {
     );
   });
 
-  testWidgets('usa el tema oscuro y las letras del MVP incluidas en la app', (
+  testWidgets('usa la identidad móvil y letras incluidas sin descargarlas', (
     tester,
   ) async {
     await tester.pumpWidget(_app(() async => EstadoConexion.conectado));
@@ -81,8 +84,11 @@ void main() {
 
     final tema = Theme.of(tester.element(find.text('Tu gimnasio contigo')));
     expect(tema.brightness, Brightness.dark);
-    expect(tema.colorScheme.primary, AppColores.acento);
-    expect(tema.scaffoldBackgroundColor, AppColores.fondo);
+    expect(tema.colorScheme.primary, TemaSocio.oscuro.colorScheme.primary);
+    expect(
+      tema.scaffoldBackgroundColor,
+      TemaSocio.oscuro.scaffoldBackgroundColor,
+    );
     expect(tema.textTheme.bodyMedium?.fontFamily, AppTipografia.familiaTexto);
     expect(
       tema.textTheme.displayLarge?.fontFamily,

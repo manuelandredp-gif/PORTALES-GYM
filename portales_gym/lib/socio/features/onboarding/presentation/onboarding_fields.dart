@@ -231,6 +231,15 @@ class Choices extends StatelessWidget {
     children: [
       for (final entry in values.entries)
         FilterChip(
+          labelStyle: Theme.of(context).textTheme.labelMedium?.copyWith(
+            color:
+                (multiple
+                    ? draft.list(field).contains(entry.key)
+                    : draft.text(field) == entry.key)
+                ? Theme.of(context).colorScheme.onPrimary
+                : Theme.of(context).colorScheme.onSurface,
+          ),
+          checkmarkColor: Theme.of(context).colorScheme.onPrimary,
           label: Text(entry.value),
           selected: multiple
               ? draft.list(field).contains(entry.key)

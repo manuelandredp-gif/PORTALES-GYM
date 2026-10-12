@@ -11,3 +11,5 @@ export 'tokens/radios.dart';
 export 'tokens/sombras.dart';
 export 'tokens/tipografia.dart';
 export 'widgets/widgets.dart';
+export 'theme/mobile_style.dart';
+export 'widgets/mobile_widgets.dart';

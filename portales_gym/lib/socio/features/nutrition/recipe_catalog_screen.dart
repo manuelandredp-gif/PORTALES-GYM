@@ -1,4 +1,7 @@
 import 'package:flutter/material.dart';
+
+import '../../../design_system/design_system.dart';
+
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
@@ -18,13 +21,12 @@ class _RecipeCatalogScreenState extends ConsumerState<RecipeCatalogScreen> {
   @override
   Widget build(BuildContext context) => Scaffold(
     appBar: AppBar(title: const Text('Recetario')),
-    body: ListView(
-      padding: const EdgeInsets.all(24),
+    body: MobilePage(
       children: [
-        const Text(
-          'Consulta ingredientes y preparación. En tu plan se aplican tus preferencias y alergias.',
+        const MobileHeading(
+          title: 'Recetas para tu día',
+          description: 'Ingredientes y preparación paso a paso. Tu plan aplica tus preferencias y alergias.',
         ),
-        const SizedBox(height: 16),
         TextField(
           decoration: const InputDecoration(
             labelText: 'Buscar receta',
@@ -89,8 +91,7 @@ class RecipeDetailScreen extends ConsumerWidget {
           loading: () => const Center(child: CircularProgressIndicator()),
           error: (_, _) =>
               const Center(child: Text('La receta no está disponible.')),
-          data: (recipe) => ListView(
-            padding: const EdgeInsets.all(24),
+          data: (recipe) => MobilePage(
             children: [
               Text(
                 recipe.name,

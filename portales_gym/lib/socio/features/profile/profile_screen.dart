@@ -63,12 +63,13 @@ class _ProfileFormState extends ConsumerState<ProfileForm> {
   }
 
   @override
-  Widget build(BuildContext context) => ListView(
-    padding: const EdgeInsets.all(24),
+  Widget build(BuildContext context) => MobilePage(
     children: [
-      Text('Mi perfil', style: Theme.of(context).textTheme.headlineMedium),
-      Text(widget.member.email),
-      Text('Gimnasio: ${widget.member.gymName}'),
+      const MobileHeading(
+        title: 'Mi perfil',
+        description: 'Tu cuenta y tus datos de contacto.',
+      ),
+      MobileFeaturePanel(calm: true, child: _MemberPass(member: widget.member)),
       const SizedBox(height: 24),
       CampoTexto(etiqueta: 'Nombre completo', controller: _name),
       const SizedBox(height: 16),
@@ -85,6 +86,30 @@ class _ProfileFormState extends ConsumerState<ProfileForm> {
         onPressed: _busy ? null : _logout,
         child: const Text('Cerrar sesión'),
       ),
+    ],
+  );
+}
+
+class _MemberPass extends StatelessWidget {
+  const _MemberPass({required this.member});
+  final MemberContext member;
+  @override
+  Widget build(BuildContext context) => Column(
+    crossAxisAlignment: CrossAxisAlignment.start,
+    children: [
+      const Icon(Icons.badge_outlined, size: 32),
+      const SizedBox(height: 20),
+      Text(member.name, style: Theme.of(context).textTheme.headlineMedium),
+      const SizedBox(height: 12),
+      Text(member.gymName),
+      Text(member.email, style: Theme.of(context).textTheme.bodySmall),
+      if (member.memberCode != null) ...[
+        const SizedBox(height: 20),
+        Text(
+          'Socio ${member.memberCode}',
+          style: Theme.of(context).textTheme.titleMedium,
+        ),
+      ],
     ],
   );
 }

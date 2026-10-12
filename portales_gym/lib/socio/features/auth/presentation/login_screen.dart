@@ -47,80 +47,78 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
     return Scaffold(
       appBar: AppBar(title: const Text('Iniciar sesión')),
       body: SafeArea(
-        child: CustomScrollView(
-          slivers: [
-            SliverFillRemaining(
-              hasScrollBody: false,
-              child: Padding(
-                padding: const EdgeInsets.all(AppEspaciado.xxl),
-                child: Form(
-                  key: _formKey,
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.stretch,
-                    children: [
-                      const SizedBox(height: AppEspaciado.l),
-                      Image.asset(
-                        'assets/images/logo.webp',
-                        height: 96,
-                        semanticLabel: 'Portales Gym',
-                      ),
-                      const SizedBox(height: AppEspaciado.s),
-                      Text(
-                        'Entra con el correo con el que te registró tu gimnasio.',
-                        style: textos.bodySmall,
-                        textAlign: TextAlign.center,
-                      ),
-                      const SizedBox(height: AppEspaciado.xxxl),
-                      CajaError(mensaje: estado.error?.mensaje),
-                      CampoTexto(
-                        etiqueta: 'Correo',
-                        controller: _correo,
-                        keyboardType: TextInputType.emailAddress,
-                        textInputAction: TextInputAction.next,
-                        autofillHints: const [
-                          AutofillHints.username,
-                          AutofillHints.email,
-                        ],
-                        validator: Validadores.correo,
-                        onChanged: (_) => ref
-                            .read(authControllerProvider.notifier)
-                            .limpiarError(),
-                      ),
-                      const SizedBox(height: AppEspaciado.l),
-                      CampoTexto.password(
-                        etiqueta: 'Contraseña',
-                        controller: _password,
-                        textInputAction: TextInputAction.done,
-                        autofillHints: const [AutofillHints.password],
-                        validator: Validadores.password,
-                        onChanged: (_) => ref
-                            .read(authControllerProvider.notifier)
-                            .limpiarError(),
-                        onSubmitted: (_) => _entrar(),
-                      ),
-                      const SizedBox(height: AppEspaciado.m),
-                      Align(
-                        alignment: Alignment.centerRight,
-                        child: TextButton(
-                          onPressed: estado.cargando
-                              ? null
-                              : () => context.push('/recuperar'),
-                          child: const Text('¿Olvidaste tu contraseña?'),
-                        ),
-                      ),
-                      const Spacer(),
-                      BotonPrimario(
-                        texto: 'Entrar',
-                        cargando: estado.cargando,
-                        onPressed: _entrar,
-                      ),
-                      const SizedBox(height: AppEspaciado.l),
-                    ],
+        child: SingleChildScrollView(
+          child: Padding(
+            padding: const EdgeInsets.all(AppEspaciado.xxl),
+            child: Form(
+              key: _formKey,
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.stretch,
+                children: [
+                  const MobileHeading(
+                    title: 'Qué bueno verte.',
+                    description: 'Tu entrenamiento empieza con tu cuenta.',
                   ),
-                ),
+                  Image.asset(
+                    'assets/images/logo.webp',
+                    height: 64,
+                    semanticLabel: 'Portales Gym',
+                  ),
+                  const SizedBox(height: AppEspaciado.s),
+                  Text(
+                    'Entra con el correo con el que te registró tu gimnasio.',
+                    style: textos.bodySmall,
+                    textAlign: TextAlign.center,
+                  ),
+                  const SizedBox(height: AppEspaciado.xxxl),
+                  CajaError(mensaje: estado.error?.mensaje),
+                  CampoTexto(
+                    etiqueta: 'Correo',
+                    controller: _correo,
+                    keyboardType: TextInputType.emailAddress,
+                    textInputAction: TextInputAction.next,
+                    autofillHints: const [
+                      AutofillHints.username,
+                      AutofillHints.email,
+                    ],
+                    validator: Validadores.correo,
+                    onChanged: (_) => ref
+                        .read(authControllerProvider.notifier)
+                        .limpiarError(),
+                  ),
+                  const SizedBox(height: AppEspaciado.l),
+                  CampoTexto.password(
+                    etiqueta: 'Contraseña',
+                    controller: _password,
+                    textInputAction: TextInputAction.done,
+                    autofillHints: const [AutofillHints.password],
+                    validator: Validadores.password,
+                    onChanged: (_) => ref
+                        .read(authControllerProvider.notifier)
+                        .limpiarError(),
+                    onSubmitted: (_) => _entrar(),
+                  ),
+                  const SizedBox(height: AppEspaciado.m),
+                  Align(
+                    alignment: Alignment.centerRight,
+                    child: TextButton(
+                      onPressed: estado.cargando
+                          ? null
+                          : () => context.push('/recuperar'),
+                      child: const Text('¿Olvidaste tu contraseña?'),
+                    ),
+                  ),
+                  const SizedBox(height: 28),
+                  BotonPrimario(
+                    texto: 'Entrar',
+                    cargando: estado.cargando,
+                    onPressed: _entrar,
+                  ),
+                  const SizedBox(height: AppEspaciado.l),
+                ],
               ),
             ),
-          ],
+          ),
         ),
       ),
     );

@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:portales_gym/design_system/design_system.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:go_router/go_router.dart';
@@ -54,7 +55,10 @@ void main() {
             ],
           ),
         ],
-        child: MaterialApp.router(routerConfig: router),
+        child: MaterialApp.router(
+          theme: TemaSocio.oscuro,
+          routerConfig: router,
+        ),
       ),
     );
     await tester.pumpAndSettle();
@@ -72,7 +76,10 @@ void main() {
             (ref, code) async => throw const SinConexion(),
           ),
         ],
-        child: const MaterialApp(home: MachineTrainingScreen(code: 'GYM-001')),
+        child: MaterialApp(
+          theme: TemaSocio.oscuro,
+          home: const MachineTrainingScreen(code: 'GYM-001'),
+        ),
       ),
     );
     await tester.pumpAndSettle();

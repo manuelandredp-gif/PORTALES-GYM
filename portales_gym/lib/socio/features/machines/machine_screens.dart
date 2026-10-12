@@ -1,4 +1,7 @@
 import 'package:flutter/material.dart';
+
+import '../../../design_system/design_system.dart';
+
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:mobile_scanner/mobile_scanner.dart';
@@ -36,17 +39,19 @@ class _MachineLookupScreenState extends State<MachineLookupScreen> {
   @override
   Widget build(BuildContext context) => Scaffold(
     appBar: AppBar(title: const Text('Consultar una máquina')),
-    body: ListView(
-      padding: const EdgeInsets.all(24),
+    body: MobilePage(
       children: [
-        const Text(
-          'Introduce el código impreso en la máquina o escanea su QR.',
+        const MobileHeading(
+          title: 'Conoce tu máquina',
+          description:
+              'Consulta su uso y ejercicios con el código impreso o la cámara.',
         ),
         TextField(
           controller: _code,
           decoration: const InputDecoration(labelText: 'Código o enlace QR'),
         ),
         if (_error != null) Text(_error!),
+        const SizedBox(height: 24),
         FilledButton(
           onPressed: () {
             final path = qrLocation(_code.text);
@@ -58,6 +63,7 @@ class _MachineLookupScreenState extends State<MachineLookupScreen> {
           },
           child: const Text('Consultar'),
         ),
+        const SizedBox(height: 16),
         OutlinedButton(
           onPressed: () => context.push('/escanear'),
           child: const Text('Escanear con cámara'),
@@ -79,44 +85,47 @@ class _QrScannerScreenState extends State<QrScannerScreen> {
   @override
   Widget build(BuildContext context) => Scaffold(
     appBar: AppBar(title: const Text('Escanear QR')),
-    body: Column(
-      children: [
-        const Padding(
-          padding: EdgeInsets.all(16),
-          child: Text(
-            'Usamos la cámara únicamente para leer el QR de la máquina o entrada.',
+    body: SafeArea(
+      top: false,
+      child: Column(
+        children: [
+          const Padding(
+            padding: EdgeInsets.all(16),
+            child: Text(
+              'Usamos la cámara únicamente para leer el QR de la máquina o entrada.',
+            ),
           ),
-        ),
-        Expanded(
-          child: MobileScanner(
-            onDetect: (capture) {
-              if (_accepted) return;
-              final raw = capture.barcodes.firstOrNull?.rawValue;
-              final path = raw == null ? null : qrLocation(raw);
-              if (path == null) {
-                setState(
-                  () => _error =
-                      'Este QR no corresponde a una máquina o entrada.',
-                );
-                return;
-              }
-              _accepted = true;
-              context.pushReplacement(path);
-            },
-            errorBuilder: (context, error) => const Center(
-              child: Text(
-                'No se pudo abrir la cámara. Revisa el permiso o introduce el código manualmente.',
+          Expanded(
+            child: MobileScanner(
+              onDetect: (capture) {
+                if (_accepted) return;
+                final raw = capture.barcodes.firstOrNull?.rawValue;
+                final path = raw == null ? null : qrLocation(raw);
+                if (path == null) {
+                  setState(
+                    () => _error =
+                        'Este QR no corresponde a una máquina o entrada.',
+                  );
+                  return;
+                }
+                _accepted = true;
+                context.pushReplacement(path);
+              },
+              errorBuilder: (context, error) => const Center(
+                child: Text(
+                  'No se pudo abrir la cámara. Revisa el permiso o introduce el código manualmente.',
+                ),
               ),
             ),
           ),
-        ),
-        if (_error != null)
-          Padding(padding: const EdgeInsets.all(16), child: Text(_error!)),
-        TextButton(
-          onPressed: () => context.pushReplacement('/maquinas'),
-          child: const Text('Introducir código manualmente'),
-        ),
-      ],
+          if (_error != null)
+            Padding(padding: const EdgeInsets.all(16), child: Text(_error!)),
+          TextButton(
+            onPressed: () => context.pushReplacement('/maquinas'),
+            child: const Text('Introducir código manualmente'),
+          ),
+        ],
+      ),
     ),
   );
 }
@@ -150,8 +159,7 @@ class MachineScreen extends ConsumerWidget {
                     'Código no disponible o máquina en mantenimiento.',
                   ),
                 )
-              : ListView(
-                  padding: const EdgeInsets.all(24),
+              : MobilePage(
                   children: [
                     Text(
                       machine['name'],
@@ -172,6 +180,7 @@ class MachineScreen extends ConsumerWidget {
                           'Este gimnasio aún no ha publicado un video.',
                         ),
                       ),
+                    const SizedBox(height: 24),
                     FilledButton(
                       onPressed: () => context.go(
                         '/m/${Uri.encodeComponent(code)}/entrenar',
@@ -288,8 +297,7 @@ class _CheckInScreenState extends ConsumerState<CheckInScreen> {
   @override
   Widget build(BuildContext context) => Scaffold(
     appBar: AppBar(title: const Text('Registrar asistencia')),
-    body: ListView(
-      padding: const EdgeInsets.all(24),
+    body: MobilePage(
       children: [
         Text(
           ref.watch(memberContextProvider).value?.gymName ?? 'Tu gimnasio',
@@ -299,6 +307,7 @@ class _CheckInScreenState extends ConsumerState<CheckInScreen> {
           'Confirma tu entrada. Puedes registrar una asistencia cada 3 horas.',
         ),
         if (_message != null) Text(_message!),
+        const SizedBox(height: 24),
         FilledButton(
           onPressed: _busy || _done ? null : _checkIn,
           child: Text(

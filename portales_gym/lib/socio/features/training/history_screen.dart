@@ -3,15 +3,17 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:intl/intl.dart';
 
 import 'training_providers.dart';
+import '../../../design_system/design_system.dart';
 
 class HistoryScreen extends ConsumerWidget {
   const HistoryScreen({super.key});
   @override
-  Widget build(BuildContext context, WidgetRef ref) => ListView(
-    padding: const EdgeInsets.all(24),
+  Widget build(BuildContext context, WidgetRef ref) => MobilePage(
     children: [
-      Text('Tu progreso', style: Theme.of(context).textTheme.headlineMedium),
-      const Text('Historial de sesiones sincronizadas con tu gimnasio.'),
+      const MobileHeading(
+        title: 'Tu progreso',
+        description: 'Cada sesión cuenta. Aquí encuentras las que has sincronizado con tu gimnasio.',
+      ),
       ref
           .watch(workoutHistoryProvider)
           .when(
@@ -23,9 +25,10 @@ class HistoryScreen extends ConsumerWidget {
             data: (rows) => Column(
               children: [
                 if (rows.isEmpty)
-                  const Padding(
-                    padding: EdgeInsets.all(24),
-                    child: Text('Aún no hay sesiones sincronizadas.'),
+                  const MobileEmptyState(
+                    icon: Icons.insights,
+                    title: 'Tu historia empieza con una sesión',
+                    detail: 'Registra tus series desde tu rutina. Al sincronizar, aparecerán aquí.',
                   ),
                 for (final row in rows)
                   Card(

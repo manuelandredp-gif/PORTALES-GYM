@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:portales_gym/design_system/design_system.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:portales_gym/core/models/member_context.dart';
@@ -50,7 +51,10 @@ void main() {
       await tester.pumpWidget(
         UncontrolledProviderScope(
           container: c,
-          child: MaterialApp.router(routerConfig: router),
+          child: MaterialApp.router(
+            theme: TemaSocio.oscuro,
+            routerConfig: router,
+          ),
         ),
       );
       await tester.pumpAndSettle();

@@ -4,6 +4,7 @@ import 'package:go_router/go_router.dart';
 
 import '../../../core/models/training.dart';
 import 'training_providers.dart';
+import '../../../design_system/design_system.dart';
 
 class RoutinesScreen extends ConsumerStatefulWidget {
   const RoutinesScreen({super.key});
@@ -26,12 +27,12 @@ class _RoutinesScreenState extends ConsumerState<RoutinesScreen> {
   }
 
   @override
-  Widget build(BuildContext context) => ListView(
-    padding: const EdgeInsets.all(24),
+  Widget build(BuildContext context) => MobilePage(
     children: [
-      Text(
-        'Tu entrenamiento',
-        style: Theme.of(context).textTheme.headlineMedium,
+      const MobileHeading(
+        title: 'Tu entrenamiento',
+        description:
+            'Elige un día, revisa tus ejercicios y registra tu sesión.',
       ),
       if (_error != null) Text(_error!),
       ref
@@ -44,10 +45,12 @@ class _RoutinesScreenState extends ConsumerState<RoutinesScreen> {
             ),
             data: (routine) => routine == null
                 ? Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
+                    crossAxisAlignment: CrossAxisAlignment.stretch,
                     children: [
-                      const Text(
-                        'Puedes comenzar con una plantilla de ejercicios del catálogo. Tu entrenador puede adaptarla.',
+                      const MobileEmptyState(
+                        icon: Icons.fitness_center,
+                        title: 'Tu plan empieza aquí',
+                        detail: 'Puedes comenzar con una plantilla de ejercicios del catálogo. Tu entrenador puede adaptarla.',
                       ),
                       FilledButton(
                         onPressed: _busy ? null : _generate,
@@ -69,18 +72,19 @@ class _RoutinesScreenState extends ConsumerState<RoutinesScreen> {
                             ? 'Plan generado con plantilla'
                             : 'Plan personalizado',
                       ),
+                      const SizedBox(height: 24),
                       for (final day in routine.days)
-                        Card(
-                          child: ListTile(
-                            title: Text('Día ${day.index} · ${day.name}'),
-                            subtitle: Text('${day.items.length} ejercicios'),
-                            trailing: const Icon(Icons.chevron_right),
-                            onTap: () => context.push('/rutinas/dia/${day.id}'),
-                          ),
+                        MobileActionRow(
+                          icon: Icons.fitness_center,
+                          title: day.name,
+                          detail:
+                              'Día ${day.index}: ${day.items.length} ejercicios',
+                          onTap: () => context.push('/rutinas/dia/${day.id}'),
                         ),
                     ],
                   ),
           ),
+      const SizedBox(height: 24),
       OutlinedButton(
         onPressed: () => context.push('/records'),
         child: const Text('Mis récords'),
@@ -106,8 +110,7 @@ class TrainingDayScreen extends ConsumerWidget {
             if (day == null) {
               return const Center(child: Text('Este día no está disponible.'));
             }
-            return ListView(
-              padding: const EdgeInsets.all(24),
+            return MobilePage(
               children: [
                 Text(
                   day.name,
@@ -116,6 +119,7 @@ class TrainingDayScreen extends ConsumerWidget {
                 const Text(
                   'Calienta con movimientos suaves. Respeta tu recuperación y detente ante dolor.',
                 ),
+                const SizedBox(height: 24),
                 for (final item in day.items)
                   Card(
                     child: Padding(
@@ -130,11 +134,13 @@ class TrainingDayScreen extends ConsumerWidget {
                           Text(
                             '${item.sets} × ${item.reps} · descanso ${item.restSeconds} s',
                           ),
+                          const SizedBox(height: 12),
                           Text(item.instructions),
                         ],
                       ),
                     ),
                   ),
+                const SizedBox(height: 20),
                 FilledButton(
                   onPressed: () => context.push('/rutinas/sesion/$dayId'),
                   child: const Text('Comenzar o retomar sesión'),
@@ -168,8 +174,7 @@ class RecordsScreen extends ConsumerWidget {
               child: const Text('Reintentar'),
             ),
           ),
-          data: (rows) => ListView(
-            padding: const EdgeInsets.all(24),
+          data: (rows) => MobilePage(
             children: [
               if (rows.isEmpty)
                 const Text(

@@ -44,51 +44,49 @@ class _RecuperarClaveScreenState extends ConsumerState<RecuperarClaveScreen> {
     return Scaffold(
       appBar: AppBar(title: const Text('Recuperar contraseña')),
       body: SafeArea(
-        child: CustomScrollView(
-          slivers: [
-            SliverFillRemaining(
-              hasScrollBody: false,
-              child: Padding(
-                padding: const EdgeInsets.all(AppEspaciado.xxl),
-                child: _enviado
-                    ? _Enviado(correo: _correo.text.trim())
-                    : Form(
-                        key: _formKey,
-                        child: Column(
-                          crossAxisAlignment: CrossAxisAlignment.stretch,
-                          children: [
-                            const SizedBox(height: AppEspaciado.l),
-                            Text(
-                              'Te enviaremos un enlace a tu correo para crear una nueva contraseña.',
-                              style: textos.bodyMedium,
-                            ),
-                            const SizedBox(height: AppEspaciado.xxxl),
-                            CajaError(mensaje: estado.error?.mensaje),
-                            CampoTexto(
-                              etiqueta: 'Correo',
-                              controller: _correo,
-                              keyboardType: TextInputType.emailAddress,
-                              textInputAction: TextInputAction.done,
-                              autofillHints: const [AutofillHints.email],
-                              validator: Validadores.correo,
-                              onChanged: (_) => ref
-                                  .read(authControllerProvider.notifier)
-                                  .limpiarError(),
-                              onSubmitted: (_) => _enviar(),
-                            ),
-                            const Spacer(),
-                            BotonPrimario(
-                              texto: 'Enviar enlace',
-                              cargando: estado.cargando,
-                              onPressed: _enviar,
-                            ),
-                            const SizedBox(height: AppEspaciado.l),
-                          ],
+        child: SingleChildScrollView(
+          child: Padding(
+            padding: const EdgeInsets.all(AppEspaciado.xxl),
+            child: _enviado
+                ? _Enviado(correo: _correo.text.trim())
+                : Form(
+                    key: _formKey,
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.stretch,
+                      children: [
+                        const MobileHeading(
+                          title: 'Recupera tu acceso',
+                          description: 'Te ayudamos a volver a tu cuenta.',
                         ),
-                      ),
-              ),
-            ),
-          ],
+                        Text(
+                          'Te enviaremos un enlace a tu correo para crear una nueva contraseña.',
+                          style: textos.bodyMedium,
+                        ),
+                        const SizedBox(height: AppEspaciado.xxxl),
+                        CajaError(mensaje: estado.error?.mensaje),
+                        CampoTexto(
+                          etiqueta: 'Correo',
+                          controller: _correo,
+                          keyboardType: TextInputType.emailAddress,
+                          textInputAction: TextInputAction.done,
+                          autofillHints: const [AutofillHints.email],
+                          validator: Validadores.correo,
+                          onChanged: (_) => ref
+                              .read(authControllerProvider.notifier)
+                              .limpiarError(),
+                          onSubmitted: (_) => _enviar(),
+                        ),
+                        const SizedBox(height: 28),
+                        BotonPrimario(
+                          texto: 'Enviar enlace',
+                          cargando: estado.cargando,
+                          onPressed: _enviar,
+                        ),
+                        const SizedBox(height: AppEspaciado.l),
+                      ],
+                    ),
+                  ),
+          ),
         ),
       ),
     );
@@ -105,10 +103,10 @@ class _Enviado extends StatelessWidget {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        const Spacer(),
-        const Icon(
+        const SizedBox(height: 28),
+        Icon(
           Icons.mark_email_read_outlined,
-          color: AppColores.exito,
+          color: Theme.of(context).colorScheme.secondary,
           size: 56,
         ),
         const SizedBox(height: AppEspaciado.l),
@@ -123,7 +121,7 @@ class _Enviado extends StatelessWidget {
           style: textos.bodyMedium,
           textAlign: TextAlign.center,
         ),
-        const Spacer(),
+        const SizedBox(height: 28),
         BotonPrimario(
           texto: 'Volver a iniciar sesión',
           onPressed: () => Navigator.of(context).pop(),

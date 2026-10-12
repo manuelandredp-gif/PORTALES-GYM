@@ -41,13 +41,6 @@ class _WeightsPainter extends CustomPainter {
       1.4,
       paint,
     );
-    paint.color = color.withValues(alpha: 0.035);
-    canvas.drawCircle(
-      Offset(size.width * 0.95, size.height * 0.27),
-      100,
-      paint,
-    );
-    canvas.drawCircle(Offset(size.width * 0.03, size.height * 0.88), 70, paint);
   }
 
   void _weight(
