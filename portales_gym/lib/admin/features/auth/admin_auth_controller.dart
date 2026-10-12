@@ -12,7 +12,11 @@ class AdminLoginEstado {
   final bool cargando;
   final Failure? error;
 
-  AdminLoginEstado copiarCon({bool? cargando, Failure? error, bool limpiarError = false}) {
+  AdminLoginEstado copiarCon({
+    bool? cargando,
+    Failure? error,
+    bool limpiarError = false,
+  }) {
     return AdminLoginEstado(
       cargando: cargando ?? this.cargando,
       error: limpiarError ? null : (error ?? this.error),
@@ -28,7 +32,10 @@ class AdminAuthController extends Notifier<AdminLoginEstado> {
   AdminLoginEstado build() => const AdminLoginEstado();
 
   /// Intenta entrar. Devuelve `true` solo si la cuenta es staff y quedó dentro.
-  Future<bool> entrar({required String correo, required String password}) async {
+  Future<bool> entrar({
+    required String correo,
+    required String password,
+  }) async {
     state = const AdminLoginEstado(cargando: true);
 
     final auth = ref.read(authRepositoryProvider);
@@ -63,4 +70,6 @@ class AdminAuthController extends Notifier<AdminLoginEstado> {
 }
 
 final adminAuthControllerProvider =
-    NotifierProvider<AdminAuthController, AdminLoginEstado>(AdminAuthController.new);
+    NotifierProvider<AdminAuthController, AdminLoginEstado>(
+      AdminAuthController.new,
+    );

@@ -1,0 +1,2236 @@
+[
+  {
+    "slug": "avena-yogur-y-platano",
+    "name": "Avena, yogur y plátano",
+    "meal_types": [
+      "desayuno"
+    ],
+    "servings": 1,
+    "minutes": 15,
+    "ingredients": [
+      {
+        "source_code": "A7",
+        "grams": 50,
+        "name": "Avena, hojuela cruda"
+      },
+      {
+        "source_code": "G20",
+        "grams": 200,
+        "name": "Yogurt natural de leche descremada"
+      },
+      {
+        "source_code": "C71",
+        "grams": 120,
+        "name": "Plátano de seda"
+      }
+    ],
+    "instructions": [
+      "Pesa las cantidades indicadas; usa arroz y quinua ya cocidos, si aparecen en la receta.",
+      "Cocina la avena con agua hasta que esté blanda; no añadas azúcar ni aceite que no estén en la lista.",
+      "Lava la fruta o verdura, corta y combina con los ingredientes indicados.",
+      "Usa el huevo completamente cocido y los lácteos pasteurizados. Sirve una porción."
+    ],
+    "tags": [],
+    "id": "86294d55-e2e7-5407-830f-a82702408d5b",
+    "estimated_nutrients": {
+      "kcal_per_100g": 367.3,
+      "protein_per_100g": 19.85,
+      "carbs_per_100g": 76.7,
+      "fat_per_100g": 2.76
+    }
+  },
+  {
+    "slug": "avena-leche-y-mani",
+    "name": "Avena, leche y maní",
+    "meal_types": [
+      "desayuno"
+    ],
+    "servings": 1,
+    "minutes": 15,
+    "ingredients": [
+      {
+        "source_code": "A7",
+        "grams": 55,
+        "name": "Avena, hojuela cruda"
+      },
+      {
+        "source_code": "G11",
+        "grams": 200,
+        "name": "Leche fresca de vaca"
+      },
+      {
+        "source_code": "D16",
+        "grams": 15,
+        "name": "Maní tostado, sin piel"
+      }
+    ],
+    "instructions": [
+      "Pesa las cantidades indicadas; usa arroz y quinua ya cocidos, si aparecen en la receta.",
+      "Cocina la avena con agua hasta que esté blanda; no añadas azúcar ni aceite que no estén en la lista.",
+      "Lava la fruta o verdura, corta y combina con los ingredientes indicados.",
+      "Usa el huevo completamente cocido y los lácteos pasteurizados. Sirve una porción."
+    ],
+    "tags": [],
+    "id": "c61444ee-9850-556c-a318-237633db230c",
+    "estimated_nutrients": {
+      "kcal_per_100g": 397.65,
+      "protein_per_100g": 17.580000000000002,
+      "carbs_per_100g": 52.045,
+      "fat_per_100g": 16.85
+    }
+  },
+  {
+    "slug": "quinua-yogur-y-platano",
+    "name": "Quinua, yogur y plátano",
+    "meal_types": [
+      "desayuno"
+    ],
+    "servings": 1,
+    "minutes": 15,
+    "ingredients": [
+      {
+        "source_code": "A53",
+        "grams": 180,
+        "name": "Quinua cocida"
+      },
+      {
+        "source_code": "G20",
+        "grams": 200,
+        "name": "Yogurt natural de leche descremada"
+      },
+      {
+        "source_code": "C71",
+        "grams": 100,
+        "name": "Plátano de seda"
+      }
+    ],
+    "instructions": [
+      "Pesa las cantidades indicadas; usa arroz y quinua ya cocidos, si aparecen en la receta.",
+      "Lava la fruta o verdura, corta y combina con los ingredientes indicados.",
+      "Usa el huevo completamente cocido y los lácteos pasteurizados. Sirve una porción."
+    ],
+    "tags": [],
+    "id": "e3b9154b-f2b1-50dd-9b38-99de211a9063",
+    "estimated_nutrients": {
+      "kcal_per_100g": 346.2,
+      "protein_per_100g": 17.939999999999998,
+      "carbs_per_100g": 65.74,
+      "fat_per_100g": 3.04
+    }
+  },
+  {
+    "slug": "avena-y-platano",
+    "name": "Avena y plátano",
+    "meal_types": [
+      "desayuno"
+    ],
+    "servings": 1,
+    "minutes": 15,
+    "ingredients": [
+      {
+        "source_code": "A7",
+        "grams": 70,
+        "name": "Avena, hojuela cruda"
+      },
+      {
+        "source_code": "C71",
+        "grams": 150,
+        "name": "Plátano de seda"
+      }
+    ],
+    "instructions": [
+      "Pesa las cantidades indicadas; usa arroz y quinua ya cocidos, si aparecen en la receta.",
+      "Cocina la avena con agua hasta que esté blanda; no añadas azúcar ni aceite que no estén en la lista.",
+      "Lava la fruta o verdura, corta y combina con los ingredientes indicados.",
+      "Usa el huevo completamente cocido y los lácteos pasteurizados. Sirve una porción."
+    ],
+    "tags": [],
+    "id": "b4ed08ee-4e70-5a5d-aff5-84c84f805eba",
+    "estimated_nutrients": {
+      "kcal_per_100g": 344.1,
+      "protein_per_100g": 11.56,
+      "carbs_per_100g": 82.03999999999999,
+      "fat_per_100g": 3.25
+    }
+  },
+  {
+    "slug": "quinua-palta-y-tomate",
+    "name": "Quinua, palta y tomate",
+    "meal_types": [
+      "desayuno"
+    ],
+    "servings": 1,
+    "minutes": 15,
+    "ingredients": [
+      {
+        "source_code": "A53",
+        "grams": 250,
+        "name": "Quinua cocida"
+      },
+      {
+        "source_code": "C55",
+        "grams": 80,
+        "name": "Palta"
+      },
+      {
+        "source_code": "B79",
+        "grams": 100,
+        "name": "Tomate"
+      }
+    ],
+    "instructions": [
+      "Pesa las cantidades indicadas; usa arroz y quinua ya cocidos, si aparecen en la receta.",
+      "Lava la fruta o verdura, corta y combina con los ingredientes indicados.",
+      "Usa el huevo completamente cocido y los lácteos pasteurizados. Sirve una porción."
+    ],
+    "tags": [],
+    "id": "59688756-4f97-5347-8b95-8f23282bc5c7",
+    "estimated_nutrients": {
+      "kcal_per_100g": 341.5,
+      "protein_per_100g": 9.16,
+      "carbs_per_100g": 49.53,
+      "fat_per_100g": 13.45
+    }
+  },
+  {
+    "slug": "avena-platano-y-mani",
+    "name": "Avena, plátano y maní",
+    "meal_types": [
+      "desayuno"
+    ],
+    "servings": 1,
+    "minutes": 15,
+    "ingredients": [
+      {
+        "source_code": "A7",
+        "grams": 60,
+        "name": "Avena, hojuela cruda"
+      },
+      {
+        "source_code": "C71",
+        "grams": 120,
+        "name": "Plátano de seda"
+      },
+      {
+        "source_code": "D16",
+        "grams": 20,
+        "name": "Maní tostado, sin piel"
+      }
+    ],
+    "instructions": [
+      "Pesa las cantidades indicadas; usa arroz y quinua ya cocidos, si aparecen en la receta.",
+      "Cocina la avena con agua hasta que esté blanda; no añadas azúcar ni aceite que no estén en la lista.",
+      "Lava la fruta o verdura, corta y combina con los ingredientes indicados.",
+      "Usa el huevo completamente cocido y los lácteos pasteurizados. Sirve una porción."
+    ],
+    "tags": [],
+    "id": "7649b743-1a50-5fdc-b8ab-a53252451fff",
+    "estimated_nutrients": {
+      "kcal_per_100g": 406.6,
+      "protein_per_100g": 15.200000000000001,
+      "carbs_per_100g": 71.9,
+      "fat_per_100g": 12.959999999999999
+    }
+  },
+  {
+    "slug": "quinua-platano-y-mani",
+    "name": "Quinua, plátano y maní",
+    "meal_types": [
+      "desayuno"
+    ],
+    "servings": 1,
+    "minutes": 15,
+    "ingredients": [
+      {
+        "source_code": "A53",
+        "grams": 220,
+        "name": "Quinua cocida"
+      },
+      {
+        "source_code": "C71",
+        "grams": 120,
+        "name": "Plátano de seda"
+      },
+      {
+        "source_code": "D16",
+        "grams": 25,
+        "name": "Maní tostado, sin piel"
+      }
+    ],
+    "instructions": [
+      "Pesa las cantidades indicadas; usa arroz y quinua ya cocidos, si aparecen en la receta.",
+      "Lava la fruta o verdura, corta y combina con los ingredientes indicados.",
+      "Usa el huevo completamente cocido y los lácteos pasteurizados. Sirve una porción."
+    ],
+    "tags": [],
+    "id": "35fcd0cf-8133-5b11-bd3b-c263c07f6e5c",
+    "estimated_nutrients": {
+      "kcal_per_100g": 432.1,
+      "protein_per_100g": 14.735000000000001,
+      "carbs_per_100g": 65.285,
+      "fat_per_100g": 15.97
+    }
+  },
+  {
+    "slug": "huevo-palta-y-arroz",
+    "name": "Huevo, palta y arroz",
+    "meal_types": [
+      "desayuno"
+    ],
+    "servings": 1,
+    "minutes": 15,
+    "ingredients": [
+      {
+        "source_code": "J3",
+        "grams": 100,
+        "name": "Huevo de gallina entero, sancochado en agua"
+      },
+      {
+        "source_code": "C55",
+        "grams": 80,
+        "name": "Palta"
+      },
+      {
+        "source_code": "A2",
+        "grams": 150,
+        "name": "Arroz pilado o pulido cocido"
+      }
+    ],
+    "instructions": [
+      "Pesa las cantidades indicadas; usa arroz y quinua ya cocidos, si aparecen en la receta.",
+      "Lava la fruta o verdura, corta y combina con los ingredientes indicados.",
+      "Usa el huevo completamente cocido y los lácteos pasteurizados. Sirve una porción."
+    ],
+    "tags": [],
+    "id": "dc371295-b17d-58d2-94a0-9285c5608eee",
+    "estimated_nutrients": {
+      "kcal_per_100g": 424.5,
+      "protein_per_100g": 17.76,
+      "carbs_per_100g": 43.08,
+      "fat_per_100g": 20.05
+    }
+  },
+  {
+    "slug": "huevo-quinua-y-tomate",
+    "name": "Huevo, quinua y tomate",
+    "meal_types": [
+      "desayuno"
+    ],
+    "servings": 1,
+    "minutes": 15,
+    "ingredients": [
+      {
+        "source_code": "J3",
+        "grams": 100,
+        "name": "Huevo de gallina entero, sancochado en agua"
+      },
+      {
+        "source_code": "A53",
+        "grams": 200,
+        "name": "Quinua cocida"
+      },
+      {
+        "source_code": "B79",
+        "grams": 100,
+        "name": "Tomate"
+      }
+    ],
+    "instructions": [
+      "Pesa las cantidades indicadas; usa arroz y quinua ya cocidos, si aparecen en la receta.",
+      "Lava la fruta o verdura, corta y combina con los ingredientes indicados.",
+      "Usa el huevo completamente cocido y los lácteos pasteurizados. Sirve una porción."
+    ],
+    "tags": [],
+    "id": "b661c364-017f-56be-a1b3-8f3566703883",
+    "estimated_nutrients": {
+      "kcal_per_100g": 341.0,
+      "protein_per_100g": 19.2,
+      "carbs_per_100g": 37.7,
+      "fat_per_100g": 12.700000000000001
+    }
+  },
+  {
+    "slug": "queso-fresco-palta-y-quinua",
+    "name": "Queso fresco, palta y quinua",
+    "meal_types": [
+      "desayuno"
+    ],
+    "servings": 1,
+    "minutes": 15,
+    "ingredients": [
+      {
+        "source_code": "G14",
+        "grams": 60,
+        "name": "Queso fresco de vaca"
+      },
+      {
+        "source_code": "C55",
+        "grams": 70,
+        "name": "Palta"
+      },
+      {
+        "source_code": "A53",
+        "grams": 200,
+        "name": "Quinua cocida"
+      }
+    ],
+    "instructions": [
+      "Pesa las cantidades indicadas; usa arroz y quinua ya cocidos, si aparecen en la receta.",
+      "Lava la fruta o verdura, corta y combina con los ingredientes indicados.",
+      "Usa el huevo completamente cocido y los lácteos pasteurizados. Sirve una porción."
+    ],
+    "tags": [],
+    "id": "c8cd678a-4a4c-5922-9ce5-70bdc484a490",
+    "estimated_nutrients": {
+      "kcal_per_100g": 428.0,
+      "protein_per_100g": 17.11,
+      "carbs_per_100g": 38.68,
+      "fat_per_100g": 23.47
+    }
+  },
+  {
+    "slug": "yogur-avena-y-mani",
+    "name": "Yogur, avena y maní",
+    "meal_types": [
+      "desayuno"
+    ],
+    "servings": 1,
+    "minutes": 15,
+    "ingredients": [
+      {
+        "source_code": "G20",
+        "grams": 250,
+        "name": "Yogurt natural de leche descremada"
+      },
+      {
+        "source_code": "A7",
+        "grams": 50,
+        "name": "Avena, hojuela cruda"
+      },
+      {
+        "source_code": "D16",
+        "grams": 20,
+        "name": "Maní tostado, sin piel"
+      }
+    ],
+    "instructions": [
+      "Pesa las cantidades indicadas; usa arroz y quinua ya cocidos, si aparecen en la receta.",
+      "Cocina la avena con agua hasta que esté blanda; no añadas azúcar ni aceite que no estén en la lista.",
+      "Lava la fruta o verdura, corta y combina con los ingredientes indicados.",
+      "Usa el huevo completamente cocido y los lácteos pasteurizados. Sirve una porción."
+    ],
+    "tags": [],
+    "id": "b3bb62a6-8a6c-5e95-8711-19b56bf080df",
+    "estimated_nutrients": {
+      "kcal_per_100g": 424.5,
+      "protein_per_100g": 26.32,
+      "carbs_per_100g": 58.730000000000004,
+      "fat_per_100g": 12.7
+    }
+  },
+  {
+    "slug": "avena-con-leche-y-platano",
+    "name": "Avena con leche y plátano",
+    "meal_types": [
+      "desayuno"
+    ],
+    "servings": 1,
+    "minutes": 15,
+    "ingredients": [
+      {
+        "source_code": "A7",
+        "grams": 60,
+        "name": "Avena, hojuela cruda"
+      },
+      {
+        "source_code": "G11",
+        "grams": 200,
+        "name": "Leche fresca de vaca"
+      },
+      {
+        "source_code": "C71",
+        "grams": 100,
+        "name": "Plátano de seda"
+      }
+    ],
+    "instructions": [
+      "Pesa las cantidades indicadas; usa arroz y quinua ya cocidos, si aparecen en la receta.",
+      "Cocina la avena con agua hasta que esté blanda; no añadas azúcar ni aceite que no estén en la lista.",
+      "Lava la fruta o verdura, corta y combina con los ingredientes indicados.",
+      "Usa el huevo completamente cocido y los lácteos pasteurizados. Sirve una porción."
+    ],
+    "tags": [],
+    "id": "36cfd13f-e772-532d-bcb2-9200d57e3574",
+    "estimated_nutrients": {
+      "kcal_per_100g": 399.8,
+      "protein_per_100g": 15.68,
+      "carbs_per_100g": 74.12,
+      "fat_per_100g": 9.7
+    }
+  },
+  {
+    "slug": "pollo-con-arroz-y-verduras",
+    "name": "Pollo con arroz y verduras",
+    "meal_types": [
+      "almuerzo",
+      "cena"
+    ],
+    "servings": 1,
+    "minutes": 25,
+    "ingredients": [
+      {
+        "source_code": "F26",
+        "grams": 160,
+        "name": "Pollo, carne pulpa"
+      },
+      {
+        "source_code": "A2",
+        "grams": 200,
+        "name": "Arroz pilado o pulido cocido"
+      },
+      {
+        "source_code": "B79",
+        "grams": 100,
+        "name": "Tomate"
+      },
+      {
+        "source_code": "B85",
+        "grams": 60,
+        "name": "Zanahoria"
+      },
+      {
+        "source_code": "D4",
+        "grams": 5,
+        "name": "Aceite vegetal de girasol"
+      }
+    ],
+    "instructions": [
+      "Pesa los ingredientes en el estado indicado; el arroz y la quinua se pesan cocidos.",
+      "Pesa el pollo crudo antes de cocinarlo. Mantén separadas las superficies y utensilios que toquen carne cruda.",
+      "Cocina el pollo completamente hasta alcanzar 74 °C en el centro, comprobado con termómetro.",
+      "Lava tomate y zanahoria; corta y añade el aceite medido de la lista.",
+      "Combina con el cereal y la proteína. No incluyas salsas o aceite adicional sin registrarlos."
+    ],
+    "tags": [],
+    "id": "d128d58e-d127-5351-a019-2fb839bf473b",
+    "estimated_nutrients": {
+      "kcal_per_100g": 491.0,
+      "protein_per_100g": 40.440000000000005,
+      "carbs_per_100g": 59.26,
+      "fat_per_100g": 10.54
+    }
+  },
+  {
+    "slug": "pollo-con-quinua-y-verduras",
+    "name": "Pollo con quinua y verduras",
+    "meal_types": [
+      "almuerzo",
+      "cena"
+    ],
+    "servings": 1,
+    "minutes": 25,
+    "ingredients": [
+      {
+        "source_code": "F26",
+        "grams": 160,
+        "name": "Pollo, carne pulpa"
+      },
+      {
+        "source_code": "A53",
+        "grams": 250,
+        "name": "Quinua cocida"
+      },
+      {
+        "source_code": "B79",
+        "grams": 100,
+        "name": "Tomate"
+      },
+      {
+        "source_code": "B85",
+        "grams": 60,
+        "name": "Zanahoria"
+      },
+      {
+        "source_code": "D4",
+        "grams": 5,
+        "name": "Aceite vegetal de girasol"
+      }
+    ],
+    "instructions": [
+      "Pesa los ingredientes en el estado indicado; el arroz y la quinua se pesan cocidos.",
+      "Pesa el pollo crudo antes de cocinarlo. Mantén separadas las superficies y utensilios que toquen carne cruda.",
+      "Cocina el pollo completamente hasta alcanzar 74 °C en el centro, comprobado con termómetro.",
+      "Lava tomate y zanahoria; corta y añade el aceite medido de la lista.",
+      "Combina con el cereal y la proteína. No incluyas salsas o aceite adicional sin registrarlos."
+    ],
+    "tags": [],
+    "id": "2ab08587-16f1-5c51-b844-bb9010a757ee",
+    "estimated_nutrients": {
+      "kcal_per_100g": 483.5,
+      "protein_per_100g": 42.64,
+      "carbs_per_100g": 49.61,
+      "fat_per_100g": 13.59
+    }
+  },
+  {
+    "slug": "pollo-con-arroz-y-palta-y-verduras",
+    "name": "Pollo con arroz y palta y verduras",
+    "meal_types": [
+      "almuerzo",
+      "cena"
+    ],
+    "servings": 1,
+    "minutes": 25,
+    "ingredients": [
+      {
+        "source_code": "F26",
+        "grams": 160,
+        "name": "Pollo, carne pulpa"
+      },
+      {
+        "source_code": "A2",
+        "grams": 160,
+        "name": "Arroz pilado o pulido cocido"
+      },
+      {
+        "source_code": "C55",
+        "grams": 70,
+        "name": "Palta"
+      },
+      {
+        "source_code": "B79",
+        "grams": 100,
+        "name": "Tomate"
+      },
+      {
+        "source_code": "B85",
+        "grams": 60,
+        "name": "Zanahoria"
+      },
+      {
+        "source_code": "D4",
+        "grams": 5,
+        "name": "Aceite vegetal de girasol"
+      }
+    ],
+    "instructions": [
+      "Pesa los ingredientes en el estado indicado; el arroz y la quinua se pesan cocidos.",
+      "Pesa el pollo crudo antes de cocinarlo. Mantén separadas las superficies y utensilios que toquen carne cruda.",
+      "Cocina el pollo completamente hasta alcanzar 74 °C en el centro, comprobado con termómetro.",
+      "Lava tomate y zanahoria; corta y añade el aceite medido de la lista.",
+      "Combina con el cereal y la proteína. No incluyas salsas o aceite adicional sin registrarlos."
+    ],
+    "tags": [],
+    "id": "b033968e-2740-5d84-ba5c-573b82f50a18",
+    "estimated_nutrients": {
+      "kcal_per_100g": 536.0,
+      "protein_per_100g": 40.67,
+      "carbs_per_100g": 53.1,
+      "fat_per_100g": 19.25
+    }
+  },
+  {
+    "slug": "pollo-con-quinua-y-palta-y-verduras",
+    "name": "Pollo con quinua y palta y verduras",
+    "meal_types": [
+      "almuerzo",
+      "cena"
+    ],
+    "servings": 1,
+    "minutes": 25,
+    "ingredients": [
+      {
+        "source_code": "F26",
+        "grams": 160,
+        "name": "Pollo, carne pulpa"
+      },
+      {
+        "source_code": "A53",
+        "grams": 200,
+        "name": "Quinua cocida"
+      },
+      {
+        "source_code": "C55",
+        "grams": 70,
+        "name": "Palta"
+      },
+      {
+        "source_code": "B79",
+        "grams": 100,
+        "name": "Tomate"
+      },
+      {
+        "source_code": "B85",
+        "grams": 60,
+        "name": "Zanahoria"
+      },
+      {
+        "source_code": "D4",
+        "grams": 5,
+        "name": "Aceite vegetal de girasol"
+      }
+    ],
+    "instructions": [
+      "Pesa los ingredientes en el estado indicado; el arroz y la quinua se pesan cocidos.",
+      "Pesa el pollo crudo antes de cocinarlo. Mantén separadas las superficies y utensilios que toquen carne cruda.",
+      "Cocina el pollo completamente hasta alcanzar 74 °C en el centro, comprobado con termómetro.",
+      "Lava tomate y zanahoria; corta y añade el aceite medido de la lista.",
+      "Combina con el cereal y la proteína. No incluyas salsas o aceite adicional sin registrarlos."
+    ],
+    "tags": [],
+    "id": "142a492c-4869-5589-a974-570d4fc7a202",
+    "estimated_nutrients": {
+      "kcal_per_100g": 530.0,
+      "protein_per_100g": 42.43,
+      "carbs_per_100g": 45.38,
+      "fat_per_100g": 21.69
+    }
+  },
+  {
+    "slug": "huevo-con-arroz-y-verduras",
+    "name": "Huevo con arroz y verduras",
+    "meal_types": [
+      "almuerzo",
+      "cena"
+    ],
+    "servings": 1,
+    "minutes": 25,
+    "ingredients": [
+      {
+        "source_code": "J3",
+        "grams": 150,
+        "name": "Huevo de gallina entero, sancochado en agua"
+      },
+      {
+        "source_code": "A2",
+        "grams": 200,
+        "name": "Arroz pilado o pulido cocido"
+      },
+      {
+        "source_code": "B79",
+        "grams": 100,
+        "name": "Tomate"
+      },
+      {
+        "source_code": "B85",
+        "grams": 60,
+        "name": "Zanahoria"
+      },
+      {
+        "source_code": "D4",
+        "grams": 5,
+        "name": "Aceite vegetal de girasol"
+      }
+    ],
+    "instructions": [
+      "Pesa los ingredientes en el estado indicado; el arroz y la quinua se pesan cocidos.",
+      "Utiliza huevos sancochados completamente; pela y corta.",
+      "Lava tomate y zanahoria; corta y añade el aceite medido de la lista.",
+      "Combina con el cereal y la proteína. No incluyas salsas o aceite adicional sin registrarlos."
+    ],
+    "tags": [],
+    "id": "4afdde6e-b189-5948-913d-5b2713378233",
+    "estimated_nutrients": {
+      "kcal_per_100g": 522.6,
+      "protein_per_100g": 25.4,
+      "carbs_per_100g": 60.46,
+      "fat_per_100g": 20.43
+    }
+  },
+  {
+    "slug": "huevo-con-quinua-y-verduras",
+    "name": "Huevo con quinua y verduras",
+    "meal_types": [
+      "almuerzo",
+      "cena"
+    ],
+    "servings": 1,
+    "minutes": 25,
+    "ingredients": [
+      {
+        "source_code": "J3",
+        "grams": 150,
+        "name": "Huevo de gallina entero, sancochado en agua"
+      },
+      {
+        "source_code": "A53",
+        "grams": 250,
+        "name": "Quinua cocida"
+      },
+      {
+        "source_code": "B79",
+        "grams": 100,
+        "name": "Tomate"
+      },
+      {
+        "source_code": "B85",
+        "grams": 60,
+        "name": "Zanahoria"
+      },
+      {
+        "source_code": "D4",
+        "grams": 5,
+        "name": "Aceite vegetal de girasol"
+      }
+    ],
+    "instructions": [
+      "Pesa los ingredientes en el estado indicado; el arroz y la quinua se pesan cocidos.",
+      "Utiliza huevos sancochados completamente; pela y corta.",
+      "Lava tomate y zanahoria; corta y añade el aceite medido de la lista.",
+      "Combina con el cereal y la proteína. No incluyas salsas o aceite adicional sin registrarlos."
+    ],
+    "tags": [],
+    "id": "8f685851-c1b7-5799-bff4-20e912a6a012",
+    "estimated_nutrients": {
+      "kcal_per_100g": 515.1,
+      "protein_per_100g": 27.599999999999998,
+      "carbs_per_100g": 50.81,
+      "fat_per_100g": 23.48
+    }
+  },
+  {
+    "slug": "huevo-con-arroz-y-palta-y-verduras",
+    "name": "Huevo con arroz y palta y verduras",
+    "meal_types": [
+      "almuerzo",
+      "cena"
+    ],
+    "servings": 1,
+    "minutes": 25,
+    "ingredients": [
+      {
+        "source_code": "J3",
+        "grams": 150,
+        "name": "Huevo de gallina entero, sancochado en agua"
+      },
+      {
+        "source_code": "A2",
+        "grams": 160,
+        "name": "Arroz pilado o pulido cocido"
+      },
+      {
+        "source_code": "C55",
+        "grams": 70,
+        "name": "Palta"
+      },
+      {
+        "source_code": "B79",
+        "grams": 100,
+        "name": "Tomate"
+      },
+      {
+        "source_code": "B85",
+        "grams": 60,
+        "name": "Zanahoria"
+      },
+      {
+        "source_code": "D4",
+        "grams": 5,
+        "name": "Aceite vegetal de girasol"
+      }
+    ],
+    "instructions": [
+      "Pesa los ingredientes en el estado indicado; el arroz y la quinua se pesan cocidos.",
+      "Utiliza huevos sancochados completamente; pela y corta.",
+      "Lava tomate y zanahoria; corta y añade el aceite medido de la lista.",
+      "Combina con el cereal y la proteína. No incluyas salsas o aceite adicional sin registrarlos."
+    ],
+    "tags": [],
+    "id": "ab46d2e3-a06f-5d44-8ca4-3ad70ea5c11a",
+    "estimated_nutrients": {
+      "kcal_per_100g": 567.6,
+      "protein_per_100g": 25.63,
+      "carbs_per_100g": 54.3,
+      "fat_per_100g": 29.14
+    }
+  },
+  {
+    "slug": "huevo-con-quinua-y-palta-y-verduras",
+    "name": "Huevo con quinua y palta y verduras",
+    "meal_types": [
+      "almuerzo",
+      "cena"
+    ],
+    "servings": 1,
+    "minutes": 25,
+    "ingredients": [
+      {
+        "source_code": "J3",
+        "grams": 150,
+        "name": "Huevo de gallina entero, sancochado en agua"
+      },
+      {
+        "source_code": "A53",
+        "grams": 200,
+        "name": "Quinua cocida"
+      },
+      {
+        "source_code": "C55",
+        "grams": 70,
+        "name": "Palta"
+      },
+      {
+        "source_code": "B79",
+        "grams": 100,
+        "name": "Tomate"
+      },
+      {
+        "source_code": "B85",
+        "grams": 60,
+        "name": "Zanahoria"
+      },
+      {
+        "source_code": "D4",
+        "grams": 5,
+        "name": "Aceite vegetal de girasol"
+      }
+    ],
+    "instructions": [
+      "Pesa los ingredientes en el estado indicado; el arroz y la quinua se pesan cocidos.",
+      "Utiliza huevos sancochados completamente; pela y corta.",
+      "Lava tomate y zanahoria; corta y añade el aceite medido de la lista.",
+      "Combina con el cereal y la proteína. No incluyas salsas o aceite adicional sin registrarlos."
+    ],
+    "tags": [],
+    "id": "ca9e2672-5007-512a-a28e-cde003ec06b6",
+    "estimated_nutrients": {
+      "kcal_per_100g": 561.6,
+      "protein_per_100g": 27.39,
+      "carbs_per_100g": 46.58,
+      "fat_per_100g": 31.58
+    }
+  },
+  {
+    "slug": "lentejas-con-arroz-y-verduras",
+    "name": "Lentejas con arroz y verduras",
+    "meal_types": [
+      "almuerzo",
+      "cena"
+    ],
+    "servings": 1,
+    "minutes": 25,
+    "ingredients": [
+      {
+        "source_code": "T53",
+        "grams": 250,
+        "name": "Lentejas chicas cocidas"
+      },
+      {
+        "source_code": "A2",
+        "grams": 200,
+        "name": "Arroz pilado o pulido cocido"
+      },
+      {
+        "source_code": "B79",
+        "grams": 100,
+        "name": "Tomate"
+      },
+      {
+        "source_code": "B85",
+        "grams": 60,
+        "name": "Zanahoria"
+      },
+      {
+        "source_code": "D4",
+        "grams": 5,
+        "name": "Aceite vegetal de girasol"
+      }
+    ],
+    "instructions": [
+      "Pesa los ingredientes en el estado indicado; el arroz y la quinua se pesan cocidos.",
+      "Utiliza lentejas ya cocidas y pesa la cantidad cocida indicada.",
+      "Lava tomate y zanahoria; corta y añade el aceite medido de la lista.",
+      "Combina con el cereal y la proteína. No incluyas salsas o aceite adicional sin registrarlos."
+    ],
+    "tags": [],
+    "id": "f5ae2915-e5a0-51c1-91b9-3ad42ec46748",
+    "estimated_nutrients": {
+      "kcal_per_100g": 463.1,
+      "protein_per_100g": 22.2,
+      "carbs_per_100g": 105.00999999999999,
+      "fat_per_100g": 5.83
+    }
+  },
+  {
+    "slug": "lentejas-con-quinua-y-verduras",
+    "name": "Lentejas con quinua y verduras",
+    "meal_types": [
+      "almuerzo",
+      "cena"
+    ],
+    "servings": 1,
+    "minutes": 25,
+    "ingredients": [
+      {
+        "source_code": "T53",
+        "grams": 250,
+        "name": "Lentejas chicas cocidas"
+      },
+      {
+        "source_code": "A53",
+        "grams": 250,
+        "name": "Quinua cocida"
+      },
+      {
+        "source_code": "B79",
+        "grams": 100,
+        "name": "Tomate"
+      },
+      {
+        "source_code": "B85",
+        "grams": 60,
+        "name": "Zanahoria"
+      },
+      {
+        "source_code": "D4",
+        "grams": 5,
+        "name": "Aceite vegetal de girasol"
+      }
+    ],
+    "instructions": [
+      "Pesa los ingredientes en el estado indicado; el arroz y la quinua se pesan cocidos.",
+      "Utiliza lentejas ya cocidas y pesa la cantidad cocida indicada.",
+      "Lava tomate y zanahoria; corta y añade el aceite medido de la lista.",
+      "Combina con el cereal y la proteína. No incluyas salsas o aceite adicional sin registrarlos."
+    ],
+    "tags": [],
+    "id": "2b8a75a3-419a-5364-a81a-0801ee2a6956",
+    "estimated_nutrients": {
+      "kcal_per_100g": 455.6,
+      "protein_per_100g": 24.4,
+      "carbs_per_100g": 95.36,
+      "fat_per_100g": 8.88
+    }
+  },
+  {
+    "slug": "lentejas-con-arroz-y-palta-y-verduras",
+    "name": "Lentejas con arroz y palta y verduras",
+    "meal_types": [
+      "almuerzo",
+      "cena"
+    ],
+    "servings": 1,
+    "minutes": 25,
+    "ingredients": [
+      {
+        "source_code": "T53",
+        "grams": 250,
+        "name": "Lentejas chicas cocidas"
+      },
+      {
+        "source_code": "A2",
+        "grams": 160,
+        "name": "Arroz pilado o pulido cocido"
+      },
+      {
+        "source_code": "C55",
+        "grams": 70,
+        "name": "Palta"
+      },
+      {
+        "source_code": "B79",
+        "grams": 100,
+        "name": "Tomate"
+      },
+      {
+        "source_code": "B85",
+        "grams": 60,
+        "name": "Zanahoria"
+      },
+      {
+        "source_code": "D4",
+        "grams": 5,
+        "name": "Aceite vegetal de girasol"
+      }
+    ],
+    "instructions": [
+      "Pesa los ingredientes en el estado indicado; el arroz y la quinua se pesan cocidos.",
+      "Utiliza lentejas ya cocidas y pesa la cantidad cocida indicada.",
+      "Lava tomate y zanahoria; corta y añade el aceite medido de la lista.",
+      "Combina con el cereal y la proteína. No incluyas salsas o aceite adicional sin registrarlos."
+    ],
+    "tags": [],
+    "id": "7b5f1743-da17-5a9c-9dc5-3e0899bf4295",
+    "estimated_nutrients": {
+      "kcal_per_100g": 508.1,
+      "protein_per_100g": 22.43,
+      "carbs_per_100g": 98.85,
+      "fat_per_100g": 14.54
+    }
+  },
+  {
+    "slug": "lentejas-con-quinua-y-palta-y-verduras",
+    "name": "Lentejas con quinua y palta y verduras",
+    "meal_types": [
+      "almuerzo",
+      "cena"
+    ],
+    "servings": 1,
+    "minutes": 25,
+    "ingredients": [
+      {
+        "source_code": "T53",
+        "grams": 250,
+        "name": "Lentejas chicas cocidas"
+      },
+      {
+        "source_code": "A53",
+        "grams": 200,
+        "name": "Quinua cocida"
+      },
+      {
+        "source_code": "C55",
+        "grams": 70,
+        "name": "Palta"
+      },
+      {
+        "source_code": "B79",
+        "grams": 100,
+        "name": "Tomate"
+      },
+      {
+        "source_code": "B85",
+        "grams": 60,
+        "name": "Zanahoria"
+      },
+      {
+        "source_code": "D4",
+        "grams": 5,
+        "name": "Aceite vegetal de girasol"
+      }
+    ],
+    "instructions": [
+      "Pesa los ingredientes en el estado indicado; el arroz y la quinua se pesan cocidos.",
+      "Utiliza lentejas ya cocidas y pesa la cantidad cocida indicada.",
+      "Lava tomate y zanahoria; corta y añade el aceite medido de la lista.",
+      "Combina con el cereal y la proteína. No incluyas salsas o aceite adicional sin registrarlos."
+    ],
+    "tags": [],
+    "id": "172ca807-f351-5067-9cba-3c2c4f516791",
+    "estimated_nutrients": {
+      "kcal_per_100g": 502.1,
+      "protein_per_100g": 24.19,
+      "carbs_per_100g": 91.13,
+      "fat_per_100g": 16.98
+    }
+  },
+  {
+    "slug": "garbanzos-con-arroz-y-verduras",
+    "name": "Garbanzos con arroz y verduras",
+    "meal_types": [
+      "almuerzo",
+      "cena"
+    ],
+    "servings": 1,
+    "minutes": 25,
+    "ingredients": [
+      {
+        "source_code": "T43",
+        "grams": 220,
+        "name": "Garbanzo, cocido"
+      },
+      {
+        "source_code": "A2",
+        "grams": 200,
+        "name": "Arroz pilado o pulido cocido"
+      },
+      {
+        "source_code": "B79",
+        "grams": 100,
+        "name": "Tomate"
+      },
+      {
+        "source_code": "B85",
+        "grams": 60,
+        "name": "Zanahoria"
+      },
+      {
+        "source_code": "D4",
+        "grams": 5,
+        "name": "Aceite vegetal de girasol"
+      }
+    ],
+    "instructions": [
+      "Pesa los ingredientes en el estado indicado; el arroz y la quinua se pesan cocidos.",
+      "Utiliza garbanzos ya cocidos y pesa la cantidad cocida indicada.",
+      "Lava tomate y zanahoria; corta y añade el aceite medido de la lista.",
+      "Combina con el cereal y la proteína. No incluyas salsas o aceite adicional sin registrarlos."
+    ],
+    "tags": [],
+    "id": "99a3e8af-a15c-5b1d-9407-0b6248bea6ea",
+    "estimated_nutrients": {
+      "kcal_per_100g": 580.0,
+      "protein_per_100g": 21.38,
+      "carbs_per_100g": 120.41999999999999,
+      "fat_per_100g": 11.08
+    }
+  },
+  {
+    "slug": "garbanzos-con-quinua-y-verduras",
+    "name": "Garbanzos con quinua y verduras",
+    "meal_types": [
+      "almuerzo",
+      "cena"
+    ],
+    "servings": 1,
+    "minutes": 25,
+    "ingredients": [
+      {
+        "source_code": "T43",
+        "grams": 220,
+        "name": "Garbanzo, cocido"
+      },
+      {
+        "source_code": "A53",
+        "grams": 250,
+        "name": "Quinua cocida"
+      },
+      {
+        "source_code": "B79",
+        "grams": 100,
+        "name": "Tomate"
+      },
+      {
+        "source_code": "B85",
+        "grams": 60,
+        "name": "Zanahoria"
+      },
+      {
+        "source_code": "D4",
+        "grams": 5,
+        "name": "Aceite vegetal de girasol"
+      }
+    ],
+    "instructions": [
+      "Pesa los ingredientes en el estado indicado; el arroz y la quinua se pesan cocidos.",
+      "Utiliza garbanzos ya cocidos y pesa la cantidad cocida indicada.",
+      "Lava tomate y zanahoria; corta y añade el aceite medido de la lista.",
+      "Combina con el cereal y la proteína. No incluyas salsas o aceite adicional sin registrarlos."
+    ],
+    "tags": [],
+    "id": "14577024-698a-577a-a41f-e4d5754dcced",
+    "estimated_nutrients": {
+      "kcal_per_100g": 572.5,
+      "protein_per_100g": 23.58,
+      "carbs_per_100g": 110.77,
+      "fat_per_100g": 14.13
+    }
+  },
+  {
+    "slug": "garbanzos-con-arroz-y-palta-y-verduras",
+    "name": "Garbanzos con arroz y palta y verduras",
+    "meal_types": [
+      "almuerzo",
+      "cena"
+    ],
+    "servings": 1,
+    "minutes": 25,
+    "ingredients": [
+      {
+        "source_code": "T43",
+        "grams": 220,
+        "name": "Garbanzo, cocido"
+      },
+      {
+        "source_code": "A2",
+        "grams": 160,
+        "name": "Arroz pilado o pulido cocido"
+      },
+      {
+        "source_code": "C55",
+        "grams": 70,
+        "name": "Palta"
+      },
+      {
+        "source_code": "B79",
+        "grams": 100,
+        "name": "Tomate"
+      },
+      {
+        "source_code": "B85",
+        "grams": 60,
+        "name": "Zanahoria"
+      },
+      {
+        "source_code": "D4",
+        "grams": 5,
+        "name": "Aceite vegetal de girasol"
+      }
+    ],
+    "instructions": [
+      "Pesa los ingredientes en el estado indicado; el arroz y la quinua se pesan cocidos.",
+      "Utiliza garbanzos ya cocidos y pesa la cantidad cocida indicada.",
+      "Lava tomate y zanahoria; corta y añade el aceite medido de la lista.",
+      "Combina con el cereal y la proteína. No incluyas salsas o aceite adicional sin registrarlos."
+    ],
+    "tags": [],
+    "id": "21ec7824-4d94-51b8-9fd2-1742d41b1dfc",
+    "estimated_nutrients": {
+      "kcal_per_100g": 625.0,
+      "protein_per_100g": 21.61,
+      "carbs_per_100g": 114.25999999999999,
+      "fat_per_100g": 19.79
+    }
+  },
+  {
+    "slug": "garbanzos-con-quinua-y-palta-y-verduras",
+    "name": "Garbanzos con quinua y palta y verduras",
+    "meal_types": [
+      "almuerzo",
+      "cena"
+    ],
+    "servings": 1,
+    "minutes": 25,
+    "ingredients": [
+      {
+        "source_code": "T43",
+        "grams": 220,
+        "name": "Garbanzo, cocido"
+      },
+      {
+        "source_code": "A53",
+        "grams": 200,
+        "name": "Quinua cocida"
+      },
+      {
+        "source_code": "C55",
+        "grams": 70,
+        "name": "Palta"
+      },
+      {
+        "source_code": "B79",
+        "grams": 100,
+        "name": "Tomate"
+      },
+      {
+        "source_code": "B85",
+        "grams": 60,
+        "name": "Zanahoria"
+      },
+      {
+        "source_code": "D4",
+        "grams": 5,
+        "name": "Aceite vegetal de girasol"
+      }
+    ],
+    "instructions": [
+      "Pesa los ingredientes en el estado indicado; el arroz y la quinua se pesan cocidos.",
+      "Utiliza garbanzos ya cocidos y pesa la cantidad cocida indicada.",
+      "Lava tomate y zanahoria; corta y añade el aceite medido de la lista.",
+      "Combina con el cereal y la proteína. No incluyas salsas o aceite adicional sin registrarlos."
+    ],
+    "tags": [],
+    "id": "b81ddfd6-cc91-5cb8-966c-40b3cb6a2b55",
+    "estimated_nutrients": {
+      "kcal_per_100g": 619.0,
+      "protein_per_100g": 23.37,
+      "carbs_per_100g": 106.53999999999999,
+      "fat_per_100g": 22.23
+    }
+  },
+  {
+    "slug": "queso-fresco-con-arroz-y-verduras",
+    "name": "Queso fresco con arroz y verduras",
+    "meal_types": [
+      "almuerzo",
+      "cena"
+    ],
+    "servings": 1,
+    "minutes": 25,
+    "ingredients": [
+      {
+        "source_code": "G14",
+        "grams": 100,
+        "name": "Queso fresco de vaca"
+      },
+      {
+        "source_code": "A2",
+        "grams": 200,
+        "name": "Arroz pilado o pulido cocido"
+      },
+      {
+        "source_code": "B79",
+        "grams": 100,
+        "name": "Tomate"
+      },
+      {
+        "source_code": "B85",
+        "grams": 60,
+        "name": "Zanahoria"
+      },
+      {
+        "source_code": "D4",
+        "grams": 5,
+        "name": "Aceite vegetal de girasol"
+      }
+    ],
+    "instructions": [
+      "Pesa los ingredientes en el estado indicado; el arroz y la quinua se pesan cocidos.",
+      "Usa queso pasteurizado; corta y conserva refrigerado hasta servir.",
+      "Lava tomate y zanahoria; corta y añade el aceite medido de la lista.",
+      "Combina con el cereal y la proteína. No incluyas salsas o aceite adicional sin registrarlos."
+    ],
+    "tags": [],
+    "id": "d04ab6f1-012d-5286-a13c-0ac49356f834",
+    "estimated_nutrients": {
+      "kcal_per_100g": 565.6,
+      "protein_per_100g": 23.4,
+      "carbs_per_100g": 62.86,
+      "fat_per_100g": 25.779999999999998
+    }
+  },
+  {
+    "slug": "queso-fresco-con-quinua-y-verduras",
+    "name": "Queso fresco con quinua y verduras",
+    "meal_types": [
+      "almuerzo",
+      "cena"
+    ],
+    "servings": 1,
+    "minutes": 25,
+    "ingredients": [
+      {
+        "source_code": "G14",
+        "grams": 100,
+        "name": "Queso fresco de vaca"
+      },
+      {
+        "source_code": "A53",
+        "grams": 250,
+        "name": "Quinua cocida"
+      },
+      {
+        "source_code": "B79",
+        "grams": 100,
+        "name": "Tomate"
+      },
+      {
+        "source_code": "B85",
+        "grams": 60,
+        "name": "Zanahoria"
+      },
+      {
+        "source_code": "D4",
+        "grams": 5,
+        "name": "Aceite vegetal de girasol"
+      }
+    ],
+    "instructions": [
+      "Pesa los ingredientes en el estado indicado; el arroz y la quinua se pesan cocidos.",
+      "Usa queso pasteurizado; corta y conserva refrigerado hasta servir.",
+      "Lava tomate y zanahoria; corta y añade el aceite medido de la lista.",
+      "Combina con el cereal y la proteína. No incluyas salsas o aceite adicional sin registrarlos."
+    ],
+    "tags": [],
+    "id": "f63cb50d-9baa-53cb-8cd5-cd183cc6fe6b",
+    "estimated_nutrients": {
+      "kcal_per_100g": 558.1,
+      "protein_per_100g": 25.599999999999998,
+      "carbs_per_100g": 53.21,
+      "fat_per_100g": 28.83
+    }
+  },
+  {
+    "slug": "queso-fresco-con-arroz-y-palta-y-verduras",
+    "name": "Queso fresco con arroz y palta y verduras",
+    "meal_types": [
+      "almuerzo",
+      "cena"
+    ],
+    "servings": 1,
+    "minutes": 25,
+    "ingredients": [
+      {
+        "source_code": "G14",
+        "grams": 100,
+        "name": "Queso fresco de vaca"
+      },
+      {
+        "source_code": "A2",
+        "grams": 160,
+        "name": "Arroz pilado o pulido cocido"
+      },
+      {
+        "source_code": "C55",
+        "grams": 70,
+        "name": "Palta"
+      },
+      {
+        "source_code": "B79",
+        "grams": 100,
+        "name": "Tomate"
+      },
+      {
+        "source_code": "B85",
+        "grams": 60,
+        "name": "Zanahoria"
+      },
+      {
+        "source_code": "D4",
+        "grams": 5,
+        "name": "Aceite vegetal de girasol"
+      }
+    ],
+    "instructions": [
+      "Pesa los ingredientes en el estado indicado; el arroz y la quinua se pesan cocidos.",
+      "Usa queso pasteurizado; corta y conserva refrigerado hasta servir.",
+      "Lava tomate y zanahoria; corta y añade el aceite medido de la lista.",
+      "Combina con el cereal y la proteína. No incluyas salsas o aceite adicional sin registrarlos."
+    ],
+    "tags": [],
+    "id": "bfb7b6c7-7b07-53b3-acef-67ed3477d302",
+    "estimated_nutrients": {
+      "kcal_per_100g": 610.6,
+      "protein_per_100g": 23.63,
+      "carbs_per_100g": 56.7,
+      "fat_per_100g": 34.49
+    }
+  },
+  {
+    "slug": "queso-fresco-con-quinua-y-palta-y-verduras",
+    "name": "Queso fresco con quinua y palta y verduras",
+    "meal_types": [
+      "almuerzo",
+      "cena"
+    ],
+    "servings": 1,
+    "minutes": 25,
+    "ingredients": [
+      {
+        "source_code": "G14",
+        "grams": 100,
+        "name": "Queso fresco de vaca"
+      },
+      {
+        "source_code": "A53",
+        "grams": 200,
+        "name": "Quinua cocida"
+      },
+      {
+        "source_code": "C55",
+        "grams": 70,
+        "name": "Palta"
+      },
+      {
+        "source_code": "B79",
+        "grams": 100,
+        "name": "Tomate"
+      },
+      {
+        "source_code": "B85",
+        "grams": 60,
+        "name": "Zanahoria"
+      },
+      {
+        "source_code": "D4",
+        "grams": 5,
+        "name": "Aceite vegetal de girasol"
+      }
+    ],
+    "instructions": [
+      "Pesa los ingredientes en el estado indicado; el arroz y la quinua se pesan cocidos.",
+      "Usa queso pasteurizado; corta y conserva refrigerado hasta servir.",
+      "Lava tomate y zanahoria; corta y añade el aceite medido de la lista.",
+      "Combina con el cereal y la proteína. No incluyas salsas o aceite adicional sin registrarlos."
+    ],
+    "tags": [],
+    "id": "e36941f3-3205-5de2-88f6-b6635af6a03f",
+    "estimated_nutrients": {
+      "kcal_per_100g": 604.6,
+      "protein_per_100g": 25.39,
+      "carbs_per_100g": 48.980000000000004,
+      "fat_per_100g": 36.93
+    }
+  },
+  {
+    "slug": "ensalada-de-garbanzos-y-palta",
+    "name": "Ensalada de garbanzos y palta",
+    "meal_types": [
+      "almuerzo",
+      "cena"
+    ],
+    "servings": 1,
+    "minutes": 20,
+    "ingredients": [
+      {
+        "source_code": "T43",
+        "grams": 200,
+        "name": "Garbanzo, cocido"
+      },
+      {
+        "source_code": "C55",
+        "grams": 80,
+        "name": "Palta"
+      },
+      {
+        "source_code": "B79",
+        "grams": 100,
+        "name": "Tomate"
+      },
+      {
+        "source_code": "B29",
+        "grams": 30,
+        "name": "Cebolla de cabeza"
+      },
+      {
+        "source_code": "C34",
+        "grams": 15,
+        "name": "Limón, jugo de"
+      }
+    ],
+    "instructions": [
+      "Usa legumbres, quinua y huevos ya cocidos; pésalos en ese estado.",
+      "Lava y corta las verduras; mezcla con los ingredientes medidos.",
+      "Sirve una porción. Refrigera los ingredientes perecibles hasta consumir."
+    ],
+    "tags": [],
+    "id": "744060f5-bca7-58c7-8e11-8014ff5f9e84",
+    "estimated_nutrients": {
+      "kcal_per_100g": 389.2,
+      "protein_per_100g": 16.455000000000002,
+      "carbs_per_100g": 69.22500000000001,
+      "fat_per_100g": 15.29
+    }
+  },
+  {
+    "slug": "ensalada-de-lentejas-y-quinua",
+    "name": "Ensalada de lentejas y quinua",
+    "meal_types": [
+      "almuerzo",
+      "cena"
+    ],
+    "servings": 1,
+    "minutes": 20,
+    "ingredients": [
+      {
+        "source_code": "T53",
+        "grams": 220,
+        "name": "Lentejas chicas cocidas"
+      },
+      {
+        "source_code": "A53",
+        "grams": 160,
+        "name": "Quinua cocida"
+      },
+      {
+        "source_code": "B79",
+        "grams": 100,
+        "name": "Tomate"
+      },
+      {
+        "source_code": "D4",
+        "grams": 5,
+        "name": "Aceite vegetal de girasol"
+      }
+    ],
+    "instructions": [
+      "Usa legumbres, quinua y huevos ya cocidos; pésalos en ese estado.",
+      "Lava y corta las verduras; mezcla con los ingredientes medidos.",
+      "Sirve una porción. Refrigera los ingredientes perecibles hasta consumir."
+    ],
+    "tags": [],
+    "id": "3579daf8-60b7-5297-b4d0-1884dcfc0902",
+    "estimated_nutrients": {
+      "kcal_per_100g": 344.6,
+      "protein_per_100g": 19.36,
+      "carbs_per_100g": 70.64,
+      "fat_per_100g": 7.5
+    }
+  },
+  {
+    "slug": "ensalada-de-huevo-y-quinua",
+    "name": "Ensalada de huevo y quinua",
+    "meal_types": [
+      "almuerzo",
+      "cena"
+    ],
+    "servings": 1,
+    "minutes": 20,
+    "ingredients": [
+      {
+        "source_code": "J3",
+        "grams": 150,
+        "name": "Huevo de gallina entero, sancochado en agua"
+      },
+      {
+        "source_code": "A53",
+        "grams": 180,
+        "name": "Quinua cocida"
+      },
+      {
+        "source_code": "B79",
+        "grams": 100,
+        "name": "Tomate"
+      },
+      {
+        "source_code": "C55",
+        "grams": 50,
+        "name": "Palta"
+      }
+    ],
+    "instructions": [
+      "Usa legumbres, quinua y huevos ya cocidos; pésalos en ese estado.",
+      "Lava y corta las verduras; mezcla con los ingredientes medidos.",
+      "Sirve una porción. Refrigera los ingredientes perecibles hasta consumir."
+    ],
+    "tags": [],
+    "id": "0644069d-ff37-5a88-9e5a-11103c53d212",
+    "estimated_nutrients": {
+      "kcal_per_100g": 462.2,
+      "protein_per_100g": 25.889999999999997,
+      "carbs_per_100g": 37.64,
+      "fat_per_100g": 23.64
+    }
+  },
+  {
+    "slug": "ensalada-de-queso-y-garbanzos",
+    "name": "Ensalada de queso y garbanzos",
+    "meal_types": [
+      "almuerzo",
+      "cena"
+    ],
+    "servings": 1,
+    "minutes": 20,
+    "ingredients": [
+      {
+        "source_code": "G14",
+        "grams": 70,
+        "name": "Queso fresco de vaca"
+      },
+      {
+        "source_code": "T43",
+        "grams": 180,
+        "name": "Garbanzo, cocido"
+      },
+      {
+        "source_code": "B79",
+        "grams": 100,
+        "name": "Tomate"
+      },
+      {
+        "source_code": "B29",
+        "grams": 30,
+        "name": "Cebolla de cabeza"
+      }
+    ],
+    "instructions": [
+      "Usa legumbres, quinua y huevos ya cocidos; pésalos en ese estado.",
+      "Lava y corta las verduras; mezcla con los ingredientes medidos.",
+      "Sirve una porción. Refrigera los ingredientes perecibles hasta consumir."
+    ],
+    "tags": [],
+    "id": "08fb0361-53ba-5c58-902a-103ffae2034f",
+    "estimated_nutrients": {
+      "kcal_per_100g": 441.1,
+      "protein_per_100g": 25.68,
+      "carbs_per_100g": 60.25,
+      "fat_per_100g": 18.900000000000002
+    }
+  },
+  {
+    "slug": "ensalada-de-pollo-y-quinua",
+    "name": "Ensalada de pollo y quinua",
+    "meal_types": [
+      "almuerzo",
+      "cena"
+    ],
+    "servings": 1,
+    "minutes": 20,
+    "ingredients": [
+      {
+        "source_code": "F26",
+        "grams": 180,
+        "name": "Pollo, carne pulpa"
+      },
+      {
+        "source_code": "A53",
+        "grams": 180,
+        "name": "Quinua cocida"
+      },
+      {
+        "source_code": "B79",
+        "grams": 100,
+        "name": "Tomate"
+      },
+      {
+        "source_code": "D4",
+        "grams": 5,
+        "name": "Aceite vegetal de girasol"
+      }
+    ],
+    "instructions": [
+      "Pesa el pollo crudo y cocínalo completamente a 74 °C en el centro antes de incorporarlo.",
+      "Usa legumbres, quinua y huevos ya cocidos; pésalos en ese estado.",
+      "Lava y corta las verduras; mezcla con los ingredientes medidos.",
+      "Sirve una porción. Refrigera los ingredientes perecibles hasta consumir."
+    ],
+    "tags": [],
+    "id": "56a0d02b-17d6-55fd-925a-5203937cacf5",
+    "estimated_nutrients": {
+      "kcal_per_100g": 433.59999999999997,
+      "protein_per_100g": 44.35999999999999,
+      "carbs_per_100g": 33.64,
+      "fat_per_100g": 13.12
+    }
+  },
+  {
+    "slug": "ensalada-de-quinua-y-mani",
+    "name": "Ensalada de quinua y maní",
+    "meal_types": [
+      "almuerzo",
+      "cena"
+    ],
+    "servings": 1,
+    "minutes": 20,
+    "ingredients": [
+      {
+        "source_code": "A53",
+        "grams": 250,
+        "name": "Quinua cocida"
+      },
+      {
+        "source_code": "D16",
+        "grams": 30,
+        "name": "Maní tostado, sin piel"
+      },
+      {
+        "source_code": "B79",
+        "grams": 100,
+        "name": "Tomate"
+      },
+      {
+        "source_code": "C55",
+        "grams": 70,
+        "name": "Palta"
+      }
+    ],
+    "instructions": [
+      "Usa legumbres, quinua y huevos ya cocidos; pésalos en ese estado.",
+      "Lava y corta las verduras; mezcla con los ingredientes medidos.",
+      "Sirve una porción. Refrigera los ingredientes perecibles hasta consumir."
+    ],
+    "tags": [],
+    "id": "ac0d8c94-5369-561b-bfaf-4c38c05bb032",
+    "estimated_nutrients": {
+      "kcal_per_100g": 505.5,
+      "protein_per_100g": 17.12,
+      "carbs_per_100g": 54.04,
+      "fat_per_100g": 27.5
+    }
+  },
+  {
+    "slug": "yogur-con-platano",
+    "name": "Yogur con plátano",
+    "meal_types": [
+      "snack"
+    ],
+    "servings": 1,
+    "minutes": 10,
+    "ingredients": [
+      {
+        "source_code": "G20",
+        "grams": 200,
+        "name": "Yogurt natural de leche descremada"
+      },
+      {
+        "source_code": "C71",
+        "grams": 120,
+        "name": "Plátano de seda"
+      }
+    ],
+    "instructions": [
+      "Pesa las cantidades y lava frutas o verduras antes de cortarlas.",
+      "Usa huevos y legumbres completamente cocidos y lácteos pasteurizados.",
+      "Combina los ingredientes y sirve una porción sin añadir azúcar u otros ingredientes no registrados."
+    ],
+    "tags": [],
+    "id": "2f770c65-5aaa-5234-869a-08b9b61b58e7",
+    "estimated_nutrients": {
+      "kcal_per_100g": 200.8,
+      "protein_per_100g": 13.200000000000001,
+      "carbs_per_100g": 40.6,
+      "fat_per_100g": 0.76
+    }
+  },
+  {
+    "slug": "platano-con-mani",
+    "name": "Plátano con maní",
+    "meal_types": [
+      "snack"
+    ],
+    "servings": 1,
+    "minutes": 10,
+    "ingredients": [
+      {
+        "source_code": "C71",
+        "grams": 150,
+        "name": "Plátano de seda"
+      },
+      {
+        "source_code": "D16",
+        "grams": 25,
+        "name": "Maní tostado, sin piel"
+      }
+    ],
+    "instructions": [
+      "Pesa las cantidades y lava frutas o verduras antes de cortarlas.",
+      "Usa huevos y legumbres completamente cocidos y lácteos pasteurizados.",
+      "Combina los ingredientes y sirve una porción sin añadir azúcar u otros ingredientes no registrados."
+    ],
+    "tags": [],
+    "id": "9ff27ed6-03ed-5b19-b92b-30fe9ca2b11c",
+    "estimated_nutrients": {
+      "kcal_per_100g": 258.5,
+      "protein_per_100g": 9.025,
+      "carbs_per_100g": 35.725,
+      "fat_per_100g": 13.2
+    }
+  },
+  {
+    "slug": "quinua-y-yogur",
+    "name": "Quinua y yogur",
+    "meal_types": [
+      "snack"
+    ],
+    "servings": 1,
+    "minutes": 10,
+    "ingredients": [
+      {
+        "source_code": "A53",
+        "grams": 150,
+        "name": "Quinua cocida"
+      },
+      {
+        "source_code": "G20",
+        "grams": 200,
+        "name": "Yogurt natural de leche descremada"
+      }
+    ],
+    "instructions": [
+      "Pesa las cantidades y lava frutas o verduras antes de cortarlas.",
+      "Usa huevos y legumbres completamente cocidos y lácteos pasteurizados.",
+      "Combina los ingredientes y sirve una porción sin añadir azúcar u otros ingredientes no registrados."
+    ],
+    "tags": [],
+    "id": "0f63af96-4363-5040-8c45-d0cd4662a984",
+    "estimated_nutrients": {
+      "kcal_per_100g": 245.5,
+      "protein_per_100g": 15.600000000000001,
+      "carbs_per_100g": 39.85,
+      "fat_per_100g": 2.35
+    }
+  },
+  {
+    "slug": "huevo-con-tomate",
+    "name": "Huevo con tomate",
+    "meal_types": [
+      "snack"
+    ],
+    "servings": 1,
+    "minutes": 10,
+    "ingredients": [
+      {
+        "source_code": "J3",
+        "grams": 100,
+        "name": "Huevo de gallina entero, sancochado en agua"
+      },
+      {
+        "source_code": "B79",
+        "grams": 100,
+        "name": "Tomate"
+      }
+    ],
+    "instructions": [
+      "Pesa las cantidades y lava frutas o verduras antes de cortarlas.",
+      "Usa huevos y legumbres completamente cocidos y lácteos pasteurizados.",
+      "Combina los ingredientes y sirve una porción sin añadir azúcar u otros ingredientes no registrados."
+    ],
+    "tags": [],
+    "id": "dc220696-f5ab-56ae-b36d-7cdccb071399",
+    "estimated_nutrients": {
+      "kcal_per_100g": 163.0,
+      "protein_per_100g": 13.600000000000001,
+      "carbs_per_100g": 5.1,
+      "fat_per_100g": 10.1
+    }
+  },
+  {
+    "slug": "queso-fresco-con-tomate",
+    "name": "Queso fresco con tomate",
+    "meal_types": [
+      "snack"
+    ],
+    "servings": 1,
+    "minutes": 10,
+    "ingredients": [
+      {
+        "source_code": "G14",
+        "grams": 70,
+        "name": "Queso fresco de vaca"
+      },
+      {
+        "source_code": "B79",
+        "grams": 120,
+        "name": "Tomate"
+      }
+    ],
+    "instructions": [
+      "Pesa las cantidades y lava frutas o verduras antes de cortarlas.",
+      "Usa huevos y legumbres completamente cocidos y lácteos pasteurizados.",
+      "Combina los ingredientes y sirve una porción sin añadir azúcar u otros ingredientes no registrados."
+    ],
+    "tags": [],
+    "id": "ca052fcb-ca72-550d-8762-02a12b3304a4",
+    "estimated_nutrients": {
+      "kcal_per_100g": 203.5,
+      "protein_per_100g": 13.0,
+      "carbs_per_100g": 7.68,
+      "fat_per_100g": 14.38
+    }
+  },
+  {
+    "slug": "yogur-con-avena",
+    "name": "Yogur con avena",
+    "meal_types": [
+      "snack"
+    ],
+    "servings": 1,
+    "minutes": 10,
+    "ingredients": [
+      {
+        "source_code": "G20",
+        "grams": 250,
+        "name": "Yogurt natural de leche descremada"
+      },
+      {
+        "source_code": "A7",
+        "grams": 30,
+        "name": "Avena, hojuela cruda"
+      }
+    ],
+    "instructions": [
+      "Pesa las cantidades y lava frutas o verduras antes de cortarlas.",
+      "Cocina la avena con agua hasta que esté blanda y deja enfriar antes de mezclar con yogur.",
+      "Usa huevos y legumbres completamente cocidos y lácteos pasteurizados.",
+      "Combina los ingredientes y sirve una porción sin añadir azúcar u otros ingredientes no registrados."
+    ],
+    "tags": [],
+    "id": "21cd311f-54ea-5e66-8d85-7e4ef4690f48",
+    "estimated_nutrients": {
+      "kcal_per_100g": 239.9,
+      "protein_per_100g": 18.240000000000002,
+      "carbs_per_100g": 40.91,
+      "fat_per_100g": 1.7
+    }
+  },
+  {
+    "slug": "palta-y-huevo",
+    "name": "Palta y huevo",
+    "meal_types": [
+      "snack"
+    ],
+    "servings": 1,
+    "minutes": 10,
+    "ingredients": [
+      {
+        "source_code": "C55",
+        "grams": 100,
+        "name": "Palta"
+      },
+      {
+        "source_code": "J3",
+        "grams": 100,
+        "name": "Huevo de gallina entero, sancochado en agua"
+      }
+    ],
+    "instructions": [
+      "Pesa las cantidades y lava frutas o verduras antes de cortarlas.",
+      "Usa huevos y legumbres completamente cocidos y lácteos pasteurizados.",
+      "Combina los ingredientes y sirve una porción sin añadir azúcar u otros ingredientes no registrados."
+    ],
+    "tags": [],
+    "id": "bc111402-f84c-54bd-9264-50a7f91448be",
+    "estimated_nutrients": {
+      "kcal_per_100g": 278.0,
+      "protein_per_100g": 14.5,
+      "carbs_per_100g": 6.3999999999999995,
+      "fat_per_100g": 22.4
+    }
+  },
+  {
+    "slug": "garbanzos-con-tomate",
+    "name": "Garbanzos con tomate",
+    "meal_types": [
+      "snack"
+    ],
+    "servings": 1,
+    "minutes": 10,
+    "ingredients": [
+      {
+        "source_code": "T43",
+        "grams": 200,
+        "name": "Garbanzo, cocido"
+      },
+      {
+        "source_code": "B79",
+        "grams": 100,
+        "name": "Tomate"
+      },
+      {
+        "source_code": "D4",
+        "grams": 5,
+        "name": "Aceite vegetal de girasol"
+      }
+    ],
+    "instructions": [
+      "Pesa las cantidades y lava frutas o verduras antes de cortarlas.",
+      "Usa huevos y legumbres completamente cocidos y lácteos pasteurizados.",
+      "Combina los ingredientes y sirve una porción sin añadir azúcar u otros ingredientes no registrados."
+    ],
+    "tags": [],
+    "id": "bb9a75da-0693-58ad-8396-bc1562e12613",
+    "estimated_nutrients": {
+      "kcal_per_100g": 313.2,
+      "protein_per_100g": 14.600000000000001,
+      "carbs_per_100g": 59.9,
+      "fat_per_100g": 10.2
+    }
+  },
+  {
+    "slug": "lentejas-y-palta",
+    "name": "Lentejas y palta",
+    "meal_types": [
+      "snack"
+    ],
+    "servings": 1,
+    "minutes": 10,
+    "ingredients": [
+      {
+        "source_code": "T53",
+        "grams": 200,
+        "name": "Lentejas chicas cocidas"
+      },
+      {
+        "source_code": "C55",
+        "grams": 80,
+        "name": "Palta"
+      }
+    ],
+    "instructions": [
+      "Pesa las cantidades y lava frutas o verduras antes de cortarlas.",
+      "Usa huevos y legumbres completamente cocidos y lácteos pasteurizados.",
+      "Combina los ingredientes y sirve una porción sin añadir azúcar u otros ingredientes no registrados."
+    ],
+    "tags": [],
+    "id": "ca86fc55-559a-5540-bd3b-6bdb34195cf5",
+    "estimated_nutrients": {
+      "kcal_per_100g": 234.0,
+      "protein_per_100g": 14.16,
+      "carbs_per_100g": 41.08,
+      "fat_per_100g": 10.2
+    }
+  },
+  {
+    "slug": "quinua-y-platano",
+    "name": "Quinua y plátano",
+    "meal_types": [
+      "snack"
+    ],
+    "servings": 1,
+    "minutes": 10,
+    "ingredients": [
+      {
+        "source_code": "A53",
+        "grams": 180,
+        "name": "Quinua cocida"
+      },
+      {
+        "source_code": "C71",
+        "grams": 120,
+        "name": "Plátano de seda"
+      }
+    ],
+    "instructions": [
+      "Pesa las cantidades y lava frutas o verduras antes de cortarlas.",
+      "Usa huevos y legumbres completamente cocidos y lácteos pasteurizados.",
+      "Combina los ingredientes y sirve una porción sin añadir azúcar u otros ingredientes no registrados."
+    ],
+    "tags": [],
+    "id": "df533e49-5330-5d7d-97b8-467622b9a069",
+    "estimated_nutrients": {
+      "kcal_per_100g": 249.0,
+      "protein_per_100g": 6.839999999999999,
+      "carbs_per_100g": 54.54,
+      "fat_per_100g": 2.6999999999999997
+    }
+  },
+  {
+    "slug": "yogur-con-mani",
+    "name": "Yogur con maní",
+    "meal_types": [
+      "snack"
+    ],
+    "servings": 1,
+    "minutes": 10,
+    "ingredients": [
+      {
+        "source_code": "G20",
+        "grams": 200,
+        "name": "Yogurt natural de leche descremada"
+      },
+      {
+        "source_code": "D16",
+        "grams": 25,
+        "name": "Maní tostado, sin piel"
+      }
+    ],
+    "instructions": [
+      "Pesa las cantidades y lava frutas o verduras antes de cortarlas.",
+      "Usa huevos y legumbres completamente cocidos y lácteos pasteurizados.",
+      "Combina los ingredientes y sirve una porción sin añadir azúcar u otros ingredientes no registrados."
+    ],
+    "tags": [],
+    "id": "7e003e96-04de-51b6-b102-7ee599757dc1",
+    "estimated_nutrients": {
+      "kcal_per_100g": 259.5,
+      "protein_per_100g": 18.175,
+      "carbs_per_100g": 19.625,
+      "fat_per_100g": 13.15
+    }
+  },
+  {
+    "slug": "leche-con-avena",
+    "name": "Leche con avena",
+    "meal_types": [
+      "snack"
+    ],
+    "servings": 1,
+    "minutes": 10,
+    "ingredients": [
+      {
+        "source_code": "G11",
+        "grams": 250,
+        "name": "Leche fresca de vaca"
+      },
+      {
+        "source_code": "A7",
+        "grams": 40,
+        "name": "Avena, hojuela cruda"
+      }
+    ],
+    "instructions": [
+      "Pesa las cantidades y lava frutas o verduras antes de cortarlas.",
+      "Cocina la avena con agua hasta que esté blanda y deja enfriar antes de mezclar con yogur.",
+      "Usa huevos y legumbres completamente cocidos y lácteos pasteurizados.",
+      "Combina los ingredientes y sirve una porción sin añadir azúcar u otros ingredientes no registrados."
+    ],
+    "tags": [],
+    "id": "7a84c01e-6561-543b-a083-bf3e1c4ba89e",
+    "estimated_nutrients": {
+      "kcal_per_100g": 290.7,
+      "protein_per_100g": 13.07,
+      "carbs_per_100g": 41.129999999999995,
+      "fat_per_100g": 10.35
+    }
+  }
+]

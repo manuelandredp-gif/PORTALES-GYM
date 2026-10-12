@@ -38,6 +38,8 @@ supabase/.temp/
 .DS_Store
 Thumbs.db
 desktop.ini
+node_modules/
+__pycache__/
 
 # --- Configuración local de Claude Code ---
 .claude/

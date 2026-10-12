@@ -6,28 +6,34 @@ class Macros {
   Macros._(this.p, this.c, this.g);
 
   /// Construye los macros recortando cualquier valor negativo a 0.
-  factory Macros({required int p, required int c, required int g}) {
+  factory Macros({required num p, required num c, required num g}) {
+    if (!p.isFinite || !c.isFinite || !g.isFinite) {
+      throw ArgumentError('Los macronutrientes deben ser finitos.');
+    }
     return Macros._(
-      p < 0 ? 0 : p,
-      c < 0 ? 0 : c,
-      g < 0 ? 0 : g,
+      p < 0 ? 0 : p.toDouble(),
+      c < 0 ? 0 : c.toDouble(),
+      g < 0 ? 0 : g.toDouble(),
     );
   }
 
   /// Proteína en gramos.
-  final int p;
+  final double p;
 
   /// Carbohidratos en gramos.
-  final int c;
+  final double c;
 
   /// Grasa en gramos.
-  final int g;
+  final double g;
 
   /// Calorías totales: 4 kcal/g de proteína y carbohidrato, 9 kcal/g de grasa.
-  int get totalCalories => (p * 4) + (c * 4) + (g * 9);
+  double get totalCalories => (p * 4) + (c * 4) + (g * 9);
 
   /// Texto para mostrar, p. ej. `P 170g · C 180g · G 62g`.
-  String format() => 'P ${p}g · C ${c}g · G ${g}g';
+  String format() => 'P ${_grams(p)}g · C ${_grams(c)}g · G ${_grams(g)}g';
+  static String _grams(double value) => value == value.roundToDouble()
+      ? value.toStringAsFixed(0)
+      : value.toStringAsFixed(2).replaceFirst(RegExp(r'0$'), '');
 
   @override
   String toString() => format();

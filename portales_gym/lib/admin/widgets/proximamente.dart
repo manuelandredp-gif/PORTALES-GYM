@@ -19,7 +19,11 @@ class Proximamente extends StatelessWidget {
       child: Column(
         mainAxisSize: MainAxisSize.min,
         children: [
-          const Icon(Icons.construction_outlined, size: 48, color: AppColores.textoTenue),
+          const Icon(
+            Icons.construction_outlined,
+            size: 48,
+            color: AppColores.textoTenue,
+          ),
           const SizedBox(height: AppEspaciado.m),
           Text(titulo, style: textos.headlineSmall),
           const SizedBox(height: AppEspaciado.xs),

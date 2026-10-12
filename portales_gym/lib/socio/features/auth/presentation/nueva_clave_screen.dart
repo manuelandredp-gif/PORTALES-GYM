@@ -4,7 +4,8 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../../../design_system/design_system.dart';
 import '../../../../shared/utils/validadores.dart';
 import '../application/auth_controller.dart';
-import '../../home/presentation/home_screen.dart';
+
+import 'package:go_router/go_router.dart';
 
 /// Pantalla para definir una nueva contraseña tras abrir el enlace de
 /// recuperación (evento passwordRecovery de Supabase) (§6.2).
@@ -36,13 +37,9 @@ class _NuevaClaveScreenState extends ConsumerState<NuevaClaveScreen> {
         .definirNuevaPassword(_password.text);
     if (!mounted || !ok) return;
 
-    ScaffoldMessenger.of(context).showSnackBar(
-      const SnackBar(content: Text('Contraseña actualizada.')),
-    );
-    Navigator.of(context).pushAndRemoveUntil(
-      MaterialPageRoute(builder: (_) => const HomeScreen()),
-      (route) => false,
-    );
+    ScaffoldMessenger.of(context)
+        .showSnackBar(const SnackBar(content: Text('Contraseña actualizada.')));
+    context.go('/inicio');
   }
 
   @override
@@ -77,8 +74,9 @@ class _NuevaClaveScreenState extends ConsumerState<NuevaClaveScreen> {
                         textInputAction: TextInputAction.next,
                         autofillHints: const [AutofillHints.newPassword],
                         validator: Validadores.password,
-                        onChanged: (_) =>
-                            ref.read(authControllerProvider.notifier).limpiarError(),
+                        onChanged: (_) => ref
+                            .read(authControllerProvider.notifier)
+                            .limpiarError(),
                       ),
                       const SizedBox(height: AppEspaciado.l),
                       CampoTexto.password(
@@ -86,7 +84,8 @@ class _NuevaClaveScreenState extends ConsumerState<NuevaClaveScreen> {
                         controller: _confirmar,
                         textInputAction: TextInputAction.done,
                         autofillHints: const [AutofillHints.newPassword],
-                        validator: (v) => Validadores.confirmarPassword(v, _password.text),
+                        validator: (v) =>
+                            Validadores.confirmarPassword(v, _password.text),
                         onSubmitted: (_) => _guardar(),
                       ),
                       const Spacer(),

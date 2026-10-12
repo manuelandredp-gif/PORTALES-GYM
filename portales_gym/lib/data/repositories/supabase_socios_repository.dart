@@ -35,7 +35,9 @@ class SupabaseSociosRepository implements SociosRepository {
       final patron = Busqueda.patronIlikeSeguro(busqueda);
       if (patron != null) {
         // Nombre O código. El patrón ya viene saneado (Busqueda.patronIlikeSeguro).
-        consulta = consulta.or('full_name.ilike.$patron,member_code.ilike.$patron');
+        consulta = consulta.or(
+          'full_name.ilike.$patron,member_code.ilike.$patron',
+        );
       }
 
       final desde = pagina * porPagina;
@@ -53,12 +55,14 @@ class SupabaseSociosRepository implements SociosRepository {
           .map((f) => SocioResumen.desdeJson(f))
           .toList();
 
-      return Exito<PaginaSocios>(PaginaSocios(
-        socios: socios,
-        total: respuesta.count,
-        pagina: pagina,
-        porPagina: porPagina,
-      ));
+      return Exito<PaginaSocios>(
+        PaginaSocios(
+          socios: socios,
+          total: respuesta.count,
+          pagina: pagina,
+          porPagina: porPagina,
+        ),
+      );
     } on PostgrestException catch (e) {
       return Fallo(FallaDesconocida(e.message));
     } on SocketException {

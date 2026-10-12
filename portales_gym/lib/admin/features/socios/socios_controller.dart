@@ -87,7 +87,9 @@ class SociosController extends Notifier<SociosEstado> {
     final p = pagina ?? state.pagina;
     state = state.copiarCon(cargando: true, limpiarError: true);
 
-    final resultado = await ref.read(sociosRepositoryProvider).listarSocios(
+    final resultado = await ref
+        .read(sociosRepositoryProvider)
+        .listarSocios(
           busqueda: state.busqueda,
           pagina: p,
           porPagina: state.porPagina,

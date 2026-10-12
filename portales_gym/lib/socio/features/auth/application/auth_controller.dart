@@ -12,7 +12,11 @@ class AuthEstado {
   final bool cargando;
   final Failure? error;
 
-  AuthEstado copiarCon({bool? cargando, Failure? error, bool limpiarError = false}) {
+  AuthEstado copiarCon({
+    bool? cargando,
+    Failure? error,
+    bool limpiarError = false,
+  }) {
     return AuthEstado(
       cargando: cargando ?? this.cargando,
       error: limpiarError ? null : (error ?? this.error),
@@ -29,8 +33,13 @@ class AuthController extends Notifier<AuthEstado> {
   AuthRepository get _repo => ref.read(authRepositoryProvider);
 
   /// Inicia sesión. Devuelve `true` si entró; si no, deja el error en el estado.
-  Future<bool> iniciarSesion({required String correo, required String password}) {
-    return _correr(() => _repo.iniciarSesion(correo: correo, password: password));
+  Future<bool> iniciarSesion({
+    required String correo,
+    required String password,
+  }) {
+    return _correr(
+      () => _repo.iniciarSesion(correo: correo, password: password),
+    );
   }
 
   /// Envía el correo de recuperación. `true` si se envió.
@@ -64,5 +73,6 @@ class AuthController extends Notifier<AuthEstado> {
   }
 }
 
-final authControllerProvider =
-    NotifierProvider<AuthController, AuthEstado>(AuthController.new);
+final authControllerProvider = NotifierProvider<AuthController, AuthEstado>(
+  AuthController.new,
+);

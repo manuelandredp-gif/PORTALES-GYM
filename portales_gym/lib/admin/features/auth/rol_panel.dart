@@ -16,11 +16,11 @@ enum RolPanel {
   /// Convierte el texto del rol (de `profiles.role`) a [RolPanel].
   /// Devuelve `null` si el rol no tiene acceso al panel (p. ej. `socio`).
   static RolPanel? desdeTexto(String? rol) => switch (rol) {
-        'owner' => RolPanel.owner,
-        'admin' => RolPanel.admin,
-        'coach' => RolPanel.coach,
-        _ => null,
-      };
+    'owner' => RolPanel.owner,
+    'admin' => RolPanel.admin,
+    'coach' => RolPanel.coach,
+    _ => null,
+  };
 }
 
 /// Rol del usuario con sesión, resuelto desde su perfil.

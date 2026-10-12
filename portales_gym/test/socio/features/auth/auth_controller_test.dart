@@ -31,20 +31,26 @@ void main() {
     expect(c.read(authControllerProvider).error, isNull);
   });
 
-  test('login fallido devuelve false y guarda el Failure en el estado', () async {
-    final fake = FakeAuthRepository(
-      siguienteResultado: const Fallo<void>(CredencialesInvalidas()),
-    );
-    addTearDown(fake.dispose);
-    final c = _contenedor(fake);
+  test(
+    'login fallido devuelve false y guarda el Failure en el estado',
+    () async {
+      final fake = FakeAuthRepository(
+        siguienteResultado: const Fallo<void>(CredencialesInvalidas()),
+      );
+      addTearDown(fake.dispose);
+      final c = _contenedor(fake);
 
-    final ok = await c
-        .read(authControllerProvider.notifier)
-        .iniciarSesion(correo: 'a@b.com', password: 'malaclave');
+      final ok = await c
+          .read(authControllerProvider.notifier)
+          .iniciarSesion(correo: 'a@b.com', password: 'malaclave');
 
-    expect(ok, isFalse);
-    expect(c.read(authControllerProvider).error, isA<CredencialesInvalidas>());
-  });
+      expect(ok, isFalse);
+      expect(
+        c.read(authControllerProvider).error,
+        isA<CredencialesInvalidas>(),
+      );
+    },
+  );
 
   test('limpiarError borra el error visible', () async {
     final fake = FakeAuthRepository(

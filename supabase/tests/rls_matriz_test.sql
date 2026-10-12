@@ -104,12 +104,10 @@ select is((select count(*) from profiles where gym_id = '20000000-0000-0000-0000
           'adminA NO ve perfiles de otro gym');
 select is((select count(*) from routines)::int, 1, 'adminA ve la rutina del socio de su gym (lectura)');
 select is((select count(*) from progress_photos)::int, 0, 'adminA NO ve fotos de progreso (son privadas)');
--- adminA no puede editar la rutina del socio (0 filas afectadas)
-select is(
-  (with u as (update routines set title = 'EDITADA POR ADMIN'
-              where id = 'a1000000-0000-0000-0000-000000000001' returning 1)
-   select count(*) from u)::int,
-  0, 'adminA NO puede editar la rutina de un socio');
+-- El flujo nuevo exige RPC y revoca escrituras directas de rutinas.
+select throws_ok($$update routines set title='EDITADA POR ADMIN'
+ where id='a1000000-0000-0000-0000-000000000001'$$,'42501',null,
+ 'adminA NO puede editar directamente la rutina de un socio');
 
 set local role postgres;
 

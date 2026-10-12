@@ -20,7 +20,12 @@ Widget _app(FakeSociosRepository fake) {
 }
 
 const _socios = [
-  SocioResumen(id: '1', nombreCompleto: 'Diego Mamani', codigo: 'PG-001', onboardingHecho: true),
+  SocioResumen(
+    id: '1',
+    nombreCompleto: 'Diego Mamani',
+    codigo: 'PG-001',
+    onboardingHecho: true,
+  ),
   SocioResumen(id: '2', nombreCompleto: 'Rosa Flores', codigo: 'PG-002'),
 ];
 

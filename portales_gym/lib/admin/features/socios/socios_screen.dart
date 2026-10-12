@@ -4,6 +4,8 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../../core/models/socio_resumen.dart';
 import '../../../design_system/design_system.dart';
 import 'socios_controller.dart';
+import 'member_detail_screen.dart';
+import 'new_member_dialog.dart';
 
 /// Pantalla "Socios" del panel (§7): tabla con búsqueda. El alta, el detalle y
 /// las membresías llegan en las siguientes tareas de la Fase III.
@@ -36,9 +38,7 @@ class _SociosScreenState extends ConsumerState<SociosScreen> {
         children: [
           Row(
             children: [
-              Expanded(
-                child: Text('Socios', style: textos.headlineSmall),
-              ),
+              Expanded(child: Text('Socios', style: textos.headlineSmall)),
               SizedBox(
                 width: 280,
                 child: TextField(
@@ -63,9 +63,24 @@ class _SociosScreenState extends ConsumerState<SociosScreen> {
             ],
           ),
           const SizedBox(height: AppEspaciado.l),
+          FilledButton.icon(
+            onPressed: () async {
+              final saved = await showDialog<bool>(
+                context: context,
+                builder: (_) => const NewMemberDialog(),
+              );
+              if (saved == true && mounted) {
+                await controlador.buscar(estado.busqueda);
+              }
+            },
+            icon: const Icon(Icons.person_add),
+            label: const Text('Nuevo socio'),
+          ),
+          const SizedBox(height: AppEspaciado.m),
           CajaError(mensaje: estado.error?.mensaje),
           Expanded(child: _Contenido(estado: estado)),
-          if (estado.total > 0) _PiegPaginacion(estado: estado, controlador: controlador),
+          if (estado.total > 0)
+            _PiegPaginacion(estado: estado, controlador: controlador),
         ],
       ),
     );
@@ -146,7 +161,14 @@ class _TablaSocios extends StatelessWidget {
               for (final s in socios)
                 DataRow(
                   cells: [
-                    DataCell(Text(s.nombreCompleto)),
+                    DataCell(
+                      Text(s.nombreCompleto),
+                      onTap: () => Navigator.of(context).push(
+                        MaterialPageRoute(
+                          builder: (_) => MemberDetailScreen(memberId: s.id),
+                        ),
+                      ),
+                    ),
                     DataCell(Text(s.codigo ?? '—')),
                     DataCell(Text(s.correo ?? '—')),
                     DataCell(_ChipEstado(hecho: s.onboardingHecho)),
@@ -174,7 +196,11 @@ class _ChipEstado extends StatelessWidget {
     return Row(
       mainAxisSize: MainAxisSize.min,
       children: [
-        Icon(hecho ? Icons.check_circle : Icons.schedule, size: 16, color: color),
+        Icon(
+          hecho ? Icons.check_circle : Icons.schedule,
+          size: 16,
+          color: color,
+        ),
         const SizedBox(width: AppEspaciado.xs),
         Text(texto, style: textos.bodySmall?.copyWith(color: color)),
       ],

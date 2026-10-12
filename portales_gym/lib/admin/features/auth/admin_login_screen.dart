@@ -31,10 +31,9 @@ class _AdminLoginScreenState extends ConsumerState<AdminLoginScreen> {
     if (!_formKey.currentState!.validate()) return;
     // El gate (AdminApp) muestra el panel solo si la cuenta es staff; aquí no
     // navegamos a mano.
-    await ref.read(adminAuthControllerProvider.notifier).entrar(
-          correo: _correo.text,
-          password: _password.text,
-        );
+    await ref
+        .read(adminAuthControllerProvider.notifier)
+        .entrar(correo: _correo.text, password: _password.text);
   }
 
   @override
@@ -81,10 +80,14 @@ class _AdminLoginScreenState extends ConsumerState<AdminLoginScreen> {
                         controller: _correo,
                         keyboardType: TextInputType.emailAddress,
                         textInputAction: TextInputAction.next,
-                        autofillHints: const [AutofillHints.username, AutofillHints.email],
+                        autofillHints: const [
+                          AutofillHints.username,
+                          AutofillHints.email,
+                        ],
                         validator: Validadores.correo,
-                        onChanged: (_) =>
-                            ref.read(adminAuthControllerProvider.notifier).limpiarError(),
+                        onChanged: (_) => ref
+                            .read(adminAuthControllerProvider.notifier)
+                            .limpiarError(),
                       ),
                       const SizedBox(height: AppEspaciado.l),
                       CampoTexto.password(
@@ -93,8 +96,9 @@ class _AdminLoginScreenState extends ConsumerState<AdminLoginScreen> {
                         textInputAction: TextInputAction.done,
                         autofillHints: const [AutofillHints.password],
                         validator: Validadores.password,
-                        onChanged: (_) =>
-                            ref.read(adminAuthControllerProvider.notifier).limpiarError(),
+                        onChanged: (_) => ref
+                            .read(adminAuthControllerProvider.notifier)
+                            .limpiarError(),
                         onSubmitted: (_) => _entrar(),
                       ),
                       const SizedBox(height: AppEspaciado.xl),

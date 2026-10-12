@@ -28,13 +28,18 @@ void main() {
     addTearDown(auth.dispose);
     final handle = tester.ensureSemantics();
 
-    await tester.pumpWidget(ProviderScope(
-      overrides: [
-        authRepositoryProvider.overrideWithValue(auth),
-        perfilRepositoryProvider.overrideWithValue(FakePerfilRepository()),
-      ],
-      child: MaterialApp(theme: TemaAdmin.oscuro, home: const AdminLoginScreen()),
-    ));
+    await tester.pumpWidget(
+      ProviderScope(
+        overrides: [
+          authRepositoryProvider.overrideWithValue(auth),
+          perfilRepositoryProvider.overrideWithValue(FakePerfilRepository()),
+        ],
+        child: MaterialApp(
+          theme: TemaAdmin.oscuro,
+          home: const AdminLoginScreen(),
+        ),
+      ),
+    );
     await _auditarGuias(tester);
     handle.dispose();
   });
@@ -42,19 +47,28 @@ void main() {
   testWidgets('SociosScreen accesible', (tester) async {
     final handle = tester.ensureSemantics();
 
-    await tester.pumpWidget(ProviderScope(
-      overrides: [
-        sociosRepositoryProvider.overrideWithValue(
-          FakeSociosRepository(
-            resultado: FakeSociosRepository.pagina(const [
-              SocioResumen(id: '1', nombreCompleto: 'Diego Mamani', codigo: 'PG-001'),
-            ]),
+    await tester.pumpWidget(
+      ProviderScope(
+        overrides: [
+          sociosRepositoryProvider.overrideWithValue(
+            FakeSociosRepository(
+              resultado: FakeSociosRepository.pagina(const [
+                SocioResumen(
+                  id: '1',
+                  nombreCompleto: 'Diego Mamani',
+                  codigo: 'PG-001',
+                ),
+              ]),
+            ),
           ),
+        ],
+        // SociosScreen es un panel: necesita un Scaffold alrededor (el del shell).
+        child: MaterialApp(
+          theme: TemaAdmin.oscuro,
+          home: const Scaffold(body: SociosScreen()),
         ),
-      ],
-      // SociosScreen es un panel: necesita un Scaffold alrededor (el del shell).
-      child: MaterialApp(theme: TemaAdmin.oscuro, home: const Scaffold(body: SociosScreen())),
-    ));
+      ),
+    );
     await _auditarGuias(tester);
     handle.dispose();
   });

@@ -41,7 +41,9 @@ void main() {
     final fake = FakeSociosRepository(manual: true);
     final c = _contenedor(fake);
     final ctrl = c.read(sociosControllerProvider.notifier);
-    await Future<void>.delayed(Duration.zero); // build() dispara una carga (req 1)
+    await Future<void>.delayed(
+      Duration.zero,
+    ); // build() dispara una carga (req 1)
 
     // Dos búsquedas seguidas: 'vieja' (req 2) y 'nueva' (req 3).
     unawaited(ctrl.buscar('vieja'));
@@ -59,8 +61,11 @@ void main() {
     await Future<void>.delayed(Duration.zero);
 
     final s = c.read(sociosControllerProvider);
-    expect(s.socios.single.nombreCompleto, 'Resultado NUEVO',
-        reason: 'la respuesta vieja debe descartarse');
+    expect(
+      s.socios.single.nombreCompleto,
+      'Resultado NUEVO',
+      reason: 'la respuesta vieja debe descartarse',
+    );
     expect(s.busqueda, 'nueva');
   });
 
@@ -68,8 +73,11 @@ void main() {
     // 45 filas, 20 por página → páginas 0,1,2.
     SociosEstado leer(ProviderContainer c) => c.read(sociosControllerProvider);
     final fake = FakeSociosRepository(
-      resultado: FakeSociosRepository.pagina([_socio('1', 'Ana')],
-          total: 45, porPagina: 20),
+      resultado: FakeSociosRepository.pagina(
+        [_socio('1', 'Ana')],
+        total: 45,
+        porPagina: 20,
+      ),
     );
     final c = _contenedor(fake);
     c.read(sociosControllerProvider); // build() + auto-carga de la página 0
@@ -89,7 +97,11 @@ void main() {
 
     await ctrl.siguientePagina();
     expect(leer(c).pagina, 2);
-    expect(leer(c).hayMas, isFalse, reason: 'página 2 es la última (41–45 de 45)');
+    expect(
+      leer(c).hayMas,
+      isFalse,
+      reason: 'página 2 es la última (41–45 de 45)',
+    );
 
     // En la última, "siguiente" no hace nada.
     final llamadasAntes = fake.llamadas;
@@ -122,28 +134,40 @@ void main() {
     await Future<void>.delayed(Duration.zero);
   });
 
-  test('una búsqueda inmediata tras build no la invalida la autocarga', () async {
-    // La búsqueda empieza ANTES de que corra el microtask de autocarga.
-    final fake = FakeSociosRepository(manual: true);
-    final c = ProviderContainer(
-      overrides: [sociosRepositoryProvider.overrideWithValue(fake)],
-    );
-    addTearDown(c.dispose);
-    final ctrl = c.read(sociosControllerProvider.notifier);
+  test(
+    'una búsqueda inmediata tras build no la invalida la autocarga',
+    () async {
+      // La búsqueda empieza ANTES de que corra el microtask de autocarga.
+      final fake = FakeSociosRepository(manual: true);
+      final c = ProviderContainer(
+        overrides: [sociosRepositoryProvider.overrideWithValue(fake)],
+      );
+      addTearDown(c.dispose);
+      final ctrl = c.read(sociosControllerProvider.notifier);
 
-    unawaited(ctrl.buscar('ana')); // req 1, antes del microtask
-    await Future<void>.delayed(Duration.zero); // corre el microtask de autocarga
+      unawaited(ctrl.buscar('ana')); // req 1, antes del microtask
+      await Future<void>.delayed(
+        Duration.zero,
+      ); // corre el microtask de autocarga
 
-    // La autocarga debe HABERSE SALTADO (ya había una petición): una sola llamada.
-    expect(fake.llamadas, 1, reason: 'la autocarga no debe ejecutarse si ya hubo búsqueda');
-    expect(fake.busquedas.single, 'ana');
+      // La autocarga debe HABERSE SALTADO (ya había una petición): una sola llamada.
+      expect(
+        fake.llamadas,
+        1,
+        reason: 'la autocarga no debe ejecutarse si ya hubo búsqueda',
+      );
+      expect(fake.busquedas.single, 'ana');
 
-    fake.pendientes.single.complete(
-      FakeSociosRepository.pagina([_socio('1', 'Ana')], total: 1),
-    );
-    await Future<void>.delayed(Duration.zero);
-    expect(c.read(sociosControllerProvider).socios.single.nombreCompleto, 'Ana');
-  });
+      fake.pendientes.single.complete(
+        FakeSociosRepository.pagina([_socio('1', 'Ana')], total: 1),
+      );
+      await Future<void>.delayed(Duration.zero);
+      expect(
+        c.read(sociosControllerProvider).socios.single.nombreCompleto,
+        'Ana',
+      );
+    },
+  );
 
   test('desechar antes del microtask: no carga y no revienta', () async {
     final fake = FakeSociosRepository(manual: true);
@@ -173,7 +197,14 @@ void main() {
     for (var i = 0; i < 5; i++) {
       await Future<void>.delayed(Duration.zero);
     }
-    expect(fake.llamadas, 2, reason: 'el ciclo recreado debe autocargar de nuevo');
-    expect(c.read(sociosControllerProvider).socios.single.nombreCompleto, 'Ana');
+    expect(
+      fake.llamadas,
+      2,
+      reason: 'el ciclo recreado debe autocargar de nuevo',
+    );
+    expect(
+      c.read(sociosControllerProvider).socios.single.nombreCompleto,
+      'Ana',
+    );
   });
 }

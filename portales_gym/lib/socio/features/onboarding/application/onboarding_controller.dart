@@ -1,0 +1,114 @@
+import 'dart:async';
+
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+
+import '../../../../core/models/onboarding_draft.dart';
+import '../../../../data/feature_providers.dart';
+import '../../../../data/providers.dart';
+import '../../training/training_providers.dart';
+import '../../nutrition/nutrition_controller.dart';
+
+class OnboardingState {
+  const OnboardingState({
+    required this.draft,
+    this.saving = false,
+    this.error,
+    this.complete = false,
+  });
+  final OnboardingDraft draft;
+  final bool saving, complete;
+  final String? error;
+}
+
+class OnboardingController extends AsyncNotifier<OnboardingState> {
+  @override
+  Future<OnboardingState> build() async {
+    ref.watch(sesionProvider);
+    final result = await ref.watch(memberRepositoryProvider).loadDraft();
+    if (result.falloOnull != null) throw result.falloOnull!;
+    return OnboardingState(draft: result.valorOnull!);
+  }
+
+  void edit(String key, Object? value) {
+    final current = state.value;
+    if (current == null || current.saving) return;
+    state = AsyncData(OnboardingState(draft: current.draft.change(key, value)));
+    // Guardado inmediato: también conserva lo editado antes de cambiar de paso.
+    unawaited(_persistEdit(state.value!.draft));
+  }
+
+  Future<void> _persistEdit(OnboardingDraft draft) async {
+    final result = await ref.read(memberRepositoryProvider).saveDraft(draft);
+    if (!ref.mounted || result.esExito) return;
+    final current = state.value;
+    if (current != null) {
+      state = AsyncData(
+        OnboardingState(
+          draft: current.draft,
+          error: result.falloOnull?.mensaje,
+        ),
+      );
+    }
+  }
+
+  Future<void> move(int delta) async {
+    final current = state.value;
+    if (current == null || current.saving) return;
+    final error = delta > 0
+        ? current.draft.validateStep(current.draft.step)
+        : null;
+    if (error != null) {
+      state = AsyncData(OnboardingState(draft: current.draft, error: error));
+      return;
+    }
+    final draft = current.draft.atStep(
+      (current.draft.step + delta).clamp(0, 12),
+    );
+    state = AsyncData(OnboardingState(draft: current.draft, saving: true));
+    final result = await ref.read(memberRepositoryProvider).saveDraft(draft);
+    if (!ref.mounted) return;
+    state = AsyncData(
+      OnboardingState(
+        draft: result.esExito ? draft : current.draft,
+        error: result.falloOnull?.mensaje,
+      ),
+    );
+  }
+
+  Future<void> finish() async {
+    final current = state.value;
+    if (current == null || current.saving) return;
+    final error = current.draft.validateAll();
+    if (error != null) {
+      state = AsyncData(OnboardingState(draft: current.draft, error: error));
+      return;
+    }
+    state = AsyncData(OnboardingState(draft: current.draft, saving: true));
+    final result = await ref
+        .read(memberRepositoryProvider)
+        .completeOnboarding(current.draft);
+    if (!ref.mounted) return;
+    if (result.esExito) {
+      await Future.wait([
+        ref.read(trainingRepositoryProvider).generateRoutine(),
+        ref.read(nutritionRepositoryProvider).generatePlan(),
+      ]);
+      if (!ref.mounted) return;
+      ref.invalidate(routineProvider);
+      ref.invalidate(nutritionControllerProvider);
+    }
+    state = AsyncData(
+      OnboardingState(
+        draft: current.draft,
+        complete: result.esExito,
+        error: result.falloOnull?.mensaje,
+      ),
+    );
+    if (result.esExito) ref.invalidate(memberContextProvider);
+  }
+}
+
+final onboardingControllerProvider =
+    AsyncNotifierProvider.autoDispose<OnboardingController, OnboardingState>(
+      OnboardingController.new,
+    );

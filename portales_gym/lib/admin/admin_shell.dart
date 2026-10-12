@@ -5,6 +5,7 @@ import '../data/providers.dart';
 import '../design_system/design_system.dart';
 import 'features/auth/rol_panel.dart';
 import 'features/socios/socios_screen.dart';
+import 'features/machines/admin_machines_screen.dart';
 import 'widgets/proximamente.dart';
 
 /// Una entrada del menú lateral del panel.
@@ -32,12 +33,21 @@ class _AdminShellState extends ConsumerState<AdminShell> {
 
   static final _secciones = <_Seccion>[
     _Seccion('Socios', Icons.groups_outlined, () => const SociosScreen()),
-    _Seccion('Dashboard', Icons.dashboard_outlined,
-        () => const Proximamente(titulo: 'Dashboard', fase: 'Fase VII')),
-    _Seccion('Máquinas', Icons.fitness_center_outlined,
-        () => const Proximamente(titulo: 'Máquinas y QR', fase: 'Fase VI')),
-    _Seccion('Avisos', Icons.campaign_outlined,
-        () => const Proximamente(titulo: 'Avisos', fase: 'Fase VII')),
+    _Seccion(
+      'Dashboard',
+      Icons.dashboard_outlined,
+      () => const Proximamente(titulo: 'Dashboard', fase: 'Fase VII'),
+    ),
+    _Seccion(
+      'Máquinas',
+      Icons.fitness_center_outlined,
+      () => const AdminMachinesScreen(),
+    ),
+    _Seccion(
+      'Avisos',
+      Icons.campaign_outlined,
+      () => const Proximamente(titulo: 'Avisos', fase: 'Fase VII'),
+    ),
   ];
 
   Future<void> _salir() async {

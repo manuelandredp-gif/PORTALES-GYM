@@ -2,8 +2,15 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:portales_gym/shared/config/app_config.dart';
 import 'package:portales_gym/shared/config/entorno.dart';
 
-AppConfig _config({String url = 'https://abc.supabase.co', String clave = 'clave-real'}) =>
-    AppConfig(entorno: Entorno.dev, supabaseUrl: url, supabasePublishableKey: clave, sentryDsn: '');
+AppConfig _config({
+  String url = 'https://abc.supabase.co',
+  String clave = 'clave-real',
+}) => AppConfig(
+  entorno: Entorno.dev,
+  supabaseUrl: url,
+  supabasePublishableKey: clave,
+  sentryDsn: '',
+);
 
 void main() {
   group('AppConfig.supabaseConfigurado', () {
@@ -25,7 +32,10 @@ void main() {
     });
 
     test('es false si la URL no es https', () {
-      expect(_config(url: 'http://abc.supabase.co').supabaseConfigurado, isFalse);
+      expect(
+        _config(url: 'http://abc.supabase.co').supabaseConfigurado,
+        isFalse,
+      );
     });
   });
 

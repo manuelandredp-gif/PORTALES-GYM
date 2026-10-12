@@ -13,18 +13,30 @@ void main() {
     test('rechaza pesos inferiores al límite seguro (20 kg)', () {
       expect(
         () => WeightKg(15),
-        throwsA(predicate((e) =>
-            e is ArgumentError &&
-            e.message.toString().contains('comprendido entre 20 kg y 400 kg'))),
+        throwsA(
+          predicate(
+            (e) =>
+                e is ArgumentError &&
+                e.message.toString().contains(
+                  'comprendido entre 20 kg y 400 kg',
+                ),
+          ),
+        ),
       );
     });
 
     test('rechaza pesos superiores a 400 kg', () {
       expect(
         () => WeightKg(450),
-        throwsA(predicate((e) =>
-            e is ArgumentError &&
-            e.message.toString().contains('comprendido entre 20 kg y 400 kg'))),
+        throwsA(
+          predicate(
+            (e) =>
+                e is ArgumentError &&
+                e.message.toString().contains(
+                  'comprendido entre 20 kg y 400 kg',
+                ),
+          ),
+        ),
       );
     });
   });
@@ -54,9 +66,13 @@ void main() {
     test('rechaza códigos con formato inválido', () {
       expect(
         () => MemberCode('INVALID-CODE'),
-        throwsA(predicate((e) =>
-            e is ArgumentError &&
-            e.message.toString().contains('Código de socio no válido'))),
+        throwsA(
+          predicate(
+            (e) =>
+                e is ArgumentError &&
+                e.message.toString().contains('Código de socio no válido'),
+          ),
+        ),
       );
     });
   });

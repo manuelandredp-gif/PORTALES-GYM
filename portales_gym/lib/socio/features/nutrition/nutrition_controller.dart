@@ -1,0 +1,95 @@
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+
+import '../../../core/models/nutrition.dart';
+import '../../../core/repositories/nutrition_repository.dart';
+import '../../../data/feature_providers.dart';
+import '../../../data/providers.dart';
+import '../../../data/repositories/supabase_nutrition_repository.dart';
+
+import 'package:supabase_flutter/supabase_flutter.dart';
+
+final nutritionRepositoryProvider = Provider<NutritionRepository>(
+  (ref) => SupabaseNutritionRepository(
+    Supabase.instance.client,
+    ref.watch(localDatabaseProvider),
+  ),
+);
+
+class NutritionState {
+  const NutritionState({this.plan, this.busy = false, this.message});
+  final NutritionPlan? plan;
+  final bool busy;
+  final String? message;
+}
+
+class NutritionController extends AsyncNotifier<NutritionState> {
+  @override
+  Future<NutritionState> build() async {
+    ref.watch(sesionProvider);
+    final result = await ref.watch(nutritionRepositoryProvider).loadPlan();
+    if (result.falloOnull != null) throw result.falloOnull!;
+    return NutritionState(plan: result.valorOnull);
+  }
+
+  Future<void> generate() async {
+    final current = state.value ?? const NutritionState();
+    if (current.busy) return;
+    state = AsyncData(NutritionState(plan: current.plan, busy: true));
+    final result = await ref.read(nutritionRepositoryProvider).generatePlan();
+    if (!ref.mounted) return;
+    if (result.esExito) {
+      await _reload();
+    } else {
+      state = AsyncData(
+        NutritionState(plan: current.plan, message: result.falloOnull?.mensaje),
+      );
+    }
+  }
+
+  Future<void> substitute(String meal, String recipe) async {
+    final current = state.value;
+    if (current == null || current.busy) return;
+    state = AsyncData(NutritionState(plan: current.plan, busy: true));
+    final result = await ref
+        .read(nutritionRepositoryProvider)
+        .substitute(meal, recipe);
+    if (!ref.mounted) return;
+    if (result.esExito) {
+      await _reload();
+    } else {
+      state = AsyncData(
+        NutritionState(plan: current.plan, message: result.falloOnull?.mensaje),
+      );
+    }
+  }
+
+  Future<void> _reload() async {
+    final result = await ref.read(nutritionRepositoryProvider).loadPlan();
+    if (!ref.mounted) return;
+    state = AsyncData(
+      NutritionState(
+        plan: result.valorOnull,
+        message: result.falloOnull?.mensaje,
+      ),
+    );
+  }
+}
+
+final nutritionControllerProvider =
+    AsyncNotifierProvider.autoDispose<NutritionController, NutritionState>(
+      NutritionController.new,
+    );
+final recipeCatalogProvider = FutureProvider<List<Recipe>>((ref) async {
+  final result = await ref.watch(nutritionRepositoryProvider).catalog();
+  if (result.falloOnull != null) throw result.falloOnull!;
+  return result.valorOnull!;
+});
+final recipeRecommendationsProvider = FutureProvider.autoDispose
+    .family<List<Recipe>, String>((ref, type) async {
+      ref.watch(sesionProvider);
+      final result = await ref
+          .watch(nutritionRepositoryProvider)
+          .recommendations(type);
+      if (result.falloOnull != null) throw result.falloOnull!;
+      return result.valorOnull!;
+    });

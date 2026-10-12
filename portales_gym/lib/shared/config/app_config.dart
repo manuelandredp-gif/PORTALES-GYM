@@ -10,22 +10,27 @@ class AppConfig {
     required this.supabaseUrl,
     required this.supabasePublishableKey,
     required this.sentryDsn,
+    this.publicAppUrl = '',
   });
 
   /// Lee los valores definidos al compilar.
   factory AppConfig.desdeEntorno() => AppConfig(
-        entorno: Entorno.desdeTexto(
-          const String.fromEnvironment('ENTORNO', defaultValue: 'dev'),
-        ),
-        supabaseUrl: const String.fromEnvironment('SUPABASE_URL'),
-        supabasePublishableKey: const String.fromEnvironment('SUPABASE_PUBLISHABLE_KEY'),
-        sentryDsn: const String.fromEnvironment('SENTRY_DSN'),
-      );
+    entorno: Entorno.desdeTexto(
+      const String.fromEnvironment('ENTORNO', defaultValue: 'dev'),
+    ),
+    supabaseUrl: const String.fromEnvironment('SUPABASE_URL'),
+    supabasePublishableKey: const String.fromEnvironment(
+      'SUPABASE_PUBLISHABLE_KEY',
+    ),
+    sentryDsn: const String.fromEnvironment('SENTRY_DSN'),
+    publicAppUrl: const String.fromEnvironment('PUBLIC_APP_URL'),
+  );
 
   final Entorno entorno;
   final String supabaseUrl;
   final String supabasePublishableKey;
   final String sentryDsn;
+  final String publicAppUrl;
 
   /// `false` si faltan las claves o siguen los valores de ejemplo de `config/example.json`.
   bool get supabaseConfigurado =>

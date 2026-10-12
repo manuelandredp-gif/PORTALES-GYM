@@ -12,6 +12,18 @@ sealed class Failure {
   String toString() => '$runtimeType: $mensaje';
 }
 
+class SesionNecesaria extends Failure {
+  const SesionNecesaria() : super('Inicia sesión para continuar.');
+}
+
+class NoSePudoGuardar extends Failure {
+  const NoSePudoGuardar() : super('No se pudo guardar en el dispositivo. Inténtalo de nuevo.');
+}
+
+class DatosInvalidos extends Failure {
+  const DatosInvalidos(super.mensaje);
+}
+
 /// Correo o contraseña incorrectos.
 class CredencialesInvalidas extends Failure {
   const CredencialesInvalidas()

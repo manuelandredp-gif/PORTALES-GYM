@@ -4,8 +4,8 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../../../design_system/design_system.dart';
 import '../../../../shared/utils/validadores.dart';
 import '../application/auth_controller.dart';
-import '../../home/presentation/home_screen.dart';
-import 'recuperar_clave_screen.dart';
+
+import 'package:go_router/go_router.dart';
 
 /// Pantalla de inicio de sesión del socio (§6.2, feature auth).
 class LoginScreen extends ConsumerStatefulWidget {
@@ -31,15 +31,12 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
     FocusScope.of(context).unfocus();
     if (!_formKey.currentState!.validate()) return;
 
-    final ok = await ref.read(authControllerProvider.notifier).iniciarSesion(
-          correo: _correo.text,
-          password: _password.text,
-        );
+    final ok = await ref
+        .read(authControllerProvider.notifier)
+        .iniciarSesion(correo: _correo.text, password: _password.text);
     if (!mounted || !ok) return;
 
-    Navigator.of(context).pushReplacement(
-      MaterialPageRoute(builder: (_) => const HomeScreen()),
-    );
+    context.go('/inicio');
   }
 
   @override
@@ -80,9 +77,14 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
                         controller: _correo,
                         keyboardType: TextInputType.emailAddress,
                         textInputAction: TextInputAction.next,
-                        autofillHints: const [AutofillHints.username, AutofillHints.email],
+                        autofillHints: const [
+                          AutofillHints.username,
+                          AutofillHints.email,
+                        ],
                         validator: Validadores.correo,
-                        onChanged: (_) => ref.read(authControllerProvider.notifier).limpiarError(),
+                        onChanged: (_) => ref
+                            .read(authControllerProvider.notifier)
+                            .limpiarError(),
                       ),
                       const SizedBox(height: AppEspaciado.l),
                       CampoTexto.password(
@@ -91,7 +93,9 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
                         textInputAction: TextInputAction.done,
                         autofillHints: const [AutofillHints.password],
                         validator: Validadores.password,
-                        onChanged: (_) => ref.read(authControllerProvider.notifier).limpiarError(),
+                        onChanged: (_) => ref
+                            .read(authControllerProvider.notifier)
+                            .limpiarError(),
                         onSubmitted: (_) => _entrar(),
                       ),
                       const SizedBox(height: AppEspaciado.m),
@@ -100,11 +104,7 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
                         child: TextButton(
                           onPressed: estado.cargando
                               ? null
-                              : () => Navigator.of(context).push(
-                                    MaterialPageRoute(
-                                      builder: (_) => const RecuperarClaveScreen(),
-                                    ),
-                                  ),
+                              : () => context.push('/recuperar'),
                           child: const Text('¿Olvidaste tu contraseña?'),
                         ),
                       ),

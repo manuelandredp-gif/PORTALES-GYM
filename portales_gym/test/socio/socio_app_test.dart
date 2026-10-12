@@ -8,41 +8,58 @@ import 'package:portales_gym/data/supabase/supabase_init.dart';
 import 'package:portales_gym/design_system/design_system.dart';
 import 'package:portales_gym/socio/socio_app.dart';
 
+import '../support/fake_auth_repository.dart';
+
 /// Monta la app reemplazando la conexión real por un resultado fijo (sin red).
 Widget _app(Future<EstadoConexion> Function() conexion) => ProviderScope(
-      overrides: [estadoConexionProvider.overrideWith((ref) => conexion())],
-      child: const SocioApp(),
-    );
+  overrides: [
+    estadoConexionProvider.overrideWith((ref) => conexion()),
+    authRepositoryProvider.overrideWithValue(FakeAuthRepository()),
+  ],
+  child: const SocioApp(),
+);
 
 void main() {
-  testWidgets('se dibuja de inmediato y muestra "Conectando…" mientras verifica', (tester) async {
-    final pendiente = Completer<EstadoConexion>();
-    await tester.pumpWidget(_app(() => pendiente.future));
+  testWidgets(
+    'se dibuja de inmediato y muestra "Conectando…" mientras verifica',
+    (tester) async {
+      final pendiente = Completer<EstadoConexion>();
+      await tester.pumpWidget(_app(() => pendiente.future));
 
-    expect(find.bySemanticsLabel('Portales Gym'), findsOneWidget);
-    expect(find.text('Conectando…'), findsOneWidget);
-    final entrar = tester.widget<FilledButton>(find.widgetWithText(FilledButton, 'Entrar'));
-    expect(entrar.onPressed, isNull);
+      expect(find.bySemanticsLabel('Portales Gym'), findsOneWidget);
+      expect(find.text('Conectando…'), findsOneWidget);
+      final entrar = tester.widget<FilledButton>(
+        find.widgetWithText(FilledButton, 'Entrar'),
+      );
+      expect(entrar.onPressed, isNull);
 
-    pendiente.complete(EstadoConexion.conectado);
-    await tester.pump();
-    expect(find.text('Conectado a Supabase'), findsOneWidget);
-  });
+      pendiente.complete(EstadoConexion.conectado);
+      await tester.pump();
+      expect(find.text('Conectado a Supabase'), findsOneWidget);
+    },
+  );
 
-  testWidgets('avisa que falta configurar Supabase y deja "Entrar" desactivado', (tester) async {
-    await tester.pumpWidget(_app(() async => EstadoConexion.sinConfigurar));
-    await tester.pump();
+  testWidgets(
+    'avisa que falta configurar Supabase y deja "Entrar" desactivado',
+    (tester) async {
+      await tester.pumpWidget(_app(() async => EstadoConexion.sinConfigurar));
+      await tester.pump();
 
-    expect(find.text('Falta configurar Supabase'), findsOneWidget);
-    final entrar = tester.widget<FilledButton>(find.widgetWithText(FilledButton, 'Entrar'));
-    expect(entrar.onPressed, isNull);
-  });
+      expect(find.text('Falta configurar Supabase'), findsOneWidget);
+      final entrar = tester.widget<FilledButton>(
+        find.widgetWithText(FilledButton, 'Entrar'),
+      );
+      expect(entrar.onPressed, isNull);
+    },
+  );
 
   testWidgets('con conexión activa "Entrar"', (tester) async {
     await tester.pumpWidget(_app(() async => EstadoConexion.conectado));
     await tester.pump();
 
-    final entrar = tester.widget<FilledButton>(find.widgetWithText(FilledButton, 'Entrar'));
+    final entrar = tester.widget<FilledButton>(
+      find.widgetWithText(FilledButton, 'Entrar'),
+    );
     expect(entrar.onPressed, isNotNull);
   });
 
@@ -50,18 +67,26 @@ void main() {
     await tester.pumpWidget(_app(() async => EstadoConexion.sinRespuesta));
     await tester.pump();
 
-    expect(find.text('Supabase no responde'), findsOneWidget);
+    expect(
+      find.text('Sin conexión: puedes consultar tus planes guardados.'),
+      findsOneWidget,
+    );
   });
 
-  testWidgets('usa el tema oscuro y las letras del MVP incluidas en la app', (tester) async {
+  testWidgets('usa el tema oscuro y las letras del MVP incluidas en la app', (
+    tester,
+  ) async {
     await tester.pumpWidget(_app(() async => EstadoConexion.conectado));
     await tester.pump();
 
-    final tema = Theme.of(tester.element(find.text('Tacna · Solo para socios')));
+    final tema = Theme.of(tester.element(find.text('Tu gimnasio contigo')));
     expect(tema.brightness, Brightness.dark);
     expect(tema.colorScheme.primary, AppColores.acento);
     expect(tema.scaffoldBackgroundColor, AppColores.fondo);
     expect(tema.textTheme.bodyMedium?.fontFamily, AppTipografia.familiaTexto);
-    expect(tema.textTheme.displayLarge?.fontFamily, AppTipografia.familiaTitulos);
+    expect(
+      tema.textTheme.displayLarge?.fontFamily,
+      AppTipografia.familiaTitulos,
+    );
   });
 }

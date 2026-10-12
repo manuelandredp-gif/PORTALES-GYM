@@ -10,7 +10,8 @@ class RecuperarClaveScreen extends ConsumerStatefulWidget {
   const RecuperarClaveScreen({super.key});
 
   @override
-  ConsumerState<RecuperarClaveScreen> createState() => _RecuperarClaveScreenState();
+  ConsumerState<RecuperarClaveScreen> createState() =>
+      _RecuperarClaveScreenState();
 }
 
 class _RecuperarClaveScreenState extends ConsumerState<RecuperarClaveScreen> {
@@ -70,8 +71,9 @@ class _RecuperarClaveScreenState extends ConsumerState<RecuperarClaveScreen> {
                               textInputAction: TextInputAction.done,
                               autofillHints: const [AutofillHints.email],
                               validator: Validadores.correo,
-                              onChanged: (_) =>
-                                  ref.read(authControllerProvider.notifier).limpiarError(),
+                              onChanged: (_) => ref
+                                  .read(authControllerProvider.notifier)
+                                  .limpiarError(),
                               onSubmitted: (_) => _enviar(),
                             ),
                             const Spacer(),
@@ -104,9 +106,17 @@ class _Enviado extends StatelessWidget {
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
         const Spacer(),
-        const Icon(Icons.mark_email_read_outlined, color: AppColores.exito, size: 56),
+        const Icon(
+          Icons.mark_email_read_outlined,
+          color: AppColores.exito,
+          size: 56,
+        ),
         const SizedBox(height: AppEspaciado.l),
-        Text('Revisa tu correo', style: textos.titleLarge, textAlign: TextAlign.center),
+        Text(
+          'Revisa tu correo',
+          style: textos.titleLarge,
+          textAlign: TextAlign.center,
+        ),
         const SizedBox(height: AppEspaciado.s),
         Text(
           'Si $correo tiene una cuenta, le llegará un enlace para restablecer la contraseña.',

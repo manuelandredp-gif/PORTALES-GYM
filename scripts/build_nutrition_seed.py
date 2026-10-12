@@ -1,0 +1,132 @@
+"""Genera semillas reproducibles: hechos INS + recetas originales con gramos explícitos."""
+import json
+import re
+import uuid
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+DEST = ROOT / 'supabase/seed/nutrition'
+NAMESPACE = uuid.UUID('30c91d0c-c8cb-4f6a-aa36-d465735a045b')
+def uid(key): return str(uuid.uuid5(NAMESPACE, key))
+def sql(value):
+    if value is None: return 'null'
+    if isinstance(value, bool): return 'true' if value else 'false'
+    if isinstance(value, (int,float)): return str(value)
+    return "'" + str(value).replace("'", "''") + "'"
+def array(values): return 'array[' + ','.join(sql(v) for v in values) + ']::text[]'
+def slug(value):
+    import unicodedata
+    value = ''.join(c for c in unicodedata.normalize('NFKD', value) if not unicodedata.combining(c))
+    return re.sub('[^a-z0-9]+','-',value.lower()).strip('-')
+
+def classify(food):
+    group = food['food_group'].casefold()
+    name = food['name'].casefold()
+    allergens=[]
+    for pattern,tag in [(r'trigo|cebada|centeno|avena|pan |fideo','gluten'),
+        (r'leche|queso|yogur|crema de leche','leche'),(r'huevo','huevo'),
+        (r'maní|mani','mani'),(r'nuez|nuec|almendra|castaña','nueces'),(r'soya|soya|tofu','soya'),
+        (r'pescado|atún|sardina|anchoveta','pescado'),(r'camarón|langostino|concha|marisco','mariscos')]:
+        if re.search(pattern,name): allergens.append(tag)
+    animal=any(x in group for x in ['carne','pescado','marisco'])
+    if 'pescado' in group or 'marisco' in group:
+        allergens.extend(['pescado','mariscos'])
+    vegan=not animal and not any(x in group for x in ['huevo','leche','lácte'])
+    # Mezclas/procesados: el nombre no prueba su composición ni trazas.
+    if any(x in name for x in ['envasad','fortificad','sabor','barra de','galleta','dulce','embutid']):
+        allergens.append('desconocido')
+    return sorted(set(allergens)),vegan,not animal
+
+def main():
+    foods=json.loads((DEST/'ins_foods.json').read_text(encoding='utf-8'))
+    by_code={f['source_code']:f for f in foods}
+    statements=['-- Datos públicos INS por 100 g; no convertir desconocidos (-1) en cero.','begin;']
+    for f in foods:
+        allergies,vegan,vegetarian=classify(f)
+        values=[uid('ins:'+f['source_code']),f['source_code'],f['name'],f['food_group'],
+            f['kcal_per_100g'],f['protein_per_100g'],f['carbs_per_100g'],f['fat_per_100g'],
+            f['fiber_per_100g'],f['source_name'],f['source_url'],f['retrieved_at']]
+        statements.append('insert into public.food_library(id,source_code,name,food_group,kcal,protein_g,carbs_g,fat_g,fiber_g,source_name,source_url,retrieved_at,allergens,vegan,vegetarian) values('+','.join(sql(v) for v in values)+','+array(allergies)+','+sql(vegan)+','+sql(vegetarian)+') on conflict(source_code) do update set name=excluded.name,kcal=excluded.kcal,protein_g=excluded.protein_g,carbs_g=excluded.carbs_g,fat_g=excluded.fat_g,fiber_g=excluded.fiber_g,source_url=excluded.source_url,retrieved_at=excluded.retrieved_at;')
+
+    recipes=[]
+    def recipe(name,types,items,instructions,minutes=15,tags=()):
+        for code,grams in items:
+            assert code in by_code and grams>0,(name,code)
+            assert all(by_code[code][key] is not None for key in ['kcal_per_100g','protein_per_100g','carbs_per_100g','fat_per_100g']),(name,code,'nutriente desconocido')
+        recipes.append(dict(slug=slug(name),name=name,meal_types=types,servings=1,minutes=minutes,
+            ingredients=[dict(source_code=c,grams=g,name=by_code[c]['name']) for c,g in items],
+            instructions=instructions,tags=list(tags)))
+
+    # Los pesos corresponden exactamente al estado indicado en el ingrediente INS.
+    # Cereales/legumbres cocidos se pesan después de cocer; pollo F26 se pesa crudo.
+    breakfast=[('Avena, yogur y plátano',[('A7',50),('G20',200),('C71',120)]),
+      ('Avena, leche y maní',[('A7',55),('G11',200),('D16',15)]),
+      ('Quinua, yogur y plátano',[('A53',180),('G20',200),('C71',100)]),
+      ('Avena y plátano',[('A7',70),('C71',150)]),
+      ('Quinua, palta y tomate',[('A53',250),('C55',80),('B79',100)]),
+      ('Avena, plátano y maní',[('A7',60),('C71',120),('D16',20)]),
+      ('Quinua, plátano y maní',[('A53',220),('C71',120),('D16',25)]),
+      ('Huevo, palta y arroz',[('J3',100),('C55',80),('A2',150)]),
+      ('Huevo, quinua y tomate',[('J3',100),('A53',200),('B79',100)]),
+      ('Queso fresco, palta y quinua',[('G14',60),('C55',70),('A53',200)]),
+      ('Yogur, avena y maní',[('G20',250),('A7',50),('D16',20)]),
+      ('Avena con leche y plátano',[('A7',60),('G11',200),('C71',100)])]
+    for name,items in breakfast:
+        steps=['Pesa las cantidades indicadas; usa arroz y quinua ya cocidos, si aparecen en la receta.']
+        if any(c=='A7' for c,g in items): steps.append('Cocina la avena con agua hasta que esté blanda; no añadas azúcar ni aceite que no estén en la lista.')
+        steps+=['Lava la fruta o verdura, corta y combina con los ingredientes indicados.','Usa el huevo completamente cocido y los lácteos pasteurizados. Sirve una porción.']
+        recipe(name,['desayuno'],items,steps,15)
+
+    proteins=[('Pollo', [('F26',160)],['Pesa el pollo crudo antes de cocinarlo. Mantén separadas las superficies y utensilios que toquen carne cruda.','Cocina el pollo completamente hasta alcanzar 74 °C en el centro, comprobado con termómetro.']),
+      ('Huevo',[('J3',150)],['Utiliza huevos sancochados completamente; pela y corta.']),
+      ('Lentejas',[('T53',250)],['Utiliza lentejas ya cocidas y pesa la cantidad cocida indicada.']),
+      ('Garbanzos',[('T43',220)],['Utiliza garbanzos ya cocidos y pesa la cantidad cocida indicada.']),
+      ('Queso fresco',[('G14',100)],['Usa queso pasteurizado; corta y conserva refrigerado hasta servir.'])]
+    sides=[('arroz',[('A2',200)]),('quinua',[('A53',250)]),('arroz y palta',[('A2',160),('C55',70)]),
+      ('quinua y palta',[('A53',200),('C55',70)])]
+    for protein,pitems,psteps in proteins:
+      for side,sitems in sides:
+        items=pitems+sitems+[('B79',100),('B85',60),('D4',5)]
+        recipe(f'{protein} con {side} y verduras',['almuerzo','cena'],items,
+          ['Pesa los ingredientes en el estado indicado; el arroz y la quinua se pesan cocidos.']+psteps+
+          ['Lava tomate y zanahoria; corta y añade el aceite medido de la lista.','Combina con el cereal y la proteína. No incluyas salsas o aceite adicional sin registrarlos.'],25)
+
+    salads=[('Ensalada de garbanzos y palta',[('T43',200),('C55',80),('B79',100),('B29',30),('C34',15)]),
+      ('Ensalada de lentejas y quinua',[('T53',220),('A53',160),('B79',100),('D4',5)]),
+      ('Ensalada de huevo y quinua',[('J3',150),('A53',180),('B79',100),('C55',50)]),
+      ('Ensalada de queso y garbanzos',[('G14',70),('T43',180),('B79',100),('B29',30)]),
+      ('Ensalada de pollo y quinua',[('F26',180),('A53',180),('B79',100),('D4',5)]),
+      ('Ensalada de quinua y maní',[('A53',250),('D16',30),('B79',100),('C55',70)])]
+    for name,items in salads:
+      steps=['Usa legumbres, quinua y huevos ya cocidos; pésalos en ese estado.','Lava y corta las verduras; mezcla con los ingredientes medidos.']
+      if any(c=='F26' for c,g in items): steps.insert(0,'Pesa el pollo crudo y cocínalo completamente a 74 °C en el centro antes de incorporarlo.')
+      steps.append('Sirve una porción. Refrigera los ingredientes perecibles hasta consumir.')
+      recipe(name,['almuerzo','cena'],items,steps,20)
+
+    snacks=[('Yogur con plátano',[('G20',200),('C71',120)]),('Plátano con maní',[('C71',150),('D16',25)]),
+      ('Quinua y yogur',[('A53',150),('G20',200)]),('Huevo con tomate',[('J3',100),('B79',100)]),
+      ('Queso fresco con tomate',[('G14',70),('B79',120)]),('Yogur con avena',[('G20',250),('A7',30)]),
+      ('Palta y huevo',[('C55',100),('J3',100)]),('Garbanzos con tomate',[('T43',200),('B79',100),('D4',5)]),
+      ('Lentejas y palta',[('T53',200),('C55',80)]),('Quinua y plátano',[('A53',180),('C71',120)]),
+      ('Yogur con maní',[('G20',200),('D16',25)]),('Leche con avena',[('G11',250),('A7',40)])]
+    for name,items in snacks:
+      steps=['Pesa las cantidades y lava frutas o verduras antes de cortarlas.']
+      if any(c=='A7' for c,g in items): steps.append('Cocina la avena con agua hasta que esté blanda y deja enfriar antes de mezclar con yogur.')
+      steps+=['Usa huevos y legumbres completamente cocidos y lácteos pasteurizados.','Combina los ingredientes y sirve una porción sin añadir azúcar u otros ingredientes no registrados.']
+      recipe(name,['snack'],items,steps,10)
+
+    for r in recipes:
+      rid=uid('recipe:'+r['slug'])
+      r['id']=rid
+      totals={key:sum(by_code[i['source_code']][key]*i['grams']/100 for i in r['ingredients']) for key in ['kcal_per_100g','protein_per_100g','carbs_per_100g','fat_per_100g']}
+      r['estimated_nutrients']=totals
+      statements.append('insert into public.recipe_library(id,slug,name,meal_types,servings,minutes,instructions,tags,status) values('+','.join([sql(rid),sql(r['slug']),sql(r['name']),array(r['meal_types'])+'::public.meal_type[]',str(r['servings']),str(r['minutes']),array(r['instructions']),array(r['tags']),"'published'"])+') on conflict(slug) do update set instructions=excluded.instructions,minutes=excluded.minutes,status=excluded.status;')
+      for i in r['ingredients']:
+        statements.append('insert into public.recipe_ingredients(recipe_id,food_id,grams,note) values('+','.join([sql(rid),sql(uid('ins:'+i['source_code'])),str(i['grams']),sql('Peso según el estado del alimento INS; no sustituir peso crudo por cocido.')])+') on conflict(recipe_id,food_id) do update set grams=excluded.grams,note=excluded.note;')
+    statements.append("update public.food_library set ingredient_reviewed=true where source_code in ('A2','A7','A53','B29','B79','B85','C34','C55','C71','D4','D16','F26','G11','G14','G20','J3','T43','T53');")
+    statements.append('commit;')
+    (DEST/'catalog.sql').write_text('\n'.join(statements)+'\n',encoding='utf-8')
+    (DEST/'recipes.json').write_text(json.dumps(recipes,ensure_ascii=False,indent=2),encoding='utf-8')
+    print(f'{len(foods)} alimentos INS; {len(recipes)} recetas originales, nutrientes comprobados por suma ponderada.')
+
+if __name__=='__main__': main()

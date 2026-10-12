@@ -34,6 +34,11 @@ class _AdminGate extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
+    ref.listen(sesionProvider,(_,next){
+      if(next.asData?.value==false){WidgetsBinding.instance.addPostFrameCallback((_){
+        if(context.mounted){Navigator.of(context).popUntil((route)=>route.isFirst);}
+      });}
+    });
     final conexion = ref.watch(estadoConexionProvider);
 
     return conexion.when(
@@ -98,10 +103,17 @@ class _ErrorConexion extends StatelessWidget {
               children: [
                 const Icon(Icons.cloud_off, size: 48, color: AppColores.alerta),
                 const SizedBox(height: AppEspaciado.m),
-                Text('No se pudo conectar con Supabase',
-                    style: textos.titleLarge, textAlign: TextAlign.center),
+                Text(
+                  'No se pudo conectar con Supabase',
+                  style: textos.titleLarge,
+                  textAlign: TextAlign.center,
+                ),
                 const SizedBox(height: AppEspaciado.xs),
-                Text(detalle, style: textos.bodyMedium, textAlign: TextAlign.center),
+                Text(
+                  detalle,
+                  style: textos.bodyMedium,
+                  textAlign: TextAlign.center,
+                ),
               ],
             ),
           ),
@@ -129,7 +141,11 @@ class _SinAcceso extends ConsumerWidget {
             child: Column(
               mainAxisSize: MainAxisSize.min,
               children: [
-                const Icon(Icons.lock_outline, size: 48, color: AppColores.textoTenue),
+                const Icon(
+                  Icons.lock_outline,
+                  size: 48,
+                  color: AppColores.textoTenue,
+                ),
                 const SizedBox(height: AppEspaciado.m),
                 Text(
                   errorAlLeerRol
@@ -154,7 +170,8 @@ class _SinAcceso extends ConsumerWidget {
                   ),
                 const SizedBox(height: AppEspaciado.s),
                 TextButton(
-                  onPressed: () => ref.read(authRepositoryProvider).cerrarSesion(),
+                  onPressed: () =>
+                      ref.read(authRepositoryProvider).cerrarSesion(),
                   child: const Text('Cerrar sesión'),
                 ),
               ],

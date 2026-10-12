@@ -1,0 +1,313 @@
+import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:go_router/go_router.dart';
+import 'package:mobile_scanner/mobile_scanner.dart';
+import 'package:video_player/video_player.dart';
+
+import '../../../data/feature_providers.dart';
+
+/// Solo acepta los dos formatos definidos por el producto; no abre URLs arbitrarias.
+String? qrLocation(String raw) {
+  final value = raw.trim();
+  if (RegExp(r'^[A-Za-z0-9_-]{3,80}$').hasMatch(value)) return '/m/$value';
+  final uri = Uri.tryParse(value);
+  if (uri == null) return null;
+  final path = uri.path;
+  return RegExp(r'^/(m|entrada)/[A-Za-z0-9_-]{2,80}$').hasMatch(path)
+      ? path
+      : null;
+}
+
+class MachineLookupScreen extends StatefulWidget {
+  const MachineLookupScreen({super.key});
+  @override
+  State<MachineLookupScreen> createState() => _MachineLookupScreenState();
+}
+
+class _MachineLookupScreenState extends State<MachineLookupScreen> {
+  final _code = TextEditingController();
+  String? _error;
+  @override
+  void dispose() {
+    _code.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) => Scaffold(
+    appBar: AppBar(title: const Text('Consultar una máquina')),
+    body: ListView(
+      padding: const EdgeInsets.all(24),
+      children: [
+        const Text(
+          'Introduce el código impreso en la máquina o escanea su QR.',
+        ),
+        TextField(
+          controller: _code,
+          decoration: const InputDecoration(labelText: 'Código o enlace QR'),
+        ),
+        if (_error != null) Text(_error!),
+        FilledButton(
+          onPressed: () {
+            final path = qrLocation(_code.text);
+            if (path == null) {
+              setState(() => _error = 'Código inválido.');
+            } else {
+              context.push(path);
+            }
+          },
+          child: const Text('Consultar'),
+        ),
+        OutlinedButton(
+          onPressed: () => context.push('/escanear'),
+          child: const Text('Escanear con cámara'),
+        ),
+      ],
+    ),
+  );
+}
+
+class QrScannerScreen extends StatefulWidget {
+  const QrScannerScreen({super.key});
+  @override
+  State<QrScannerScreen> createState() => _QrScannerScreenState();
+}
+
+class _QrScannerScreenState extends State<QrScannerScreen> {
+  bool _accepted = false;
+  String? _error;
+  @override
+  Widget build(BuildContext context) => Scaffold(
+    appBar: AppBar(title: const Text('Escanear QR')),
+    body: Column(
+      children: [
+        const Padding(
+          padding: EdgeInsets.all(16),
+          child: Text(
+            'Usamos la cámara únicamente para leer el QR de la máquina o entrada.',
+          ),
+        ),
+        Expanded(
+          child: MobileScanner(
+            onDetect: (capture) {
+              if (_accepted) return;
+              final raw = capture.barcodes.firstOrNull?.rawValue;
+              final path = raw == null ? null : qrLocation(raw);
+              if (path == null) {
+                setState(
+                  () => _error =
+                      'Este QR no corresponde a una máquina o entrada.',
+                );
+                return;
+              }
+              _accepted = true;
+              context.pushReplacement(path);
+            },
+            errorBuilder: (context, error) => const Center(
+              child: Text(
+                'No se pudo abrir la cámara. Revisa el permiso o introduce el código manualmente.',
+              ),
+            ),
+          ),
+        ),
+        if (_error != null)
+          Padding(padding: const EdgeInsets.all(16), child: Text(_error!)),
+        TextButton(
+          onPressed: () => context.pushReplacement('/maquinas'),
+          child: const Text('Introducir código manualmente'),
+        ),
+      ],
+    ),
+  );
+}
+
+final machineProvider = FutureProvider.autoDispose
+    .family<Map<String, dynamic>?, String>((ref, code) async {
+      final result = await ref.watch(machineRepositoryProvider).byCode(code);
+      if (result.falloOnull != null) throw result.falloOnull!;
+      return result.valorOnull;
+    });
+
+class MachineScreen extends ConsumerWidget {
+  const MachineScreen({super.key, required this.code});
+  final String code;
+  @override
+  Widget build(BuildContext context, WidgetRef ref) => Scaffold(
+    appBar: AppBar(title: const Text('Máquina')),
+    body: ref
+        .watch(machineProvider(code))
+        .when(
+          loading: () => const Center(child: CircularProgressIndicator()),
+          error: (_, _) => Center(
+            child: FilledButton(
+              onPressed: () => ref.invalidate(machineProvider(code)),
+              child: const Text('Reintentar consulta'),
+            ),
+          ),
+          data: (machine) => machine == null
+              ? const Center(
+                  child: Text(
+                    'Código no disponible o máquina en mantenimiento.',
+                  ),
+                )
+              : ListView(
+                  padding: const EdgeInsets.all(24),
+                  children: [
+                    Text(
+                      machine['name'],
+                      style: Theme.of(context).textTheme.headlineMedium,
+                    ),
+                    if (machine['brand_model'] != null)
+                      Text(machine['brand_model']),
+                    const SizedBox(height: 16),
+                    Text(
+                      machine['instructions'] ?? 'Solicita las indicaciones al entrenador antes de usarla.',
+                    ),
+                    if (machine['video_url'] is String)
+                      MachineVideo(url: machine['video_url'])
+                    else
+                      const Padding(
+                        padding: EdgeInsets.symmetric(vertical: 16),
+                        child: Text(
+                          'Este gimnasio aún no ha publicado un video.',
+                        ),
+                      ),
+                    FilledButton(
+                      onPressed: () => context.go('/rutinas'),
+                      child: const Text('Ver mi rutina y registrar series'),
+                    ),
+                    TextButton(
+                      onPressed: () => context.go('/login'),
+                      child: const Text('Iniciar sesión con mi gimnasio'),
+                    ),
+                  ],
+                ),
+        ),
+  );
+}
+
+class MachineVideo extends StatefulWidget {
+  const MachineVideo({super.key, required this.url});
+  final String url;
+  @override
+  State<MachineVideo> createState() => _MachineVideoState();
+}
+
+class _MachineVideoState extends State<MachineVideo> {
+  VideoPlayerController? _controller;
+  bool _failed = false;
+  @override
+  void initState() {
+    super.initState();
+    _initialize();
+  }
+
+  Future<void> _initialize() async {
+    final uri = Uri.tryParse(widget.url);
+    if (uri == null || uri.scheme != 'https') {
+      setState(() => _failed = true);
+      return;
+    }
+    final controller = VideoPlayerController.networkUrl(uri);
+    _controller = controller;
+    try {
+      await controller.initialize();
+      if (mounted) setState(() {});
+    } catch (_) {
+      if (mounted) setState(() => _failed = true);
+    }
+  }
+
+  @override
+  void dispose() {
+    _controller?.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final controller = _controller;
+    if (_failed) return const Text('El video no está disponible.');
+    if (controller == null || !controller.value.isInitialized) {
+      return const Center(child: CircularProgressIndicator());
+    }
+    return Column(
+      children: [
+        AspectRatio(
+          aspectRatio: controller.value.aspectRatio,
+          child: VideoPlayer(controller),
+        ),
+        IconButton(
+          tooltip: controller.value.isPlaying ? 'Pausar' : 'Reproducir',
+          onPressed: () {
+            if (controller.value.isPlaying) {
+              controller.pause();
+            } else {
+              controller.play();
+            }
+            setState(() {});
+          },
+          icon: Icon(
+            controller.value.isPlaying ? Icons.pause : Icons.play_arrow,
+          ),
+        ),
+      ],
+    );
+  }
+}
+
+class CheckInScreen extends ConsumerStatefulWidget {
+  const CheckInScreen({super.key, required this.slug});
+  final String slug;
+  @override
+  ConsumerState<CheckInScreen> createState() => _CheckInScreenState();
+}
+
+class _CheckInScreenState extends ConsumerState<CheckInScreen> {
+  bool _busy = false, _done = false;
+  String? _message;
+  Future<void> _checkIn() async {
+    final member = ref.read(memberContextProvider).value;
+    if (member == null) return;
+    setState(() => _busy = true);
+    final result = await ref
+        .read(machineRepositoryProvider)
+        .checkIn(widget.slug);
+    if (!mounted) return;
+    setState(() {
+      _busy = false;
+      _done = result.esExito;
+      _message = result.esExito
+          ? 'Tu asistencia quedó registrada.'
+          : result.falloOnull?.mensaje;
+    });
+  }
+
+  @override
+  Widget build(BuildContext context) => Scaffold(
+    appBar: AppBar(title: const Text('Registrar asistencia')),
+    body: ListView(
+      padding: const EdgeInsets.all(24),
+      children: [
+        Text(
+          ref.watch(memberContextProvider).value?.gymName ?? 'Tu gimnasio',
+          style: Theme.of(context).textTheme.headlineMedium,
+        ),
+        const Text(
+          'Confirma tu entrada. Puedes registrar una asistencia cada 3 horas.',
+        ),
+        if (_message != null) Text(_message!),
+        FilledButton(
+          onPressed: _busy || _done ? null : _checkIn,
+          child: Text(
+            _busy
+                ? 'Confirmando…'
+                : _done
+                ? 'Asistencia registrada'
+                : 'Confirmar entrada',
+          ),
+        ),
+      ],
+    ),
+  );
+}

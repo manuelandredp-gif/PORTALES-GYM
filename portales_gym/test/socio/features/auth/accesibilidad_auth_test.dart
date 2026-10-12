@@ -6,7 +6,8 @@ import 'package:portales_gym/design_system/design_system.dart';
 import 'package:portales_gym/socio/features/auth/presentation/login_screen.dart';
 import 'package:portales_gym/socio/features/auth/presentation/nueva_clave_screen.dart';
 import 'package:portales_gym/socio/features/auth/presentation/recuperar_clave_screen.dart';
-import 'package:portales_gym/socio/features/home/presentation/home_screen.dart';
+import 'package:portales_gym/socio/features/access/welcome_screen.dart';
+import 'package:portales_gym/data/supabase/supabase_init.dart';
 
 import '../../../support/fake_auth_repository.dart';
 
@@ -17,10 +18,17 @@ Future<void> _auditar(WidgetTester tester, Widget pantalla) async {
   addTearDown(fake.dispose);
   final handle = tester.ensureSemantics();
 
-  await tester.pumpWidget(ProviderScope(
-    overrides: [authRepositoryProvider.overrideWithValue(fake)],
-    child: MaterialApp(theme: TemaSocio.oscuro, home: pantalla),
-  ));
+  await tester.pumpWidget(
+    ProviderScope(
+      overrides: [
+        authRepositoryProvider.overrideWithValue(fake),
+        estadoConexionProvider.overrideWith(
+          (ref) async => EstadoConexion.sinConfigurar,
+        ),
+      ],
+      child: MaterialApp(theme: TemaSocio.oscuro, home: pantalla),
+    ),
+  );
   await tester.pump();
 
   await expectLater(tester, meetsGuideline(androidTapTargetGuideline));
@@ -31,8 +39,20 @@ Future<void> _auditar(WidgetTester tester, Widget pantalla) async {
 }
 
 void main() {
-  testWidgets('LoginScreen accesible', (t) async => _auditar(t, const LoginScreen()));
-  testWidgets('RecuperarClaveScreen accesible', (t) async => _auditar(t, const RecuperarClaveScreen()));
-  testWidgets('NuevaClaveScreen accesible', (t) async => _auditar(t, const NuevaClaveScreen()));
-  testWidgets('HomeScreen accesible', (t) async => _auditar(t, const HomeScreen()));
+  testWidgets(
+    'LoginScreen accesible',
+    (t) async => _auditar(t, const LoginScreen()),
+  );
+  testWidgets(
+    'RecuperarClaveScreen accesible',
+    (t) async => _auditar(t, const RecuperarClaveScreen()),
+  );
+  testWidgets(
+    'NuevaClaveScreen accesible',
+    (t) async => _auditar(t, const NuevaClaveScreen()),
+  );
+  testWidgets(
+    'Bienvenida accesible',
+    (t) async => _auditar(t, const WelcomeScreen()),
+  );
 }

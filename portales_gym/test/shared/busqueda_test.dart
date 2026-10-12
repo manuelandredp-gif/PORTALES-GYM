@@ -22,7 +22,11 @@ void main() {
       expect(patron.endsWith('%'), isTrue);
       final interior = patron.substring(1, patron.length - 1);
       for (final c in [',', '(', ')', '"', '*', '%', '_', r'\', ':']) {
-        expect(interior.contains(c), isFalse, reason: 'el interior no debe contener "$c"');
+        expect(
+          interior.contains(c),
+          isFalse,
+          reason: 'el interior no debe contener "$c"',
+        );
       }
     });
 

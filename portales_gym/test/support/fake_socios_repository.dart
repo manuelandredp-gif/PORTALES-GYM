@@ -44,22 +44,28 @@ class FakeSociosRepository implements SociosRepository {
     if (base is Exito<PaginaSocios>) {
       // Refleja la página pedida (como lo haría el servidor), conservando
       // la lista y el total configurados.
-      return Future.value(Exito<PaginaSocios>(PaginaSocios(
-        socios: base.valor.socios,
-        total: base.valor.total,
-        pagina: pagina,
-        porPagina: porPagina,
-      )));
+      return Future.value(
+        Exito<PaginaSocios>(
+          PaginaSocios(
+            socios: base.valor.socios,
+            total: base.valor.total,
+            pagina: pagina,
+            porPagina: porPagina,
+          ),
+        ),
+      );
     }
 
     return Future.value(
       base ??
-          Exito<PaginaSocios>(PaginaSocios(
-            socios: const [],
-            total: 0,
-            pagina: pagina,
-            porPagina: porPagina,
-          )),
+          Exito<PaginaSocios>(
+            PaginaSocios(
+              socios: const [],
+              total: 0,
+              pagina: pagina,
+              porPagina: porPagina,
+            ),
+          ),
     );
   }
 
@@ -70,11 +76,13 @@ class FakeSociosRepository implements SociosRepository {
     int paginaNum = 0,
     int porPagina = 20,
   }) {
-    return Exito<PaginaSocios>(PaginaSocios(
-      socios: socios,
-      total: total ?? socios.length,
-      pagina: paginaNum,
-      porPagina: porPagina,
-    ));
+    return Exito<PaginaSocios>(
+      PaginaSocios(
+        socios: socios,
+        total: total ?? socios.length,
+        pagina: paginaNum,
+        porPagina: porPagina,
+      ),
+    );
   }
 }

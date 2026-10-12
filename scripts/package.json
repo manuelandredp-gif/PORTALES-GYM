@@ -1,0 +1,7 @@
+{
+  "name": "portales-gym-database-checks",
+  "private": true,
+  "type": "module",
+  "scripts": {"test": "node check_database.mjs"},
+  "devDependencies": {"@electric-sql/pglite": "0.5.8"}
+}

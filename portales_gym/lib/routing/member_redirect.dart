@@ -1,0 +1,41 @@
+import '../core/models/member_context.dart';
+
+/// Redirección pura: no I/O, sin bucles y preserva enlaces públicos.
+String? memberRedirect({
+  required String path,
+  required bool connected,
+  required bool signedIn,
+  required MemberContext? member,
+  required DateTime today,
+}) {
+  if (path == '/' ||
+      path == '/recuperar' ||
+      path == '/nueva-clave' ||
+      path.startsWith('/m/') ||
+      path == '/maquinas' ||
+      path == '/escanear') {
+    return null;
+  }
+  if (!connected) return '/';
+  if (!signedIn) return path == '/login' ? null : '/login';
+  if (member == null) return path == '/cargando' ? null : '/cargando';
+  if (!member.hasAccess(today)) {
+    return path == '/membresia-vencida' ? null : '/membresia-vencida';
+  }
+  if (!member.healthConsent) {
+    return path == '/consentimiento' ? null : '/consentimiento';
+  }
+  if (!member.onboardingDone) {
+    return path == '/onboarding' ? null : '/onboarding';
+  }
+  if (const [
+    '/login',
+    '/cargando',
+    '/consentimiento',
+    '/onboarding',
+    '/membresia-vencida',
+  ].contains(path)) {
+    return '/inicio';
+  }
+  return null;
+}

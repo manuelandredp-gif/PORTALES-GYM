@@ -27,12 +27,17 @@ Future<EstadoConexion> iniciarSupabase(AppConfig config) async {
       url: config.supabaseUrl,
       publishableKey: config.supabasePublishableKey,
     );
-
+  } catch (_) {
+    return EstadoConexion.sinConfigurar;
+  }
+  try {
     // Supabase.initialize no se conecta a la red; este pedido sí lo hace.
-    final respuesta = await http.get(
-      Uri.parse('${config.supabaseUrl}/auth/v1/health'),
-      headers: {'apikey': config.supabasePublishableKey},
-    ).timeout(const Duration(seconds: 8));
+    final respuesta = await http
+        .get(
+          Uri.parse('${config.supabaseUrl}/auth/v1/health'),
+          headers: {'apikey': config.supabasePublishableKey},
+        )
+        .timeout(const Duration(seconds: 8));
 
     return respuesta.statusCode == 200
         ? EstadoConexion.conectado

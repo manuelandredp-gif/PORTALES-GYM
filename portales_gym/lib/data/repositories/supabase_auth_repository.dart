@@ -12,11 +12,13 @@ import '../../core/repositories/auth_repository.dart';
 /// Traduce las [AuthException] y errores de red a [Failure] del negocio; nunca
 /// deja escapar una excepción hacia la UI.
 class SupabaseAuthRepository implements AuthRepository {
-  SupabaseAuthRepository(this._client);
+  SupabaseAuthRepository(this._client, {this.recoveryRedirect});
 
   final SupabaseClient _client;
+  final String? recoveryRedirect;
 
   GoTrueClient get _auth => _client.auth;
+  @override String? get userId=>_auth.currentUser?.id;
 
   @override
   String? get correoActual => _auth.currentUser?.email;
@@ -45,7 +47,12 @@ class SupabaseAuthRepository implements AuthRepository {
 
   @override
   Future<Result<void>> enviarCorreoRecuperacion(String correo) {
-    return _ejecutar(() async => _auth.resetPasswordForEmail(correo.trim()));
+    return _ejecutar(
+      () async => _auth.resetPasswordForEmail(
+        correo.trim(),
+        redirectTo: recoveryRedirect,
+      ),
+    );
   }
 
   @override
