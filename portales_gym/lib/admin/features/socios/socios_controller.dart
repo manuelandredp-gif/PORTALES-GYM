@@ -59,15 +59,30 @@ class SociosEstado {
 /// solo la más reciente actualiza el estado, para que una respuesta lenta de una
 /// búsqueda anterior no reemplace a una búsqueda más nueva.
 class SociosController extends Notifier<SociosEstado> {
+  // `_generacion` identifica el ciclo de vida actual (sube en cada build, p. ej.
+  // tras invalidar). `_solicitud` numera las cargas DENTRO del ciclo. Ambos se
+  // usan para descartar respuestas viejas y respuestas de un ciclo anterior.
+  int _generacion = 0;
   int _solicitud = 0;
 
   @override
   SociosEstado build() {
-    Future.microtask(() => cargar(pagina: 0));
+    final gen = ++_generacion;
+    _solicitud = 0;
+    // Autocarga la primera página, pero defiere a cualquier petición explícita
+    // (búsqueda/carga) del mismo ciclo que haya empezado antes de este microtask:
+    // solo carga si sigue vivo, es el ciclo actual y nadie más pidió nada.
+    Future.microtask(() {
+      if (ref.mounted && gen == _generacion && _solicitud == 0) {
+        cargar(pagina: 0);
+      }
+    });
     return const SociosEstado();
   }
 
   Future<void> cargar({int? pagina}) async {
+    if (!ref.mounted) return; // no empezar si el provider ya se desechó
+    final gen = _generacion;
     final req = ++_solicitud;
     final p = pagina ?? state.pagina;
     state = state.copiarCon(cargando: true, limpiarError: true);
@@ -78,8 +93,9 @@ class SociosController extends Notifier<SociosEstado> {
           porPagina: state.porPagina,
         );
 
-    // Descarta respuestas de solicitudes ya superadas por otra más reciente.
-    if (req != _solicitud) return;
+    // Descarta si el provider se desechó, si cambió el ciclo (rebuild/invalidate)
+    // o si otra solicitud más reciente superó a esta.
+    if (!ref.mounted || gen != _generacion || req != _solicitud) return;
 
     switch (resultado) {
       case Exito(:final valor):

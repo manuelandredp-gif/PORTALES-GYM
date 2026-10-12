@@ -41,8 +41,11 @@ class SupabaseSociosRepository implements SociosRepository {
       final desde = pagina * porPagina;
       final hasta = desde + porPagina - 1;
 
+      // Orden estable: nombre y, como desempate, id. Sin el id, dos socios con
+      // el mismo nombre podrían barajarse entre páginas y repetirse/saltarse.
       final respuesta = await consulta
           .order('full_name')
+          .order('id')
           .range(desde, hasta)
           .count(CountOption.exact);
 

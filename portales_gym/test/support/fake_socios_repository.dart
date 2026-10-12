@@ -40,8 +40,20 @@ class FakeSociosRepository implements SociosRepository {
       return c.future;
     }
 
+    final base = resultado;
+    if (base is Exito<PaginaSocios>) {
+      // Refleja la página pedida (como lo haría el servidor), conservando
+      // la lista y el total configurados.
+      return Future.value(Exito<PaginaSocios>(PaginaSocios(
+        socios: base.valor.socios,
+        total: base.valor.total,
+        pagina: pagina,
+        porPagina: porPagina,
+      )));
+    }
+
     return Future.value(
-      resultado ??
+      base ??
           Exito<PaginaSocios>(PaginaSocios(
             socios: const [],
             total: 0,
