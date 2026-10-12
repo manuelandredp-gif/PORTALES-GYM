@@ -59,46 +59,60 @@ class _HealthConsentScreenState extends ConsumerState<HealthConsentScreen> {
   @override
   Widget build(BuildContext context) => Scaffold(
     appBar: AppBar(title: const Text('Tus datos, tu decisión')),
-    body: ListView(
-      padding: const EdgeInsets.all(24),
-      children: [
-        Text(
-          'Antes del cuestionario',
-          style: Theme.of(context).textTheme.headlineMedium,
-        ),
-        const SizedBox(height: 20),
-        const Text(
-          'Para personalizar tus planes utilizaremos peso, talla, objetivos, preferencias y las limitaciones que decidas compartir. Son datos sensibles; no se muestran a otros socios ni a otros gimnasios.',
-        ),
-        const SizedBox(height: 16),
-        const Text(
-          'Tu gimnasio puede consultar la información necesaria para acompañarte. Las fotos de progreso son privadas. Los planes son orientativos; las condiciones médicas y menores de edad requieren revisión profesional.',
-        ),
-        const SizedBox(height: 16),
-        const Text(
-          'Puedes consultar o solicitar correcciones y retirar tu consentimiento contactando con la administración. No completes datos de salud si no aceptas este tratamiento.',
-        ),
-        CheckboxListTile(
-          value: _accepted,
-          onChanged: _busy
-              ? null
-              : (value) => setState(() => _accepted = value == true),
-          title: const Text(
-            'Acepto el tratamiento de mis datos de salud para personalizar mis planes.',
+    body: SafeArea(
+      child: ListView(
+        padding: const EdgeInsets.all(24),
+        children: [
+          Text(
+            'Antes del cuestionario',
+            style: Theme.of(context).textTheme.headlineMedium,
           ),
-        ),
-        if (_error != null) Text(_error!),
-        FilledButton(
-          onPressed: _accepted && !_busy ? _save : null,
-          child: Text(_busy ? 'Guardando…' : 'Aceptar y continuar'),
-        ),
-        TextButton(
-          onPressed: _busy
-              ? null
-              : () => ref.read(authRepositoryProvider).cerrarSesion(),
-          child: const Text('Salir sin aceptar'),
-        ),
-      ],
+          const SizedBox(height: 20),
+          const Text(
+            'Para personalizar tus planes utilizaremos peso, talla, objetivos, preferencias y las limitaciones que decidas compartir. Son datos sensibles; no se muestran a otros socios ni a otros gimnasios.',
+          ),
+          const SizedBox(height: 16),
+          const Text(
+            'Tu gimnasio puede consultar la información necesaria para acompañarte. Las fotos de progreso son privadas. Los planes son orientativos; las condiciones médicas y menores de edad requieren revisión profesional.',
+          ),
+          const SizedBox(height: 16),
+          const Text(
+            'Puedes consultar o solicitar correcciones y retirar tu consentimiento contactando con la administración. No completes datos de salud si no aceptas este tratamiento.',
+          ),
+          const SizedBox(height: 16),
+          CheckboxListTile(
+            value: _accepted,
+            onChanged: _busy
+                ? null
+                : (value) => setState(() => _accepted = value == true),
+            title: const Text(
+              'Acepto el tratamiento de mis datos de salud para personalizar mis planes.',
+            ),
+          ),
+          if (_error != null) Text(_error!),
+          const SizedBox(height: 16),
+          FilledButton(
+            onPressed: _accepted && !_busy ? _save : null,
+            style: FilledButton.styleFrom(padding: const EdgeInsets.all(16)),
+            child: Text(
+              _busy ? 'Guardando…' : 'Aceptar y continuar',
+              textAlign: TextAlign.center,
+            ),
+          ),
+          const SizedBox(height: 8),
+          TextButton(
+            onPressed: _busy
+                ? null
+                : () => ref.read(authRepositoryProvider).cerrarSesion(),
+            style: TextButton.styleFrom(
+              minimumSize: const Size.fromHeight(48),
+              padding: const EdgeInsets.all(12),
+            ),
+            child: const Text('Salir sin aceptar', textAlign: TextAlign.center),
+          ),
+          const SizedBox(height: 16),
+        ],
+      ),
     ),
   );
 }
