@@ -40,5 +40,13 @@ void main() {
       expect(res.remainderKg, greaterThan(0));
       expect(res.message, contains('Sobran'));
     });
+
+    test('entradas no finitas o fuera de rango no cuelgan (infinito/NaN/negativo/enorme)', () {
+      for (final v in [double.infinity, double.negativeInfinity, double.nan, -50, 50000]) {
+        final res = BarbellPlateCalculator.calculate(v);
+        expect(res.isOnlyBar, true, reason: 'entrada inválida $v debe dar "solo la barra"');
+        expect(res.platesPerSide, isEmpty);
+      }
+    });
   });
 }

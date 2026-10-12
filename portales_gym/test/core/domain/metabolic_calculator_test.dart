@@ -52,5 +52,20 @@ void main() {
             e.message.toString().contains('La talla debe ser un número positivo'))),
       );
     });
+
+    test('entradas no finitas lanzan ArgumentError (no revientan el cálculo)', () {
+      for (final v in [double.infinity, double.nan]) {
+        expect(
+          () => MetabolicCalculator.calculateBMR(
+              peso: v, talla: 170, edad: 25, sexo: 'M'),
+          throwsArgumentError,
+        );
+        expect(
+          () => MetabolicCalculator.calculatePlan(
+              peso: 70, talla: v, edad: 25, sexo: 'M'),
+          throwsArgumentError,
+        );
+      }
+    });
   });
 }

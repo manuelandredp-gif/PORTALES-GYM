@@ -60,13 +60,17 @@ abstract final class MetabolicCalculator {
     final h = talla.toDouble();
     final a = edad.toDouble();
 
-    if (w.isNaN || w <= 0) {
+    // Corrección respecto al MVP: se exige que las entradas sean FINITAS además
+    // de positivas. En Dart, `double.infinity.round()` lanza excepción, así que
+    // sin esta guarda un valor infinito rompería el cálculo en vez de dar un
+    // error de dominio claro.
+    if (!w.isFinite || w <= 0) {
       throw ArgumentError('El peso debe ser un número positivo');
     }
-    if (h.isNaN || h <= 0) {
+    if (!h.isFinite || h <= 0) {
       throw ArgumentError('La talla debe ser un número positivo');
     }
-    if (a.isNaN || a <= 0) {
+    if (!a.isFinite || a <= 0) {
       throw ArgumentError('La edad debe ser un número positivo');
     }
 

@@ -25,8 +25,11 @@ abstract final class HydrationService {
   }
 
   /// Consejo de hidratación para el clima seco de Tacna.
+  ///
+  /// Corrección respecto al MVP: el texto original prometía "mejora la fuerza de
+  /// empuje en un 12%" (dato sin fuente, promesa cuasi-médica). Se reemplaza por
+  /// una recomendación neutral, sin porcentajes ni promesas no verificadas.
   static String getLocalHydrationAdvice() =>
-      'En el clima seco de Tacna, tomar 500 ml de agua 30 minutos antes de tu '
-      'entrenamiento en Portales Gym previene calambres y mejora la fuerza de '
-      'empuje en un 12%.';
+      'En el clima seco de Tacna conviene hidratarse bien: toma agua antes y '
+      'durante tu entrenamiento en Portales Gym.';
 }

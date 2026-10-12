@@ -39,5 +39,17 @@ void main() {
       // 50 + max(2.5, 2.0) = 52.5
       expect(res.nextWeightKg, 52.5);
     });
+
+    test('currentKg no finito o negativo se trata como 0 (no cuelga)', () {
+      for (final v in [double.infinity, double.nan, -30.0]) {
+        final res = ProgressiveOverloadService.evaluateProgression(
+          currentKg: v,
+          sets: const [SerieRegistrada(done: true, rpe: 'Fácil')],
+        );
+        // validKg=0 → paso mínimo 2.5 → próximo 2.5 kg.
+        expect(res.nextWeightKg, 2.5);
+        expect(res.nextWeightKg.isFinite, isTrue);
+      }
+    });
   });
 }

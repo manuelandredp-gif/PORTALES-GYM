@@ -50,11 +50,19 @@ abstract final class BarbellPlateCalculator {
   static const double barbellWeightKg = 20;
   static const List<double> availablePlatesKg = [25, 20, 15, 10, 5, 2.5, 1.25];
 
+  /// Peso total máximo razonable (evita cálculos absurdos y bucles largos).
+  static const double maxTotalKg = 1000;
+
   /// Calcula los discos por lado para [totalKg] (incluye la barra de 20 kg).
+  ///
+  /// Corrección respecto al MVP: valida que la entrada sea **finita** y esté en
+  /// rango. El JS original no lo hacía, así que `Infinity` provocaba un bucle
+  /// infinito en el reparto de discos. Aquí una entrada no finita, menor que la
+  /// barra o mayor que [maxTotalKg] devuelve "solo la barra" sin colgarse.
   static CargaBarra calculate(num totalKg) {
     final total = totalKg.toDouble();
 
-    if (total.isNaN || total < barbellWeightKg) {
+    if (!total.isFinite || total < barbellWeightKg || total > maxTotalKg) {
       return CargaBarra(
         platesPerSide: const [],
         remainderKg: 0,

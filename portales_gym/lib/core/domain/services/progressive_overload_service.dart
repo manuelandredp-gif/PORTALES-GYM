@@ -46,7 +46,10 @@ abstract final class ProgressiveOverloadService {
     required double currentKg,
     List<SerieRegistrada> sets = const [],
   }) {
-    final validKg = currentKg.isNaN ? 0.0 : currentKg;
+    // Corrección respecto al MVP: además de NaN, se descartan valores no finitos
+    // (Infinity rompía el redondeo a 0.5) y negativos (un peso < 0 no tiene
+    // sentido). Cualquiera de esos casos se trata como 0.
+    final validKg = (currentKg.isFinite && currentKg > 0) ? currentKg : 0.0;
     final completedSets =
         sets.where((s) => s.done && s.rpe != null && s.rpe!.isNotEmpty).toList();
 

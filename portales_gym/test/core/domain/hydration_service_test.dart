@@ -29,5 +29,12 @@ void main() {
     test('no excede el 100%', () {
       expect(HydrationService.calculatePercentage(3500, 3000), 100);
     });
+
+    test('el consejo es neutral, sin promesas médicas ni porcentajes', () {
+      final consejo = HydrationService.getLocalHydrationAdvice();
+      expect(consejo, contains('Tacna'));
+      expect(consejo.contains('%'), isFalse);
+      expect(consejo.contains('12'), isFalse);
+    });
   });
 }
