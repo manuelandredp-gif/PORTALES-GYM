@@ -57,6 +57,27 @@ void main() {
     expect(qrLocation('javascript:alert(1)'), isNull);
     expect(qrLocation('/m/../../perfil'), isNull);
   });
+  test('Cambio de cuenta: no se usan datos del socio de otra sesión', () {
+    // Perfil cargado de 'a'. Si la sesión actual es de 'a', se usa.
+    expect(
+      memberForSession(loaded: member, hasError: false, sessionUserId: 'a')?.id,
+      'a',
+    );
+    // Si la sesión cambió a 'otro', el perfil en caché NO se usa (→ null).
+    expect(
+      memberForSession(loaded: member, hasError: false, sessionUserId: 'otro'),
+      isNull,
+    );
+    // Sin sesión o con error, tampoco se usa.
+    expect(
+      memberForSession(loaded: member, hasError: false, sessionUserId: null),
+      isNull,
+    );
+    expect(
+      memberForSession(loaded: member, hasError: true, sessionUserId: 'a'),
+      isNull,
+    );
+  });
   test('El cuestionario rechaza infinitos y edad fraccionaria', () {
     for (final value in ['NaN', 'Infinity', '-Infinity', '0', '19']) {
       expect(

@@ -52,9 +52,11 @@ final socioRouterProvider = Provider<GoRouter>((ref) {
         return target;
       }
       final memberState = ref.read(memberContextProvider);
-      final member = memberState.hasError || memberState.value?.id!=ref.read(authRepositoryProvider).userId
-          ? null
-          : memberState.value;
+      final member = memberForSession(
+        loaded: memberState.value,
+        hasError: memberState.hasError,
+        sessionUserId: ref.read(authRepositoryProvider).userId,
+      );
       final today = gymToday(
         ref.read(clockProvider),
         timezone: member?.gymTimezone ?? 'America/Lima',

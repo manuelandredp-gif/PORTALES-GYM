@@ -1,5 +1,20 @@
 import '../core/models/member_context.dart';
 
+/// Decide qué contexto de socio puede usar la sesión ACTUAL.
+///
+/// Devuelve `null` (es decir, "trátalo como no cargado") si hubo error o si el
+/// perfil cargado pertenece a OTRA cuenta ([loadedId] != [sessionUserId]). Así,
+/// al cambiar de cuenta, no se usan datos de la cuenta anterior aún en caché.
+MemberContext? memberForSession({
+  required MemberContext? loaded,
+  required bool hasError,
+  required String? sessionUserId,
+}) {
+  if (hasError || loaded == null) return null;
+  if (sessionUserId == null || loaded.id != sessionUserId) return null;
+  return loaded;
+}
+
 /// Redirección pura: no I/O, sin bucles y preserva enlaces públicos.
 String? memberRedirect({
   required String path,
