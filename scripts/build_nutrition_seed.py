@@ -46,7 +46,7 @@ def main():
         values=[uid('ins:'+f['source_code']),f['source_code'],f['name'],f['food_group'],
             f['kcal_per_100g'],f['protein_per_100g'],f['carbs_per_100g'],f['fat_per_100g'],
             f['fiber_per_100g'],f['source_name'],f['source_url'],f['retrieved_at']]
-        statements.append('insert into public.food_library(id,source_code,name,food_group,kcal,protein_g,carbs_g,fat_g,fiber_g,source_name,source_url,retrieved_at,allergens,vegan,vegetarian) values('+','.join(sql(v) for v in values)+','+array(allergies)+','+sql(vegan)+','+sql(vegetarian)+') on conflict(source_code) do update set name=excluded.name,kcal=excluded.kcal,protein_g=excluded.protein_g,carbs_g=excluded.carbs_g,fat_g=excluded.fat_g,fiber_g=excluded.fiber_g,source_url=excluded.source_url,retrieved_at=excluded.retrieved_at;')
+        statements.append('insert into public.food_library(id,source_code,name,food_group,kcal,protein_g,carbs_g,fat_g,fiber_g,source_name,source_url,retrieved_at,allergens,vegan,vegetarian) values('+','.join(sql(v) for v in values)+','+array(allergies)+','+sql(vegan)+','+sql(vegetarian)+') on conflict(source_code) do update set name=excluded.name,food_group=excluded.food_group,kcal=excluded.kcal,protein_g=excluded.protein_g,carbs_g=excluded.carbs_g,fat_g=excluded.fat_g,fiber_g=excluded.fiber_g,source_name=excluded.source_name,source_url=excluded.source_url,retrieved_at=excluded.retrieved_at,allergens=excluded.allergens,vegan=excluded.vegan,vegetarian=excluded.vegetarian;')
 
     recipes=[]
     def recipe(name,types,items,instructions,minutes=15,tags=()):
@@ -120,7 +120,10 @@ def main():
       r['id']=rid
       totals={key:sum(by_code[i['source_code']][key]*i['grams']/100 for i in r['ingredients']) for key in ['kcal_per_100g','protein_per_100g','carbs_per_100g','fat_per_100g']}
       r['estimated_nutrients']=totals
-      statements.append('insert into public.recipe_library(id,slug,name,meal_types,servings,minutes,instructions,tags,status) values('+','.join([sql(rid),sql(r['slug']),sql(r['name']),array(r['meal_types'])+'::public.meal_type[]',str(r['servings']),str(r['minutes']),array(r['instructions']),array(r['tags']),"'published'"])+') on conflict(slug) do update set instructions=excluded.instructions,minutes=excluded.minutes,status=excluded.status;')
+      statements.append('insert into public.recipe_library(id,slug,name,meal_types,servings,minutes,instructions,tags,status) values('+','.join([sql(rid),sql(r['slug']),sql(r['name']),array(r['meal_types'])+'::public.meal_type[]',str(r['servings']),str(r['minutes']),array(r['instructions']),array(r['tags']),"'published'"])+') on conflict(slug) do update set name=excluded.name,meal_types=excluded.meal_types,servings=excluded.servings,minutes=excluded.minutes,instructions=excluded.instructions,tags=excluded.tags,status=excluded.status;')
+      food_ids=[uid('ins:'+i['source_code']) for i in r['ingredients']]
+      # Quita ingredientes obsoletos: los que ya no pertenecen a la receta.
+      statements.append('delete from public.recipe_ingredients where recipe_id='+sql(rid)+' and food_id not in ('+','.join(sql(fid) for fid in food_ids)+');')
       for i in r['ingredients']:
         statements.append('insert into public.recipe_ingredients(recipe_id,food_id,grams,note) values('+','.join([sql(rid),sql(uid('ins:'+i['source_code'])),str(i['grams']),sql('Peso según el estado del alimento INS; no sustituir peso crudo por cocido.')])+') on conflict(recipe_id,food_id) do update set grams=excluded.grams,note=excluded.note;')
     statements.append("update public.food_library set ingredient_reviewed=true where source_code in ('A2','A7','A53','B29','B79','B85','C34','C55','C71','D4','D16','F26','G11','G14','G20','J3','T43','T53');")
