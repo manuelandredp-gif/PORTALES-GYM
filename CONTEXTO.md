@@ -136,8 +136,9 @@ Carpetas que todavía no existen y se crearán por fase (`core/`, `admin/`, `fea
 4. Cada pantalla nueva pasa la auditoría de accesibilidad (`test/socio/accesibilidad_test.dart`).
 5. La clave de la IA vive solo en el servidor (Edge Functions), nunca en la app.
 
-## 6. Pendientes importantes
-- Crear Supabase `portales-dev` (región São Paulo) y pegar URL + *publishable key* en `config/dev.json`.
+## 6. Pendientes importantes (insumos externos)
+- **Activar el hook del token** en el Dashboard de Supabase (dev ya creado: `qvfjbrertdkamahnxugt`, Ohio). Sin él, las consultas con RLS por `gym_id` salen vacías. Producción se creará en São Paulo (§11.2).
 - Decidir a nombre de quién irán las cuentas de Google Play y Apple.
 - Pedir al gimnasio su logo original en 1024×1024 (ideal con fondo transparente).
-- Fotos de las máquinas para armar el catálogo (Fase III).
+- **Fotos de las máquinas** (`fotos_maquinas/`) y **videos** para armar el catálogo real (Fase III/VI).
+- **Clave de la API de Claude** como secreto del servidor (Fase V), **dominio** para deep links (Fase VI) y **Docker** para correr la matriz RLS en local.
