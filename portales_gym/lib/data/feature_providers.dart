@@ -8,14 +8,21 @@ export 'gym_calendar.dart';
 
 import '../core/models/member_context.dart';
 import '../core/errors/failure.dart';
+import '../core/repositories/admin_nutrition_repository.dart';
 import '../core/repositories/member_repository.dart';
 import 'local/local_database.dart';
 import 'providers.dart';
+import 'repositories/supabase_admin_nutrition_repository.dart';
 import 'repositories/supabase_member_repository.dart';
 import 'repositories/machine_repository.dart';
 
 final machineRepositoryProvider = Provider<MachineRepository>(
   (ref) => MachineRepository(Supabase.instance.client),
+);
+
+/// Administración nutricional del gimnasio (recetas habilitadas + política).
+final adminNutritionRepositoryProvider = Provider<AdminNutritionRepository>(
+  (ref) => SupabaseAdminNutritionRepository(Supabase.instance.client),
 );
 
 final clockProvider = Provider<Clock>((ref) => const Clock());

@@ -1,0 +1,133 @@
+import 'dart:async';
+import 'dart:io';
+
+import 'package:supabase_flutter/supabase_flutter.dart';
+
+import '../../core/errors/failure.dart';
+import '../../core/errors/result.dart';
+import '../../core/repositories/admin_nutrition_repository.dart';
+
+/// Implementación con Supabase. Lee la biblioteca global de recetas
+/// (`recipe_nutrients`), el estado por gimnasio (`gym_recipe_settings`), las
+/// políticas activas y la política elegida; escribe vía RPC (owner/admin).
+class SupabaseAdminNutritionRepository implements AdminNutritionRepository {
+  SupabaseAdminNutritionRepository(this._client);
+
+  final SupabaseClient _client;
+
+  @override
+  Future<Result<NutricionAdminDatos>> cargar() async {
+    try {
+      final List<Map<String, dynamic>> recetasRaw = await _client
+          .from('recipe_nutrients')
+          .select(
+            'id,name,meal_types,kcal,protein_g,carbs_g,fat_g,nutrients_complete',
+          )
+          .order('name');
+      // Ajustes por gimnasio (RLS lo limita al gimnasio del usuario).
+      final List<Map<String, dynamic>> ajustes = await _client
+          .from('gym_recipe_settings')
+          .select('recipe_id,enabled');
+      final deshabilitadas = <String>{
+        for (final a in ajustes)
+          if (a['enabled'] == false) a['recipe_id'] as String,
+      };
+      final List<Map<String, dynamic>> politicasRaw = await _client
+          .from('nutrition_policies')
+          .select('id,label,version')
+          .eq('active', true)
+          .order('label');
+      final actual = await _client
+          .from('gym_nutrition_settings')
+          .select('policy_id')
+          .maybeSingle();
+
+      final recetas = [
+        for (final r in recetasRaw)
+          RecetaGimnasio(
+            id: r['id'] as String,
+            nombre: (r['name'] as String?) ?? 'Receta',
+            tiposComida: _tipos(r['meal_types']),
+            kcal: (r['kcal'] as num?) ?? 0,
+            proteinaG: (r['protein_g'] as num?) ?? 0,
+            carbohidratosG: (r['carbs_g'] as num?) ?? 0,
+            grasaG: (r['fat_g'] as num?) ?? 0,
+            nutrientesCompletos: (r['nutrients_complete'] as bool?) ?? false,
+            // Por defecto habilitada salvo que el gimnasio la haya apagado.
+            habilitada: !deshabilitadas.contains(r['id'] as String),
+          ),
+      ];
+      final politicas = [
+        for (final p in politicasRaw)
+          PoliticaNutricion(
+            id: p['id'] as String,
+            etiqueta: (p['label'] as String?) ?? (p['id'] as String),
+            version: (p['version'] as num?)?.toInt() ?? 1,
+          ),
+      ];
+
+      return Exito(NutricionAdminDatos(
+        politicas: politicas,
+        politicaActual: actual?['policy_id'] as String?,
+        recetas: recetas,
+      ));
+    } on PostgrestException catch (e) {
+      return Fallo(_mapear(e));
+    } on SocketException {
+      return const Fallo(SinConexion());
+    } on TimeoutException {
+      return const Fallo(SinConexion());
+    } catch (_) {
+      return const Fallo(SinConexion());
+    }
+  }
+
+  @override
+  Future<Result<void>> habilitarReceta(
+    String recetaId, {
+    required bool habilitada,
+  }) {
+    return _rpc('admin_recipe_setting', {
+      'p_recipe': recetaId,
+      'p_enabled': habilitada,
+    });
+  }
+
+  @override
+  Future<Result<void>> fijarPolitica(String politicaId) {
+    return _rpc('admin_set_nutrition_policy', {'p_policy': politicaId});
+  }
+
+  Future<Result<void>> _rpc(String name, Map<String, Object?> params) async {
+    try {
+      await _client.rpc(name, params: params).timeout(const Duration(seconds: 15));
+      return Result.ok();
+    } on PostgrestException catch (e) {
+      return Fallo(_mapear(e));
+    } on SocketException {
+      return const Fallo(SinConexion());
+    } on TimeoutException {
+      return const Fallo(SinConexion());
+    } catch (_) {
+      return const Fallo(SinConexion());
+    }
+  }
+
+  /// Convierte el array JSON `meal_types` (dinámico) a una lista de textos.
+  static List<String> _tipos(Object? valor) {
+    if (valor is List) {
+      return [for (final e in valor) '$e'];
+    }
+    return const [];
+  }
+
+  Failure _mapear(PostgrestException e) {
+    if (e.code == '42501') {
+      return const DatosInvalidos('No tienes permiso para esta operación.');
+    }
+    if (e.code == '22023') {
+      return DatosInvalidos(e.message);
+    }
+    return const SinConexion();
+  }
+}
