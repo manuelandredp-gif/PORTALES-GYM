@@ -67,4 +67,3 @@ Destino de la app: portales_gym/assets/images/workout-upper.jpg
 Prompt final:
 
 Use case: photorealistic-natural. Asset type: horizontal thumbnail for upper body workout day in a black and yellow gym mobile app. Rear three-quarter close crop of an adult athlete in plain black gym clothing seated at lat pulldown machine, both hands on a wide black bar above shoulders, face entirely out of view. Correct realistic equipment and hand anatomy, black racks and subtle yellow strip lights blurred in background. Dark navy-black cinematic fitness photography. Horizontal 3:2. No words, logos, watermark, UI or borders. Representative workout illustration, not a technique diagram.
-
