@@ -11,25 +11,70 @@ class AccessLoadingScreen extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final member = ref.watch(memberContextProvider);
+    final identity = ref.watch(identidadSesionProvider);
+    final sessionId = ref.watch(authRepositoryProvider).userId;
+    final showError =
+        member.hasError &&
+        !member.isLoading &&
+        !identity.isLoading &&
+        identity.value == sessionId;
     return Scaffold(
-      body: Center(
-        child: member.hasError
-            ? Column(
-                mainAxisSize: MainAxisSize.min,
-                children: [
-                  const Text('No se pudo verificar tu cuenta.'),
-                  FilledButton(
-                    onPressed: () => ref.invalidate(memberContextProvider),
-                    child: const Text('Reintentar'),
+      body: GymBackdrop(
+        child: SafeArea(
+          child: Center(
+            child: SingleChildScrollView(
+              child: Padding(
+                padding: const EdgeInsets.all(24),
+                child: ConstrainedBox(
+                  constraints: const BoxConstraints(maxWidth: 420),
+                  child: Column(
+                    mainAxisSize: MainAxisSize.min,
+                    crossAxisAlignment: CrossAxisAlignment.stretch,
+                    children: [
+                      Icon(
+                        showError
+                            ? Icons.cloud_off_outlined
+                            : Icons.verified_user_outlined,
+                        size: 48,
+                        color: Theme.of(context).colorScheme.primary,
+                      ),
+                      const SizedBox(height: 24),
+                      Text(
+                        showError
+                            ? 'Revisemos tu acceso'
+                            : 'Preparando tu cuenta',
+                        textAlign: TextAlign.center,
+                        style: Theme.of(context).textTheme.headlineSmall,
+                      ),
+                      const SizedBox(height: 12),
+                      Text(
+                        showError
+                            ? 'No pudimos consultar tu cuenta. Comprueba tu conexión y vuelve a intentarlo.'
+                            : 'Estamos cargando tu gimnasio y tu membresía.',
+                        textAlign: TextAlign.center,
+                      ),
+                      const SizedBox(height: 28),
+                      if (showError) ...[
+                        FilledButton(
+                          onPressed: () =>
+                              ref.invalidate(memberContextProvider),
+                          child: const Text('Reintentar'),
+                        ),
+                        const SizedBox(height: 12),
+                        TextButton(
+                          onPressed: () =>
+                              ref.read(authRepositoryProvider).cerrarSesion(),
+                          child: const Text('Cerrar sesión'),
+                        ),
+                      ] else
+                        const Center(child: CircularProgressIndicator()),
+                    ],
                   ),
-                  TextButton(
-                    onPressed: () =>
-                        ref.read(authRepositoryProvider).cerrarSesion(),
-                    child: const Text('Cerrar sesión'),
-                  ),
-                ],
-              )
-            : const CircularProgressIndicator(),
+                ),
+              ),
+            ),
+          ),
+        ),
       ),
     );
   }

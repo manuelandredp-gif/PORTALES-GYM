@@ -226,7 +226,9 @@ class SupabaseMemberRepository implements MemberRepository {
     } on PostgrestException catch (error) {
       return Fallo(
         DatosInvalidos(
-          error.code == '42501'
+          error.code == 'PGRST202'
+              ? 'Este servicio todavía no está habilitado en tu gimnasio. Contacta con la administración.'
+              : error.code == '42501'
               ? 'No tienes permiso para esta operación.'
               : 'No se pudo guardar. Revisa los datos o inténtalo de nuevo.',
         ),

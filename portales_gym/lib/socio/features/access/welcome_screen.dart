@@ -13,7 +13,9 @@ class WelcomeScreen extends StatelessWidget {
   Widget build(BuildContext context) => const Scaffold(
     body: Stack(
       children: [
-        Positioned.fill(child: GymBackdrop(child: SizedBox.expand())),
+        Positioned.fill(
+          child: GymBackdrop(image: GymImages.male, child: SizedBox.expand()),
+        ),
         SafeArea(child: _WelcomeViewport()),
       ],
     ),
@@ -127,8 +129,8 @@ class _WelcomeHeading extends StatelessWidget {
             ),
             child: Image.asset(
               'assets/images/logo.webp',
-              height: 64,
-              width: 64,
+              height: 48,
+              width: 48,
               fit: BoxFit.cover,
               semanticLabel: 'Portales Gym',
             ),
@@ -154,8 +156,8 @@ class _WelcomeHeading extends StatelessWidget {
           ),
         ],
       ),
-      const SizedBox(height: 32),
-      MobileFeaturePanel(calm: true, child: const _WelcomeStatement()),
+      const SizedBox(height: 80),
+      const _WelcomeStatement(),
     ],
   );
 }
@@ -170,10 +172,10 @@ class _WelcomeStatement extends StatelessWidget {
         'Entrena a tu ritmo.',
         style: Theme.of(context).textTheme.displayLarge,
       ),
-      const SizedBox(height: 20),
+      const SizedBox(height: 16),
       Text(
         'Encuentra tu rutina, consulta tus comidas y registra cada avance.',
-        style: Theme.of(context).textTheme.bodyLarge,
+        style: Theme.of(context).textTheme.bodyMedium,
       ),
     ],
   );

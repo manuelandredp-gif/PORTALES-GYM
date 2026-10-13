@@ -56,4 +56,4 @@ final memberContextProvider = FutureProvider<MemberContext>((ref) async {
   if (context == null) throw result.falloOnull!;
   if (context.id != uid) throw const SesionNecesaria();
   return context;
-});
+}, retry: (_, _) => null);
