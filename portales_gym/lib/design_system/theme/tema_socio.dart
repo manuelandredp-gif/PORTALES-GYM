@@ -3,12 +3,11 @@ import 'package:flutter/material.dart';
 import 'mobile_style.dart';
 
 abstract final class TemaSocio {
-  static const _carbon = Color(0xFF10171C);
-  static const _steel = Color(0xFF1B2932);
+  static const _carbon = Color(0xFF071116);
+  static const _steel = Color(0xFF14232C);
   static const _mist = Color(0xFFB9C6CC);
   static const _chalk = Color(0xFFF5F0E4);
-  static const _gold = Color(0xFFF5CD24);
-  static const _sage = Color(0xFFA6C8BD);
+  static const _gold = Color(0xFFFFD51A);
   static const _error = Color(0xFFFFB5AB);
   static const _line = Color(0xFF40525C);
   static final _dark = _build(false);
@@ -24,7 +23,7 @@ abstract final class TemaSocio {
       brightness: light ? Brightness.light : Brightness.dark,
       primary: light ? _carbon : _gold,
       onPrimary: light ? _chalk : _carbon,
-      secondary: light ? _steel : _sage,
+      secondary: light ? _steel : _gold,
       onSecondary: light ? _chalk : _carbon,
       error: light ? const Color(0xFF9D241F) : _error,
       onError: light ? _chalk : _carbon,
@@ -43,9 +42,9 @@ abstract final class TemaSocio {
       onErrorContainer: light ? const Color(0xFF61110D) : _error,
     );
     TextStyle display(double size) => TextStyle(
-      fontFamily: 'Big Shoulders',
+      fontFamily: 'Inter',
       fontSize: size,
-      fontWeight: FontWeight.w800,
+      fontWeight: FontWeight.w700,
       height: 1.05,
       color: ink,
     );
@@ -57,11 +56,11 @@ abstract final class TemaSocio {
       color: ink,
     );
     final texts = TextTheme(
-      displayLarge: display(48),
-      displayMedium: display(40),
+      displayLarge: display(44),
+      displayMedium: display(34),
       displaySmall: display(34),
       headlineLarge: display(36),
-      headlineMedium: display(32),
+      headlineMedium: display(30),
       headlineSmall: display(26),
       titleLarge: text(21, FontWeight.w700),
       titleMedium: text(17, FontWeight.w700),
@@ -79,6 +78,7 @@ abstract final class TemaSocio {
     const style = MobileStyle(featureSurface: _gold, featureInk: _carbon);
     final shape = RoundedRectangleBorder(
       borderRadius: BorderRadius.circular(style.cardRadius),
+      side: BorderSide(color: colors.outlineVariant),
     );
     return ThemeData(
       useMaterial3: true,
@@ -105,7 +105,9 @@ abstract final class TemaSocio {
           padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 16),
           textStyle: texts.labelLarge?.copyWith(color: colors.onPrimary),
           animationDuration: Duration.zero,
-          shape: shape,
+          shape: RoundedRectangleBorder(
+            borderRadius: BorderRadius.circular(style.cardRadius),
+          ),
         ),
       ),
       outlinedButtonTheme: OutlinedButtonThemeData(
@@ -152,7 +154,7 @@ abstract final class TemaSocio {
         ),
       ),
       cardTheme: CardThemeData(
-        color: surface,
+        color: surface.withValues(alpha: light ? 1 : .90),
         elevation: 0,
         margin: const EdgeInsets.only(bottom: 14),
         shape: shape,
@@ -173,7 +175,13 @@ abstract final class TemaSocio {
         backgroundColor: surface,
         surfaceTintColor: Colors.transparent,
         indicatorColor: colors.primary,
-        labelTextStyle: WidgetStatePropertyAll(texts.labelSmall),
+        labelTextStyle: WidgetStateProperty.resolveWith(
+          (states) => texts.labelSmall?.copyWith(
+            color: states.contains(WidgetState.selected)
+                ? colors.primary
+                : colors.onSurfaceVariant,
+          ),
+        ),
         iconTheme: WidgetStateProperty.resolveWith(
           (states) => IconThemeData(
             color: states.contains(WidgetState.selected)

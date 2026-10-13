@@ -161,23 +161,42 @@ class MachineScreen extends ConsumerWidget {
                 )
               : MobilePage(
                   children: [
-                    Text(
-                      machine['name'],
-                      style: Theme.of(context).textTheme.headlineMedium,
+                    GymHero(
+                      title: machine['name'],
+                      description:
+                          machine['brand_model'] ??
+                          'Conoce su uso antes de entrenar.',
+                      image:
+                          machine['name'].toString().toLowerCase().contains(
+                                'prensa',
+                              ) &&
+                              machine['name'].toString().toLowerCase().contains(
+                                'pierna',
+                              )
+                          ? GymImages.legPress
+                          : GymImages.background,
                     ),
-                    if (machine['brand_model'] != null)
-                      Text(machine['brand_model']),
                     const SizedBox(height: 16),
-                    Text(
-                      machine['instructions'] ?? 'Solicita las indicaciones al entrenador antes de usarla.',
+                    Card(
+                      child: ListTile(
+                        leading: Icon(
+                          Icons.person_outline,
+                          color: Theme.of(context).colorScheme.primary,
+                        ),
+                        title: Text(
+                          machine['instructions'] ?? 'Solicita las indicaciones al entrenador antes de usarla.',
+                        ),
+                      ),
                     ),
                     if (machine['video_url'] is String)
                       MachineVideo(url: machine['video_url'])
                     else
-                      const Padding(
-                        padding: EdgeInsets.symmetric(vertical: 16),
-                        child: Text(
-                          'Este gimnasio aún no ha publicado un video.',
+                      const Card(
+                        child: ListTile(
+                          leading: Icon(Icons.play_circle_outline),
+                          title: Text(
+                            'Este gimnasio aún no ha publicado un video.',
+                          ),
                         ),
                       ),
                     const SizedBox(height: 24),

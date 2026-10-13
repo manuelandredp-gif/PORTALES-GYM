@@ -5,13 +5,31 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
 import '../../../core/models/nutrition.dart';
+import '../../../data/feature_providers.dart';
 import 'nutrition_controller.dart';
 import '../../../design_system/design_system.dart';
 
-class NutritionScreen extends ConsumerWidget {
+class NutritionScreen extends ConsumerStatefulWidget {
   const NutritionScreen({super.key});
   @override
-  Widget build(BuildContext context, WidgetRef ref) => ref
+  ConsumerState<NutritionScreen> createState() => _NutritionScreenState();
+}
+
+class _NutritionScreenState extends ConsumerState<NutritionScreen> {
+  DateTime? _selectedDate;
+  DateTime get _date => _selectedDate ?? ref.read(clockProvider).now();
+  Future<void> _chooseDate() async {
+    final date = await showDatePicker(
+      context: context,
+      initialDate: _date,
+      firstDate: DateTime(2000),
+      lastDate: DateTime(2100),
+    );
+    if (date != null && mounted) setState(() => _selectedDate = date);
+  }
+
+  @override
+  Widget build(BuildContext context) => ref
       .watch(nutritionControllerProvider)
       .when(
         loading: () => const Center(child: CircularProgressIndicator()),
@@ -23,10 +41,46 @@ class NutritionScreen extends ConsumerWidget {
         ),
         data: (state) => MobilePage(
           children: [
-            const MobileHeading(
-              title: 'Tu alimentación',
-              description: 'Comidas y porciones según tu elección, con recetas para prepararlas.',
+            Row(
+              children: [
+                Expanded(
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Text(
+                        ref.watch(memberContextProvider).value?.gymName ??
+                            'Portales Gym',
+                        style: Theme.of(context).textTheme.labelSmall,
+                      ),
+                      Text(
+                        'Tu alimentación',
+                        style: Theme.of(context).textTheme.titleLarge,
+                      ),
+                    ],
+                  ),
+                ),
+                Icon(
+                  Icons.auto_awesome,
+                  color: Theme.of(context).colorScheme.primary,
+                  size: 20,
+                ),
+                IconButton(
+                  onPressed: _chooseDate,
+                  tooltip: 'Elegir día del plan',
+                  icon: const Icon(Icons.calendar_month_outlined),
+                ),
+              ],
             ),
+            Text(
+              'Vista del plan vigente · ${_date.day}/${_date.month}/${_date.year}',
+              style: Theme.of(context).textTheme.bodySmall,
+            ),
+            const SizedBox(height: 12),
+            _PlanWeek(
+              selected: _date,
+              onChanged: (date) => setState(() => _selectedDate = date),
+            ),
+            const SizedBox(height: 12),
             if (state.message != null) Text(state.message!),
             if (state.plan == null)
               const MobileEmptyState(
@@ -37,21 +91,51 @@ class NutritionScreen extends ConsumerWidget {
             if (state.plan != null) ...[
               NutritionTotals(plan: state.plan!),
               const SizedBox(height: 20),
-              Text(
-                'Tus comidas',
-                style: Theme.of(context).textTheme.titleLarge,
+              Wrap(
+                alignment: WrapAlignment.spaceBetween,
+                crossAxisAlignment: WrapCrossAlignment.center,
+                spacing: 18,
+                children: [
+                  Text(
+                    'Tus comidas',
+                    style: Theme.of(context).textTheme.titleLarge,
+                  ),
+                  TextButton(
+                    onPressed: () => context.push('/recetas'),
+                    child: const Text('Ver todas →'),
+                  ),
+                ],
               ),
               const SizedBox(height: 16),
               for (final meal in state.plan!.meals)
-                MobileActionRow(
-                  icon: Icons.restaurant_outlined,
-                  title: meal.recipe.name,
-                  detail:
-                      '${_mealName(meal.type)}: ${meal.kcal.toStringAsFixed(0)} kcal, ${meal.recipe.minutes} min',
-                  onTap: () => context.push('/nutricion/comida/${meal.id}'),
-                ),
+                if (GymImages.recipe(meal.recipe.name) case final String photo)
+                  GymPhotoCard(
+                    title: meal.recipe.name,
+                    detail:
+                        '${meal.kcal.toStringAsFixed(0)} kcal · ${meal.recipe.minutes} min · Ver receta',
+                    caption: '${_mealName(meal.type)} · Foto ilustrativa',
+                    image: photo,
+                    onTap: () => context.push('/nutricion/comida/${meal.id}'),
+                  )
+                else
+                  MobileActionRow(
+                    icon: Icons.restaurant_outlined,
+                    title: meal.recipe.name,
+                    detail:
+                        '${_mealName(meal.type)}: ${meal.kcal.toStringAsFixed(0)} kcal, ${meal.recipe.minutes} min',
+                    onTap: () => context.push('/nutricion/comida/${meal.id}'),
+                  ),
             ],
             const SizedBox(height: 16),
+            if (state.plan != null)
+              ExpansionTile(
+                title: const Text('Objetivos diarios estimados'),
+                children: [
+                  Text(
+                    '${state.plan!.targetKcal.toStringAsFixed(0)} kcal · P ${state.plan!.targetProtein.toStringAsFixed(0)} g · C ${state.plan!.targetCarbs.toStringAsFixed(0)} g · G ${state.plan!.targetFat.toStringAsFixed(0)} g',
+                  ),
+                ],
+              ),
             FilledButton.icon(
               onPressed: state.busy
                   ? null
@@ -68,6 +152,11 @@ class NutritionScreen extends ConsumerWidget {
               ),
             ),
             const SizedBox(height: 16),
+            Text(
+              'Revisa el plan con tu nutricionista.',
+              style: Theme.of(context).textTheme.bodySmall,
+            ),
+            const SizedBox(height: 16),
             OutlinedButton(
               onPressed: () => context.push('/recetas'),
               child: const Text('Explorar recetas y preparación'),
@@ -75,6 +164,74 @@ class NutritionScreen extends ConsumerWidget {
           ],
         ),
       );
+}
+
+/// El calendario consulta la misma plantilla diaria vigente; no muestra registros de consumo ni planes históricos.
+class _PlanWeek extends StatelessWidget {
+  const _PlanWeek({required this.selected, required this.onChanged});
+  final DateTime selected;
+  final ValueChanged<DateTime> onChanged;
+  @override
+  Widget build(BuildContext context) {
+    final first = DateTime(
+      selected.year,
+      selected.month,
+      selected.day,
+    ).subtract(Duration(days: selected.weekday - 1));
+    final theme = Theme.of(context);
+    final scaler = MediaQuery.textScalerOf(context);
+    return SizedBox(
+      height: scaler.scale(20) * 2 + 20,
+      child: ListView.separated(
+        scrollDirection: Axis.horizontal,
+        itemCount: 7,
+        separatorBuilder: (_, _) => const SizedBox(width: 4),
+        itemBuilder: (context, index) {
+          final date = first.add(Duration(days: index));
+          final active =
+              date.day == selected.day && date.month == selected.month;
+          final ink = active
+              ? theme.colorScheme.onPrimary
+              : theme.colorScheme.onSurfaceVariant;
+          return Semantics(
+            selected: active,
+            label: 'Ver plan vigente el ${date.day}/${date.month}/${date.year}',
+            child: SizedBox(
+              width: (scaler.scale(22) + 24).clamp(48, double.infinity),
+              child: FilledButton(
+                onPressed: () => onChanged(date),
+                style: FilledButton.styleFrom(
+                  padding: const EdgeInsets.all(8),
+                  minimumSize: const Size(48, 48),
+                  backgroundColor: active
+                      ? theme.colorScheme.primary
+                      : theme.colorScheme.surface,
+                  foregroundColor: ink,
+                  shape: RoundedRectangleBorder(
+                    borderRadius: BorderRadius.circular(10),
+                  ),
+                ),
+                child: Column(
+                  mainAxisAlignment: MainAxisAlignment.center,
+                  children: [
+                    Text(
+                      const ['L', 'M', 'M', 'J', 'V', 'S', 'D'][index],
+                      style: theme.textTheme.labelSmall?.copyWith(color: ink),
+                    ),
+                    const SizedBox(height: 6),
+                    Text(
+                      '${date.day}',
+                      style: theme.textTheme.labelMedium?.copyWith(color: ink),
+                    ),
+                  ],
+                ),
+              ),
+            ),
+          );
+        },
+      ),
+    );
+  }
 }
 
 class NutritionTotals extends StatelessWidget {
@@ -93,58 +250,153 @@ class _NutritionNumbers extends StatelessWidget {
     crossAxisAlignment: CrossAxisAlignment.start,
     children: [
       Text(
-        '${plan.actualKcal.toStringAsFixed(0)} kcal',
-        style: Theme.of(context).textTheme.displaySmall,
-      ),
-      const SizedBox(height: 8),
-      const Text('En las comidas de este plan'),
-      const SizedBox(height: 24),
-      Wrap(
-        spacing: 16,
-        runSpacing: 16,
-        children: [
-          _MacroAmount(label: 'Proteína', value: plan.actualProtein),
-          _MacroAmount(label: 'Carbohidratos', value: plan.actualCarbs),
-          _MacroAmount(label: 'Grasas', value: plan.actualFat),
-        ],
-      ),
-      const SizedBox(height: 16),
-      ExpansionTile(
-        tilePadding: EdgeInsets.zero,
-        childrenPadding: const EdgeInsets.only(bottom: 12),
-        title: const Text('Objetivos diarios estimados'),
-        children: [
-          Align(
-            alignment: AlignmentDirectional.centerStart,
-            child: Text(
-              '${plan.targetKcal.toStringAsFixed(0)} kcal\nProteína ${plan.targetProtein.toStringAsFixed(1)} g\nCarbohidratos ${plan.targetCarbs.toStringAsFixed(1)} g\nGrasas ${plan.targetFat.toStringAsFixed(1)} g',
-            ),
-          ),
-        ],
+        'Resumen nutricional',
+        style: Theme.of(context).textTheme.titleMedium,
       ),
       const SizedBox(height: 12),
+      LayoutBuilder(
+        builder: (context, constraints) {
+          final ring = _PlanEnergy(plan: plan);
+          final bars = Column(
+            children: [
+              _MacroBar(
+                label: 'Proteína',
+                value: plan.actualProtein,
+                target: plan.targetProtein,
+              ),
+              _MacroBar(
+                label: 'Carbohidratos',
+                value: plan.actualCarbs,
+                target: plan.targetCarbs,
+              ),
+              _MacroBar(
+                label: 'Grasas',
+                value: plan.actualFat,
+                target: plan.targetFat,
+              ),
+            ],
+          );
+          if (constraints.maxWidth < 240 ||
+              MediaQuery.textScalerOf(context).scale(16) > 24) {
+            return Column(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: [
+                Center(child: ring),
+                const SizedBox(height: 24),
+                bars,
+              ],
+            );
+          }
+          return Row(
+            children: [
+              ring,
+              const SizedBox(width: 20),
+              Expanded(child: bars),
+            ],
+          );
+        },
+      ),
+      const SizedBox(height: 16),
       Text(
-        'Revisa el plan con tu nutricionista.',
+        'Valores del plan; no es consumo registrado.',
         style: Theme.of(context).textTheme.bodySmall,
       ),
     ],
   );
 }
 
-class _MacroAmount extends StatelessWidget {
-  const _MacroAmount({required this.label, required this.value});
-  final String label;
-  final double value;
+class _PlanEnergy extends StatelessWidget {
+  const _PlanEnergy({required this.plan});
+  final NutritionPlan plan;
   @override
-  Widget build(BuildContext context) => Column(
-    crossAxisAlignment: CrossAxisAlignment.start,
-    children: [
-      Text(label, style: Theme.of(context).textTheme.bodySmall),
-      Text(
-        '${value.toStringAsFixed(1)} g',
-        style: Theme.of(context).textTheme.headlineSmall,
+  Widget build(BuildContext context) {
+    if (MediaQuery.textScalerOf(context).scale(16) > 24) {
+      return Column(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          Text(
+            plan.actualKcal.toStringAsFixed(0),
+            style: Theme.of(context).textTheme.headlineSmall,
+          ),
+          const SizedBox(height: 8),
+          Text('kcal del plan', style: Theme.of(context).textTheme.bodyMedium),
+        ],
+      );
+    }
+    return SizedBox.square(
+      dimension: 116,
+      child: Stack(
+        alignment: Alignment.center,
+        children: [
+          Positioned.fill(
+            child: CircularProgressIndicator(
+              value: plan.targetKcal > 0
+                  ? (plan.actualKcal / plan.targetKcal).clamp(0, 1)
+                  : 0,
+              strokeWidth: 8,
+              backgroundColor: Theme.of(context).colorScheme.outlineVariant,
+              strokeCap: StrokeCap.round,
+            ),
+          ),
+          Padding(
+            padding: const EdgeInsets.all(14),
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                Text(
+                  plan.actualKcal.toStringAsFixed(0),
+                  style: Theme.of(context).textTheme.headlineSmall,
+                ),
+                Text(
+                  'kcal del plan',
+                  textAlign: TextAlign.center,
+                  style: Theme.of(context).textTheme.labelSmall,
+                ),
+              ],
+            ),
+          ),
+        ],
       ),
-    ],
+    );
+  }
+}
+
+class _MacroBar extends StatelessWidget {
+  const _MacroBar({
+    required this.label,
+    required this.value,
+    required this.target,
+  });
+  final String label;
+  final double value, target;
+  @override
+  Widget build(BuildContext context) => Padding(
+    padding: const EdgeInsets.only(bottom: 10),
+    child: Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Wrap(
+          spacing: 8,
+          children: [
+            Text(label, style: Theme.of(context).textTheme.bodySmall),
+            Text(
+              '${value.toStringAsFixed(0)} g',
+              style: Theme.of(context).textTheme.labelSmall,
+            ),
+          ],
+        ),
+        const SizedBox(height: 6),
+        LinearProgressIndicator(
+          color: label == 'Proteína'
+              ? MobileStyle.of(context).proteinColor
+              : label == 'Grasas'
+              ? MobileStyle.of(context).fatColor
+              : Theme.of(context).colorScheme.primary,
+          value: target > 0 ? (value / target).clamp(0, 1) : 0,
+          backgroundColor: Theme.of(context).colorScheme.outlineVariant,
+        ),
+      ],
+    ),
   );
 }
 
@@ -172,10 +424,7 @@ class MealDetailScreen extends ConsumerWidget {
             final meal = meals.single;
             return MobilePage(
               children: [
-                Text(
-                  meal.recipe.name,
-                  style: Theme.of(context).textTheme.headlineMedium,
-                ),
+                RecipeTitle(name: meal.recipe.name),
                 Text(
                   '${meal.kcal.toStringAsFixed(0)} kcal · P ${meal.protein.toStringAsFixed(1)} g · C ${meal.carbs.toStringAsFixed(1)} g · G ${meal.fat.toStringAsFixed(1)} g',
                 ),
@@ -240,6 +489,25 @@ class RecipePreparation extends StatelessWidget {
   Widget build(BuildContext context) => Column(
     crossAxisAlignment: CrossAxisAlignment.start,
     children: [
+      if (GymImages.recipe(recipe.name) case final String photo) ...[
+        ClipRRect(
+          borderRadius: BorderRadius.circular(24),
+          child: Image.asset(
+            photo,
+            height: 220,
+            width: double.infinity,
+            fit: BoxFit.cover,
+            excludeFromSemantics: true,
+            cacheWidth: 720,
+          ),
+        ),
+        const SizedBox(height: 8),
+        Text(
+          'Foto ilustrativa; consulta las cantidades de tu receta.',
+          style: Theme.of(context).textTheme.bodySmall,
+        ),
+        const SizedBox(height: 24),
+      ],
       Text('Ingredientes', style: Theme.of(context).textTheme.titleLarge),
       for (final ingredient in recipe.ingredients)
         Padding(
@@ -251,9 +519,22 @@ class RecipePreparation extends StatelessWidget {
       const SizedBox(height: 16),
       Text('Cómo preparar', style: Theme.of(context).textTheme.titleLarge),
       for (var i = 0; i < recipe.instructions.length; i++)
-        Padding(
-          padding: const EdgeInsets.symmetric(vertical: 8),
-          child: Text('${i + 1}. ${recipe.instructions[i]}'),
+        Card(
+          child: Padding(
+            padding: const EdgeInsets.all(18),
+            child: Row(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                CircleAvatar(
+                  backgroundColor: Theme.of(context).colorScheme.primary,
+                  foregroundColor: Theme.of(context).colorScheme.onPrimary,
+                  child: Text('${i + 1}'),
+                ),
+                const SizedBox(width: 16),
+                Expanded(child: Text(recipe.instructions[i])),
+              ],
+            ),
+          ),
         ),
       const SizedBox(height: 16),
       const Text(
@@ -272,3 +553,29 @@ String _mealName(String type) => switch (type) {
   'snack' => 'Entre comidas',
   _ => type,
 };
+
+class RecipeTitle extends StatelessWidget {
+  const RecipeTitle({super.key, required this.name});
+  final String name;
+  @override
+  Widget build(BuildContext context) {
+    final split = name.toLowerCase().lastIndexOf('y verduras');
+    if (split < 0) {
+      return Text(name, style: Theme.of(context).textTheme.headlineMedium);
+    }
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Text(
+          name.substring(0, split).trim(),
+          style: Theme.of(context).textTheme.headlineMedium,
+        ),
+        Text(
+          name.substring(split),
+          style: Theme.of(context).textTheme.headlineMedium
+              ?.copyWith(color: Theme.of(context).colorScheme.primary),
+        ),
+      ],
+    );
+  }
+}

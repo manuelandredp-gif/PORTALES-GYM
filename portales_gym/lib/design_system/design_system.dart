@@ -13,3 +13,5 @@ export 'tokens/tipografia.dart';
 export 'widgets/widgets.dart';
 export 'theme/mobile_style.dart';
 export 'widgets/mobile_widgets.dart';
+
+export 'widgets/gym_visuals.dart';

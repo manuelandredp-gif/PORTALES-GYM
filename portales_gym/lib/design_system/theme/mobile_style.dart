@@ -5,12 +5,14 @@ class MobileStyle extends ThemeExtension<MobileStyle> {
   const MobileStyle({
     required this.featureSurface,
     required this.featureInk,
-    this.pageInset = 24,
-    this.sectionGap = 28,
+    this.proteinColor = const Color(0xFF79D4BD),
+    this.fatColor = const Color(0xFFFFAD83),
+    this.pageInset = 18,
+    this.sectionGap = 24,
     this.cardRadius = 18,
     this.featureRadius = 28,
   });
-  final Color featureSurface, featureInk;
+  final Color featureSurface, featureInk, proteinColor, fatColor;
   final double pageInset, sectionGap, cardRadius, featureRadius;
   static MobileStyle of(BuildContext context) {
     final value = Theme.of(context).extension<MobileStyle>();
@@ -22,6 +24,8 @@ class MobileStyle extends ThemeExtension<MobileStyle> {
   MobileStyle copyWith({
     Color? featureSurface,
     Color? featureInk,
+    Color? proteinColor,
+    Color? fatColor,
     double? pageInset,
     double? sectionGap,
     double? cardRadius,
@@ -29,6 +33,8 @@ class MobileStyle extends ThemeExtension<MobileStyle> {
   }) => MobileStyle(
     featureSurface: featureSurface ?? this.featureSurface,
     featureInk: featureInk ?? this.featureInk,
+    proteinColor: proteinColor ?? this.proteinColor,
+    fatColor: fatColor ?? this.fatColor,
     pageInset: pageInset ?? this.pageInset,
     sectionGap: sectionGap ?? this.sectionGap,
     cardRadius: cardRadius ?? this.cardRadius,
@@ -41,6 +47,8 @@ class MobileStyle extends ThemeExtension<MobileStyle> {
     return MobileStyle(
       featureSurface: Color.lerp(featureSurface, other.featureSurface, t)!,
       featureInk: Color.lerp(featureInk, other.featureInk, t)!,
+      proteinColor: Color.lerp(proteinColor, other.proteinColor, t)!,
+      fatColor: Color.lerp(fatColor, other.fatColor, t)!,
       pageInset: mix(pageInset, other.pageInset),
       sectionGap: mix(sectionGap, other.sectionGap),
       cardRadius: mix(cardRadius, other.cardRadius),

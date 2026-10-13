@@ -4,7 +4,6 @@ import 'package:go_router/go_router.dart';
 
 import '../../../data/providers.dart';
 import '../../../data/supabase/supabase_init.dart';
-import 'welcome_background.dart';
 import '../../../design_system/design_system.dart';
 
 class WelcomeScreen extends StatelessWidget {
@@ -14,7 +13,7 @@ class WelcomeScreen extends StatelessWidget {
   Widget build(BuildContext context) => const Scaffold(
     body: Stack(
       children: [
-        Positioned.fill(child: WelcomeBackground()),
+        Positioned.fill(child: GymBackdrop(child: SizedBox.expand())),
         SafeArea(child: _WelcomeViewport()),
       ],
     ),

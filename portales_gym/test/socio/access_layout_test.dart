@@ -84,7 +84,11 @@ void main() {
       ),
     );
     await tester.pumpAndSettle();
-    final logo = tester.getRect(find.byType(Image));
+    final logo = tester.getRect(
+      find.byWidgetPredicate(
+        (widget) => widget is Image && widget.semanticLabel == 'Portales Gym',
+      ),
+    );
     final heading = tester.getRect(find.text('Entrena a tu ritmo.'));
     final primary = tester.getRect(find.byType(FilledButton));
     final secondary = tester.getRect(find.byType(OutlinedButton));

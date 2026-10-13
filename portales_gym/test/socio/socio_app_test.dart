@@ -90,9 +90,6 @@ void main() {
       TemaSocio.oscuro.scaffoldBackgroundColor,
     );
     expect(tema.textTheme.bodyMedium?.fontFamily, AppTipografia.familiaTexto);
-    expect(
-      tema.textTheme.displayLarge?.fontFamily,
-      AppTipografia.familiaTitulos,
-    );
+    expect(tema.textTheme.displayLarge?.fontFamily, AppTipografia.familiaTexto);
   });
 }

@@ -5,6 +5,24 @@ import 'package:portales_gym/routing/member_redirect.dart';
 import 'package:portales_gym/socio/features/machines/machine_screens.dart';
 
 void main() {
+  test(
+    'La foto real del perfil se conserva en caché y no se crea si falta',
+    () {
+      final context = MemberContext.fromJson({
+        'id': 'a',
+        'gym_id': 'g',
+        'avatar_url': 'https://gym.example/avatar-a.jpg',
+      });
+      expect(
+        MemberContext.fromJson(context.toJson()).avatarUrl,
+        context.avatarUrl,
+      );
+      expect(
+        MemberContext.fromJson({'id': 'b', 'gym_id': 'g'}).avatarUrl,
+        isNull,
+      );
+    },
+  );
   test('Normaliza coma decimal y conserva edad/días como enteros para SQL', () {
     final draft = OnboardingDraft(
       answers: {

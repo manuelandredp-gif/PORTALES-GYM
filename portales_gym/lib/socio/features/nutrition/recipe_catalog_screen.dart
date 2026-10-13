@@ -93,10 +93,7 @@ class RecipeDetailScreen extends ConsumerWidget {
               const Center(child: Text('La receta no está disponible.')),
           data: (recipe) => MobilePage(
             children: [
-              Text(
-                recipe.name,
-                style: Theme.of(context).textTheme.headlineMedium,
-              ),
+              RecipeTitle(name: recipe.name),
               Text(
                 '${recipe.kcal.toStringAsFixed(0)} kcal por porción base · ${recipe.minutes} min',
               ),

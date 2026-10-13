@@ -17,24 +17,23 @@ class HomeScreen extends ConsumerWidget {
     final nutrition = ref.watch(nutritionControllerProvider);
     return MobilePage(
       children: [
-        MobileHeading(
+        GymHero(
           title: member == null
               ? 'Tu espacio de entrenamiento'
               : 'Hola, ${member.name.split(' ').first}',
           description: 'Tu entrenamiento y alimentación, a mano.',
+          image: GymImages.athlete(member?.sex),
         ),
-        MobileFeaturePanel(
-          child: _TrainingFeature(
-            title: routine.value?.title ?? 'Tu próxima sesión',
-            detail: routine.isLoading
-                ? 'Cargando tu rutina…'
-                : routine.hasError
-                ? 'Consulta tu rutina o vuelve a intentar cargarla.'
-                : routine.value == null
-                ? 'Prepara un plan para comenzar y adaptarlo con tu entrenador.'
-                : '${routine.value!.days.length} días en tu plan de entrenamiento.',
-            ready: routine.value != null,
-          ),
+        _TrainingFeature(
+          title: routine.value?.title ?? 'Tu próxima sesión',
+          detail: routine.isLoading
+              ? 'Cargando tu rutina…'
+              : routine.hasError
+              ? 'Consulta tu rutina o vuelve a intentar cargarla.'
+              : routine.value == null
+              ? 'Prepara un plan para comenzar y adaptarlo con tu entrenador.'
+              : '${routine.value!.days.length} días en tu plan de entrenamiento.',
+          ready: routine.value != null,
         ),
         const SizedBox(height: 32),
         Text('Para tu día', style: Theme.of(context).textTheme.titleLarge),
@@ -76,25 +75,34 @@ class _TrainingFeature extends StatelessWidget {
   final String title, detail;
   final bool ready;
   @override
-  Widget build(BuildContext context) => Column(
-    crossAxisAlignment: CrossAxisAlignment.stretch,
-    children: [
-      const Align(
-        alignment: AlignmentDirectional.centerStart,
-        child: Icon(Icons.fitness_center, size: 32),
-      ),
-      const SizedBox(height: 24),
-      Text(title, style: Theme.of(context).textTheme.displaySmall),
-      const SizedBox(height: 12),
-      Text(detail, style: Theme.of(context).textTheme.bodyMedium),
-      const SizedBox(height: 24),
-      FilledButton(
-        onPressed: () => context.go('/rutinas'),
-        child: Text(
-          ready ? 'Ver mi entrenamiento' : 'Ir a mi entrenamiento',
-          textAlign: TextAlign.center,
+  Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    final ink = theme.colorScheme.onPrimary;
+    return FilledButton.icon(
+      onPressed: () => context.go('/rutinas'),
+      icon: const Icon(Icons.fitness_center, size: 32),
+      label: Padding(
+        padding: const EdgeInsets.symmetric(vertical: 8),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Text(
+              title,
+              style: theme.textTheme.titleLarge?.copyWith(color: ink),
+            ),
+            const SizedBox(height: 8),
+            Text(
+              detail,
+              style: theme.textTheme.bodySmall?.copyWith(color: ink),
+            ),
+            const SizedBox(height: 8),
+            Text(
+              ready ? 'Ver mi entrenamiento' : 'Ir a mi entrenamiento',
+              style: theme.textTheme.labelMedium?.copyWith(color: ink),
+            ),
+          ],
         ),
       ),
-    ],
-  );
+    );
+  }
 }

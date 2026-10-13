@@ -8,6 +8,7 @@ class MemberContext {
     required this.role,
     this.memberCode,
     this.phone,
+    this.avatarUrl,
     this.birthDate,
     this.sex,
     this.onboardingDone = false,
@@ -21,7 +22,7 @@ class MemberContext {
   });
 
   final String id, gymId, name, email, role, gymName, gymSlug, gymTimezone;
-  final String? memberCode, phone, sex, membershipStatus;
+  final String? memberCode, phone, sex, membershipStatus, avatarUrl;
   final DateTime? birthDate, membershipEnd, membershipStart;
   final bool onboardingDone, healthConsent;
 
@@ -47,6 +48,7 @@ class MemberContext {
       role: json['role'] as String? ?? 'socio',
       memberCode: json['member_code'] as String?,
       phone: json['phone'] as String?,
+      avatarUrl: json['avatar_url'] as String?,
       sex: json['sex'] as String?,
       birthDate: _date(json['birth_date']),
       onboardingDone: json['onboarding_done'] == true,
@@ -67,6 +69,7 @@ class MemberContext {
     'email': email,
     'role': role,
     'phone': phone,
+    'avatar_url': avatarUrl,
     'sex': sex,
     'birth_date': birthDate?.toIso8601String(),
     'member_code': memberCode,

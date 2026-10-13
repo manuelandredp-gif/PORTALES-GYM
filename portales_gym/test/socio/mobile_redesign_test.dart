@@ -1,4 +1,8 @@
+import 'dart:convert';
+
 import 'package:flutter/material.dart';
+import 'package:qr_flutter/qr_flutter.dart';
+import 'package:clock/clock.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:go_router/go_router.dart';
@@ -36,6 +40,7 @@ Future<GoRouter> _mount(
   String path, {
   double scale = 1,
   bool empty = false,
+  String? sex = 'femenino',
 }) async {
   tester.view.physicalSize = scale == 1
       ? const Size(360, 800)
@@ -54,6 +59,7 @@ Future<GoRouter> _mount(
       name: 'Ana Flores',
       email: 'ana@test.example',
       role: 'socio',
+      sex: sex,
       memberCode: '1428',
       gymName: 'Portales Gym',
       healthConsent: true,
@@ -160,6 +166,7 @@ Future<GoRouter> _mount(
   await tester.pumpWidget(
     ProviderScope(
       overrides: [
+        clockProvider.overrideWithValue(Clock.fixed(DateTime(2026, 10, 13))),
         machineProvider('GYM-preview').overrideWith(
           (ref) async => {
             'id': 'machine-preview',
@@ -206,10 +213,14 @@ Future<GoRouter> _mount(
   );
   await tester.pumpAndSettle();
   if (find.byType(Image).evaluate().isNotEmpty) {
+    final images = tester
+        .widgetList<Image>(find.byType(Image))
+        .map((image) => image.image)
+        .toSet();
+    final imageContext = tester.element(find.byType(Image).first);
     await tester.runAsync(
-      () => precacheImage(
-        const AssetImage('assets/images/logo.webp'),
-        tester.element(find.byType(Image).first),
+      () => Future.wait(
+        images.map((provider) => precacheImage(provider, imageContext)),
       ),
     );
     await tester.pumpAndSettle();
@@ -256,6 +267,75 @@ void main() {
       });
     }
   }
+  for (final path in ['/inicio', '/rutinas']) {
+    testWidgets('referencia masculina funcional $path', (tester) async {
+      await _mount(tester, path, sex: 'masculino');
+      expect(tester.takeException(), isNull);
+      await captureLayoutPreview(
+        tester,
+        path == '/inicio' ? 'movil-inicio-hombre' : 'movil-rutinas-hombre',
+      );
+      await tester.pumpWidget(const SizedBox.shrink());
+    });
+  }
+  testWidgets('seleccionar día consulta el plan vigente y su comida real', (
+    tester,
+  ) async {
+    await _mount(tester, '/nutricion');
+    expect(find.text('Vista del plan vigente · 13/10/2026'), findsOneWidget);
+    await tester.tap(find.widgetWithText(FilledButton, '14'));
+    await tester.pumpAndSettle();
+    expect(find.text('Vista del plan vigente · 14/10/2026'), findsOneWidget);
+    expect(find.text('520'), findsOneWidget);
+    final meal = find.text('Pollo con arroz y verduras');
+    await tester.ensureVisible(meal);
+    await tester.pumpAndSettle();
+    await tester.tap(meal);
+    await tester.pumpAndSettle();
+    expect(find.byType(MealDetailScreen), findsOneWidget);
+    expect(find.text('Ingredientes'), findsOneWidget);
+    await tester.pumpWidget(const SizedBox.shrink());
+  });
+  testWidgets(
+    'QR del perfil contiene identificación real y no una credencial de acceso',
+    (tester) async {
+      await _mount(tester, '/perfil');
+      await tester.tap(find.byTooltip('Mostrar mi QR de socio'));
+      await tester.pumpAndSettle();
+      final actual =
+          tester
+                  .widget<CustomPaint>(
+                    find.byWidgetPredicate(
+                      (w) => w is CustomPaint && w.painter is QrPainter,
+                    ),
+                  )
+                  .painter
+              as QrPainter;
+      final expected = QrPainter(
+        data: jsonEncode({
+          'type': 'member_identity',
+          'gym_id': 'gym-a',
+          'member_code': '1428',
+        }),
+        version: QrVersions.auto,
+        gapless: true,
+      );
+      await tester.runAsync(() async {
+        final rendered = await actual.toImageData(200);
+        final correct = await expected.toImageData(200);
+        expect(
+          rendered!.buffer.asUint8List(),
+          orderedEquals(correct!.buffer.asUint8List()),
+        );
+      });
+      expect(find.textContaining('Recepción verifica'), findsOneWidget);
+      await captureLayoutPreview(tester, 'movil-perfil-qr');
+      await tester.tap(find.text('Cerrar'));
+      await tester.pumpAndSettle();
+      expect(find.byType(QrImageView), findsNothing);
+      await tester.pumpWidget(const SizedBox.shrink());
+    },
+  );
   testWidgets('acción de inicio abre rutinas y navegación abre comidas', (
     tester,
   ) async {

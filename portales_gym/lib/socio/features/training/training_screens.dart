@@ -4,6 +4,7 @@ import 'package:go_router/go_router.dart';
 
 import '../../../core/models/training.dart';
 import 'training_providers.dart';
+import '../../../data/feature_providers.dart';
 import '../../../design_system/design_system.dart';
 
 class RoutinesScreen extends ConsumerStatefulWidget {
@@ -29,8 +30,9 @@ class _RoutinesScreenState extends ConsumerState<RoutinesScreen> {
   @override
   Widget build(BuildContext context) => MobilePage(
     children: [
-      const MobileHeading(
+      GymHero(
         title: 'Tu entrenamiento',
+        image: GymImages.athlete(ref.watch(memberContextProvider).value?.sex),
         description:
             'Elige un día, revisa tus ejercicios y registra tu sesión.',
       ),
@@ -75,19 +77,35 @@ class _RoutinesScreenState extends ConsumerState<RoutinesScreen> {
                       const SizedBox(height: 24),
                       for (final day in routine.days)
                         MobileActionRow(
+                          image: day.name.toLowerCase().contains('inferior')
+                              ? GymImages.workoutLower
+                              : day.name.toLowerCase().contains('superior')
+                              ? GymImages.workoutUpper
+                              : GymImages.background,
                           icon: Icons.fitness_center,
                           title: day.name,
+                          eyebrow: 'Día ${day.index}',
                           detail:
-                              'Día ${day.index}: ${day.items.length} ejercicios',
+                              '${day.items.length} ${day.items.length == 1 ? 'ejercicio' : 'ejercicios'}',
                           onTap: () => context.push('/rutinas/dia/${day.id}'),
                         ),
                     ],
                   ),
           ),
       const SizedBox(height: 24),
-      OutlinedButton(
-        onPressed: () => context.push('/records'),
-        child: const Text('Mis récords'),
+      MobileActionRow(
+        icon: Icons.emoji_events_outlined,
+        title: 'Mis récords',
+        detail: 'Revisa tu progreso y logros',
+        image: GymImages.background,
+        onTap: () => context.push('/records'),
+      ),
+      MobileActionRow(
+        icon: Icons.trending_up,
+        title: 'Mantén la constancia',
+        detail: 'Cada entrenamiento te acerca a tus objetivos.',
+        image: GymImages.background,
+        onTap: () => context.go('/progreso'),
       ),
     ],
   );

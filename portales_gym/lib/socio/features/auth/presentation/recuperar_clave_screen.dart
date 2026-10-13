@@ -42,50 +42,57 @@ class _RecuperarClaveScreenState extends ConsumerState<RecuperarClaveScreen> {
     final textos = Theme.of(context).textTheme;
 
     return Scaffold(
-      appBar: AppBar(title: const Text('Recuperar contraseña')),
-      body: SafeArea(
-        child: SingleChildScrollView(
-          child: Padding(
-            padding: const EdgeInsets.all(AppEspaciado.xxl),
-            child: _enviado
-                ? _Enviado(correo: _correo.text.trim())
-                : Form(
-                    key: _formKey,
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.stretch,
-                      children: [
-                        const MobileHeading(
-                          title: 'Recupera tu acceso',
-                          description: 'Te ayudamos a volver a tu cuenta.',
-                        ),
-                        Text(
-                          'Te enviaremos un enlace a tu correo para crear una nueva contraseña.',
-                          style: textos.bodyMedium,
-                        ),
-                        const SizedBox(height: AppEspaciado.xxxl),
-                        CajaError(mensaje: estado.error?.mensaje),
-                        CampoTexto(
-                          etiqueta: 'Correo',
-                          controller: _correo,
-                          keyboardType: TextInputType.emailAddress,
-                          textInputAction: TextInputAction.done,
-                          autofillHints: const [AutofillHints.email],
-                          validator: Validadores.correo,
-                          onChanged: (_) => ref
-                              .read(authControllerProvider.notifier)
-                              .limpiarError(),
-                          onSubmitted: (_) => _enviar(),
-                        ),
-                        const SizedBox(height: 28),
-                        BotonPrimario(
-                          texto: 'Enviar enlace',
-                          cargando: estado.cargando,
-                          onPressed: _enviar,
-                        ),
-                        const SizedBox(height: AppEspaciado.l),
-                      ],
+      appBar: AppBar(title: const Text('Portales Gym')),
+      body: GymBackdrop(
+        image: GymImages.security,
+        child: SafeArea(
+          child: SingleChildScrollView(
+            child: Padding(
+              padding: const EdgeInsets.all(AppEspaciado.xxl),
+              child: _enviado
+                  ? _Enviado(correo: _correo.text.trim())
+                  : Form(
+                      key: _formKey,
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.stretch,
+                        children: [
+                          const GymHero(
+                            accent: 'tu acceso',
+                            image: GymImages.security,
+                            title: 'Recupera tu acceso',
+                            icon: Icons.lock_outline,
+                            description: 'Te ayudamos a volver a tu cuenta.',
+                          ),
+                          Text(
+                            'Te enviaremos un enlace a tu correo para crear una nueva contraseña.',
+                            style: textos.bodyMedium,
+                          ),
+                          const SizedBox(height: AppEspaciado.xxxl),
+                          CajaError(mensaje: estado.error?.mensaje),
+                          CampoTexto(
+                            etiqueta: 'Correo',
+                            iconoInicio: Icons.mail_outline,
+                            controller: _correo,
+                            keyboardType: TextInputType.emailAddress,
+                            textInputAction: TextInputAction.done,
+                            autofillHints: const [AutofillHints.email],
+                            validator: Validadores.correo,
+                            onChanged: (_) => ref
+                                .read(authControllerProvider.notifier)
+                                .limpiarError(),
+                            onSubmitted: (_) => _enviar(),
+                          ),
+                          const SizedBox(height: 28),
+                          BotonPrimario(
+                            texto: 'Enviar enlace',
+                            cargando: estado.cargando,
+                            onPressed: _enviar,
+                          ),
+                          const SizedBox(height: AppEspaciado.l),
+                        ],
+                      ),
                     ),
-                  ),
+            ),
           ),
         ),
       ),

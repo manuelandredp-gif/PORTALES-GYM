@@ -9,21 +9,36 @@ class MemberShell extends ConsumerWidget {
   const MemberShell({super.key, required this.navigation});
   final StatefulNavigationShell navigation;
   @override
-  Widget build(BuildContext context, WidgetRef ref) => Scaffold(
-    appBar: AppBar(
-      title: Text(
-        ref.watch(memberContextProvider).value?.gymName ?? 'Tu gimnasio',
+  Widget build(BuildContext context, WidgetRef ref) => GymBackdrop(
+    image: navigation.currentIndex < 2
+        ? GymImages.athlete(ref.watch(memberContextProvider).value?.sex)
+        : GymImages.background,
+    child: Scaffold(
+      backgroundColor: Colors.transparent,
+      appBar: navigation.currentIndex == 2
+          ? null
+          : AppBar(
+              toolbarHeight: 48,
+              backgroundColor: Colors.transparent,
+              title: Text(
+                ref.watch(memberContextProvider).value?.gymName ??
+                    'Tu gimnasio',
+              ),
+              actions: [
+                IconButton(
+                  tooltip: 'Escanear una máquina',
+                  onPressed: () => context.push('/escanear'),
+                  icon: const Icon(Icons.qr_code_scanner),
+                ),
+              ],
+            ),
+      body: SafeArea(
+        top: navigation.currentIndex == 2,
+        bottom: false,
+        child: navigation,
       ),
-      actions: [
-        IconButton(
-          tooltip: 'Escanear una máquina',
-          onPressed: () => context.push('/escanear'),
-          icon: const Icon(Icons.qr_code_scanner),
-        ),
-      ],
+      bottomNavigationBar: _MemberNavigation(navigation: navigation),
     ),
-    body: navigation,
-    bottomNavigationBar: _MemberNavigation(navigation: navigation),
   );
 }
 

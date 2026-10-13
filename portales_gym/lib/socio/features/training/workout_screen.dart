@@ -135,7 +135,7 @@ class _WorkoutScreenState extends ConsumerState<WorkoutScreen> {
       return const Scaffold(body: Center(child: CircularProgressIndicator()));
     }
     return Scaffold(
-      appBar: AppBar(title: const Text('Registrar entrenamiento')),
+      appBar: AppBar(title: const Text('Portales Gym')),
       body: ref
           .watch(routineProvider)
           .when(
@@ -159,8 +159,12 @@ class _WorkoutScreenState extends ConsumerState<WorkoutScreen> {
                       .clamp(0, 600);
               return MobilePage(
                 children: [
-                  MobileHeading(
+                  GymHero(
                     title: day.name,
+                    eyebrow: 'REGISTRAR ENTRENAMIENTO',
+                    image: GymImages.athlete(
+                      ref.watch(memberContextProvider).value?.sex,
+                    ),
                     description: 'Registra cada serie. Se guarda en tu dispositivo y se sincroniza al recuperar conexión.',
                   ),
                   if (_error != null) Text(_error!),
@@ -188,48 +192,63 @@ class _WorkoutScreenState extends ConsumerState<WorkoutScreen> {
                       child: const Text('Comenzar otra sesión'),
                     ),
                   ] else ...[
-                    DropdownButtonFormField<String>(
-                      itemHeight: null,
-                      initialValue: _selected(day),
-                      isExpanded: true,
-                      decoration: const InputDecoration(labelText: 'Ejercicio'),
-                      items: day.items
-                          .map(
-                            (i) => DropdownMenuItem(
-                              value: i.exerciseId,
-                              child: Text(i.name),
+                    Card(
+                      child: Padding(
+                        padding: const EdgeInsets.all(18),
+                        child: Column(
+                          crossAxisAlignment: CrossAxisAlignment.stretch,
+                          children: [
+                            DropdownButtonFormField<String>(
+                              itemHeight: null,
+                              initialValue: _selected(day),
+                              isExpanded: true,
+                              decoration: const InputDecoration(
+                                labelText: 'Ejercicio',
+                              ),
+                              items: day.items
+                                  .map(
+                                    (i) => DropdownMenuItem(
+                                      value: i.exerciseId,
+                                      child: Text(i.name),
+                                    ),
+                                  )
+                                  .toList(),
+                              onChanged: _busy
+                                  ? null
+                                  : (value) =>
+                                        setState(() => _exercise = value),
                             ),
-                          )
-                          .toList(),
-                      onChanged: _busy
-                          ? null
-                          : (value) => setState(() => _exercise = value),
-                    ),
-                    const SizedBox(height: 16),
-                    TextField(
-                      controller: _weight,
-                      keyboardType: const TextInputType.numberWithOptions(
-                        decimal: true,
+                            const SizedBox(height: 16),
+                            TextField(
+                              controller: _weight,
+                              keyboardType:
+                                  const TextInputType.numberWithOptions(
+                                    decimal: true,
+                                  ),
+                              decoration: const InputDecoration(
+                                labelText: 'Peso (kg)',
+                                helperText: 'Escribe 0 para ejercicios con tu peso corporal.',
+                                helperMaxLines: 3,
+                              ),
+                            ),
+                            const SizedBox(height: 16),
+                            TextField(
+                              controller: _reps,
+                              keyboardType: TextInputType.number,
+                              decoration: const InputDecoration(
+                                labelText: 'Repeticiones',
+                              ),
+                            ),
+                            const SizedBox(height: 24),
+                            FilledButton(
+                              onPressed: _busy ? null : () => _record(day),
+                              child: Text(
+                                _busy ? 'Guardando…' : 'Guardar serie',
+                              ),
+                            ),
+                          ],
+                        ),
                       ),
-                      decoration: const InputDecoration(
-                        labelText: 'Peso (kg)',
-                        helperText:
-                            'Escribe 0 para ejercicios con tu peso corporal.',
-                        helperMaxLines: 3,
-                      ),
-                    ),
-                    const SizedBox(height: 16),
-                    TextField(
-                      controller: _reps,
-                      keyboardType: TextInputType.number,
-                      decoration: const InputDecoration(
-                        labelText: 'Repeticiones',
-                      ),
-                    ),
-                    const SizedBox(height: 24),
-                    FilledButton(
-                      onPressed: _busy ? null : () => _record(day),
-                      child: Text(_busy ? 'Guardando…' : 'Guardar serie'),
                     ),
                     if (remaining > 0)
                       Padding(

@@ -1,3 +1,6 @@
+import 'dart:convert';
+
+import 'package:qr_flutter/qr_flutter.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
@@ -65,20 +68,34 @@ class _ProfileFormState extends ConsumerState<ProfileForm> {
   @override
   Widget build(BuildContext context) => MobilePage(
     children: [
-      const MobileHeading(
+      const GymHero(
         title: 'Mi perfil',
+        accent: '',
+        compact: true,
         description: 'Tu cuenta y tus datos de contacto.',
       ),
       MobileFeaturePanel(calm: true, child: _MemberPass(member: widget.member)),
-      const SizedBox(height: 24),
-      CampoTexto(etiqueta: 'Nombre completo', controller: _name),
       const SizedBox(height: 16),
-      CampoTexto(
-        etiqueta: 'Teléfono',
+      _ProfileField(
+        label: 'Nombre completo',
+        icon: Icons.person_outline,
+        controller: _name,
+      ),
+      const SizedBox(height: 10),
+      _ProfileField(
+        label: 'Correo electrónico',
+        icon: Icons.mail_outline,
+        value: widget.member.email,
+        readOnly: true,
+      ),
+      const SizedBox(height: 10),
+      _ProfileField(
+        label: 'Teléfono',
+        icon: Icons.phone_outlined,
         controller: _phone,
         keyboardType: TextInputType.phone,
       ),
-      const SizedBox(height: 20),
+      const SizedBox(height: 16),
       if (_message != null) Text(_message!),
       BotonPrimario(texto: 'Guardar perfil', cargando: _busy, onPressed: _save),
       const SizedBox(height: 16),
@@ -94,22 +111,208 @@ class _MemberPass extends StatelessWidget {
   const _MemberPass({required this.member});
   final MemberContext member;
   @override
+  Widget build(BuildContext context) => LayoutBuilder(
+    builder: (context, constraints) {
+      final info = Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Text(member.name, style: Theme.of(context).textTheme.titleLarge),
+          const SizedBox(height: 6),
+          Text(member.gymName),
+          const SizedBox(height: 6),
+          Text(member.email, style: Theme.of(context).textTheme.bodySmall),
+          if (member.memberCode != null) ...[
+            const SizedBox(height: 12),
+            Text(
+              'Socio ${member.memberCode}',
+              style: Theme.of(context).textTheme.labelMedium
+                  ?.copyWith(color: Theme.of(context).colorScheme.primary),
+            ),
+          ],
+        ],
+      );
+      if (constraints.maxWidth < 250 ||
+          MediaQuery.textScalerOf(context).scale(16) > 24) {
+        return Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            _ProfileAvatar(member: member),
+            const SizedBox(height: 16),
+            info,
+            if (member.memberCode != null) _MemberQr(member: member),
+          ],
+        );
+      }
+      return Row(
+        crossAxisAlignment: CrossAxisAlignment.center,
+        children: [
+          _ProfileAvatar(member: member),
+          const SizedBox(width: 18),
+          Expanded(child: info),
+          if (member.memberCode != null) ...[
+            const SizedBox(width: 12),
+            _MemberQr(member: member),
+          ],
+        ],
+      );
+    },
+  );
+}
+
+class _ProfileAvatar extends StatelessWidget {
+  const _ProfileAvatar({required this.member});
+  final MemberContext member;
+  @override
+  Widget build(BuildContext context) {
+    final colors = Theme.of(context).colorScheme;
+    final url = Uri.tryParse(member.avatarUrl ?? '');
+    final fallback = CircleAvatar(
+      radius: 30,
+      backgroundColor: colors.primary,
+      child: Text(
+        member.name.trim().isEmpty ? '?' : member.name.trim()[0].toUpperCase(),
+        style: Theme.of(context).textTheme.headlineMedium
+            ?.copyWith(color: colors.onPrimary),
+      ),
+    );
+    return Container(
+      width: 80,
+      height: 80,
+      decoration: BoxDecoration(
+        shape: BoxShape.circle,
+        border: Border.all(color: colors.primary, width: 2),
+      ),
+      child: ClipOval(
+        child: url?.scheme == 'https' && url!.host.isNotEmpty
+            ? Image.network(
+                url.toString(),
+                fit: BoxFit.cover,
+                cacheWidth: 160,
+                errorBuilder: (_, _, _) => fallback,
+                loadingBuilder: (_, child, progress) =>
+                    progress == null ? child : fallback,
+                semanticLabel: 'Foto de perfil',
+              )
+            : fallback,
+      ),
+    );
+  }
+}
+
+class _ProfileField extends StatelessWidget {
+  const _ProfileField({
+    required this.label,
+    required this.icon,
+    this.controller,
+    this.value,
+    this.readOnly = false,
+    this.keyboardType,
+  });
+  final String label;
+  final IconData icon;
+  final TextEditingController? controller;
+  final String? value;
+  final bool readOnly;
+  final TextInputType? keyboardType;
+  @override
+  Widget build(BuildContext context) => Card(
+    margin: EdgeInsets.zero,
+    child: Padding(
+      padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Row(
+            children: [
+              Icon(
+                icon,
+                size: 18,
+                color: Theme.of(context).colorScheme.onSurfaceVariant,
+              ),
+              const SizedBox(width: 10),
+              Expanded(
+                child: Text(
+                  label,
+                  style: Theme.of(context).textTheme.bodySmall,
+                ),
+              ),
+            ],
+          ),
+          const SizedBox(height: 4),
+          TextFormField(
+            controller: controller,
+            initialValue: controller == null ? value : null,
+            readOnly: readOnly,
+            keyboardType: keyboardType,
+            decoration: InputDecoration(
+              constraints: const BoxConstraints(minHeight: 48),
+              contentPadding: const EdgeInsets.symmetric(
+                horizontal: 14,
+                vertical: 10,
+              ),
+              labelText: label,
+              floatingLabelBehavior: FloatingLabelBehavior.never,
+              suffixIcon: readOnly ? null : const Icon(Icons.edit_outlined),
+            ),
+          ),
+        ],
+      ),
+    ),
+  );
+}
+
+class _MemberQr extends StatelessWidget {
+  const _MemberQr({required this.member});
+  final MemberContext member;
+  @override
   Widget build(BuildContext context) => Column(
-    crossAxisAlignment: CrossAxisAlignment.start,
+    mainAxisSize: MainAxisSize.min,
     children: [
-      const Icon(Icons.badge_outlined, size: 32),
-      const SizedBox(height: 20),
-      Text(member.name, style: Theme.of(context).textTheme.headlineMedium),
-      const SizedBox(height: 12),
-      Text(member.gymName),
-      Text(member.email, style: Theme.of(context).textTheme.bodySmall),
-      if (member.memberCode != null) ...[
-        const SizedBox(height: 20),
-        Text(
-          'Socio ${member.memberCode}',
-          style: Theme.of(context).textTheme.titleMedium,
+      IconButton(
+        tooltip: 'Mostrar mi QR de socio',
+        iconSize: 34,
+        onPressed: () => showDialog<void>(
+          context: context,
+          builder: (context) => AlertDialog(
+            scrollable: true,
+            title: const Text('Mi QR de socio'),
+            content: Column(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                SizedBox.square(
+                  dimension: 220,
+                  child: QrImageView(
+                    data: jsonEncode({
+                      'type': 'member_identity',
+                      'gym_id': member.gymId,
+                      'member_code': member.memberCode,
+                    }),
+                    backgroundColor: Colors.white,
+                  ),
+                ),
+                const SizedBox(height: 16),
+                Text('${member.gymName} · Socio ${member.memberCode}'),
+                const SizedBox(height: 12),
+                const Text(
+                  'Identificación del socio. Recepción verifica tu membresía; este QR no sustituye esa validación.',
+                ),
+              ],
+            ),
+            actions: [
+              TextButton(
+                onPressed: () => Navigator.of(context).pop(),
+                child: const Text('Cerrar'),
+              ),
+            ],
+          ),
         ),
-      ],
+        icon: const Icon(Icons.qr_code),
+      ),
+      Text(
+        'Mi QR\nde socio',
+        textAlign: TextAlign.center,
+        style: Theme.of(context).textTheme.labelSmall,
+      ),
     ],
   );
 }

@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:go_router/go_router.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../data/feature_providers.dart';
@@ -59,14 +60,28 @@ class _HealthConsentScreenState extends ConsumerState<HealthConsentScreen> {
 
   @override
   Widget build(BuildContext context) => Scaffold(
-    appBar: AppBar(title: const Text('Tus datos, tu decisión')),
+    appBar: AppBar(
+      title: const Text('Portales Gym'),
+      actions: [
+        IconButton(
+          tooltip: 'Escanear una máquina',
+          onPressed: () => context.push('/escanear'),
+          icon: const Icon(Icons.qr_code_scanner),
+        ),
+      ],
+    ),
     body: MobilePage(
       children: [
-        const MobileHeading(
+        GymHero(
           title: 'Tu confianza va primero.',
+          accent: 'va primero.',
+          eyebrow: 'TUS DATOS, TU DECISIÓN',
+          image: GymImages.athlete(ref.watch(memberContextProvider).value?.sex),
           description:
               'Antes de personalizar tu plan, conoce cómo usamos tus datos.',
         ),
+        const _ConsentTopics(),
+        const SizedBox(height: 24),
         const _ConsentDisclosure(),
         const SizedBox(height: 24),
         Card(
@@ -123,42 +138,50 @@ class _HealthConsentScreenState extends ConsumerState<HealthConsentScreen> {
 class _ConsentDisclosure extends StatelessWidget {
   const _ConsentDisclosure();
   @override
-  Widget build(BuildContext context) => Column(
-    crossAxisAlignment: CrossAxisAlignment.start,
+  Widget build(BuildContext context) => const Column(
     children: [
-      Icon(
-        Icons.shield_outlined,
-        size: 36,
-        color: Theme.of(context).colorScheme.secondary,
+      _PrivacyCard(
+        icon: Icons.shield_outlined,
+        title: 'Qué información utilizamos',
+        text: 'Para personalizar tus planes utilizaremos peso, talla, objetivos, preferencias y las limitaciones que decidas compartir. Son datos sensibles; no se muestran a otros socios ni a otros gimnasios.',
       ),
-      const SizedBox(height: 24),
-      Text(
-        'Qué información utilizamos',
-        style: Theme.of(context).textTheme.titleMedium,
+      _PrivacyCard(
+        icon: Icons.groups_outlined,
+        title: 'Quién puede consultarla',
+        text: 'Tu gimnasio puede consultar la información necesaria para acompañarte. Las fotos de progreso son privadas. Los planes son orientativos; las condiciones médicas y menores de edad requieren revisión profesional.',
       ),
-      const SizedBox(height: 12),
-      const Text(
-        'Para personalizar tus planes utilizaremos peso, talla, objetivos, preferencias y las limitaciones que decidas compartir. Son datos sensibles; no se muestran a otros socios ni a otros gimnasios.',
-      ),
-      const Divider(height: 36),
-      Text(
-        'Quién puede consultarla',
-        style: Theme.of(context).textTheme.titleMedium,
-      ),
-      const SizedBox(height: 12),
-      const Text(
-        'Tu gimnasio puede consultar la información necesaria para acompañarte. Las fotos de progreso son privadas. Los planes son orientativos; las condiciones médicas y menores de edad requieren revisión profesional.',
-      ),
-      const Divider(height: 36),
-      Text(
-        'Mantienes el control',
-        style: Theme.of(context).textTheme.titleMedium,
-      ),
-      const SizedBox(height: 12),
-      const Text(
-        'Puedes consultar o solicitar correcciones y retirar tu consentimiento contactando con la administración. No completes datos de salud si no aceptas este tratamiento.',
+      _PrivacyCard(
+        icon: Icons.tune,
+        title: 'Mantienes el control',
+        text: 'Puedes consultar o solicitar correcciones y retirar tu consentimiento contactando con la administración. No completes datos de salud si no aceptas este tratamiento.',
       ),
     ],
+  );
+}
+
+class _PrivacyCard extends StatelessWidget {
+  const _PrivacyCard({
+    required this.icon,
+    required this.title,
+    required this.text,
+  });
+  final IconData icon;
+  final String title, text;
+  @override
+  Widget build(BuildContext context) => Card(
+    child: Padding(
+      padding: const EdgeInsets.all(20),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Icon(icon, size: 32, color: Theme.of(context).colorScheme.primary),
+          const SizedBox(height: 16),
+          Text(title, style: Theme.of(context).textTheme.titleMedium),
+          const SizedBox(height: 12),
+          Text(text),
+        ],
+      ),
+    ),
   );
 }
 
@@ -198,4 +221,32 @@ class MembershipExpiredScreen extends ConsumerWidget {
       ),
     );
   }
+}
+
+class _ConsentTopics extends StatelessWidget {
+  const _ConsentTopics();
+  @override
+  Widget build(BuildContext context) => Wrap(
+    spacing: 18,
+    runSpacing: 16,
+    children: [
+      for (final item in const [
+        (Icons.monitor_weight_outlined, 'Peso y talla'),
+        (Icons.track_changes, 'Objetivos'),
+        (Icons.tune, 'Preferencias'),
+      ])
+        Column(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            Icon(
+              item.$1,
+              size: 28,
+              color: Theme.of(context).colorScheme.primary,
+            ),
+            const SizedBox(height: 8),
+            Text(item.$2, style: Theme.of(context).textTheme.bodySmall),
+          ],
+        ),
+    ],
+  );
 }

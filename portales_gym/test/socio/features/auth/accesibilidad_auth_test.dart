@@ -10,6 +10,7 @@ import 'package:portales_gym/socio/features/access/welcome_screen.dart';
 import 'package:portales_gym/data/supabase/supabase_init.dart';
 
 import '../../../support/fake_auth_repository.dart';
+import '../../../support/layout_previews.dart';
 
 /// Misma auditoría que la pantalla de arranque, aplicada a las pantallas nuevas
 /// de la Fase II.4 (regla del proyecto: cada pantalla nueva es accesible).
@@ -39,6 +40,8 @@ Future<void> _auditar(WidgetTester tester, Widget pantalla) async {
 }
 
 void main() {
+  TestWidgetsFlutterBinding.ensureInitialized();
+  setUpAll(loadPreviewFonts);
   testWidgets(
     'LoginScreen accesible',
     (t) async => _auditar(t, const LoginScreen()),

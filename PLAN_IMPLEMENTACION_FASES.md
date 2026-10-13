@@ -355,3 +355,11 @@
 - [ ] Reserva de cupos en clases.
 - [ ] Integración con relojes (Health Connect / Apple Health).
 - [ ] **Segundo gimnasio** (multi-tenant ya preparado): alta del gimnasio, catálogo y marca propios.
+
+
+### Ajuste transversal de vistas móviles — 2026-10-13
+- Interfaz adaptada a las referencias visuales del usuario; controles conectados a los flujos existentes.
+- QR del perfil: identificador de gimnasio/código del socio; no autorización de entrada.
+- Selector de fecha en alimentación: vista del plan diario vigente; no historial de comidas.
+- Fotografías locales optimizadas, sin nuevas dependencias ni cambios de backend.
+- La fidelidad exacta de fotografías requiere recuperar los adjuntos originales desaparecidos. Esta revisión de UI no completa ni despliega por sí sola las fases pendientes de backend.
