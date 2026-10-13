@@ -15,12 +15,6 @@ abstract final class GymImages {
     'masculino' || 'male' || 'M' || 'hombre' || 'm' => male,
     _ => background,
   };
-  static String? recipe(String name) {
-    final normalized = name.toLowerCase();
-    return normalized.contains('pollo') && normalized.contains('arroz')
-        ? chicken
-        : null;
-  }
 }
 
 class GymBackdrop extends StatelessWidget {

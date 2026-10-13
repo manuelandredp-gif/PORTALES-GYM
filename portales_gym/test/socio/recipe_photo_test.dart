@@ -1,0 +1,168 @@
+import 'package:flutter/services.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:go_router/go_router.dart';
+import 'package:portales_gym/design_system/design_system.dart';
+import 'package:portales_gym/socio/features/nutrition/recipe_catalog_screen.dart';
+import 'package:portales_gym/socio/features/nutrition/nutrition_controller.dart';
+
+import '../support/layout_previews.dart';
+
+import 'dart:convert';
+import 'dart:io';
+
+import 'package:flutter/material.dart';
+import 'package:flutter_test/flutter_test.dart';
+import 'package:portales_gym/core/models/nutrition.dart';
+import 'package:portales_gym/socio/features/nutrition/recipe_photo.dart';
+import 'package:portales_gym/socio/features/nutrition/recipe_photo_catalog.dart';
+
+void main() {
+  TestWidgetsFlutterBinding.ensureInitialized();
+  setUpAll(loadPreviewFonts);
+  final recipes = (jsonDecode(
+    File('../supabase/seed/nutrition/recipes.json').readAsStringSync(),
+  ) as List).cast<Map<String, dynamic>>();
+
+  test(
+    'All 50 seed recipes have a distinct bundled photo by stable ID',
+    () async {
+      final bundled = (await AssetManifest.loadFromAssetBundle(rootBundle))
+          .listAssets();
+      expect(recipes.length, 50);
+      final assets = <String>{};
+      for (final row in recipes) {
+        final asset = RecipePhotoCatalog.asset(row['id'], row['name']);
+        expect(asset, isNotNull, reason: row['name']);
+        expect(File(asset!).existsSync(), isTrue, reason: asset);
+        expect(bundled, contains(asset));
+        expect(RecipePhotoCatalog.asset('legacy', row['name']), asset);
+        expect(assets.add(asset), isTrue, reason: row['name']);
+      }
+      expect(
+        RecipePhotoCatalog.asset('unknown', 'Pollo con una salsa nueva'),
+        isNull,
+      );
+    },
+  );
+
+  testWidgets('An unknown dish never borrows another recipe photo', (
+    tester,
+  ) async {
+    final recipe = Recipe.fromJson({
+      'id': 'new-recipe',
+      'name': 'Plato nuevo',
+      'image_url': 'http://example.invalid/insecure.jpg',
+    });
+    await tester.pumpWidget(
+      MaterialApp(
+        home: Scaffold(body: RecipePhoto(recipe: recipe)),
+      ),
+    );
+    expect(find.text('Foto pendiente'), findsOneWidget);
+    expect(find.byType(Image), findsNothing);
+    expect(tester.takeException(), isNull);
+  });
+
+  testWidgets('HTTPS photo failures retain the recipe fallback', (
+    tester,
+  ) async {
+    final recipe = Recipe.fromJson({
+      'id': 'new-recipe',
+      'name': 'Plato nuevo',
+      'image_url': 'https://example.invalid/missing.jpg',
+    });
+    expect(recipe.imageUrl, 'https://example.invalid/missing.jpg');
+    await tester.pumpWidget(
+      MaterialApp(
+        home: Scaffold(body: RecipePhoto(recipe: recipe)),
+      ),
+    );
+    await tester.pumpAndSettle();
+    expect(find.text('Foto pendiente'), findsOneWidget);
+    expect(tester.takeException(), isNull);
+  });
+
+  for (final scale in [1.0, 2.0]) {
+    testWidgets('Full catalog photos, search and detail at scale $scale', (
+      tester,
+    ) async {
+      tester.view.physicalSize = const Size(360, 800);
+      tester.view.devicePixelRatio = 1;
+      tester.platformDispatcher.textScaleFactorTestValue = scale;
+      addTearDown(tester.view.reset);
+      addTearDown(tester.platformDispatcher.clearTextScaleFactorTestValue);
+      final catalog = recipes.map((row) {
+        final nutrients = row['estimated_nutrients'] as Map<String, dynamic>;
+        return Recipe.fromJson({
+          ...row,
+          'kcal': nutrients['kcal_per_100g'],
+          'protein_g': nutrients['protein_per_100g'],
+          'carbs_g': nutrients['carbs_per_100g'],
+          'fat_g': nutrients['fat_per_100g'],
+        });
+      }).toList();
+      final router = GoRouter(
+        initialLocation: '/recetas',
+        routes: [
+          GoRoute(
+            path: '/recetas',
+            builder: (_, _) => const RecipeCatalogScreen(),
+          ),
+          GoRoute(
+            path: '/recetas/:id',
+            builder: (_, state) =>
+                RecipeDetailScreen(recipeId: state.pathParameters['id']!),
+          ),
+        ],
+      );
+      addTearDown(router.dispose);
+      await tester.pumpWidget(
+        ProviderScope(
+          overrides: [
+            recipeCatalogProvider.overrideWith((_) async => catalog),
+            recipeDetailProvider.overrideWith(
+              (_, id) async => catalog.singleWhere((r) => r.id == id),
+            ),
+          ],
+          child: RepaintBoundary(
+            key: const ValueKey('preview'),
+            child: MaterialApp.router(
+              debugShowCheckedModeBanner: false,
+              theme: TemaSocio.oscuro,
+              routerConfig: router,
+            ),
+          ),
+        ),
+      );
+      await tester.pumpAndSettle();
+      expect(find.byType(RecipePhotoCard).evaluate().length, lessThan(50));
+      await tester.enterText(find.byType(TextField), 'Leche con avena');
+      await tester.pumpAndSettle();
+      final card = find.byType(RecipePhotoCard);
+      await tester.ensureVisible(card);
+      await tester.pumpAndSettle();
+      expect(
+        tester.widget<RecipePhoto>(find.byType(RecipePhoto)).recipe.id,
+        catalog.last.id,
+      );
+      final images = tester
+          .widgetList<Image>(find.byType(Image))
+          .map((i) => i.image)
+          .toSet();
+      final imageContext = tester.element(find.byType(Image).first);
+      await tester.runAsync(
+        () => Future.wait(images.map((i) => precacheImage(i, imageContext))),
+      );
+      await tester.pumpAndSettle();
+      await captureLayoutPreview(tester, 'recetario-fotos-$scale');
+      await tester.tap(card);
+      await tester.pumpAndSettle();
+      expect(find.byType(RecipeDetailScreen), findsOneWidget);
+      expect(
+        tester.widget<RecipePhoto>(find.byType(RecipePhoto)).recipe.id,
+        catalog.last.id,
+      );
+      expect(tester.takeException(), isNull);
+    });
+  }
+}

@@ -32,10 +32,12 @@ class Recipe {
     List<RecipeIngredient> ingredients = const [],
     this.vegan = false,
     this.vegetarian = false,
+    this.imageUrl,
   }) : instructions = List.unmodifiable(instructions),
        mealTypes = List.unmodifiable(mealTypes),
        ingredients = List.unmodifiable(ingredients);
   final String id, name;
+  final String? imageUrl;
   final double kcal, protein, carbs, fat;
   final int minutes;
   final bool vegan, vegetarian;
@@ -44,6 +46,7 @@ class Recipe {
   factory Recipe.fromJson(Map<String, dynamic> json) => Recipe(
     id: json['id'] as String,
     name: json['name'] as String,
+    imageUrl: json['image_url'] as String?,
     kcal: _number(json['kcal']),
     protein: _number(json['protein_g']),
     carbs: _number(json['carbs_g']),

@@ -1,3 +1,5 @@
+import 'recipe_photo.dart';
+
 import 'dart:async';
 
 import 'package:flutter/material.dart';
@@ -108,23 +110,13 @@ class _NutritionScreenState extends ConsumerState<NutritionScreen> {
               ),
               const SizedBox(height: 16),
               for (final meal in state.plan!.meals)
-                if (GymImages.recipe(meal.recipe.name) case final String photo)
-                  GymPhotoCard(
-                    title: meal.recipe.name,
-                    detail:
-                        '${meal.kcal.toStringAsFixed(0)} kcal · ${meal.recipe.minutes} min · Ver receta',
-                    caption: '${_mealName(meal.type)} · Foto ilustrativa',
-                    image: photo,
-                    onTap: () => context.push('/nutricion/comida/${meal.id}'),
-                  )
-                else
-                  MobileActionRow(
-                    icon: Icons.restaurant_outlined,
-                    title: meal.recipe.name,
-                    detail:
-                        '${_mealName(meal.type)}: ${meal.kcal.toStringAsFixed(0)} kcal, ${meal.recipe.minutes} min',
-                    onTap: () => context.push('/nutricion/comida/${meal.id}'),
-                  ),
+                RecipePhotoCard(
+                  recipe: meal.recipe,
+                  detail:
+                      '${meal.kcal.toStringAsFixed(0)} kcal · ${meal.recipe.minutes} min · Ver receta',
+                  caption: '${_mealName(meal.type)} · Foto ilustrativa',
+                  onTap: () => context.push('/nutricion/comida/${meal.id}'),
+                ),
             ],
             const SizedBox(height: 16),
             if (state.plan != null)
@@ -450,12 +442,11 @@ class MealDetailScreen extends ConsumerWidget {
                           for (final recipe in recipes.where(
                             (r) => r.id != meal.recipe.id,
                           ))
-                            ListTile(
-                              title: Text(recipe.name),
-                              subtitle: Text(
-                                '${recipe.kcal.toStringAsFixed(0)} kcal por porción base',
-                              ),
-                              trailing: const Icon(Icons.swap_horiz),
+                            RecipePhotoCard(
+                              recipe: recipe,
+                              detail:
+                                  '${recipe.kcal.toStringAsFixed(0)} kcal por porción base',
+                              caption: 'Sustituir por esta receta · Foto ilustrativa',
                               onTap: value.busy
                                   ? null
                                   : () => unawaited(
@@ -489,25 +480,16 @@ class RecipePreparation extends StatelessWidget {
   Widget build(BuildContext context) => Column(
     crossAxisAlignment: CrossAxisAlignment.start,
     children: [
-      if (GymImages.recipe(recipe.name) case final String photo) ...[
-        ClipRRect(
-          borderRadius: BorderRadius.circular(24),
-          child: Image.asset(
-            photo,
-            height: 220,
-            width: double.infinity,
-            fit: BoxFit.cover,
-            excludeFromSemantics: true,
-            cacheWidth: 720,
-          ),
-        ),
-        const SizedBox(height: 8),
-        Text(
-          'Foto ilustrativa; consulta las cantidades de tu receta.',
-          style: Theme.of(context).textTheme.bodySmall,
-        ),
-        const SizedBox(height: 24),
-      ],
+      ClipRRect(
+        borderRadius: BorderRadius.circular(24),
+        child: RecipePhoto(recipe: recipe, height: 220),
+      ),
+      const SizedBox(height: 8),
+      Text(
+        'Foto ilustrativa; consulta las cantidades de tu receta.',
+        style: Theme.of(context).textTheme.bodySmall,
+      ),
+      const SizedBox(height: 24),
       Text('Ingredientes', style: Theme.of(context).textTheme.titleLarge),
       for (final ingredient in recipe.ingredients)
         Padding(

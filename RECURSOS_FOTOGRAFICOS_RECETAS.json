@@ -1,0 +1,402 @@
+[
+  {
+    "id": "86294d55-e2e7-5407-830f-a82702408d5b",
+    "name": "Avena, yogur y plátano",
+    "asset": "assets/images/recipes/avena-yogur-y-platano.jpg",
+    "prompt": "Generate one premium realistic food photograph for a Spanish gym nutrition app. Dish: Avena, yogur y plátano. Show only these food ingredients prepared safely and attractively: Avena, hojuela cruda, Yogurt natural de leche descremada, Plátano de seda. Cooked grains, cooked legumes and hard boiled eggs where applicable, dairy served naturally. No additional foods, no sauces, no herbs unless listed. One single portion in a charcoal ceramic bowl or plate on a dark slate table, warm soft side lighting, appetizing natural colors, three-quarter overhead angle, entire dish centered fully visible with room around it. Landscape 3:2 composition, photographic realism, no text, no UI, no logo, no people, no gym equipment. This is an illustrative dish photo, not a nutritional quantity diagram.",
+    "method": "Built-in ImageGen",
+    "illustrative": true
+  },
+  {
+    "id": "b4ed08ee-4e70-5a5d-aff5-84c84f805eba",
+    "name": "Avena y plátano",
+    "asset": "assets/images/recipes/avena-y-platano.jpg",
+    "prompt": "Generate one premium realistic food photograph for a Spanish gym nutrition app. Dish: Avena y plátano. Show only these food ingredients prepared safely and attractively: Avena, hojuela cruda, Plátano de seda. Cooked grains, cooked legumes and hard boiled eggs where applicable, dairy served naturally. No additional foods, no sauces, no herbs unless listed. One single portion in a charcoal ceramic bowl or plate on a dark slate table, warm soft side lighting, appetizing natural colors, three-quarter overhead angle, entire dish centered fully visible with room around it. Landscape 3:2 composition, photographic realism, no text, no UI, no logo, no people, no gym equipment. This is an illustrative dish photo, not a nutritional quantity diagram.",
+    "method": "Built-in ImageGen",
+    "illustrative": true
+  },
+  {
+    "id": "c61444ee-9850-556c-a318-237633db230c",
+    "name": "Avena, leche y maní",
+    "asset": "assets/images/recipes/avena-leche-y-mani.jpg",
+    "prompt": "Generate one premium realistic food photograph for a Spanish gym nutrition app. Dish: Avena, leche y maní. Show only these food ingredients prepared safely and attractively: Avena, hojuela cruda, Leche fresca de vaca, Maní tostado, sin piel. Cooked grains, cooked legumes and hard boiled eggs where applicable, dairy served naturally. No additional foods, no sauces, no herbs unless listed. One single portion in a charcoal ceramic bowl or plate on a dark slate table, warm soft side lighting, appetizing natural colors, three-quarter overhead angle, entire dish centered fully visible with room around it. Landscape 3:2 composition, photographic realism, no text, no UI, no logo, no people, no gym equipment. This is an illustrative dish photo, not a nutritional quantity diagram.",
+    "method": "Built-in ImageGen",
+    "illustrative": true
+  },
+  {
+    "id": "59688756-4f97-5347-8b95-8f23282bc5c7",
+    "name": "Quinua, palta y tomate",
+    "asset": "assets/images/recipes/quinua-palta-y-tomate.jpg",
+    "prompt": "Generate one premium realistic food photograph for a Spanish gym nutrition app. Dish: Quinua, palta y tomate. Show only these food ingredients prepared safely and attractively: Quinua cocida, Palta, Tomate. Cooked grains, cooked legumes and hard boiled eggs where applicable, dairy served naturally. No additional foods, no sauces, no herbs unless listed. One single portion in a charcoal ceramic bowl or plate on a dark slate table, warm soft side lighting, appetizing natural colors, three-quarter overhead angle, entire dish centered fully visible with room around it. Landscape 3:2 composition, photographic realism, no text, no UI, no logo, no people, no gym equipment. This is an illustrative dish photo, not a nutritional quantity diagram.",
+    "method": "Built-in ImageGen",
+    "illustrative": true
+  },
+  {
+    "id": "e3b9154b-f2b1-50dd-9b38-99de211a9063",
+    "name": "Quinua, yogur y plátano",
+    "asset": "assets/images/recipes/quinua-yogur-y-platano.jpg",
+    "prompt": "Generate one premium realistic food photograph for a Spanish gym nutrition app. Dish: Quinua, yogur y plátano. Show only these food ingredients prepared safely and attractively: Quinua cocida, Yogurt natural de leche descremada, Plátano de seda. Cooked grains, cooked legumes and hard boiled eggs where applicable, dairy served naturally. No additional foods, no sauces, no herbs unless listed. One single portion in a charcoal ceramic bowl or plate on a dark slate table, warm soft side lighting, appetizing natural colors, three-quarter overhead angle, entire dish centered fully visible with room around it. Landscape 3:2 composition, photographic realism, no text, no UI, no logo, no people, no gym equipment. This is an illustrative dish photo, not a nutritional quantity diagram.",
+    "method": "Built-in ImageGen",
+    "illustrative": true
+  },
+  {
+    "id": "7649b743-1a50-5fdc-b8ab-a53252451fff",
+    "name": "Avena, plátano y maní",
+    "asset": "assets/images/recipes/avena-platano-y-mani.jpg",
+    "prompt": "Generate one premium realistic food photograph for a Spanish gym nutrition app. Dish: Avena, plátano y maní. Show only these food ingredients prepared safely and attractively: Avena, hojuela cruda, Plátano de seda, Maní tostado, sin piel. Cooked grains, cooked legumes and hard boiled eggs where applicable, dairy served naturally. No additional foods, no sauces, no herbs unless listed. One single portion in a charcoal ceramic bowl or plate on a dark slate table, warm soft side lighting, appetizing natural colors, three-quarter overhead angle, entire dish centered fully visible with room around it. Landscape 3:2 composition, photographic realism, no text, no UI, no logo, no people, no gym equipment. This is an illustrative dish photo, not a nutritional quantity diagram.",
+    "method": "Built-in ImageGen",
+    "illustrative": true
+  },
+  {
+    "id": "35fcd0cf-8133-5b11-bd3b-c263c07f6e5c",
+    "name": "Quinua, plátano y maní",
+    "asset": "assets/images/recipes/quinua-platano-y-mani.jpg",
+    "prompt": "Generate one premium realistic food photograph for a Spanish gym nutrition app. Dish: Quinua, plátano y maní. Show only these food ingredients prepared safely and attractively: Quinua cocida, Plátano de seda, Maní tostado, sin piel. Cooked grains, cooked legumes and hard boiled eggs where applicable, dairy served naturally. No additional foods, no sauces, no herbs unless listed. One single portion in a charcoal ceramic bowl or plate on a dark slate table, warm soft side lighting, appetizing natural colors, three-quarter overhead angle, entire dish centered fully visible with room around it. Landscape 3:2 composition, photographic realism, no text, no UI, no logo, no people, no gym equipment. This is an illustrative dish photo, not a nutritional quantity diagram.",
+    "method": "Built-in ImageGen",
+    "illustrative": true
+  },
+  {
+    "id": "b661c364-017f-56be-a1b3-8f3566703883",
+    "name": "Huevo, quinua y tomate",
+    "asset": "assets/images/recipes/huevo-quinua-y-tomate.jpg",
+    "prompt": "Generate one premium realistic food photograph for a Spanish gym nutrition app. Dish: Huevo, quinua y tomate. Show only these food ingredients prepared safely and attractively: Huevo de gallina entero, sancochado en agua, Quinua cocida, Tomate. Cooked grains, cooked legumes and hard boiled eggs where applicable, dairy served naturally. No additional foods, no sauces, no herbs unless listed. One single portion in a charcoal ceramic bowl or plate on a dark slate table, warm soft side lighting, appetizing natural colors, three-quarter overhead angle, entire dish centered fully visible with room around it. Landscape 3:2 composition, photographic realism, no text, no UI, no logo, no people, no gym equipment. This is an illustrative dish photo, not a nutritional quantity diagram.",
+    "method": "Built-in ImageGen",
+    "illustrative": true
+  },
+  {
+    "id": "c8cd678a-4a4c-5922-9ce5-70bdc484a490",
+    "name": "Queso fresco, palta y quinua",
+    "asset": "assets/images/recipes/queso-fresco-palta-y-quinua.jpg",
+    "prompt": "Generate one premium realistic food photograph for a Spanish gym nutrition app. Dish: Queso fresco, palta y quinua. Show only these food ingredients prepared safely and attractively: Queso fresco de vaca, Palta, Quinua cocida. Cooked grains, cooked legumes and hard boiled eggs where applicable, dairy served naturally. No additional foods, no sauces, no herbs unless listed. One single portion in a charcoal ceramic bowl or plate on a dark slate table, warm soft side lighting, appetizing natural colors, three-quarter overhead angle, entire dish centered fully visible with room around it. Landscape 3:2 composition, photographic realism, no text, no UI, no logo, no people, no gym equipment. This is an illustrative dish photo, not a nutritional quantity diagram.",
+    "method": "Built-in ImageGen",
+    "illustrative": true
+  },
+  {
+    "id": "dc371295-b17d-58d2-94a0-9285c5608eee",
+    "name": "Huevo, palta y arroz",
+    "asset": "assets/images/recipes/huevo-palta-y-arroz.jpg",
+    "prompt": "Generate one premium realistic food photograph for a Spanish gym nutrition app. Dish: Huevo, palta y arroz. Show only these food ingredients prepared safely and attractively: Huevo de gallina entero, sancochado en agua, Palta, Arroz pilado o pulido cocido. Cooked grains, cooked legumes and hard boiled eggs where applicable, dairy served naturally. No additional foods, no sauces, no herbs unless listed. One single portion in a charcoal ceramic bowl or plate on a dark slate table, warm soft side lighting, appetizing natural colors, three-quarter overhead angle, entire dish centered fully visible with room around it. Landscape 3:2 composition, photographic realism, no text, no UI, no logo, no people, no gym equipment. This is an illustrative dish photo, not a nutritional quantity diagram.",
+    "method": "Built-in ImageGen",
+    "illustrative": true
+  },
+  {
+    "id": "b3bb62a6-8a6c-5e95-8711-19b56bf080df",
+    "name": "Yogur, avena y maní",
+    "asset": "assets/images/recipes/yogur-avena-y-mani.jpg",
+    "prompt": "Generate one premium realistic food photograph for a Spanish gym nutrition app. Dish: Yogur, avena y maní. Show only these food ingredients prepared safely and attractively: Yogurt natural de leche descremada, Avena, hojuela cruda, Maní tostado, sin piel. Cooked grains, cooked legumes and hard boiled eggs where applicable, dairy served naturally. No additional foods, no sauces, no herbs unless listed. One single portion in a charcoal ceramic bowl or plate on a dark slate table, warm soft side lighting, appetizing natural colors, three-quarter overhead angle, entire dish centered fully visible with room around it. Landscape 3:2 composition, photographic realism, no text, no UI, no logo, no people, no gym equipment. This is an illustrative dish photo, not a nutritional quantity diagram.",
+    "method": "Built-in ImageGen",
+    "illustrative": true
+  },
+  {
+    "id": "36cfd13f-e772-532d-bcb2-9200d57e3574",
+    "name": "Avena con leche y plátano",
+    "asset": "assets/images/recipes/avena-con-leche-y-platano.jpg",
+    "prompt": "Generate one premium realistic food photograph for a Spanish gym nutrition app. Dish: Avena con leche y plátano. Show only these food ingredients prepared safely and attractively: Avena, hojuela cruda, Leche fresca de vaca, Plátano de seda. Cooked grains, cooked legumes and hard boiled eggs where applicable, dairy served naturally. No additional foods, no sauces, no herbs unless listed. One single portion in a charcoal ceramic bowl or plate on a dark slate table, warm soft side lighting, appetizing natural colors, three-quarter overhead angle, entire dish centered fully visible with room around it. Landscape 3:2 composition, photographic realism, no text, no UI, no logo, no people, no gym equipment. This is an illustrative dish photo, not a nutritional quantity diagram.",
+    "method": "Built-in ImageGen",
+    "illustrative": true
+  },
+  {
+    "id": "142a492c-4869-5589-a974-570d4fc7a202",
+    "name": "Pollo con quinua y palta y verduras",
+    "asset": "assets/images/recipes/pollo-con-quinua-y-palta-y-verduras-v2.jpg",
+    "prompt": "Generate one premium realistic food photograph for a Spanish gym nutrition app. Dish: Pollo con quinua y palta y verduras. Show only these food ingredients prepared safely and attractively: Pollo, carne pulpa, Quinua cocida, Palta, Tomate, Zanahoria, Aceite vegetal de girasol. Cooked grains, cooked legumes and hard boiled eggs where applicable, dairy served naturally. No additional foods, no sauces, no herbs unless listed. One single portion in a charcoal ceramic bowl or plate on a dark slate table, warm soft side lighting, appetizing natural colors, three-quarter overhead angle, entire dish centered fully visible with room around it. Landscape 3:2 composition, photographic realism, no text, no UI, no logo, no people, no gym equipment. This is an illustrative dish photo, not a nutritional quantity diagram.\nCorrection: Edit only the food inside the bowl: completely REMOVE every dark brown beef/steak cube. This is exclusively a CHICKEN dish, no beef or other meat. Fill the removed beef area with more cooked white chicken breast pieces matching the existing pale sliced chicken breast. Keep all existing rice/quinoa, tomatoes, carrots and avocado (where present) unchanged. Preserve the photographic composition, bowl, slate table, lighting, and no text. No additional ingredients.",
+    "method": "Built-in ImageGen",
+    "illustrative": true
+  },
+  {
+    "id": "2ab08587-16f1-5c51-b844-bb9010a757ee",
+    "name": "Pollo con quinua y verduras",
+    "asset": "assets/images/recipes/pollo-con-quinua-y-verduras-v2.jpg",
+    "prompt": "Generate one premium realistic food photograph for a Spanish gym nutrition app. Dish: Pollo con quinua y verduras. Show only these food ingredients prepared safely and attractively: Pollo, carne pulpa, Quinua cocida, Tomate, Zanahoria, Aceite vegetal de girasol. Cooked grains, cooked legumes and hard boiled eggs where applicable, dairy served naturally. No additional foods, no sauces, no herbs unless listed. One single portion in a charcoal ceramic bowl or plate on a dark slate table, warm soft side lighting, appetizing natural colors, three-quarter overhead angle, entire dish centered fully visible with room around it. Landscape 3:2 composition, photographic realism, no text, no UI, no logo, no people, no gym equipment. This is an illustrative dish photo, not a nutritional quantity diagram.\nCorrection: Edit only the food inside the bowl: completely REMOVE every dark brown beef/steak cube. This is exclusively a CHICKEN dish, no beef or other meat. Fill the removed beef area with more cooked white chicken breast pieces matching the existing pale sliced chicken breast. Keep all existing rice/quinoa, tomatoes, carrots and avocado (where present) unchanged. Preserve the photographic composition, bowl, slate table, lighting, and no text. No additional ingredients.",
+    "method": "Built-in ImageGen",
+    "illustrative": true
+  },
+  {
+    "id": "4afdde6e-b189-5948-913d-5b2713378233",
+    "name": "Huevo con arroz y verduras",
+    "asset": "assets/images/recipes/huevo-con-arroz-y-verduras.jpg",
+    "prompt": "Generate one premium realistic food photograph for a Spanish gym nutrition app. Dish: Huevo con arroz y verduras. Show only these food ingredients prepared safely and attractively: Huevo de gallina entero, sancochado en agua, Arroz pilado o pulido cocido, Tomate, Zanahoria, Aceite vegetal de girasol. Cooked grains, cooked legumes and hard boiled eggs where applicable, dairy served naturally. No additional foods, no sauces, no herbs unless listed. One single portion in a charcoal ceramic bowl or plate on a dark slate table, warm soft side lighting, appetizing natural colors, three-quarter overhead angle, entire dish centered fully visible with room around it. Landscape 3:2 composition, photographic realism, no text, no UI, no logo, no people, no gym equipment. This is an illustrative dish photo, not a nutritional quantity diagram.",
+    "method": "Built-in ImageGen",
+    "illustrative": true
+  },
+  {
+    "id": "b033968e-2740-5d84-ba5c-573b82f50a18",
+    "name": "Pollo con arroz y palta y verduras",
+    "asset": "assets/images/recipes/pollo-con-arroz-y-palta-y-verduras-v2.jpg",
+    "prompt": "Generate one premium realistic food photograph for a Spanish gym nutrition app. Dish: Pollo con arroz y palta y verduras. Show only these food ingredients prepared safely and attractively: Pollo, carne pulpa, Arroz pilado o pulido cocido, Palta, Tomate, Zanahoria, Aceite vegetal de girasol. Cooked grains, cooked legumes and hard boiled eggs where applicable, dairy served naturally. No additional foods, no sauces, no herbs unless listed. One single portion in a charcoal ceramic bowl or plate on a dark slate table, warm soft side lighting, appetizing natural colors, three-quarter overhead angle, entire dish centered fully visible with room around it. Landscape 3:2 composition, photographic realism, no text, no UI, no logo, no people, no gym equipment. This is an illustrative dish photo, not a nutritional quantity diagram.\nCorrection: Edit only the food inside the bowl: completely REMOVE every dark brown beef/steak cube. This is exclusively a CHICKEN dish, no beef or other meat. Fill the removed beef area with more cooked white chicken breast pieces matching the existing pale sliced chicken breast. Keep all existing rice/quinoa, tomatoes, carrots and avocado (where present) unchanged. Preserve the photographic composition, bowl, slate table, lighting, and no text. No additional ingredients.",
+    "method": "Built-in ImageGen",
+    "illustrative": true
+  },
+  {
+    "id": "8f685851-c1b7-5799-bff4-20e912a6a012",
+    "name": "Huevo con quinua y verduras",
+    "asset": "assets/images/recipes/huevo-con-quinua-y-verduras.jpg",
+    "prompt": "Generate one premium realistic food photograph for a Spanish gym nutrition app. Dish: Huevo con quinua y verduras. Show only these food ingredients prepared safely and attractively: Huevo de gallina entero, sancochado en agua, Quinua cocida, Tomate, Zanahoria, Aceite vegetal de girasol. Cooked grains, cooked legumes and hard boiled eggs where applicable, dairy served naturally. No additional foods, no sauces, no herbs unless listed. One single portion in a charcoal ceramic bowl or plate on a dark slate table, warm soft side lighting, appetizing natural colors, three-quarter overhead angle, entire dish centered fully visible with room around it. Landscape 3:2 composition, photographic realism, no text, no UI, no logo, no people, no gym equipment. This is an illustrative dish photo, not a nutritional quantity diagram.",
+    "method": "Built-in ImageGen",
+    "illustrative": true
+  },
+  {
+    "id": "ab46d2e3-a06f-5d44-8ca4-3ad70ea5c11a",
+    "name": "Huevo con arroz y palta y verduras",
+    "asset": "assets/images/recipes/huevo-con-arroz-y-palta-y-verduras.jpg",
+    "prompt": "Generate one premium realistic food photograph for a Spanish gym nutrition app. Dish: Huevo con arroz y palta y verduras. Show only these food ingredients prepared safely and attractively: Huevo de gallina entero, sancochado en agua, Arroz pilado o pulido cocido, Palta, Tomate, Zanahoria, Aceite vegetal de girasol. Cooked grains, cooked legumes and hard boiled eggs where applicable, dairy served naturally. No additional foods, no sauces, no herbs unless listed. One single portion in a charcoal ceramic bowl or plate on a dark slate table, warm soft side lighting, appetizing natural colors, three-quarter overhead angle, entire dish centered fully visible with room around it. Landscape 3:2 composition, photographic realism, no text, no UI, no logo, no people, no gym equipment. This is an illustrative dish photo, not a nutritional quantity diagram.",
+    "method": "Built-in ImageGen",
+    "illustrative": true
+  },
+  {
+    "id": "2b8a75a3-419a-5364-a81a-0801ee2a6956",
+    "name": "Lentejas con quinua y verduras",
+    "asset": "assets/images/recipes/lentejas-con-quinua-y-verduras.jpg",
+    "prompt": "Generate one premium realistic food photograph for a Spanish gym nutrition app. Dish: Lentejas con quinua y verduras. Show only these food ingredients prepared safely and attractively: Lentejas chicas cocidas, Quinua cocida, Tomate, Zanahoria, Aceite vegetal de girasol. Cooked grains, cooked legumes and hard boiled eggs where applicable, dairy served naturally. No additional foods, no sauces, no herbs unless listed. One single portion in a charcoal ceramic bowl or plate on a dark slate table, warm soft side lighting, appetizing natural colors, three-quarter overhead angle, entire dish centered fully visible with room around it. Landscape 3:2 composition, photographic realism, no text, no UI, no logo, no people, no gym equipment. This is an illustrative dish photo, not a nutritional quantity diagram.",
+    "method": "Built-in ImageGen",
+    "illustrative": true
+  },
+  {
+    "id": "7b5f1743-da17-5a9c-9dc5-3e0899bf4295",
+    "name": "Lentejas con arroz y palta y verduras",
+    "asset": "assets/images/recipes/lentejas-con-arroz-y-palta-y-verduras.jpg",
+    "prompt": "Generate one premium realistic food photograph for a Spanish gym nutrition app. Dish: Lentejas con arroz y palta y verduras. Show only these food ingredients prepared safely and attractively: Lentejas chicas cocidas, Arroz pilado o pulido cocido, Palta, Tomate, Zanahoria, Aceite vegetal de girasol. Cooked grains, cooked legumes and hard boiled eggs where applicable, dairy served naturally. No additional foods, no sauces, no herbs unless listed. One single portion in a charcoal ceramic bowl or plate on a dark slate table, warm soft side lighting, appetizing natural colors, three-quarter overhead angle, entire dish centered fully visible with room around it. Landscape 3:2 composition, photographic realism, no text, no UI, no logo, no people, no gym equipment. This is an illustrative dish photo, not a nutritional quantity diagram.",
+    "method": "Built-in ImageGen",
+    "illustrative": true
+  },
+  {
+    "id": "ca9e2672-5007-512a-a28e-cde003ec06b6",
+    "name": "Huevo con quinua y palta y verduras",
+    "asset": "assets/images/recipes/huevo-con-quinua-y-palta-y-verduras.jpg",
+    "prompt": "Generate one premium realistic food photograph for a Spanish gym nutrition app. Dish: Huevo con quinua y palta y verduras. Show only these food ingredients prepared safely and attractively: Huevo de gallina entero, sancochado en agua, Quinua cocida, Palta, Tomate, Zanahoria, Aceite vegetal de girasol. Cooked grains, cooked legumes and hard boiled eggs where applicable, dairy served naturally. No additional foods, no sauces, no herbs unless listed. One single portion in a charcoal ceramic bowl or plate on a dark slate table, warm soft side lighting, appetizing natural colors, three-quarter overhead angle, entire dish centered fully visible with room around it. Landscape 3:2 composition, photographic realism, no text, no UI, no logo, no people, no gym equipment. This is an illustrative dish photo, not a nutritional quantity diagram.",
+    "method": "Built-in ImageGen",
+    "illustrative": true
+  },
+  {
+    "id": "172ca807-f351-5067-9cba-3c2c4f516791",
+    "name": "Lentejas con quinua y palta y verduras",
+    "asset": "assets/images/recipes/lentejas-con-quinua-y-palta-y-verduras.jpg",
+    "prompt": "Generate one premium realistic food photograph for a Spanish gym nutrition app. Dish: Lentejas con quinua y palta y verduras. Show only these food ingredients prepared safely and attractively: Lentejas chicas cocidas, Quinua cocida, Palta, Tomate, Zanahoria, Aceite vegetal de girasol. Cooked grains, cooked legumes and hard boiled eggs where applicable, dairy served naturally. No additional foods, no sauces, no herbs unless listed. One single portion in a charcoal ceramic bowl or plate on a dark slate table, warm soft side lighting, appetizing natural colors, three-quarter overhead angle, entire dish centered fully visible with room around it. Landscape 3:2 composition, photographic realism, no text, no UI, no logo, no people, no gym equipment. This is an illustrative dish photo, not a nutritional quantity diagram.",
+    "method": "Built-in ImageGen",
+    "illustrative": true
+  },
+  {
+    "id": "14577024-698a-577a-a41f-e4d5754dcced",
+    "name": "Garbanzos con quinua y verduras",
+    "asset": "assets/images/recipes/garbanzos-con-quinua-y-verduras.jpg",
+    "prompt": "Generate one premium realistic food photograph for a Spanish gym nutrition app. Dish: Garbanzos con quinua y verduras. Show only these food ingredients prepared safely and attractively: Garbanzo, cocido, Quinua cocida, Tomate, Zanahoria, Aceite vegetal de girasol. Cooked grains, cooked legumes and hard boiled eggs where applicable, dairy served naturally. No additional foods, no sauces, no herbs unless listed. One single portion in a charcoal ceramic bowl or plate on a dark slate table, warm soft side lighting, appetizing natural colors, three-quarter overhead angle, entire dish centered fully visible with room around it. Landscape 3:2 composition, photographic realism, no text, no UI, no logo, no people, no gym equipment. This is an illustrative dish photo, not a nutritional quantity diagram.",
+    "method": "Built-in ImageGen",
+    "illustrative": true
+  },
+  {
+    "id": "99a3e8af-a15c-5b1d-9407-0b6248bea6ea",
+    "name": "Garbanzos con arroz y verduras",
+    "asset": "assets/images/recipes/garbanzos-con-arroz-y-verduras.jpg",
+    "prompt": "Generate one premium realistic food photograph for a Spanish gym nutrition app. Dish: Garbanzos con arroz y verduras. Show only these food ingredients prepared safely and attractively: Garbanzo, cocido, Arroz pilado o pulido cocido, Tomate, Zanahoria, Aceite vegetal de girasol. Cooked grains, cooked legumes and hard boiled eggs where applicable, dairy served naturally. No additional foods, no sauces, no herbs unless listed. One single portion in a charcoal ceramic bowl or plate on a dark slate table, warm soft side lighting, appetizing natural colors, three-quarter overhead angle, entire dish centered fully visible with room around it. Landscape 3:2 composition, photographic realism, no text, no UI, no logo, no people, no gym equipment. This is an illustrative dish photo, not a nutritional quantity diagram.",
+    "method": "Built-in ImageGen",
+    "illustrative": true
+  },
+  {
+    "id": "f5ae2915-e5a0-51c1-91b9-3ad42ec46748",
+    "name": "Lentejas con arroz y verduras",
+    "asset": "assets/images/recipes/lentejas-con-arroz-y-verduras.jpg",
+    "prompt": "Generate one premium realistic food photograph for a Spanish gym nutrition app. Dish: Lentejas con arroz y verduras. Show only these food ingredients prepared safely and attractively: Lentejas chicas cocidas, Arroz pilado o pulido cocido, Tomate, Zanahoria, Aceite vegetal de girasol. Cooked grains, cooked legumes and hard boiled eggs where applicable, dairy served naturally. No additional foods, no sauces, no herbs unless listed. One single portion in a charcoal ceramic bowl or plate on a dark slate table, warm soft side lighting, appetizing natural colors, three-quarter overhead angle, entire dish centered fully visible with room around it. Landscape 3:2 composition, photographic realism, no text, no UI, no logo, no people, no gym equipment. This is an illustrative dish photo, not a nutritional quantity diagram.",
+    "method": "Built-in ImageGen",
+    "illustrative": true
+  },
+  {
+    "id": "21ec7824-4d94-51b8-9fd2-1742d41b1dfc",
+    "name": "Garbanzos con arroz y palta y verduras",
+    "asset": "assets/images/recipes/garbanzos-con-arroz-y-palta-y-verduras.jpg",
+    "prompt": "Generate one premium realistic food photograph for a Spanish gym nutrition app. Dish: Garbanzos con arroz y palta y verduras. Show only these food ingredients prepared safely and attractively: Garbanzo, cocido, Arroz pilado o pulido cocido, Palta, Tomate, Zanahoria, Aceite vegetal de girasol. Cooked grains, cooked legumes and hard boiled eggs where applicable, dairy served naturally. No additional foods, no sauces, no herbs unless listed. One single portion in a charcoal ceramic bowl or plate on a dark slate table, warm soft side lighting, appetizing natural colors, three-quarter overhead angle, entire dish centered fully visible with room around it. Landscape 3:2 composition, photographic realism, no text, no UI, no logo, no people, no gym equipment. This is an illustrative dish photo, not a nutritional quantity diagram.",
+    "method": "Built-in ImageGen",
+    "illustrative": true
+  },
+  {
+    "id": "f63cb50d-9baa-53cb-8cd5-cd183cc6fe6b",
+    "name": "Queso fresco con quinua y verduras",
+    "asset": "assets/images/recipes/queso-fresco-con-quinua-y-verduras.jpg",
+    "prompt": "Generate one premium realistic food photograph for a Spanish gym nutrition app. Dish: Queso fresco con quinua y verduras. Show only these food ingredients prepared safely and attractively: Queso fresco de vaca, Quinua cocida, Tomate, Zanahoria, Aceite vegetal de girasol. Cooked grains, cooked legumes and hard boiled eggs where applicable, dairy served naturally. No additional foods, no sauces, no herbs unless listed. One single portion in a charcoal ceramic bowl or plate on a dark slate table, warm soft side lighting, appetizing natural colors, three-quarter overhead angle, entire dish centered fully visible with room around it. Landscape 3:2 composition, photographic realism, no text, no UI, no logo, no people, no gym equipment. This is an illustrative dish photo, not a nutritional quantity diagram.",
+    "method": "Built-in ImageGen",
+    "illustrative": true
+  },
+  {
+    "id": "b81ddfd6-cc91-5cb8-966c-40b3cb6a2b55",
+    "name": "Garbanzos con quinua y palta y verduras",
+    "asset": "assets/images/recipes/garbanzos-con-quinua-y-palta-y-verduras.jpg",
+    "prompt": "Generate one premium realistic food photograph for a Spanish gym nutrition app. Dish: Garbanzos con quinua y palta y verduras. Show only these food ingredients prepared safely and attractively: Garbanzo, cocido, Quinua cocida, Palta, Tomate, Zanahoria, Aceite vegetal de girasol. Cooked grains, cooked legumes and hard boiled eggs where applicable, dairy served naturally. No additional foods, no sauces, no herbs unless listed. One single portion in a charcoal ceramic bowl or plate on a dark slate table, warm soft side lighting, appetizing natural colors, three-quarter overhead angle, entire dish centered fully visible with room around it. Landscape 3:2 composition, photographic realism, no text, no UI, no logo, no people, no gym equipment. This is an illustrative dish photo, not a nutritional quantity diagram.",
+    "method": "Built-in ImageGen",
+    "illustrative": true
+  },
+  {
+    "id": "bfb7b6c7-7b07-53b3-acef-67ed3477d302",
+    "name": "Queso fresco con arroz y palta y verduras",
+    "asset": "assets/images/recipes/queso-fresco-con-arroz-y-palta-y-verduras.jpg",
+    "prompt": "Generate one premium realistic food photograph for a Spanish gym nutrition app. Dish: Queso fresco con arroz y palta y verduras. Show only these food ingredients prepared safely and attractively: Queso fresco de vaca, Arroz pilado o pulido cocido, Palta, Tomate, Zanahoria, Aceite vegetal de girasol. Cooked grains, cooked legumes and hard boiled eggs where applicable, dairy served naturally. No additional foods, no sauces, no herbs unless listed. One single portion in a charcoal ceramic bowl or plate on a dark slate table, warm soft side lighting, appetizing natural colors, three-quarter overhead angle, entire dish centered fully visible with room around it. Landscape 3:2 composition, photographic realism, no text, no UI, no logo, no people, no gym equipment. This is an illustrative dish photo, not a nutritional quantity diagram.",
+    "method": "Built-in ImageGen",
+    "illustrative": true
+  },
+  {
+    "id": "d04ab6f1-012d-5286-a13c-0ac49356f834",
+    "name": "Queso fresco con arroz y verduras",
+    "asset": "assets/images/recipes/queso-fresco-con-arroz-y-verduras.jpg",
+    "prompt": "Generate one premium realistic food photograph for a Spanish gym nutrition app. Dish: Queso fresco con arroz y verduras. Show only these food ingredients prepared safely and attractively: Queso fresco de vaca, Arroz pilado o pulido cocido, Tomate, Zanahoria, Aceite vegetal de girasol. Cooked grains, cooked legumes and hard boiled eggs where applicable, dairy served naturally. No additional foods, no sauces, no herbs unless listed. One single portion in a charcoal ceramic bowl or plate on a dark slate table, warm soft side lighting, appetizing natural colors, three-quarter overhead angle, entire dish centered fully visible with room around it. Landscape 3:2 composition, photographic realism, no text, no UI, no logo, no people, no gym equipment. This is an illustrative dish photo, not a nutritional quantity diagram.",
+    "method": "Built-in ImageGen",
+    "illustrative": true
+  },
+  {
+    "id": "e36941f3-3205-5de2-88f6-b6635af6a03f",
+    "name": "Queso fresco con quinua y palta y verduras",
+    "asset": "assets/images/recipes/queso-fresco-con-quinua-y-palta-y-verduras.jpg",
+    "prompt": "Generate one premium realistic food photograph for a Spanish gym nutrition app. Dish: Queso fresco con quinua y palta y verduras. Show only these food ingredients prepared safely and attractively: Queso fresco de vaca, Quinua cocida, Palta, Tomate, Zanahoria, Aceite vegetal de girasol. Cooked grains, cooked legumes and hard boiled eggs where applicable, dairy served naturally. No additional foods, no sauces, no herbs unless listed. One single portion in a charcoal ceramic bowl or plate on a dark slate table, warm soft side lighting, appetizing natural colors, three-quarter overhead angle, entire dish centered fully visible with room around it. Landscape 3:2 composition, photographic realism, no text, no UI, no logo, no people, no gym equipment. This is an illustrative dish photo, not a nutritional quantity diagram.",
+    "method": "Built-in ImageGen",
+    "illustrative": true
+  },
+  {
+    "id": "744060f5-bca7-58c7-8e11-8014ff5f9e84",
+    "name": "Ensalada de garbanzos y palta",
+    "asset": "assets/images/recipes/ensalada-de-garbanzos-y-palta.jpg",
+    "prompt": "Generate one premium realistic food photograph for a Spanish gym nutrition app. Dish: Ensalada de garbanzos y palta. Show only these food ingredients prepared safely and attractively: Garbanzo, cocido, Palta, Tomate, Cebolla de cabeza, Limón, jugo de. Cooked grains, cooked legumes and hard boiled eggs where applicable, dairy served naturally. No additional foods, no sauces, no herbs unless listed. One single portion in a charcoal ceramic bowl or plate on a dark slate table, warm soft side lighting, appetizing natural colors, three-quarter overhead angle, entire dish centered fully visible with room around it. Landscape 3:2 composition, photographic realism, no text, no UI, no logo, no people, no gym equipment. This is an illustrative dish photo, not a nutritional quantity diagram.",
+    "method": "Built-in ImageGen",
+    "illustrative": true
+  },
+  {
+    "id": "3579daf8-60b7-5297-b4d0-1884dcfc0902",
+    "name": "Ensalada de lentejas y quinua",
+    "asset": "assets/images/recipes/ensalada-de-lentejas-y-quinua.jpg",
+    "prompt": "Generate one premium realistic food photograph for a Spanish gym nutrition app. Dish: Ensalada de lentejas y quinua. Show only these food ingredients prepared safely and attractively: Lentejas chicas cocidas, Quinua cocida, Tomate, Aceite vegetal de girasol. Cooked grains, cooked legumes and hard boiled eggs where applicable, dairy served naturally. No additional foods, no sauces, no herbs unless listed. One single portion in a charcoal ceramic bowl or plate on a dark slate table, warm soft side lighting, appetizing natural colors, three-quarter overhead angle, entire dish centered fully visible with room around it. Landscape 3:2 composition, photographic realism, no text, no UI, no logo, no people, no gym equipment. This is an illustrative dish photo, not a nutritional quantity diagram.",
+    "method": "Built-in ImageGen",
+    "illustrative": true
+  },
+  {
+    "id": "0644069d-ff37-5a88-9e5a-11103c53d212",
+    "name": "Ensalada de huevo y quinua",
+    "asset": "assets/images/recipes/ensalada-de-huevo-y-quinua.jpg",
+    "prompt": "Generate one premium realistic food photograph for a Spanish gym nutrition app. Dish: Ensalada de huevo y quinua. Show only these food ingredients prepared safely and attractively: Huevo de gallina entero, sancochado en agua, Quinua cocida, Tomate, Palta. Cooked grains, cooked legumes and hard boiled eggs where applicable, dairy served naturally. No additional foods, no sauces, no herbs unless listed. One single portion in a charcoal ceramic bowl or plate on a dark slate table, warm soft side lighting, appetizing natural colors, three-quarter overhead angle, entire dish centered fully visible with room around it. Landscape 3:2 composition, photographic realism, no text, no UI, no logo, no people, no gym equipment. This is an illustrative dish photo, not a nutritional quantity diagram.",
+    "method": "Built-in ImageGen",
+    "illustrative": true
+  },
+  {
+    "id": "56a0d02b-17d6-55fd-925a-5203937cacf5",
+    "name": "Ensalada de pollo y quinua",
+    "asset": "assets/images/recipes/ensalada-de-pollo-y-quinua-v2.jpg",
+    "prompt": "Generate one premium realistic food photograph for a Spanish gym nutrition app. Dish: Ensalada de pollo y quinua. Show only these food ingredients prepared safely and attractively: Pollo, carne pulpa, Quinua cocida, Tomate, Aceite vegetal de girasol. Cooked grains, cooked legumes and hard boiled eggs where applicable, dairy served naturally. No additional foods, no sauces, no herbs unless listed. One single portion in a charcoal ceramic bowl or plate on a dark slate table, warm soft side lighting, appetizing natural colors, three-quarter overhead angle, entire dish centered fully visible with room around it. Landscape 3:2 composition, photographic realism, no text, no UI, no logo, no people, no gym equipment. This is an illustrative dish photo, not a nutritional quantity diagram.\nCorrection: Edit only the food inside the bowl: completely REMOVE every dark brown beef/steak cube. This is exclusively a CHICKEN dish, no beef or other meat. Fill the removed beef area with more cooked white chicken breast pieces matching the existing pale sliced chicken breast. Keep all existing rice/quinoa, tomatoes, carrots and avocado (where present) unchanged. Preserve the photographic composition, bowl, slate table, lighting, and no text. No additional ingredients.",
+    "method": "Built-in ImageGen",
+    "illustrative": true
+  },
+  {
+    "id": "08fb0361-53ba-5c58-902a-103ffae2034f",
+    "name": "Ensalada de queso y garbanzos",
+    "asset": "assets/images/recipes/ensalada-de-queso-y-garbanzos.jpg",
+    "prompt": "Generate one premium realistic food photograph for a Spanish gym nutrition app. Dish: Ensalada de queso y garbanzos. Show only these food ingredients prepared safely and attractively: Queso fresco de vaca, Garbanzo, cocido, Tomate, Cebolla de cabeza. Cooked grains, cooked legumes and hard boiled eggs where applicable, dairy served naturally. No additional foods, no sauces, no herbs unless listed. One single portion in a charcoal ceramic bowl or plate on a dark slate table, warm soft side lighting, appetizing natural colors, three-quarter overhead angle, entire dish centered fully visible with room around it. Landscape 3:2 composition, photographic realism, no text, no UI, no logo, no people, no gym equipment. This is an illustrative dish photo, not a nutritional quantity diagram.",
+    "method": "Built-in ImageGen",
+    "illustrative": true
+  },
+  {
+    "id": "ac0d8c94-5369-561b-bfaf-4c38c05bb032",
+    "name": "Ensalada de quinua y maní",
+    "asset": "assets/images/recipes/ensalada-de-quinua-y-mani.jpg",
+    "prompt": "Generate one premium realistic food photograph for a Spanish gym nutrition app. Dish: Ensalada de quinua y maní. Show only these food ingredients prepared safely and attractively: Quinua cocida, Maní tostado, sin piel, Tomate, Palta. Cooked grains, cooked legumes and hard boiled eggs where applicable, dairy served naturally. No additional foods, no sauces, no herbs unless listed. One single portion in a charcoal ceramic bowl or plate on a dark slate table, warm soft side lighting, appetizing natural colors, three-quarter overhead angle, entire dish centered fully visible with room around it. Landscape 3:2 composition, photographic realism, no text, no UI, no logo, no people, no gym equipment. This is an illustrative dish photo, not a nutritional quantity diagram.",
+    "method": "Built-in ImageGen",
+    "illustrative": true
+  },
+  {
+    "id": "2f770c65-5aaa-5234-869a-08b9b61b58e7",
+    "name": "Yogur con plátano",
+    "asset": "assets/images/recipes/yogur-con-platano.jpg",
+    "prompt": "Generate one premium realistic food photograph for a Spanish gym nutrition app. Dish: Yogur con plátano. Show only these food ingredients prepared safely and attractively: Yogurt natural de leche descremada, Plátano de seda. Cooked grains, cooked legumes and hard boiled eggs where applicable, dairy served naturally. No additional foods, no sauces, no herbs unless listed. One single portion in a charcoal ceramic bowl or plate on a dark slate table, warm soft side lighting, appetizing natural colors, three-quarter overhead angle, entire dish centered fully visible with room around it. Landscape 3:2 composition, photographic realism, no text, no UI, no logo, no people, no gym equipment. This is an illustrative dish photo, not a nutritional quantity diagram.",
+    "method": "Built-in ImageGen",
+    "illustrative": true
+  },
+  {
+    "id": "9ff27ed6-03ed-5b19-b92b-30fe9ca2b11c",
+    "name": "Plátano con maní",
+    "asset": "assets/images/recipes/platano-con-mani.jpg",
+    "prompt": "Generate one premium realistic food photograph for a Spanish gym nutrition app. Dish: Plátano con maní. Show only these food ingredients prepared safely and attractively: Plátano de seda, Maní tostado, sin piel. Cooked grains, cooked legumes and hard boiled eggs where applicable, dairy served naturally. No additional foods, no sauces, no herbs unless listed. One single portion in a charcoal ceramic bowl or plate on a dark slate table, warm soft side lighting, appetizing natural colors, three-quarter overhead angle, entire dish centered fully visible with room around it. Landscape 3:2 composition, photographic realism, no text, no UI, no logo, no people, no gym equipment. This is an illustrative dish photo, not a nutritional quantity diagram.",
+    "method": "Built-in ImageGen",
+    "illustrative": true
+  },
+  {
+    "id": "0f63af96-4363-5040-8c45-d0cd4662a984",
+    "name": "Quinua y yogur",
+    "asset": "assets/images/recipes/quinua-y-yogur.jpg",
+    "prompt": "Generate one premium realistic food photograph for a Spanish gym nutrition app. Dish: Quinua y yogur. Show only these food ingredients prepared safely and attractively: Quinua cocida, Yogurt natural de leche descremada. Cooked grains, cooked legumes and hard boiled eggs where applicable, dairy served naturally. No additional foods, no sauces, no herbs unless listed. One single portion in a charcoal ceramic bowl or plate on a dark slate table, warm soft side lighting, appetizing natural colors, three-quarter overhead angle, entire dish centered fully visible with room around it. Landscape 3:2 composition, photographic realism, no text, no UI, no logo, no people, no gym equipment. This is an illustrative dish photo, not a nutritional quantity diagram.",
+    "method": "Built-in ImageGen",
+    "illustrative": true
+  },
+  {
+    "id": "ca052fcb-ca72-550d-8762-02a12b3304a4",
+    "name": "Queso fresco con tomate",
+    "asset": "assets/images/recipes/queso-fresco-con-tomate.jpg",
+    "prompt": "Generate one premium realistic food photograph for a Spanish gym nutrition app. Dish: Queso fresco con tomate. Show only these food ingredients prepared safely and attractively: Queso fresco de vaca, Tomate. Cooked grains, cooked legumes and hard boiled eggs where applicable, dairy served naturally. No additional foods, no sauces, no herbs unless listed. One single portion in a charcoal ceramic bowl or plate on a dark slate table, warm soft side lighting, appetizing natural colors, three-quarter overhead angle, entire dish centered fully visible with room around it. Landscape 3:2 composition, photographic realism, no text, no UI, no logo, no people, no gym equipment. This is an illustrative dish photo, not a nutritional quantity diagram.",
+    "method": "Built-in ImageGen",
+    "illustrative": true
+  },
+  {
+    "id": "21cd311f-54ea-5e66-8d85-7e4ef4690f48",
+    "name": "Yogur con avena",
+    "asset": "assets/images/recipes/yogur-con-avena.jpg",
+    "prompt": "Generate one premium realistic food photograph for a Spanish gym nutrition app. Dish: Yogur con avena. Show only these food ingredients prepared safely and attractively: Yogurt natural de leche descremada, Avena, hojuela cruda. Cooked grains, cooked legumes and hard boiled eggs where applicable, dairy served naturally. No additional foods, no sauces, no herbs unless listed. One single portion in a charcoal ceramic bowl or plate on a dark slate table, warm soft side lighting, appetizing natural colors, three-quarter overhead angle, entire dish centered fully visible with room around it. Landscape 3:2 composition, photographic realism, no text, no UI, no logo, no people, no gym equipment. This is an illustrative dish photo, not a nutritional quantity diagram.",
+    "method": "Built-in ImageGen",
+    "illustrative": true
+  },
+  {
+    "id": "dc220696-f5ab-56ae-b36d-7cdccb071399",
+    "name": "Huevo con tomate",
+    "asset": "assets/images/recipes/huevo-con-tomate.jpg",
+    "prompt": "Generate one premium realistic food photograph for a Spanish gym nutrition app. Dish: Huevo con tomate. Show only these food ingredients prepared safely and attractively: Huevo de gallina entero, sancochado en agua, Tomate. Cooked grains, cooked legumes and hard boiled eggs where applicable, dairy served naturally. No additional foods, no sauces, no herbs unless listed. One single portion in a charcoal ceramic bowl or plate on a dark slate table, warm soft side lighting, appetizing natural colors, three-quarter overhead angle, entire dish centered fully visible with room around it. Landscape 3:2 composition, photographic realism, no text, no UI, no logo, no people, no gym equipment. This is an illustrative dish photo, not a nutritional quantity diagram.",
+    "method": "Built-in ImageGen",
+    "illustrative": true
+  },
+  {
+    "id": "bc111402-f84c-54bd-9264-50a7f91448be",
+    "name": "Palta y huevo",
+    "asset": "assets/images/recipes/palta-y-huevo.jpg",
+    "prompt": "Generate one premium realistic food photograph for a Spanish gym nutrition app. Dish: Palta y huevo. Show only these food ingredients prepared safely and attractively: Palta, Huevo de gallina entero, sancochado en agua. Cooked grains, cooked legumes and hard boiled eggs where applicable, dairy served naturally. No additional foods, no sauces, no herbs unless listed. One single portion in a charcoal ceramic bowl or plate on a dark slate table, warm soft side lighting, appetizing natural colors, three-quarter overhead angle, entire dish centered fully visible with room around it. Landscape 3:2 composition, photographic realism, no text, no UI, no logo, no people, no gym equipment. This is an illustrative dish photo, not a nutritional quantity diagram.",
+    "method": "Built-in ImageGen",
+    "illustrative": true
+  },
+  {
+    "id": "bb9a75da-0693-58ad-8396-bc1562e12613",
+    "name": "Garbanzos con tomate",
+    "asset": "assets/images/recipes/garbanzos-con-tomate.jpg",
+    "prompt": "Generate one premium realistic food photograph for a Spanish gym nutrition app. Dish: Garbanzos con tomate. Show only these food ingredients prepared safely and attractively: Garbanzo, cocido, Tomate, Aceite vegetal de girasol. Cooked grains, cooked legumes and hard boiled eggs where applicable, dairy served naturally. No additional foods, no sauces, no herbs unless listed. One single portion in a charcoal ceramic bowl or plate on a dark slate table, warm soft side lighting, appetizing natural colors, three-quarter overhead angle, entire dish centered fully visible with room around it. Landscape 3:2 composition, photographic realism, no text, no UI, no logo, no people, no gym equipment. This is an illustrative dish photo, not a nutritional quantity diagram.",
+    "method": "Built-in ImageGen",
+    "illustrative": true
+  },
+  {
+    "id": "df533e49-5330-5d7d-97b8-467622b9a069",
+    "name": "Quinua y plátano",
+    "asset": "assets/images/recipes/quinua-y-platano.jpg",
+    "prompt": "Generate one premium realistic food photograph for a Spanish gym nutrition app. Dish: Quinua y plátano. Show only these food ingredients prepared safely and attractively: Quinua cocida, Plátano de seda. Cooked grains, cooked legumes and hard boiled eggs where applicable, dairy served naturally. No additional foods, no sauces, no herbs unless listed. One single portion in a charcoal ceramic bowl or plate on a dark slate table, warm soft side lighting, appetizing natural colors, three-quarter overhead angle, entire dish centered fully visible with room around it. Landscape 3:2 composition, photographic realism, no text, no UI, no logo, no people, no gym equipment. This is an illustrative dish photo, not a nutritional quantity diagram.",
+    "method": "Built-in ImageGen",
+    "illustrative": true
+  },
+  {
+    "id": "ca86fc55-559a-5540-bd3b-6bdb34195cf5",
+    "name": "Lentejas y palta",
+    "asset": "assets/images/recipes/lentejas-y-palta.jpg",
+    "prompt": "Generate one premium realistic food photograph for a Spanish gym nutrition app. Dish: Lentejas y palta. Show only these food ingredients prepared safely and attractively: Lentejas chicas cocidas, Palta. Cooked grains, cooked legumes and hard boiled eggs where applicable, dairy served naturally. No additional foods, no sauces, no herbs unless listed. One single portion in a charcoal ceramic bowl or plate on a dark slate table, warm soft side lighting, appetizing natural colors, three-quarter overhead angle, entire dish centered fully visible with room around it. Landscape 3:2 composition, photographic realism, no text, no UI, no logo, no people, no gym equipment. This is an illustrative dish photo, not a nutritional quantity diagram.",
+    "method": "Built-in ImageGen",
+    "illustrative": true
+  },
+  {
+    "id": "7e003e96-04de-51b6-b102-7ee599757dc1",
+    "name": "Yogur con maní",
+    "asset": "assets/images/recipes/yogur-con-mani.jpg",
+    "prompt": "Generate one premium realistic food photograph for a Spanish gym nutrition app. Dish: Yogur con maní. Show only these food ingredients prepared safely and attractively: Yogurt natural de leche descremada, Maní tostado, sin piel. Cooked grains, cooked legumes and hard boiled eggs where applicable, dairy served naturally. No additional foods, no sauces, no herbs unless listed. One single portion in a charcoal ceramic bowl or plate on a dark slate table, warm soft side lighting, appetizing natural colors, three-quarter overhead angle, entire dish centered fully visible with room around it. Landscape 3:2 composition, photographic realism, no text, no UI, no logo, no people, no gym equipment. This is an illustrative dish photo, not a nutritional quantity diagram.",
+    "method": "Built-in ImageGen",
+    "illustrative": true
+  },
+  {
+    "id": "7a84c01e-6561-543b-a083-bf3e1c4ba89e",
+    "name": "Leche con avena",
+    "asset": "assets/images/recipes/leche-con-avena.jpg",
+    "prompt": "Generate one premium realistic food photograph for a Spanish gym nutrition app. Dish: Leche con avena. Show only these food ingredients prepared safely and attractively: Leche fresca de vaca, Avena, hojuela cruda. Cooked grains, cooked legumes and hard boiled eggs where applicable, dairy served naturally. No additional foods, no sauces, no herbs unless listed. One single portion in a charcoal ceramic bowl or plate on a dark slate table, warm soft side lighting, appetizing natural colors, three-quarter overhead angle, entire dish centered fully visible with room around it. Landscape 3:2 composition, photographic realism, no text, no UI, no logo, no people, no gym equipment. This is an illustrative dish photo, not a nutritional quantity diagram.",
+    "method": "Built-in ImageGen",
+    "illustrative": true
+  },
+  {
+    "id": "d128d58e-d127-5351-a019-2fb839bf473b",
+    "name": "Pollo con arroz y verduras",
+    "asset": "assets/images/recipes/pollo-con-arroz-y-verduras.jpg",
+    "prompt": "Generate one premium realistic food photograph for a gym nutrition app. One dish of cooked chicken breast, cooked white rice, tomato and carrot, prepared with a little sunflower oil. Only those foods; no broccoli, no peppers, no herbs or extra sauces. Charcoal ceramic plate on dark slate table, warm soft side lighting, natural appetizing colors, three-quarter overhead view, whole dish visible and centered. Landscape 3:2 composition. No text, no UI, no logo, no people, no gym equipment. Illustrative dish photo, not quantity diagram.",
+    "method": "Built-in ImageGen",
+    "illustrative": true
+  }
+]
