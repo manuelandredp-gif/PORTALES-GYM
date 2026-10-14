@@ -1,3 +1,5 @@
+import 'onboarding_visuals.dart';
+
 import 'package:flutter/material.dart';
 
 import '../../../../core/models/onboarding_draft.dart';
@@ -225,40 +227,61 @@ class Choices extends StatelessWidget {
   final void Function(String, Object?) onChange;
   final bool multiple;
   @override
-  Widget build(BuildContext context) => Wrap(
-    spacing: 8,
-    runSpacing: 8,
-    children: [
-      for (final entry in values.entries)
-        FilterChip(
-          labelStyle: Theme.of(context).textTheme.labelMedium?.copyWith(
-            color:
-                (multiple
+  Widget build(BuildContext context) => LayoutBuilder(
+    builder: (context, constraints) {
+      final columns =
+          constraints.maxWidth >= 340 &&
+              MediaQuery.textScalerOf(context).scale(16) <= 20 &&
+              field != 'goal' &&
+              field != 'train_mode'
+          ? 2
+          : 1;
+      return Wrap(
+        spacing: 12,
+        runSpacing: 12,
+        children: [
+          for (final entry in values.entries)
+            SizedBox(
+              width: (constraints.maxWidth - (columns - 1) * 12) / columns,
+              child: QuestionChoiceCard(
+                label: entry.value,
+                subtitle: field == 'goal'
+                    ? const {
+                        'grasa': 'Cambiar tu composición corporal',
+                        'musculo': 'Desarrollar fuerza y masa muscular',
+                        'mantener': 'Conservar tu forma y tus hábitos',
+                        'rendimiento': 'Mejorar tu capacidad de entrenamiento',
+                        'salud': 'Moverte más y sentirte mejor',
+                      }[entry.key]
+                    : field == 'train_mode'
+                    ? const {
+                        'full_body': 'Trabaja todas las zonas en cada sesión',
+                        'upper_lower': 'Alterna torso y piernas',
+                        'ppl': 'Alterna empuje, tirón y piernas',
+                      }[entry.key]
+                    : null,
+                selected: multiple
                     ? draft.list(field).contains(entry.key)
-                    : draft.text(field) == entry.key)
-                ? Theme.of(context).colorScheme.onPrimary
-                : Theme.of(context).colorScheme.onSurface,
-          ),
-          checkmarkColor: Theme.of(context).colorScheme.onPrimary,
-          label: Text(entry.value),
-          selected: multiple
-              ? draft.list(field).contains(entry.key)
-              : draft.text(field) == entry.key,
-          onSelected: (selected) {
-            if (!multiple) {
-              onChange(field, entry.key);
-              return;
-            }
-            final next = draft.list(field);
-            if (selected) {
-              next.add(entry.key);
-            } else {
-              next.remove(entry.key);
-            }
-            onChange(field, next);
-          },
-        ),
-    ],
+                    : draft.text(field) == entry.key,
+                multiple: multiple,
+                onTap: () {
+                  if (!multiple) {
+                    onChange(field, entry.key);
+                    return;
+                  }
+                  final next = draft.list(field);
+                  if (next.contains(entry.key)) {
+                    next.remove(entry.key);
+                  } else {
+                    next.add(entry.key);
+                  }
+                  onChange(field, next);
+                },
+              ),
+            ),
+        ],
+      );
+    },
   );
 }
 
@@ -283,7 +306,17 @@ class AnswerField extends StatelessWidget {
     child: TextFormField(
       key: ValueKey('${draft.step}:$field'),
       initialValue: draft.text(field),
-      decoration: InputDecoration(labelText: label),
+      decoration: InputDecoration(
+        labelText: label,
+        prefixIcon: Icon(switch (field) {
+          'weight_kg' => Icons.monitor_weight_outlined,
+          'height_cm' => Icons.straighten,
+          'age' => Icons.cake_outlined,
+          'limitations' => Icons.health_and_safety_outlined,
+          _ => Icons.edit_note,
+        }),
+        counterText: '',
+      ),
       maxLines: lines,
       maxLength: numeric ? 8 : 500,
       keyboardType: numeric
@@ -301,7 +334,9 @@ class DraftSummary extends StatelessWidget {
   Widget build(BuildContext context) => Column(
     crossAxisAlignment: CrossAxisAlignment.start,
     children: [
-      Text('Objetivo: ${draft.text('goal')}'),
+      Text(
+        'Objetivo: ${const {'grasa': 'Reducir grasa', 'musculo': 'Ganar músculo', 'mantener': 'Mantener', 'rendimiento': 'Rendimiento', 'salud': 'Bienestar'}[draft.text('goal')] ?? draft.text('goal')}',
+      ),
       Text(
         'Peso: ${draft.text('weight_kg')} kg · Talla: ${draft.text('height_cm')} cm',
       ),

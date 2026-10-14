@@ -1,3 +1,7 @@
+import 'package:portales_gym/core/models/onboarding_draft.dart';
+import 'package:portales_gym/socio/features/onboarding/presentation/onboarding_visuals.dart';
+import 'package:portales_gym/socio/features/onboarding/application/onboarding_controller.dart';
+
 import 'dart:convert';
 
 import 'package:flutter/material.dart';
@@ -41,6 +45,7 @@ Future<GoRouter> _mount(
   double scale = 1,
   bool empty = false,
   String? sex = 'femenino',
+  OnboardingDraft? draft,
 }) async {
   tester.view.physicalSize = scale == 1
       ? const Size(360, 800)
@@ -66,6 +71,7 @@ Future<GoRouter> _mount(
       onboardingDone: true,
     ),
   );
+  if (draft != null) member.draft = draft;
   final router = GoRouter(
     initialLocation: path,
     routes: [
@@ -385,4 +391,73 @@ void main() {
     expect(tester.takeException(), isNull);
     await tester.pumpWidget(const SizedBox.shrink());
   });
+  for (final scale in [1.0, 2.0]) {
+    for (var step = 0; step < 14; step++) {
+      testWidgets('cuestionario visual paso $step escala $scale', (
+        tester,
+      ) async {
+        final draft = OnboardingDraft(
+          step: step == 13 ? 12 : step,
+          answers: {
+            'goal': 'musculo',
+            'weight_kg': 80,
+            'height_cm': 180,
+            'age': 30,
+            'sex': 'masculino',
+            'train_mode': 'full_body',
+            'level': 'intermedio',
+            'days_per_week': 4,
+            'focus_zones': ['pecho', 'espalda'],
+            'diet_mode': 'omnivora',
+            'allergies_confirmed': true,
+          },
+        );
+        await _mount(tester, '/onboarding', scale: scale, draft: draft);
+        if (step == 13) {
+          final scope = ProviderScope.containerOf(
+            tester.element(find.byType(OnboardingScreen)),
+          );
+          await scope.read(onboardingControllerProvider.notifier).finish();
+          await tester.pumpAndSettle();
+        }
+        expect(find.text(questionCopy[step].title), findsOneWidget);
+        expect(tester.takeException(), isNull);
+        await captureLayoutPreview(
+          tester,
+          'cuestionario-$step-${scale == 1 ? 'normal' : 'grande'}',
+        );
+      });
+    }
+  }
+  testWidgets(
+    'cuestionario conserva peso con teclado y controles alcanzables',
+    (tester) async {
+      await _mount(
+        tester,
+        '/onboarding',
+        scale: 2,
+        draft: OnboardingDraft(step: 2),
+      );
+      tester.view.viewInsets = const FakeViewPadding(bottom: 200);
+      await tester.pump();
+      final field = find.byKey(const ValueKey('2:weight_kg'));
+      await tester.scrollUntilVisible(
+        field,
+        160,
+        scrollable: find.byType(Scrollable).first,
+      );
+      await tester.enterText(field, '75');
+      await tester.pump();
+      final scope = ProviderScope.containerOf(
+        tester.element(find.byType(OnboardingScreen)),
+      );
+      expect(
+        scope.read(onboardingControllerProvider).value!.draft.text('weight_kg'),
+        '75',
+      );
+      final next = find.widgetWithText(FilledButton, 'Continuar');
+      expect(tester.getRect(next).bottom, lessThanOrEqualTo(368));
+      expect(tester.takeException(), isNull);
+    },
+  );
 }

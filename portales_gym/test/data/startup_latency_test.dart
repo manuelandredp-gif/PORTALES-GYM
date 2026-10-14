@@ -1,3 +1,5 @@
+import 'package:portales_gym/data/repositories/supabase_nutrition_repository.dart';
+
 import 'dart:async';
 import 'dart:convert';
 
@@ -190,4 +192,34 @@ void main() {
     await Future<void>.delayed(Duration.zero);
     expect((await db.read('member-a', 'context'))?['full_name'], 'Guardado');
   });
+  for (final (status, code, message) in [
+    (404, 'PGRST202', 'habilitado'),
+    (403, '42501', 'autorizar'),
+  ]) {
+    test(
+      'comidas distingue error $code de fallo de red y no usa cache rechazada',
+      () async {
+        final client = await _client(
+          MockClient(
+            (request) async => _json(
+              {
+                'code': code,
+                'message': 'rejected',
+                'details': null,
+                'hint': null,
+              },
+              status: status,
+              request: request,
+            ),
+          ),
+        );
+        final db = LocalDatabase(NativeDatabase.memory());
+        addTearDown(db.close);
+        await db.write('member-a', 'nutrition', {'empty': true});
+        final result = await SupabaseNutritionRepository(client, db).loadPlan();
+        expect(result.esExito, isFalse);
+        expect(result.falloOnull!.mensaje, contains(message));
+      },
+    );
+  }
 }

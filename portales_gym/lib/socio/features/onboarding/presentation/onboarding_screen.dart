@@ -4,129 +4,184 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
-import '../../../../core/models/onboarding_draft.dart';
+import '../../../../data/feature_providers.dart';
 import '../../../../design_system/design_system.dart';
 import '../application/onboarding_controller.dart';
 import 'onboarding_fields.dart';
+import 'onboarding_visuals.dart';
 
 class OnboardingScreen extends ConsumerWidget {
   const OnboardingScreen({super.key});
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final state = ref.watch(onboardingControllerProvider);
+    final current = state.value;
     return Scaffold(
-      appBar: AppBar(title: const Text('Tu plan personal')),
+      appBar: AppBar(
+        title: const Text('Portales Gym'),
+        actions: [
+          IconButton(
+            tooltip: 'Continuar después',
+            onPressed: current?.saving == true ? null : () => context.go('/'),
+            icon: const Icon(Icons.close),
+          ),
+        ],
+      ),
       body: state.when(
         loading: () => const Center(child: CircularProgressIndicator()),
         error: (_, _) => Center(
           child: FilledButton(
             onPressed: () => ref.invalidate(onboardingControllerProvider),
-            child: const Text('No se pudo cargar. Reintentar'),
+            child: const Text('Reintentar cuestionario'),
           ),
         ),
-        data: (current) => SingleChildScrollView(
-          padding: const EdgeInsets.all(24),
-          child: Center(
-            child: ConstrainedBox(
-              constraints: const BoxConstraints(maxWidth: 620),
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.stretch,
-                children: [
-                  LinearProgressIndicator(
-                    value: (current.draft.step + 1) / 14,
-                    semanticsLabel: 'Paso ${current.draft.step + 1} de 14',
-                  ),
-                  const SizedBox(height: 16),
-                  Text(
-                    'Paso ${current.draft.step + 1} de 14',
+        data: (current) => MobilePage(
+          children: [
+            QuestionHero(step: current.draft.step),
+            if (current.complete)
+              _PlanStatus(current: current)
+            else
+              ExcludeFocus(
+                excluding: current.saving,
+                child: AbsorbPointer(
+                  absorbing: current.saving,
+                  child: [2, 7, 10, 11, 12].contains(current.draft.step)
+                      ? MobileFeaturePanel(
+                          child: OnboardingFields(
+                            draft: current.draft,
+                            onChange: (key, value) => ref
+                                .read(onboardingControllerProvider.notifier)
+                                .edit(key, value),
+                          ),
+                        )
+                      : OnboardingFields(
+                          draft: current.draft,
+                          onChange: (key, value) => ref
+                              .read(onboardingControllerProvider.notifier)
+                              .edit(key, value),
+                        ),
+                ),
+              ),
+            const SizedBox(height: 24),
+            CajaError(mensaje: current.error),
+            const SizedBox(height: 16),
+            Row(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                const ExcludeSemantics(
+                  child: Icon(Icons.lock_outline, size: 18),
+                ),
+                const SizedBox(width: 8),
+                Expanded(
+                  child: Text(
+                    'Tus respuestas son privadas. Puedes salir y retomar tu borrador.',
                     style: Theme.of(context).textTheme.bodySmall,
                   ),
-                  const SizedBox(height: 12),
-                  Text(
-                    OnboardingDraft.steps[current.draft.step],
-                    style: Theme.of(context).textTheme.headlineLarge,
-                  ),
-                  const SizedBox(height: 24),
-                  ExcludeFocus(
-                    excluding: current.saving,
-                    child: AbsorbPointer(
-                      absorbing: current.saving,
-                      child: OnboardingFields(
-                        draft: current.draft,
-                        onChange: (key, value) => ref
-                            .read(onboardingControllerProvider.notifier)
-                            .edit(key, value),
-                      ),
-                    ),
-                  ),
-                  const SizedBox(height: 20),
-                  CajaError(mensaje: current.error),
-                  if (current.complete)
-                    FilledButton(
-                      onPressed: () => context.go('/inicio'),
-                      child: const Text('Ir al inicio'),
-                    )
-                  else
-                    Row(
-                      children: [
-                        if (current.draft.step > 0)
-                          Expanded(
-                            child: OutlinedButton(
-                              onPressed: current.saving
-                                  ? null
-                                  : () => unawaited(
-                                      ref
-                                          .read(
-                                            onboardingControllerProvider
-                                                .notifier,
-                                          )
-                                          .move(-1),
-                                    ),
-                              child: const Text('Anterior'),
-                            ),
-                          ),
-                        if (current.draft.step > 0) const SizedBox(width: 12),
-                        Expanded(
-                          child: FilledButton(
-                            onPressed: current.saving
-                                ? null
-                                : () => unawaited(
-                                    current.draft.step >= 12
-                                        ? ref
-                                              .read(
-                                                onboardingControllerProvider
-                                                    .notifier,
-                                              )
-                                              .finish()
-                                        : ref
-                                              .read(
-                                                onboardingControllerProvider
-                                                    .notifier,
-                                              )
-                                              .move(1),
-                                  ),
-                            child: Text(
-                              current.saving
-                                  ? 'Guardando…'
-                                  : current.draft.step >= 12
-                                  ? 'Guardar y preparar mi plan'
-                                  : 'Continuar',
-                            ),
-                          ),
-                        ),
-                      ],
-                    ),
-                  const SizedBox(height: 12),
-                  const Text(
-                    'Guardamos tu borrador mientras avanzas. Para finalizar necesitas conexión.',
-                  ),
-                  const SizedBox(height: 32),
-                ],
-              ),
+                ),
+              ],
             ),
-          ),
+          ],
         ),
       ),
+      bottomNavigationBar: current == null
+          ? null
+          : _QuestionActions(current: current),
     );
   }
+}
+
+class _QuestionActions extends ConsumerWidget {
+  const _QuestionActions({required this.current});
+  final OnboardingState current;
+  @override
+  Widget build(BuildContext context, WidgetRef ref) => Padding(
+    padding: EdgeInsets.only(bottom: MediaQuery.viewInsetsOf(context).bottom),
+    child: SafeArea(
+      top: false,
+      child: Padding(
+        padding: EdgeInsets.symmetric(
+          horizontal: MobileStyle.of(context).pageInset,
+          vertical: 12,
+        ),
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            FilledButton(
+              onPressed: current.saving
+                  ? null
+                  : current.complete
+                  ? () {
+                      ref.invalidate(memberContextProvider);
+                      context.go('/inicio');
+                    }
+                  : () => unawaited(
+                      current.draft.step >= 12
+                          ? ref
+                                .read(onboardingControllerProvider.notifier)
+                                .finish()
+                          : ref
+                                .read(onboardingControllerProvider.notifier)
+                                .move(1),
+                    ),
+              child: Text(
+                current.saving
+                    ? 'Guardando…'
+                    : current.complete
+                    ? 'Ir al inicio'
+                    : current.draft.step >= 12
+                    ? 'Preparar mi plan'
+                    : 'Continuar',
+                textAlign: TextAlign.center,
+              ),
+            ),
+            if (current.draft.step > 0 && !current.complete) ...[
+              const SizedBox(height: 8),
+              TextButton(
+                onPressed: current.saving
+                    ? null
+                    : () => unawaited(
+                        ref
+                            .read(onboardingControllerProvider.notifier)
+                            .move(-1),
+                      ),
+                child: const Text('Anterior'),
+              ),
+            ],
+          ],
+        ),
+      ),
+    ),
+  );
+}
+
+class _PlanStatus extends StatelessWidget {
+  const _PlanStatus({required this.current});
+  final OnboardingState current;
+  @override
+  Widget build(BuildContext context) => MobileFeaturePanel(
+    child: Column(
+      children: [
+        ListTile(
+          leading: const Icon(Icons.fitness_center),
+          title: const Text('Tu entrenamiento'),
+          subtitle: Text(
+            current.trainingReady == true
+                ? 'Rutina preparada'
+                : 'Pendiente de preparar o revisar',
+          ),
+        ),
+        const Divider(),
+        ListTile(
+          leading: const Icon(Icons.restaurant_outlined),
+          title: const Text('Tu alimentación'),
+          subtitle: Text(
+            current.nutritionReady == true
+                ? 'Plan de comidas preparado'
+                : 'Pendiente de preparar o revisar',
+          ),
+        ),
+      ],
+    ),
+  );
 }

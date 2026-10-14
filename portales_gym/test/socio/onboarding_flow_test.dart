@@ -57,10 +57,11 @@ class _Training implements TrainingRepository {
 
 class _Nutrition implements NutritionRepository {
   int generations = 0;
+  bool fail = false;
   @override
   Future<Result<void>> generatePlan() async {
     generations++;
-    return Result.ok();
+    return fail ? const Fallo(SinConexion()) : Result.ok();
   }
 
   @override
@@ -176,4 +177,29 @@ void main() {
       expect(c.read(onboardingControllerProvider).hasError, isTrue);
     },
   );
+  test('fallo al preparar comidas no se declara como plan listo', () async {
+    final member = _Member()..draft = _draft();
+    final nutrition = _Nutrition()..fail = true;
+    final c = ProviderContainer(
+      overrides: [
+        identidadSesionProvider.overrideWith((_) => Stream.value('member-a')),
+        memberRepositoryProvider.overrideWithValue(member),
+        trainingRepositoryProvider.overrideWithValue(_Training()),
+        nutritionRepositoryProvider.overrideWithValue(nutrition),
+      ],
+    );
+    final sub = c.listen(onboardingControllerProvider, (_, _) {});
+    addTearDown(() {
+      sub.close();
+      c.dispose();
+    });
+    await c.read(onboardingControllerProvider.future);
+    await c.read(onboardingControllerProvider.notifier).finish();
+    final state = c.read(onboardingControllerProvider).value!;
+    expect(state.complete, isTrue);
+    expect(state.draft.step, 13);
+    expect(state.trainingReady, isTrue);
+    expect(state.nutritionReady, isFalse);
+    expect(state.error, contains('Alimentación'));
+  });
 }

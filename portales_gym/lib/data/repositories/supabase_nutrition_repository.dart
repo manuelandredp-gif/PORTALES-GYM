@@ -16,10 +16,9 @@ class SupabaseNutritionRepository implements NutritionRepository {
     final uid = _uid;
     if (uid.isEmpty) return const Fallo(SesionNecesaria());
     try {
-      final value = await client.rpc(
-        'get_recipe_plan',
-        params: {'p_member': uid},
-      );
+      final value = await client
+          .rpc('get_recipe_plan', params: {'p_member': uid})
+          .timeout(const Duration(seconds: 12));
       if (_uid != uid) return const Fallo(SesionNecesaria());
       if (value == null) {
         await database.write(uid, 'nutrition', {'empty': true});
@@ -28,6 +27,8 @@ class SupabaseNutritionRepository implements NutritionRepository {
       final json = Map<String, dynamic>.from(value as Map);
       await database.write(uid, 'nutrition', json);
       return Exito(NutritionPlan.fromJson(json));
+    } on PostgrestException catch (error) {
+      return Fallo(_failure(error));
     } catch (_) {
       final cached = await database.read(uid, 'nutrition');
       if (_uid != uid) return const Fallo(SesionNecesaria());
@@ -54,7 +55,11 @@ class SupabaseNutritionRepository implements NutritionRepository {
     } on PostgrestException catch (error) {
       return Fallo(
         DatosInvalidos(
-          error.code == '22023' ? error.message : 'No se pudo preparar el plan. Revisa tu acceso y vuelve a intentarlo.',
+          error.code == '22023'
+              ? error.message
+              : error.code == 'PGRST202'
+              ? 'El servicio de alimentación todavía no está habilitado en tu gimnasio.'
+              : 'No se pudo preparar el plan. Revisa tu acceso y vuelve a intentarlo.',
         ),
       );
     } catch (_) {
@@ -65,10 +70,12 @@ class SupabaseNutritionRepository implements NutritionRepository {
   @override
   Future<Result<List<Recipe>>> recommendations(String mealType) async {
     try {
-      final rows = await client.rpc(
-        'recommend_recipes',
-        params: {'p_member': _uid, 'p_type': mealType},
-      );
+      final rows = await client
+          .rpc(
+            'recommend_recipes',
+            params: {'p_member': _uid, 'p_type': mealType},
+          )
+          .timeout(const Duration(seconds: 12));
       return Exito(
         (rows as List)
             .map(
@@ -76,6 +83,8 @@ class SupabaseNutritionRepository implements NutritionRepository {
             )
             .toList(),
       );
+    } on PostgrestException catch (error) {
+      return Fallo(_failure(error));
     } catch (_) {
       return const Fallo(SinConexion());
     }
@@ -88,8 +97,11 @@ class SupabaseNutritionRepository implements NutritionRepository {
           .from('recipe_nutrients')
           .select()
           .eq('nutrients_complete', true)
-          .order('name');
+          .order('name')
+          .timeout(const Duration(seconds: 12));
       return Exito(rows.map(Recipe.fromJson).toList());
+    } on PostgrestException catch (error) {
+      return Fallo(_failure(error));
     } catch (_) {
       return const Fallo(SinConexion());
     }
@@ -98,13 +110,28 @@ class SupabaseNutritionRepository implements NutritionRepository {
   @override
   Future<Result<Recipe>> recipe(String id) async {
     try {
-      final row = await client.rpc('get_recipe', params: {'p_recipe': id});
+      final row = await client
+          .rpc('get_recipe', params: {'p_recipe': id})
+          .timeout(const Duration(seconds: 12));
       if (row == null) {
         return const Fallo(DatosInvalidos('Receta no disponible.'));
       }
       return Exito(Recipe.fromJson(Map<String, dynamic>.from(row as Map)));
+    } on PostgrestException catch (error) {
+      return Fallo(_failure(error));
     } catch (_) {
       return const Fallo(SinConexion());
     }
   }
+
+  Failure _failure(PostgrestException error) => switch (error.code) {
+    'PGRST202' || 'PGRST205' => const DatosInvalidos(
+      'El servicio de alimentación todavía no está habilitado en tu gimnasio.',
+    ),
+    '42501' => const DatosInvalidos(
+      'No pudimos autorizar esta consulta. Revisa tu sesión y tu membresía.',
+    ),
+    '22023' => DatosInvalidos(error.message),
+    _ => const FallaDesconocida(),
+  };
 }

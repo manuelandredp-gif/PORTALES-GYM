@@ -15,9 +15,12 @@ class OnboardingState {
     this.saving = false,
     this.error,
     this.complete = false,
+    this.trainingReady,
+    this.nutritionReady,
   });
   final OnboardingDraft draft;
   final bool saving, complete;
+  final bool? trainingReady, nutritionReady;
   final String? error;
 }
 
@@ -105,23 +108,35 @@ class OnboardingController extends AsyncNotifier<OnboardingState> {
         .read(memberRepositoryProvider)
         .completeOnboarding(current.draft);
     if (!_vigente(gen)) return;
+    bool? trainingReady, nutritionReady;
+    String? planError;
     if (result.esExito) {
-      await Future.wait([
+      final plans = await Future.wait([
         ref.read(trainingRepositoryProvider).generateRoutine(),
         ref.read(nutritionRepositoryProvider).generatePlan(),
       ]);
       if (!_vigente(gen)) return;
+      trainingReady = plans[0].esExito;
+      nutritionReady = plans[1].esExito;
+      final failures = [
+        if (!trainingReady) 'Rutina: ${plans[0].falloOnull!.mensaje}',
+        if (!nutritionReady) 'Alimentación: ${plans[1].falloOnull!.mensaje}',
+      ];
+      if (failures.isNotEmpty) {
+        planError = 'Tus respuestas están guardadas. ${failures.join(' ')}';
+      }
       ref.invalidate(routineProvider);
       ref.invalidate(nutritionControllerProvider);
     }
     state = AsyncData(
       OnboardingState(
-        draft: current.draft,
+        draft: result.esExito ? current.draft.atStep(13) : current.draft,
         complete: result.esExito,
-        error: result.falloOnull?.mensaje,
+        trainingReady: trainingReady,
+        nutritionReady: nutritionReady,
+        error: result.falloOnull?.mensaje ?? planError,
       ),
     );
-    if (result.esExito) ref.invalidate(memberContextProvider);
   }
 }
 

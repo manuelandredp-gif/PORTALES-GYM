@@ -1,4 +1,5 @@
 import 'recipe_photo.dart';
+import '../../../core/errors/failure.dart';
 
 import 'dart:async';
 
@@ -35,11 +36,36 @@ class _NutritionScreenState extends ConsumerState<NutritionScreen> {
       .watch(nutritionControllerProvider)
       .when(
         loading: () => const Center(child: CircularProgressIndicator()),
-        error: (_, _) => Center(
-          child: FilledButton(
-            onPressed: () => ref.invalidate(nutritionControllerProvider),
-            child: const Text('No se pudo cargar. Reintentar'),
-          ),
+        error: (error, _) => MobilePage(
+          children: [
+            const SizedBox(height: 24),
+            const MobileHeading(
+              title: 'Tu alimentación',
+              description: 'Consulta tu plan y las recetas de tu gimnasio.',
+            ),
+            MobileFeaturePanel(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.stretch,
+                children: [
+                  CajaError(
+                    mensaje: error is Failure
+                        ? error.mensaje
+                        : 'No pudimos cargar tus comidas.',
+                  ),
+                  const SizedBox(height: 16),
+                  FilledButton(
+                    onPressed: () =>
+                        ref.invalidate(nutritionControllerProvider),
+                    child: const Text('Reintentar'),
+                  ),
+                  TextButton(
+                    onPressed: () => context.push('/recetas'),
+                    child: const Text('Explorar recetas'),
+                  ),
+                ],
+              ),
+            ),
+          ],
         ),
         data: (state) => MobilePage(
           children: [

@@ -78,12 +78,13 @@ class NutritionController extends AsyncNotifier<NutritionState> {
 final nutritionControllerProvider =
     AsyncNotifierProvider.autoDispose<NutritionController, NutritionState>(
       NutritionController.new,
+      retry: (_, _) => null,
     );
 final recipeCatalogProvider = FutureProvider<List<Recipe>>((ref) async {
   final result = await ref.watch(nutritionRepositoryProvider).catalog();
   if (result.falloOnull != null) throw result.falloOnull!;
   return result.valorOnull!;
-});
+}, retry: (_, _) => null);
 final recipeRecommendationsProvider = FutureProvider.autoDispose
     .family<List<Recipe>, String>((ref, type) async {
       ref.watch(sesionProvider);
