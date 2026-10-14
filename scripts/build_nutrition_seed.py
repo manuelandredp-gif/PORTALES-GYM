@@ -2,7 +2,9 @@
 import json
 import re
 import uuid
+from decimal import Decimal
 from pathlib import Path
+from nutrition_recipe_expansion import expand, refine_original, preparation_state
 
 ROOT = Path(__file__).resolve().parents[1]
 DEST = ROOT / 'supabase/seed/nutrition'
@@ -33,7 +35,7 @@ def classify(food):
         allergens.extend(['pescado','mariscos'])
     vegan=not animal and not any(x in group for x in ['huevo','leche','lácte'])
     # Mezclas/procesados: el nombre no prueba su composición ni trazas.
-    if any(x in name for x in ['envasad','fortificad','sabor','barra de','galleta','dulce','embutid']):
+    if any(x in name for x in ['envasad','fortificad','fortiticad','sabor','barra de','galleta','dulce','embutid']):
         allergens.append('desconocido')
     return sorted(set(allergens)),vegan,not animal
 
@@ -50,6 +52,10 @@ def main():
 
     recipes=[]
     def recipe(name,types,items,instructions,minutes=15,tags=()):
+        merged = {}
+        for code, grams in items:
+            merged[code] = merged.get(code, 0) + grams
+        items = list(merged.items())
         for code,grams in items:
             assert code in by_code and grams>0,(name,code)
             assert all(by_code[code][key] is not None for key in ['kcal_per_100g','protein_per_100g','carbs_per_100g','fat_per_100g']),(name,code,'nutriente desconocido')
@@ -116,16 +122,39 @@ def main():
       recipe(name,['snack'],items,steps,10)
 
     for r in recipes:
+      refine_original(r)
+    expand(recipe)
+    assert len(recipes) == 250
+    assert len({r['slug'] for r in recipes}) == 250
+    assert len({tuple(sorted((i['source_code'], i['grams']) for i in r['ingredients'])) for r in recipes}) == 250
+    reviewed = sorted({i['source_code'] for r in recipes for i in r['ingredients']})
+    for code in reviewed:
+      f = by_code[code]
+      allergies, vegan, vegetarian = classify(f)
+      if code == 'E29': allergies = ['pescado']
+      statements.append('update public.food_library set preparation_state='+sql(preparation_state(code))+
+          ',allergens='+array(allergies)+',vegan='+sql(vegan)+',vegetarian='+sql(vegetarian)+
+          ',ingredient_reviewed=true where source_code='+sql(code)+';')
+    for r in recipes:
       rid=uid('recipe:'+r['slug'])
       r['id']=rid
-      totals={key:sum(by_code[i['source_code']][key]*i['grams']/100 for i in r['ingredients']) for key in ['kcal_per_100g','protein_per_100g','carbs_per_100g','fat_per_100g']}
-      r['estimated_nutrients']=totals
+      totals={key:float(sum(Decimal(str(by_code[i['source_code']][key]))*Decimal(str(i['grams']))/100
+          for i in r['ingredients'])/Decimal(str(r['servings']))) for key in ['kcal_per_100g','protein_per_100g','carbs_per_100g','fat_per_100g']}
+      r['nutrition_basis']='Por porción base; suma INS por ingrediente, no por 100 g de receta'
+      r['nutrition_per_serving']={k.removesuffix('_per_100g'):v for k,v in totals.items()}
+      r['difficulty']='Fácil' if r['minutes']<=20 else 'Media'
+      r['recommended_goals']=['grasa','musculo','mantener','salud','tonificar','rendimiento']
+      for i in r['ingredients']:
+        i['preparation_state']=preparation_state(i['source_code'])
+        i['kcal_per_100g']=by_code[i['source_code']]['kcal_per_100g']
+        i['kcal']=float(Decimal(str(i['kcal_per_100g']))*Decimal(str(i['grams']))/100/Decimal(str(r['servings'])))
       statements.append('insert into public.recipe_library(id,slug,name,meal_types,servings,minutes,instructions,tags,status) values('+','.join([sql(rid),sql(r['slug']),sql(r['name']),array(r['meal_types'])+'::public.meal_type[]',str(r['servings']),str(r['minutes']),array(r['instructions']),array(r['tags']),"'published'"])+') on conflict(slug) do update set name=excluded.name,meal_types=excluded.meal_types,servings=excluded.servings,minutes=excluded.minutes,instructions=excluded.instructions,tags=excluded.tags,status=excluded.status;')
+      statements.append('update public.recipe_library set difficulty='+sql(r['difficulty'])+',recommended_goals='+array(r['recommended_goals'])+' where id='+sql(rid)+';')
       food_ids=[uid('ins:'+i['source_code']) for i in r['ingredients']]
       # Quita ingredientes obsoletos: los que ya no pertenecen a la receta.
       statements.append('delete from public.recipe_ingredients where recipe_id='+sql(rid)+' and food_id not in ('+','.join(sql(fid) for fid in food_ids)+');')
       for i in r['ingredients']:
-        statements.append('insert into public.recipe_ingredients(recipe_id,food_id,grams,note) values('+','.join([sql(rid),sql(uid('ins:'+i['source_code'])),str(i['grams']),sql('Peso según el estado del alimento INS; no sustituir peso crudo por cocido.')])+') on conflict(recipe_id,food_id) do update set grams=excluded.grams,note=excluded.note;')
+        statements.append('insert into public.recipe_ingredients(recipe_id,food_id,grams,note) values('+','.join([sql(rid),sql(uid('ins:'+i['source_code'])),str(i['grams']),sql(i['preparation_state'])])+') on conflict(recipe_id,food_id) do update set grams=excluded.grams,note=excluded.note;')
     statements.append("update public.food_library set ingredient_reviewed=true where source_code in ('A2','A7','A53','B29','B79','B85','C34','C55','C71','D4','D16','F26','G11','G14','G20','J3','T43','T53');")
     statements.append('commit;')
     (DEST/'catalog.sql').write_text('\n'.join(statements)+'\n',encoding='utf-8')

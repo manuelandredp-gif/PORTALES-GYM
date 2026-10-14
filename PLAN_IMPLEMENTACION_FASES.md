@@ -385,3 +385,17 @@
 
 
 **Activación V2 y reinicio solicitado de Diego (2026-10-14):** autorización explícita «hazlo y resetea la cuenta de Diego Mamani para ver el formulario». Aplicadas exclusivamente las tres migraciones 20261014000100/00200/00300 a qvfjbrertdkamahnxugt con copia aislada, hashes verificados y dry-run; sin producción ni otras migraciones. Pruebas pgTAP reales dentro de BEGIN/ROLLBACK pasan visual_nutrition_v2_test y recipe_api_v2_test: cálculo, siete menús, descanso, recuperación, peso, despensa, RLS, CRUD, filtros y bloqueo de otro gimnasio/coach. API autenticada: login 200, catálogo 200 con 50 recetas. Reinicio limitado a Diego Mamani Quispe (diego@portales.test): onboarding_done=false y borrador vacío paso 0; se mantienen Auth/contraseña, consentimiento, membresías, respuestas anteriores hasta nueva confirmación y demás datos. Cliente detecta reversión de perfil completado a pendiente o borrador local finalizado y descarta solo el formulario/cola antiguos y caché nutricional; no borra entrenamientos ni favoritos. Pruebas verifican conservación de borradores incompletos y aislamiento de otros usuarios.
+
+### Ampliación autorizada: 250 recetas (2026-10-14)
+- [x] 250 IDs/nombres/composiciones distintos; 1272 ingredientes con cantidades, estados de pesado e instrucciones completas.
+- [x] Auditoría Decimal independiente y CSV con base INS/aportes; totales por porción, sin confundirlos con valores por 100 g.
+- [x] 250 fotografías ilustrativas propias y 250 miniaturas WebP, asociación por ID y revisión visual de las 13 hojas; corregidos ocho batidos con frutos secos ajenos a su receta.
+- [x] Gramos visibles a 0.01 g y kcal a 0.01: suma de aportes en centésimas enteras, porciones ajustadas y compra coherentes.
+- [x] Selector limitado a 16 candidatos/comida, conservando filtros/despensa/alergias/descanso y rechazo de energía cero; PGlite con aserciones en 11 archivos.
+- [x] Activar únicamente migración 004 y catálogo filtrado en dev con autorización expresa; auditoría remota, pgTAP real e HTTP autenticado con 250 recetas pasan.
+- [x] Verificación Flutter final: analyze sin incidencias y 223 tests; APKs ARM64/ARM32 con 250 fotos y 250 miniaturas, firma anterior válida.
+- [ ] Comprobación por el usuario en teléfono físico.
+
+### Siguiente encargo del usuario: asistencia y tarjeta de socio
+- [ ] Vista de días asistidos y racha con mensajes positivos, basada en asistencia real.
+- [ ] Renovar tarjeta de socio con la misma identidad visual de la app y datos reales.

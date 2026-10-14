@@ -10,6 +10,21 @@ class RecipeIngredient {
   final String name, source, state;
   final String? foodId;
   final double grams, kcal;
+
+  /// La balanza y la interfaz comparten la misma precisión, sin gramos ocultos.
+  double portionGrams(double multiplier) =>
+      double.parse((grams * multiplier).toStringAsFixed(2));
+
+  /// Recupera la base INS (dos decimales) del aporte y peso de la porción.
+  double get kcalPer100Grams =>
+      grams <= 0 ? 0 : (kcal * 10000 / grams).round() / 100;
+  double portionKcal(double multiplier) {
+    final basisCents = (kcalPer100Grams * 100).round();
+    final gramHundredths = (portionGrams(multiplier) * 100).round();
+    // Centésimas enteras: 95.795 se redondea a 95.80, no a 95.79 por IEEE.
+    return ((basisCents * gramHundredths + 5000) ~/ 10000) / 100;
+  }
+
   factory RecipeIngredient.fromJson(Map<String, dynamic> json) =>
       RecipeIngredient(
         name: json['name'] as String,
@@ -54,6 +69,14 @@ class Recipe {
   final bool vegan, vegetarian;
   final List<String> instructions, mealTypes;
   final List<RecipeIngredient> ingredients;
+  double kcalForPortion(double multiplier) => ingredients.isEmpty
+      ? kcal * multiplier
+      : ingredients.fold<int>(
+              0,
+              (sum, ingredient) =>
+                  sum + (ingredient.portionKcal(multiplier) * 100).round(),
+            ) /
+            100;
   factory Recipe.fromJson(Map<String, dynamic> json) => Recipe(
     id: json['id'] as String,
     name: json['name'] as String,
@@ -97,7 +120,7 @@ class PlannedMeal {
   final String id, type;
   final Recipe recipe;
   final double multiplier;
-  double get kcal => recipe.kcal * multiplier;
+  double get kcal => recipe.kcalForPortion(multiplier);
   double get protein => recipe.protein * multiplier;
   double get carbs => recipe.carbs * multiplier;
   double get fat => recipe.fat * multiplier;

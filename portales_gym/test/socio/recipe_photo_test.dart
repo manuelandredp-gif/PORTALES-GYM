@@ -24,11 +24,11 @@ void main() {
   ) as List).cast<Map<String, dynamic>>();
 
   test(
-    'All 50 seed recipes have a distinct bundled photo by stable ID',
+    'All 250 seed recipes have a distinct bundled photo by stable ID',
     () async {
       final bundled = (await AssetManifest.loadFromAssetBundle(rootBundle))
           .listAssets();
-      expect(recipes.length, 50);
+      expect(recipes.length, 250);
       final assets = <String>{};
       for (final row in recipes) {
         final asset = RecipePhotoCatalog.asset(row['id'], row['name']);
@@ -92,13 +92,13 @@ void main() {
       addTearDown(tester.view.reset);
       addTearDown(tester.platformDispatcher.clearTextScaleFactorTestValue);
       final catalog = recipes.map((row) {
-        final nutrients = row['estimated_nutrients'] as Map<String, dynamic>;
+        final nutrients = row['nutrition_per_serving'] as Map<String, dynamic>;
         return Recipe.fromJson({
           ...row,
-          'kcal': nutrients['kcal_per_100g'],
-          'protein_g': nutrients['protein_per_100g'],
-          'carbs_g': nutrients['carbs_per_100g'],
-          'fat_g': nutrients['fat_per_100g'],
+          'kcal': nutrients['kcal'],
+          'protein_g': nutrients['protein'],
+          'carbs_g': nutrients['carbs'],
+          'fat_g': nutrients['fat'],
         });
       }).toList();
       final router = GoRouter(
@@ -136,6 +136,9 @@ void main() {
       );
       await tester.pumpAndSettle();
       expect(find.byType(RecipePhotoCard).evaluate().length, lessThan(50));
+      final searchedRecipe = catalog.singleWhere(
+        (recipe) => recipe.name == 'Leche con avena',
+      );
       await tester.enterText(find.byType(TextField), 'Leche con avena');
       await tester.pumpAndSettle();
       final card = find.byType(RecipePhotoCard);
@@ -143,7 +146,7 @@ void main() {
       await tester.pumpAndSettle();
       expect(
         tester.widget<RecipePhoto>(find.byType(RecipePhoto)).recipe.id,
-        catalog.last.id,
+        searchedRecipe.id,
       );
       final images = tester
           .widgetList<Image>(find.byType(Image))
@@ -160,7 +163,7 @@ void main() {
       expect(find.byType(RecipeDetailScreen), findsOneWidget);
       expect(
         tester.widget<RecipePhoto>(find.byType(RecipePhoto)).recipe.id,
-        catalog.last.id,
+        searchedRecipe.id,
       );
       expect(tester.takeException(), isNull);
     });

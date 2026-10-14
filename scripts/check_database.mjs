@@ -15,7 +15,7 @@ create table storage.objects(id uuid primary key default gen_random_uuid(),bucke
 alter table storage.objects enable row level security;
 create function storage.foldername(text) returns text[] language sql immutable as $$select (string_to_array($1,'/'))[1:array_length(string_to_array($1,'/'),1)-1]$$;`);
 const developmentScope = process.argv.includes('--development-scope');
-const approvedPrefixes = ['20261012000100','20261012000200','20261012000300','20261012000400','20261012000500','20261012000800','20261012001000','20261012001100','20261012001200','20261012001400','20261012001500','20261012001700','20261014000100','20261014000200','20261014000300'];
+const approvedPrefixes = ['20261012000100','20261012000200','20261012000300','20261012000400','20261012000500','20261012000800','20261012001000','20261012001100','20261012001200','20261012001400','20261012001500','20261012001700','20261014000100','20261014000200','20261014000300','20261014000400'];
 const migrations = (await readdir(root+'/supabase/migrations')).filter(x=>x.endsWith('.sql') &&
   (!developmentScope || x.startsWith('20261011') || approvedPrefixes.some(p=>x.startsWith(p)))).sort();
 console.log('SCOPE',developmentScope ? 'development dependencies + proposed v2 (PGlite)' : 'all local migrations (PGlite)');
@@ -55,7 +55,7 @@ console.log('PASS catalog_reimport_idempotent');
 console.log('CATALOG', (await db.query('select count(*) foods from food_library')).rows,
   (await db.query('select count(*) recipes from recipe_nutrients where nutrients_complete')).rows);
 await db.exec(await readFile(root+'/scripts/pg_assertions.sql','utf8'));
-for(const file of (await readdir(root+'/supabase/tests')).filter(x=>x.endsWith('.sql') && (!developmentScope || ['member_nutrition_test.sql','recipe_api_v2_test.sql','visual_nutrition_v2_test.sql'].includes(x))).sort()){
+for(const file of (await readdir(root+'/supabase/tests')).filter(x=>x.endsWith('.sql') && (!developmentScope || ['member_nutrition_test.sql','recipe_api_v2_test.sql','visual_nutrition_v2_test.sql','recipe_search_scaling_test.sql'].includes(x))).sort()){
   const sql=(await readFile(root+'/supabase/tests/'+file,'utf8')).replace(/create extension if not exists pgtap;/gi,'');
   try {await db.exec(sql);console.log('PASS '+file);}
   catch(e){console.error('TEST FAILED '+file,e.message,e.code,e.where);await db.close();process.exit(1);}

@@ -16,7 +16,8 @@ List<ShoppingIngredient> shoppingIngredients(NutritionPlan plan) {
       }
       final key = '${ingredient.foodId ?? ingredient.name}:${ingredient.state}';
       final grams =
-          (quantities[key]?.grams ?? 0) + ingredient.grams * meal.multiplier;
+          (quantities[key]?.grams ?? 0) +
+          ingredient.portionGrams(meal.multiplier);
       quantities[key] = ShoppingIngredient(
         ingredient.name,
         ingredient.state,

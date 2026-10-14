@@ -1,6 +1,7 @@
 import 'meal_completion.dart';
 import 'shopping_list.dart';
 import 'recipe_photo.dart';
+import 'recipe_ingredient_row.dart';
 import '../../../core/errors/failure.dart';
 
 import 'dart:async';
@@ -165,7 +166,7 @@ class _NutritionScreenState extends ConsumerState<NutritionScreen> {
                       RecipePhotoCard(
                         recipe: meal.recipe,
                         detail:
-                            '${meal.kcal.toStringAsFixed(0)} kcal · ${meal.recipe.minutes} min · Ver receta',
+                            '${meal.kcal.toStringAsFixed(2)} kcal · ${meal.recipe.minutes} min · Ver receta',
                         caption:
                             day?['training'] == true && meal.type == 'snack'
                             ? 'Recuperación después de entrenar · ${day?['slot']}'
@@ -498,7 +499,7 @@ class MealDetailScreen extends ConsumerWidget {
               children: [
                 RecipeTitle(name: meal.recipe.name),
                 Text(
-                  '${meal.kcal.toStringAsFixed(0)} kcal · P ${meal.protein.toStringAsFixed(1)} g · C ${meal.carbs.toStringAsFixed(1)} g · G ${meal.fat.toStringAsFixed(1)} g',
+                  '${meal.kcal.toStringAsFixed(2)} kcal · P ${meal.protein.toStringAsFixed(1)} g · C ${meal.carbs.toStringAsFixed(1)} g · G ${meal.fat.toStringAsFixed(1)} g',
                 ),
                 const SizedBox(height: 20),
                 RecipePreparation(
@@ -525,7 +526,7 @@ class MealDetailScreen extends ConsumerWidget {
                             RecipePhotoCard(
                               recipe: recipe,
                               detail:
-                                  '${recipe.kcal.toStringAsFixed(0)} kcal por porción base',
+                                  '${recipe.kcalForPortion(1).toStringAsFixed(2)} kcal por porción base',
                               caption: 'Sustituir por esta receta · Foto ilustrativa',
                               onTap: value.busy
                                   ? null
@@ -572,12 +573,15 @@ class RecipePreparation extends StatelessWidget {
       const SizedBox(height: 24),
       Text('Ingredientes', style: Theme.of(context).textTheme.titleLarge),
       for (final ingredient in recipe.ingredients)
-        Padding(
-          padding: const EdgeInsets.symmetric(vertical: 6),
-          child: Text(
-            '• ${ingredient.name}: ${(ingredient.grams * multiplier).toStringAsFixed(1)} g',
-          ),
+        RecipeIngredientRow(ingredient: ingredient, multiplier: multiplier),
+      if (recipe.ingredients.isNotEmpty) ...[
+        const Divider(),
+        Text(
+          'Total de esta porción: ${recipe.kcalForPortion(multiplier).toStringAsFixed(2)} kcal',
+          style: Theme.of(context).textTheme.titleMedium,
         ),
+        const Text('Suma de los ingredientes mostrados · Fuente: tablas INS'),
+      ],
       const SizedBox(height: 16),
       Text('Cómo preparar', style: Theme.of(context).textTheme.titleLarge),
       for (var i = 0; i < recipe.instructions.length; i++)

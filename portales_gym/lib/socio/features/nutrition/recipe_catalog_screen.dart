@@ -216,7 +216,7 @@ class _RecipeCatalogScreenState extends ConsumerState<RecipeCatalogScreen> {
                               RecipePhotoCard(
                                 recipe: recipe,
                                 detail:
-                                    '${recipe.kcal.toStringAsFixed(0)} kcal · ${recipe.minutes} min${recipe.vegan
+                                    '${recipe.kcalForPortion(1).toStringAsFixed(2)} kcal · ${recipe.minutes} min${recipe.vegan
                                         ? ' · Vegana'
                                         : recipe.vegetarian
                                         ? ' · Vegetariana'
@@ -285,7 +285,7 @@ class RecipeDetailScreen extends ConsumerWidget {
                   ],
                 ),
               Text(
-                '${recipe.kcal.toStringAsFixed(0)} kcal por porción base · ${recipe.minutes} min',
+                '${recipe.kcalForPortion(1).toStringAsFixed(2)} kcal por porción base · ${recipe.minutes} min',
               ),
               const SizedBox(height: 20),
               RecipePreparation(recipe: recipe),

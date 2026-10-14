@@ -29,7 +29,7 @@ class ShoppingList extends StatelessWidget {
           ListTile(
             title: Text(ingredient.name),
             subtitle: Text(
-              '${ingredient.grams.toStringAsFixed(0)} g · ${ingredient.state}',
+              '${ingredient.grams.toStringAsFixed(2)} g · ${ingredient.state}',
             ),
           ),
       ],
