@@ -11,10 +11,14 @@ import 'onboarding_fields.dart';
 import 'onboarding_visuals.dart';
 
 class OnboardingScreen extends ConsumerWidget {
-  const OnboardingScreen({super.key});
+  const OnboardingScreen({super.key, this.editing = false});
+  final bool editing;
+  AsyncNotifierProvider<OnboardingController, OnboardingState>
+  get controllerProvider =>
+      editing ? onboardingReviewProvider : onboardingControllerProvider;
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    final state = ref.watch(onboardingControllerProvider);
+    final state = ref.watch(controllerProvider);
     final current = state.value;
     return Scaffold(
       appBar: AppBar(
@@ -31,7 +35,7 @@ class OnboardingScreen extends ConsumerWidget {
         loading: () => const Center(child: CircularProgressIndicator()),
         error: (_, _) => Center(
           child: FilledButton(
-            onPressed: () => ref.invalidate(onboardingControllerProvider),
+            onPressed: () => ref.invalidate(controllerProvider),
             child: const Text('Reintentar cuestionario'),
           ),
         ),
@@ -50,14 +54,14 @@ class OnboardingScreen extends ConsumerWidget {
                           child: OnboardingFields(
                             draft: current.draft,
                             onChange: (key, value) => ref
-                                .read(onboardingControllerProvider.notifier)
+                                .read(controllerProvider.notifier)
                                 .edit(key, value),
                           ),
                         )
                       : OnboardingFields(
                           draft: current.draft,
                           onChange: (key, value) => ref
-                              .read(onboardingControllerProvider.notifier)
+                              .read(controllerProvider.notifier)
                               .edit(key, value),
                         ),
                 ),
@@ -85,13 +89,17 @@ class OnboardingScreen extends ConsumerWidget {
       ),
       bottomNavigationBar: current == null
           ? null
-          : _QuestionActions(current: current),
+          : _QuestionActions(current: current, editing: editing),
     );
   }
 }
 
 class _QuestionActions extends ConsumerWidget {
-  const _QuestionActions({required this.current});
+  const _QuestionActions({required this.current, this.editing = false});
+  final bool editing;
+  AsyncNotifierProvider<OnboardingController, OnboardingState>
+  get controllerProvider =>
+      editing ? onboardingReviewProvider : onboardingControllerProvider;
   final OnboardingState current;
   @override
   Widget build(BuildContext context, WidgetRef ref) => Padding(
@@ -115,15 +123,22 @@ class _QuestionActions extends ConsumerWidget {
                       ref.invalidate(memberContextProvider);
                       context.go('/inicio');
                     }
-                  : () => unawaited(
-                      current.draft.step >= 12
-                          ? ref
-                                .read(onboardingControllerProvider.notifier)
-                                .finish()
-                          : ref
-                                .read(onboardingControllerProvider.notifier)
-                                .move(1),
-                    ),
+                  : () async {
+                      FocusScope.of(context).unfocus();
+                      final controller = ref.read(controllerProvider.notifier);
+                      if (current.draft.step >= 12) {
+                        await controller.finish();
+                      } else {
+                        await controller.move(1);
+                      }
+                      if (!context.mounted) return;
+                      final result = ref.read(controllerProvider).value;
+                      if (result?.error != null && result?.complete != true) {
+                        ScaffoldMessenger.of(
+                          context,
+                        ).showSnackBar(SnackBar(content: Text(result!.error!)));
+                      }
+                    },
               child: Text(
                 current.saving
                     ? 'Guardando…'
@@ -141,9 +156,7 @@ class _QuestionActions extends ConsumerWidget {
                 onPressed: current.saving
                     ? null
                     : () => unawaited(
-                        ref
-                            .read(onboardingControllerProvider.notifier)
-                            .move(-1),
+                        ref.read(controllerProvider.notifier).move(-1),
                       ),
                 child: const Text('Anterior'),
               ),

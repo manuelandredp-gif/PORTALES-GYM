@@ -1,3 +1,4 @@
+import 'package:portales_gym/socio/features/nutrition/nutrition_extras.dart';
 import 'package:portales_gym/core/models/onboarding_draft.dart';
 import 'package:portales_gym/socio/features/onboarding/presentation/onboarding_visuals.dart';
 import 'package:portales_gym/socio/features/onboarding/application/onboarding_controller.dart';
@@ -172,7 +173,28 @@ Future<GoRouter> _mount(
   await tester.pumpWidget(
     ProviderScope(
       overrides: [
-        clockProvider.overrideWithValue(Clock.fixed(DateTime(2026, 10, 13))),
+        pantryFoodsProvider.overrideWith(
+          (ref) async => const [
+            {
+              'id': 'food-test-1',
+              'name': 'Huevo de gallina',
+              'food_group': 'Proteínas',
+            },
+            {
+              'id': 'food-test-2',
+              'name': 'Arroz cocido',
+              'food_group': 'Carbohidratos',
+            },
+            {
+              'id': 'food-test-3',
+              'name': 'Zanahoria',
+              'food_group': 'Verduras',
+            },
+          ],
+        ),
+        clockProvider.overrideWithValue(
+          Clock.fixed(DateTime.utc(2026, 10, 13, 17)),
+        ),
         machineProvider('GYM-preview').overrideWith(
           (ref) async => {
             'id': 'machine-preview',
@@ -407,6 +429,15 @@ void main() {
             'train_mode': 'full_body',
             'level': 'intermedio',
             'days_per_week': 4,
+            'workflow_version': 2,
+            'activity_factor': 1.55,
+            'training_schedule': {
+              '1': 'manana',
+              '2': 'tarde',
+              '4': 'noche',
+              '6': 'manana',
+            },
+            'pantry_food_ids': ['food-test-1', 'food-test-2'],
             'focus_zones': ['pecho', 'espalda'],
             'diet_mode': 'omnivora',
             'allergies_confirmed': true,
@@ -460,4 +491,96 @@ void main() {
       expect(tester.takeException(), isNull);
     },
   );
+  testWidgets(
+    'unidades imperiales guardan kg y cm; cambiar unidad conserva medidas',
+    (tester) async {
+      await _mount(
+        tester,
+        '/onboarding',
+        draft: OnboardingDraft(
+          step: 2,
+          answers: {'weight_kg': 80, 'height_cm': 180},
+        ),
+      );
+      await tester.scrollUntilVisible(
+        find.text('lb / pulgadas'),
+        150,
+        scrollable: find.byType(Scrollable).first,
+      );
+      await tester.tap(find.text('lb / pulgadas'));
+      await tester.pumpAndSettle();
+      final field = find.byKey(const ValueKey('2:weight_kg:imperial'));
+      await tester.scrollUntilVisible(
+        field,
+        150,
+        scrollable: find.byType(Scrollable).first,
+      );
+      await tester.enterText(field, '220.4623');
+      await tester.pumpAndSettle();
+      final scope = ProviderScope.containerOf(
+        tester.element(find.byType(OnboardingScreen)),
+      );
+      expect(
+        scope
+            .read(onboardingControllerProvider)
+            .value!
+            .draft
+            .number('weight_kg'),
+        closeTo(100, .001),
+      );
+      await tester.scrollUntilVisible(
+        find.text('kg / cm'),
+        -150,
+        scrollable: find.byType(Scrollable).first,
+      );
+      FocusManager.instance.primaryFocus?.unfocus();
+      await tester.ensureVisible(find.text('kg / cm'));
+      await tester.pumpAndSettle();
+      await tester.tap(find.text('kg / cm'));
+      await tester.pumpAndSettle();
+      expect(
+        scope
+            .read(onboardingControllerProvider)
+            .value!
+            .draft
+            .number('weight_kg'),
+        closeTo(100, .001),
+      );
+      expect(
+        scope.read(onboardingControllerProvider).value!.draft.text('units'),
+        'metric',
+      );
+      expect(tester.takeException(), isNull);
+    },
+  );
+  testWidgets('calendario impide avanzar cuando faltan días elegidos', (
+    tester,
+  ) async {
+    await _mount(
+      tester,
+      '/onboarding',
+      draft: OnboardingDraft(
+        step: 5,
+        answers: {
+          'workflow_version': 2,
+          'days_per_week': 2,
+          'training_schedule': {'1': 'manana'},
+        },
+      ),
+    );
+    final scope = ProviderScope.containerOf(
+      tester.element(find.byType(OnboardingScreen)),
+    );
+    await scope.read(onboardingControllerProvider.notifier).move(1);
+    await tester.pumpAndSettle();
+    expect(scope.read(onboardingControllerProvider).value!.draft.step, 5);
+    expect(
+      scope.read(onboardingControllerProvider).value!.error,
+      contains('exactamente 2'),
+    );
+    await scope.read(onboardingControllerProvider.notifier).move(-1);
+    await tester.pumpAndSettle();
+    expect(scope.read(onboardingControllerProvider).value!.draft.step, 4);
+    expect(tester.takeException(), isNull);
+  });
 }

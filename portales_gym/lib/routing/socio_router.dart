@@ -97,6 +97,10 @@ final socioRouterProvider = Provider<GoRouter>((ref) {
       return redirect;
     },
     routes: [
+      GoRoute(
+        path: '/preferencias',
+        builder: (_, _) => const OnboardingScreen(editing: true),
+      ),
       GoRoute(path: '/', builder: (_, _) => const WelcomeScreen()),
       GoRoute(path: '/login', builder: (_, _) => const LoginScreen()),
       GoRoute(

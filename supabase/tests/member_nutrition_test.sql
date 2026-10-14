@@ -24,13 +24,13 @@ declare t jsonb; p jsonb; replacement uuid; meal uuid; before_kcal numeric; afte
  r uuid; day_id uuid; exercise uuid; payload jsonb; sid uuid:=gen_random_uuid();
 begin
  t:=nutrition_targets(auth.uid());
- if (t->>'bmr')::numeric is distinct from 1780 or (t->>'kcal')::numeric is distinct from 2080 then raise exception 'Fórmula incorrecta: %',t; end if;
+ if (t->>'bmr')::numeric is distinct from 1780 or (t->>'kcal')::numeric is distinct from 1947.5 then raise exception 'Fórmula incorrecta: %',t; end if;
  perform generate_recipe_plan(auth.uid());
  p:=get_recipe_plan(auth.uid());
  if jsonb_array_length(p->'meals') is distinct from 4 then raise exception 'Faltan comidas'; end if;
  select sum((v->'recipe'->>'kcal')::numeric*(v->>'portion_multiplier')::numeric) into before_kcal
  from jsonb_array_elements(p->'meals') v;
- if before_kcal is null or abs(before_kcal-2080)>1 then raise exception 'Las porciones no suman las kcal: %',before_kcal; end if;
+ if before_kcal is null or abs(before_kcal-1947.5)>1 then raise exception 'Las porciones no suman las kcal: %',before_kcal; end if;
  meal:=(p->'meals'->0->>'id')::uuid;
  select id into replacement from recommend_recipes(auth.uid(),'desayuno')
  where id<>(p->'meals'->0->>'recipe_id')::uuid order by kcal desc limit 1;

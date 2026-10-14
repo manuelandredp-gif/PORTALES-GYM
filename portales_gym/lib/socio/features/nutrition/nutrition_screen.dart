@@ -1,3 +1,5 @@
+import 'meal_completion.dart';
+import 'shopping_list.dart';
 import 'recipe_photo.dart';
 import '../../../core/errors/failure.dart';
 
@@ -20,7 +22,14 @@ class NutritionScreen extends ConsumerStatefulWidget {
 
 class _NutritionScreenState extends ConsumerState<NutritionScreen> {
   DateTime? _selectedDate;
-  DateTime get _date => _selectedDate ?? ref.read(clockProvider).now();
+  DateTime get _date =>
+      _selectedDate ??
+      gymToday(
+        ref.read(clockProvider),
+        timezone:
+            ref.read(memberContextProvider).value?.gymTimezone ??
+            'America/Lima',
+      );
   Future<void> _chooseDate() async {
     final date = await showDatePicker(
       context: context,
@@ -67,126 +76,158 @@ class _NutritionScreenState extends ConsumerState<NutritionScreen> {
             ),
           ],
         ),
-        data: (state) => MobilePage(
-          children: [
-            Row(
-              children: [
-                Expanded(
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
+        data: (state) {
+          final plan = state.plan?.forDay(_date.weekday);
+          final day = state.plan?.day(_date.weekday);
+          return MobilePage(
+            children: [
+              Row(
+                children: [
+                  Expanded(
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Text(
+                          ref.watch(memberContextProvider).value?.gymName ??
+                              'Portales Gym',
+                          style: Theme.of(context).textTheme.labelSmall,
+                        ),
+                        Text(
+                          'Tu alimentación',
+                          style: Theme.of(context).textTheme.titleLarge,
+                        ),
+                      ],
+                    ),
+                  ),
+                  Icon(
+                    Icons.auto_awesome,
+                    color: Theme.of(context).colorScheme.primary,
+                    size: 20,
+                  ),
+                  IconButton(
+                    onPressed: _chooseDate,
+                    tooltip: 'Elegir día del plan',
+                    icon: const Icon(Icons.calendar_month_outlined),
+                  ),
+                ],
+              ),
+              Text(
+                '${state.plan?.week.isNotEmpty == true ? 'Plan semanal' : 'Vista del plan vigente'} · ${_date.day}/${_date.month}/${_date.year}',
+                style: Theme.of(context).textTheme.bodySmall,
+              ),
+              const SizedBox(height: 12),
+              _PlanWeek(
+                selected: _date,
+                week: state.plan?.week ?? [],
+                onChanged: (date) => setState(() => _selectedDate = date),
+              ),
+              const SizedBox(height: 12),
+              if (day != null)
+                Text(
+                  day['training'] == true
+                      ? 'Entrenamiento · ${day['slot']}'
+                      : 'Descanso · menos carbohidratos',
+                ),
+              if (state.message != null) Text(state.message!),
+              if (plan == null)
+                const MobileEmptyState(
+                  icon: Icons.restaurant_menu,
+                  title: 'Comer bien, a tu medida',
+                  detail: 'Prepara tu plan con recetas compatibles con tus preferencias y alergias.',
+                ),
+              if (plan != null) ...[
+                NutritionTotals(plan: plan),
+                const SizedBox(height: 20),
+                Wrap(
+                  alignment: WrapAlignment.spaceBetween,
+                  crossAxisAlignment: WrapCrossAlignment.center,
+                  spacing: 18,
+                  children: [
+                    Text(
+                      'Tus comidas',
+                      style: Theme.of(context).textTheme.titleLarge,
+                    ),
+                    TextButton(
+                      onPressed: () => context.push('/recetas'),
+                      child: const Text('Ver todas →'),
+                    ),
+                  ],
+                ),
+                const SizedBox(height: 16),
+                for (final meal in plan.meals)
+                  Column(
                     children: [
-                      Text(
-                        ref.watch(memberContextProvider).value?.gymName ??
-                            'Portales Gym',
-                        style: Theme.of(context).textTheme.labelSmall,
+                      MealCompletion(
+                        meal: meal,
+                        date:
+                            '${_date.year}-${_date.month.toString().padLeft(2, '0')}-${_date.day.toString().padLeft(2, '0')}',
                       ),
-                      Text(
-                        'Tu alimentación',
-                        style: Theme.of(context).textTheme.titleLarge,
+                      RecipePhotoCard(
+                        recipe: meal.recipe,
+                        detail:
+                            '${meal.kcal.toStringAsFixed(0)} kcal · ${meal.recipe.minutes} min · Ver receta',
+                        caption:
+                            day?['training'] == true && meal.type == 'snack'
+                            ? 'Recuperación después de entrenar · ${day?['slot']}'
+                            : '${_mealName(meal.type)} · Foto ilustrativa',
+                        onTap: () =>
+                            context.push('/nutricion/comida/${meal.id}'),
                       ),
                     ],
                   ),
-                ),
-                Icon(
-                  Icons.auto_awesome,
-                  color: Theme.of(context).colorScheme.primary,
-                  size: 20,
-                ),
-                IconButton(
-                  onPressed: _chooseDate,
-                  tooltip: 'Elegir día del plan',
-                  icon: const Icon(Icons.calendar_month_outlined),
-                ),
+                ShoppingList(plan: plan),
               ],
-            ),
-            Text(
-              'Vista del plan vigente · ${_date.day}/${_date.month}/${_date.year}',
-              style: Theme.of(context).textTheme.bodySmall,
-            ),
-            const SizedBox(height: 12),
-            _PlanWeek(
-              selected: _date,
-              onChanged: (date) => setState(() => _selectedDate = date),
-            ),
-            const SizedBox(height: 12),
-            if (state.message != null) Text(state.message!),
-            if (state.plan == null)
-              const MobileEmptyState(
-                icon: Icons.restaurant_menu,
-                title: 'Comer bien, a tu medida',
-                detail: 'Prepara tu plan con recetas compatibles con tus preferencias y alergias.',
-              ),
-            if (state.plan != null) ...[
-              NutritionTotals(plan: state.plan!),
-              const SizedBox(height: 20),
-              Wrap(
-                alignment: WrapAlignment.spaceBetween,
-                crossAxisAlignment: WrapCrossAlignment.center,
-                spacing: 18,
-                children: [
-                  Text(
-                    'Tus comidas',
-                    style: Theme.of(context).textTheme.titleLarge,
-                  ),
-                  TextButton(
-                    onPressed: () => context.push('/recetas'),
-                    child: const Text('Ver todas →'),
-                  ),
-                ],
+              const SizedBox(height: 16),
+              if (plan != null)
+                ExpansionTile(
+                  title: const Text('Objetivos diarios estimados'),
+                  children: [
+                    Text(
+                      '${plan.targetKcal.toStringAsFixed(0)} kcal · P ${plan.targetProtein.toStringAsFixed(0)} g · C ${plan.targetCarbs.toStringAsFixed(0)} g · G ${plan.targetFat.toStringAsFixed(0)} g',
+                    ),
+                  ],
+                ),
+              FilledButton.icon(
+                onPressed: state.busy
+                    ? null
+                    : () => unawaited(
+                        ref
+                            .read(nutritionControllerProvider.notifier)
+                            .generate(),
+                      ),
+                icon: const Icon(Icons.restaurant_menu),
+                label: Text(
+                  state.busy
+                      ? 'Preparando…'
+                      : plan == null
+                      ? 'Preparar mi plan'
+                      : 'Actualizar mi plan',
+                ),
               ),
               const SizedBox(height: 16),
-              for (final meal in state.plan!.meals)
-                RecipePhotoCard(
-                  recipe: meal.recipe,
-                  detail:
-                      '${meal.kcal.toStringAsFixed(0)} kcal · ${meal.recipe.minutes} min · Ver receta',
-                  caption: '${_mealName(meal.type)} · Foto ilustrativa',
-                  onTap: () => context.push('/nutricion/comida/${meal.id}'),
-                ),
+              Text(
+                'Revisa el plan con tu nutricionista.',
+                style: Theme.of(context).textTheme.bodySmall,
+              ),
+              const SizedBox(height: 16),
+              OutlinedButton(
+                onPressed: () => context.push('/recetas'),
+                child: const Text('Explorar recetas y preparación'),
+              ),
             ],
-            const SizedBox(height: 16),
-            if (state.plan != null)
-              ExpansionTile(
-                title: const Text('Objetivos diarios estimados'),
-                children: [
-                  Text(
-                    '${state.plan!.targetKcal.toStringAsFixed(0)} kcal · P ${state.plan!.targetProtein.toStringAsFixed(0)} g · C ${state.plan!.targetCarbs.toStringAsFixed(0)} g · G ${state.plan!.targetFat.toStringAsFixed(0)} g',
-                  ),
-                ],
-              ),
-            FilledButton.icon(
-              onPressed: state.busy
-                  ? null
-                  : () => unawaited(
-                      ref.read(nutritionControllerProvider.notifier).generate(),
-                    ),
-              icon: const Icon(Icons.restaurant_menu),
-              label: Text(
-                state.busy
-                    ? 'Preparando…'
-                    : state.plan == null
-                    ? 'Preparar mi plan'
-                    : 'Actualizar mi plan',
-              ),
-            ),
-            const SizedBox(height: 16),
-            Text(
-              'Revisa el plan con tu nutricionista.',
-              style: Theme.of(context).textTheme.bodySmall,
-            ),
-            const SizedBox(height: 16),
-            OutlinedButton(
-              onPressed: () => context.push('/recetas'),
-              child: const Text('Explorar recetas y preparación'),
-            ),
-          ],
-        ),
+          );
+        },
       );
 }
 
 /// El calendario consulta la misma plantilla diaria vigente; no muestra registros de consumo ni planes históricos.
 class _PlanWeek extends StatelessWidget {
-  const _PlanWeek({required this.selected, required this.onChanged});
+  const _PlanWeek({
+    required this.selected,
+    required this.onChanged,
+    this.week = const [],
+  });
+  final List<Map<String, dynamic>> week;
   final DateTime selected;
   final ValueChanged<DateTime> onChanged;
   @override
@@ -199,7 +240,7 @@ class _PlanWeek extends StatelessWidget {
     final theme = Theme.of(context);
     final scaler = MediaQuery.textScalerOf(context);
     return SizedBox(
-      height: scaler.scale(20) * 2 + 20,
+      height: scaler.scale(20) * 2 + (week.isEmpty ? 20 : 40),
       child: ListView.separated(
         scrollDirection: Axis.horizontal,
         itemCount: 7,
@@ -237,6 +278,17 @@ class _PlanWeek extends StatelessWidget {
                       style: theme.textTheme.labelSmall?.copyWith(color: ink),
                     ),
                     const SizedBox(height: 6),
+                    if (week.isNotEmpty)
+                      Icon(
+                        week
+                                    .where((d) => d['weekday'] == date.weekday)
+                                    .firstOrNull?['training'] ==
+                                true
+                            ? Icons.fitness_center
+                            : Icons.hotel_outlined,
+                        size: 14,
+                        color: ink,
+                      ),
                     Text(
                       '${date.day}',
                       style: theme.textTheme.labelMedium?.copyWith(color: ink),
@@ -432,14 +484,16 @@ class MealDetailScreen extends ConsumerWidget {
               const Center(child: Text('No se pudo cargar la comida.')),
           data: (value) {
             final meals =
-                value.plan?.meals.where((meal) => meal.id == mealId).toList() ??
+                value.plan?.allMeals
+                    .where((meal) => meal.id == mealId)
+                    .toList() ??
                 [];
             if (meals.isEmpty) {
               return const Center(
                 child: Text('Esta comida ya no pertenece al plan activo.'),
               );
             }
-            final meal = meals.single;
+            final meal = meals.first;
             return MobilePage(
               children: [
                 RecipeTitle(name: meal.recipe.name),

@@ -1,0 +1,106 @@
+/// Exact Mifflin-St Jeor arithmetic; rounding occurs only for display.
+class NutritionEstimate {
+  const NutritionEstimate(
+    this.bmr,
+    this.expenditure,
+    this.rawKcal,
+    this.kcal,
+    this.protein,
+    this.carbs,
+    this.fat,
+    this.floorApplied,
+  );
+  final double bmr, expenditure, rawKcal, kcal, protein, carbs, fat;
+  final bool floorApplied;
+}
+
+abstract final class NutritionCalculator {
+  static const activityFactors = [1.2, 1.375, 1.55, 1.725, 1.9];
+  static const activityLabels = [
+    'Sedentario',
+    'Ligero',
+    'Moderado',
+    'Muy activo',
+    'Extremo',
+  ];
+  static const goals = {
+    'grasa': 'Bajar grasa',
+    'musculo': 'Ganar masa muscular',
+    'mantener': 'Mantener peso',
+    'tonificar': 'Tonificar',
+    'rendimiento': 'Rendimiento',
+    'salud': 'Bienestar',
+  };
+
+  /// A suggestion only: overall activity remains an explicit user choice.
+  static double suggestedActivity(int days) => switch (days) {
+    <= 2 => 1.375,
+    <= 4 => 1.55,
+    <= 6 => 1.725,
+    _ => 1.9,
+  };
+
+  /// Null means invalid inputs or insufficient macro budget; never NaN/negative.
+  static NutritionEstimate? estimate({
+    required double weightKg,
+    required double heightCm,
+    required int age,
+    required String sex,
+    required double activity,
+    required String goal,
+    double femaleFloor = 1500,
+    double maleFloor = 1800,
+  }) {
+    if (!weightKg.isFinite ||
+        weightKg < 20 ||
+        weightKg > 400 ||
+        !heightCm.isFinite ||
+        heightCm < 100 ||
+        heightCm > 250 ||
+        age < 18 ||
+        age > 100 ||
+        !['masculino', 'femenino'].contains(sex) ||
+        !activityFactors.contains(activity) ||
+        !goals.containsKey(goal) ||
+        !femaleFloor.isFinite ||
+        femaleFloor < 1500 ||
+        !maleFloor.isFinite ||
+        maleFloor < 1800) {
+      return null;
+    }
+    final bmr =
+        10 * weightKg +
+        6.25 * heightCm -
+        5 * age +
+        (sex == 'masculino' ? 5 : -161);
+    final expenditure = bmr * activity;
+    final raw =
+        expenditure +
+        switch (goal) {
+          'grasa' => -500,
+          'musculo' => 300,
+          _ => 0,
+        };
+    final floor = sex == 'masculino' ? maleFloor : femaleFloor;
+    final kcal = raw < floor ? floor : raw;
+    final protein = weightKg * (goal == 'grasa' ? 2 : 1.8);
+    final fat = weightKg * .75;
+    final carbs = (kcal - protein * 4 - fat * 9) / 4;
+    if (carbs < 0) return null;
+    return NutritionEstimate(
+      bmr,
+      expenditure,
+      raw,
+      kcal,
+      protein,
+      carbs,
+      fat,
+      raw < floor,
+    );
+  }
+
+  static double kgToPounds(double kg) => kg / .45359237;
+  static double poundsToKg(double pounds) => pounds * .45359237;
+  static double cmToInches(double cm) => cm / 2.54;
+  static double inchesToCm(double inches) => inches * 2.54;
+}

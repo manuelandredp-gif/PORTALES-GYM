@@ -1,3 +1,5 @@
+import '../../core/repositories/recipe_editing_repository.dart';
+
 import 'dart:async';
 import 'dart:io';
 
@@ -10,7 +12,8 @@ import '../../core/repositories/admin_nutrition_repository.dart';
 /// Implementación con Supabase. Lee la biblioteca global de recetas
 /// (`recipe_nutrients`), el estado por gimnasio (`gym_recipe_settings`), las
 /// políticas activas y la política elegida; escribe vía RPC (owner/admin).
-class SupabaseAdminNutritionRepository implements AdminNutritionRepository {
+class SupabaseAdminNutritionRepository
+    implements AdminNutritionRepository, RecipeEditingRepository {
   SupabaseAdminNutritionRepository(this._client);
 
   final SupabaseClient _client;
@@ -139,6 +142,37 @@ class SupabaseAdminNutritionRepository implements AdminNutritionRepository {
     }
   }
 
+  @override
+  Future<Result<Map<String, dynamic>>> editor(String? id) async {
+    final uid = _client.auth.currentUser?.id;
+    if (uid == null) return const Fallo(SesionNecesaria());
+    try {
+      final foods = await _client
+          .from('food_library')
+          .select('id,name')
+          .eq('ingredient_reviewed', true)
+          .order('name')
+          .timeout(const Duration(seconds: 12));
+      final recipe = id == null
+          ? null
+          : await _client
+                .rpc('recipe_with_ingredients', params: {'p_recipe': id})
+                .timeout(const Duration(seconds: 12));
+      if (_client.auth.currentUser?.id != uid) {
+        return const Fallo(SesionNecesaria());
+      }
+      return Exito({'foods': foods, 'recipe': recipe});
+    } on PostgrestException catch (e) {
+      return Fallo(_mapear(e));
+    } catch (_) {
+      return const Fallo(SinConexion());
+    }
+  }
+
+  @override
+  Future<Result<void>> saveRecipe(String? id, Map<String, Object?> data) =>
+      _rpc('admin_upsert_recipe', {'p_recipe': id, 'p_data': data});
+
   /// Convierte el array JSON `meal_types` (dinámico) a una lista de textos.
   static List<String> _tipos(Object? valor) {
     if (valor is List) {
@@ -148,6 +182,11 @@ class SupabaseAdminNutritionRepository implements AdminNutritionRepository {
   }
 
   Failure _mapear(PostgrestException e) {
+    if (e.code == 'PGRST202') {
+      return const DatosInvalidos(
+        'El editor de recetas aún no está habilitado en tu gimnasio.',
+      );
+    }
     if (e.code == '42501') {
       return const DatosInvalidos('No tienes permiso para esta operación.');
     }

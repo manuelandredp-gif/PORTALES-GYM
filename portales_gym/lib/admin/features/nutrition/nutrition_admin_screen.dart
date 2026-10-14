@@ -1,3 +1,5 @@
+import 'recipe_editor_dialog.dart';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
@@ -32,13 +34,28 @@ class NutritionAdminScreen extends ConsumerWidget {
           const SizedBox(height: AppEspaciado.xs),
           Text(
             _puedeEditar
-                ? 'Elige la política de cálculo y qué recetas de la biblioteca se usan en tu gimnasio.'
+                ? 'Gestiona las recetas de tu gimnasio con el cálculo compartido de la app.'
                 : 'Solo lectura: la configuración nutricional la cambian el administrador o el dueño.',
             style: textos.bodySmall,
           ),
+          if (_puedeEditar)
+            TextButton.icon(
+              onPressed: () => showDialog<void>(
+                context: context,
+                builder: (_) => const RecipeEditorDialog(),
+              ),
+              icon: const Icon(Icons.add),
+              label: const Text('Agregar receta'),
+            ),
           const SizedBox(height: AppEspaciado.l),
           CajaError(mensaje: estado.error?.mensaje),
-          Expanded(child: _Contenido(estado: estado, puedeEditar: _puedeEditar, ctrl: ctrl)),
+          Expanded(
+            child: _Contenido(
+              estado: estado,
+              puedeEditar: _puedeEditar,
+              ctrl: ctrl,
+            ),
+          ),
         ],
       ),
     );
@@ -67,14 +84,12 @@ class _Contenido extends StatelessWidget {
     }
     return ListView(
       children: [
-        _SelectorPolitica(
-          datos: datos,
-          habilitado: puedeEditar && !estado.guardando,
-          onCambiar: (id) => ctrl.fijarPolitica(id),
-        ),
+        const _FormulaPolicy(),
         const SizedBox(height: AppEspaciado.l),
-        Text('Recetas (${datos.recetas.length})',
-            style: Theme.of(context).textTheme.titleMedium),
+        Text(
+          'Recetas (${datos.recetas.length})',
+          style: Theme.of(context).textTheme.titleMedium,
+        ),
         const SizedBox(height: AppEspaciado.s),
         for (final receta in datos.recetas)
           _FilaReceta(
@@ -87,52 +102,26 @@ class _Contenido extends StatelessWidget {
   }
 }
 
-class _SelectorPolitica extends StatelessWidget {
-  const _SelectorPolitica({
-    required this.datos,
-    required this.habilitado,
-    required this.onCambiar,
-  });
-
-  final NutricionAdminDatos datos;
-  final bool habilitado;
-  final ValueChanged<String> onCambiar;
-
+class _FormulaPolicy extends StatelessWidget {
+  const _FormulaPolicy();
   @override
-  Widget build(BuildContext context) {
-    final textos = Theme.of(context).textTheme;
-    // El valor seleccionado debe existir entre las políticas activas.
-    final existe = datos.politicas.any((p) => p.id == datos.politicaActual);
-    return Card(
-      child: Padding(
-        padding: const EdgeInsets.all(AppEspaciado.l),
-        child: Row(
-          children: [
-            Expanded(
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Text('Política de cálculo', style: textos.titleSmall),
-                  Text('Define BMR, factores y topes del plan nutricional.',
-                      style: textos.bodySmall),
-                ],
-              ),
-            ),
-            const SizedBox(width: AppEspaciado.m),
-            DropdownButton<String>(
-              value: existe ? datos.politicaActual : null,
-              hint: const Text('Elegir política'),
-              items: [
-                for (final p in datos.politicas)
-                  DropdownMenuItem(value: p.id, child: Text('${p.etiqueta} · v${p.version}')),
-              ],
-              onChanged: habilitado ? (v) => v == null ? null : onCambiar(v) : null,
-            ),
-          ],
-        ),
+  Widget build(BuildContext context) => const Card(
+    child: Padding(
+      padding: EdgeInsets.all(18),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Text('Cálculo compartido con el socio'),
+          Text(
+            'Mifflin–St Jeor · Bajar grasa: −500 kcal · Ganar músculo: +300 kcal · Mantener y tonificar: sin ajuste.',
+          ),
+          Text(
+            'Mínimos configurados: 1500 kcal mujeres / 1800 kcal hombres. Los casos de revisión profesional conservan ese control.',
+          ),
+        ],
       ),
-    );
-  }
+    ),
+  );
 }
 
 class _FilaReceta extends StatelessWidget {
@@ -170,11 +159,24 @@ class _FilaReceta extends StatelessWidget {
                     style: textos.bodySmall,
                   ),
                   if (!receta.nutrientesCompletos)
-                    Text('Nutrientes incompletos (ingredientes sin revisar)',
-                        style: textos.bodySmall?.copyWith(color: AppColores.alerta)),
+                    Text(
+                      'Nutrientes incompletos (ingredientes sin revisar)',
+                      style: textos.bodySmall?.copyWith(
+                        color: AppColores.alerta,
+                      ),
+                    ),
                 ],
               ),
             ),
+            if (habilitado)
+              IconButton(
+                tooltip: 'Editar o adaptar receta',
+                icon: const Icon(Icons.edit_outlined),
+                onPressed: () => showDialog<void>(
+                  context: context,
+                  builder: (_) => RecipeEditorDialog(recipeId: receta.id),
+                ),
+              ),
             Switch(
               value: receta.habilitada,
               onChanged: habilitado ? onAlternar : null,

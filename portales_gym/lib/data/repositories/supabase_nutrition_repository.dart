@@ -1,3 +1,5 @@
+import '../../core/repositories/nutrition_extras_repository.dart';
+
 import 'package:supabase_flutter/supabase_flutter.dart';
 
 import '../../core/errors/failure.dart';
@@ -6,31 +8,53 @@ import '../../core/models/nutrition.dart';
 import '../../core/repositories/nutrition_repository.dart';
 import '../local/local_database.dart';
 
-class SupabaseNutritionRepository implements NutritionRepository {
-  SupabaseNutritionRepository(this.client, this.database);
+part 'supabase_nutrition_extras.dart';
+
+class SupabaseNutritionRepository
+    with _NutritionExtras
+    implements NutritionRepository, NutritionExtrasRepository {
+  SupabaseNutritionRepository(this.client, this.database, {this.gymId});
+  @override
+  final String? gymId;
+  @override
+  String _scopeFor(String uid) => gymId == null ? uid : '$uid:$gymId';
+  @override
   final SupabaseClient client;
+  @override
   final LocalDatabase database;
+  @override
   String get _uid => client.auth.currentUser?.id ?? '';
   @override
   Future<Result<NutritionPlan?>> loadPlan() async {
     final uid = _uid;
     if (uid.isEmpty) return const Fallo(SesionNecesaria());
     try {
-      final value = await client
-          .rpc('get_recipe_plan', params: {'p_member': uid})
-          .timeout(const Duration(seconds: 12));
+      Object? value;
+      try {
+        value = await client
+            .rpc('get_weekly_nutrition', params: {'p_member': uid})
+            .timeout(const Duration(seconds: 12));
+      } on PostgrestException catch (e) {
+        if (e.code != 'PGRST202') rethrow;
+        value = await client
+            .rpc('get_recipe_plan', params: {'p_member': uid})
+            .timeout(const Duration(seconds: 12));
+      }
       if (_uid != uid) return const Fallo(SesionNecesaria());
       if (value == null) {
-        await database.write(uid, 'nutrition', {'empty': true});
+        await database.write(_scopeFor(uid), 'nutrition', {'empty': true});
         return const Exito(null);
       }
       final json = Map<String, dynamic>.from(value as Map);
-      await database.write(uid, 'nutrition', json);
+      if (gymId != null && json['gym_id'] != gymId) {
+        return const Fallo(SesionNecesaria());
+      }
+      await database.write(_scopeFor(uid), 'nutrition', json);
       return Exito(NutritionPlan.fromJson(json));
     } on PostgrestException catch (error) {
       return Fallo(_failure(error));
     } catch (_) {
-      final cached = await database.read(uid, 'nutrition');
+      final cached = await database.read(_scopeFor(uid), 'nutrition');
       if (_uid != uid) return const Fallo(SesionNecesaria());
       if (cached == null) return const Fallo(SinConexion());
       return Exito(
@@ -42,8 +66,11 @@ class SupabaseNutritionRepository implements NutritionRepository {
   @override
   Future<Result<void>> generatePlan() => _write('generate_recipe_plan', {});
   @override
-  Future<Result<void>> substitute(String mealId, String recipeId) =>
-      _write('substitute_recipe', {'p_meal': mealId, 'p_recipe': recipeId});
+  Future<Result<void>> substitute(String mealId, String recipeId) => _write(
+    mealId.contains(':') ? 'substitute_weekly_recipe' : 'substitute_recipe',
+    {'p_meal': mealId, 'p_recipe': recipeId},
+  );
+  @override
   Future<Result<void>> _write(String rpc, Map<String, Object?> params) async {
     final uid = _uid;
     if (uid.isEmpty) return const Fallo(SesionNecesaria());
@@ -51,7 +78,12 @@ class SupabaseNutritionRepository implements NutritionRepository {
       await client
           .rpc(rpc, params: {...params, 'p_member': uid})
           .timeout(const Duration(seconds: 20));
-      return _uid == uid ? Result.ok() : const Fallo(SesionNecesaria());
+      if (_uid != uid) return const Fallo(SesionNecesaria());
+      await database.invalidateNutritionForMember(
+        uid,
+        weightsChanged: rpc == 'record_member_weight',
+      );
+      return Result.ok();
     } on PostgrestException catch (error) {
       return Fallo(
         DatosInvalidos(
@@ -69,13 +101,16 @@ class SupabaseNutritionRepository implements NutritionRepository {
 
   @override
   Future<Result<List<Recipe>>> recommendations(String mealType) async {
+    final uid = _uid;
+    if (uid.isEmpty) return const Fallo(SesionNecesaria());
     try {
       final rows = await client
           .rpc(
             'recommend_recipes',
-            params: {'p_member': _uid, 'p_type': mealType},
+            params: {'p_member': uid, 'p_type': mealType},
           )
           .timeout(const Duration(seconds: 12));
+      if (_uid != uid) return const Fallo(SesionNecesaria());
       return Exito(
         (rows as List)
             .map(
@@ -92,23 +127,69 @@ class SupabaseNutritionRepository implements NutritionRepository {
 
   @override
   Future<Result<List<Recipe>>> catalog() async {
+    final uid = _uid;
+    if (uid.isEmpty) return const Fallo(SesionNecesaria());
     try {
-      final rows = await client
-          .from('recipe_nutrients')
-          .select()
-          .eq('nutrients_complete', true)
-          .order('name')
-          .timeout(const Duration(seconds: 12));
+      final rows = <Map<String, dynamic>>[];
+      try {
+        var page = 0;
+        while (true) {
+          final payload = await client
+              .rpc(
+                'recipe_catalog_page',
+                params: {'p_page': page, 'p_size': 50},
+              )
+              .timeout(const Duration(seconds: 12));
+          final data = Map<String, dynamic>.from(payload as Map);
+          final batch = (data['recipes'] as List)
+              .map((e) => Map<String, dynamic>.from(e as Map))
+              .toList();
+          rows.addAll(batch);
+          if (rows.length >= (data['total'] as num).toInt() || batch.isEmpty) {
+            break;
+          }
+          page++;
+          if (page > 100) break;
+        }
+      } on PostgrestException catch (e) {
+        if (e.code != 'PGRST202') rethrow;
+        rows.addAll(
+          await client
+              .from('recipe_nutrients')
+              .select()
+              .eq('nutrients_complete', true)
+              .order('name')
+              .timeout(const Duration(seconds: 12)),
+        );
+      }
+      if (_uid != uid) return const Fallo(SesionNecesaria());
+      if (gymId != null &&
+          rows.any((r) => r['gym_id'] != null && r['gym_id'] != gymId)) {
+        return const Fallo(SesionNecesaria());
+      }
+      await database.write(_scopeFor(uid), 'recipe_catalog', {'rows': rows});
       return Exito(rows.map(Recipe.fromJson).toList());
     } on PostgrestException catch (error) {
       return Fallo(_failure(error));
     } catch (_) {
-      return const Fallo(SinConexion());
+      final cached = await database.read(_scopeFor(uid), 'recipe_catalog');
+      if (_uid != uid) return const Fallo(SesionNecesaria());
+      return cached == null
+          ? const Fallo(SinConexion())
+          : Exito(
+              (cached['rows'] as List)
+                  .map(
+                    (e) => Recipe.fromJson(Map<String, dynamic>.from(e as Map)),
+                  )
+                  .toList(),
+            );
     }
   }
 
   @override
   Future<Result<Recipe>> recipe(String id) async {
+    final uid = _uid;
+    if (uid.isEmpty) return const Fallo(SesionNecesaria());
     try {
       final row = await client
           .rpc('get_recipe', params: {'p_recipe': id})
@@ -116,14 +197,25 @@ class SupabaseNutritionRepository implements NutritionRepository {
       if (row == null) {
         return const Fallo(DatosInvalidos('Receta no disponible.'));
       }
-      return Exito(Recipe.fromJson(Map<String, dynamic>.from(row as Map)));
+      if (_uid != uid) return const Fallo(SesionNecesaria());
+      final json = Map<String, dynamic>.from(row as Map);
+      if (gymId != null && json['gym_id'] != null && json['gym_id'] != gymId) {
+        return const Fallo(SesionNecesaria());
+      }
+      await database.write(_scopeFor(uid), 'recipe:$id', json);
+      return Exito(Recipe.fromJson(json));
     } on PostgrestException catch (error) {
       return Fallo(_failure(error));
     } catch (_) {
-      return const Fallo(SinConexion());
+      final cached = await database.read(_scopeFor(uid), 'recipe:$id');
+      if (_uid != uid) return const Fallo(SesionNecesaria());
+      return cached == null
+          ? const Fallo(SinConexion())
+          : Exito(Recipe.fromJson(cached));
     }
   }
 
+  @override
   Failure _failure(PostgrestException error) => switch (error.code) {
     'PGRST202' || 'PGRST205' => const DatosInvalidos(
       'El servicio de alimentación todavía no está habilitado en tu gimnasio.',

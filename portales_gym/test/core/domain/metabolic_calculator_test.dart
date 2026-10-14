@@ -26,7 +26,7 @@ void main() {
       expect(bmr, 1267);
     });
 
-    test('déficit del 20% para objetivo "grasa"', () {
+    test('déficit fijo de 500 kcal para objetivo "grasa"', () {
       final plan = MetabolicCalculator.calculatePlan(
         peso: 84.5,
         talla: 172,
@@ -35,14 +35,14 @@ void main() {
         act: 2,
         goal: 'grasa',
       );
-      expect(plan.kcal, greaterThan(1800));
+      expect(plan.kcal, 1948);
       expect(plan.kcal, lessThan(2100));
       expect(plan.p, (84.5 * 2.0).round()); // 169 g
       expect(plan.g, (84.5 * 0.75).round()); // 63 g
       expect(plan.c, greaterThan(0));
     });
 
-    test('superávit del 12% para objetivo "musculo"', () {
+    test('superávit fijo de 300 kcal para objetivo "musculo"', () {
       final plan = MetabolicCalculator.calculatePlan(
         peso: 61,
         talla: 158,
@@ -51,7 +51,7 @@ void main() {
         act: 2,
         goal: 'musculo',
       );
-      expect(plan.kcal, greaterThan(1700));
+      expect(plan.kcal, 2041);
       expect(plan.p, (61 * 1.8).round()); // 110 g
       expect(plan.g, (61 * 0.75).round()); // 46 g
     });

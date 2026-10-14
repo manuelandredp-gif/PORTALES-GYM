@@ -186,16 +186,22 @@ class SupabaseMemberRepository implements MemberRepository {
     final error = draft.validateAll();
     if (error != null) return Fallo(DatosInvalidos(error));
     _completing = true;
-    await _syncFinished;
-    final result = await _remote('complete_onboarding', {
-      'p_answers': draft.serverAnswers,
-    });
-    _completing = false;
-    if (result.esExito) {
-      await database.write(uid, 'onboarding', draft.atStep(13).toJson());
-      await database.acknowledge(uid, 'onboarding');
+    try {
+      await _syncFinished;
+      final result = await _remote('complete_onboarding', {
+        'p_answers': draft.serverAnswers,
+      });
+      if (result.esExito) {
+        await database.invalidateNutritionForMember(uid, weightsChanged: true);
+        await database.write(uid, 'onboarding', draft.atStep(13).toJson());
+        await database.acknowledge(uid, 'onboarding');
+      }
+      return result;
+    } catch (_) {
+      return const Fallo(NoSePudoGuardar());
+    } finally {
+      _completing = false;
     }
-    return result;
   }
 
   @override

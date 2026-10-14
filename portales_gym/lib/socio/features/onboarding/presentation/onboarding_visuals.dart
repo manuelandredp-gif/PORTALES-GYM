@@ -145,9 +145,11 @@ class QuestionChoiceCard extends StatelessWidget {
     required this.multiple,
     required this.onTap,
     this.subtitle,
+    this.leadingIcon,
   });
   final String label;
   final String? subtitle;
+  final IconData? leadingIcon;
   final bool selected, multiple;
   final VoidCallback onTap;
   @override
@@ -174,6 +176,16 @@ class QuestionChoiceCard extends StatelessWidget {
           padding: const EdgeInsets.all(18),
           child: Row(
             children: [
+              if (leadingIcon != null) ...[
+                ExcludeSemantics(
+                  child: Icon(
+                    leadingIcon,
+                    size: 30,
+                    color: Theme.of(context).colorScheme.primary,
+                  ),
+                ),
+                const SizedBox(width: 14),
+              ],
               Expanded(
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,

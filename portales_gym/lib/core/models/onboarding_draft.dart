@@ -1,3 +1,5 @@
+import '../domain/services/nutrition_calculator.dart';
+
 /// Borrador persistente. No asigna respuestas ficticias ni marca el cierre.
 class OnboardingDraft {
   OnboardingDraft({this.step = 0, Map<String, Object?> answers = const {}})
@@ -40,6 +42,7 @@ class OnboardingDraft {
             'grasa',
             'musculo',
             'mantener',
+            'tonificar',
             'rendimiento',
             'salud',
           ].contains(text('goal'))
@@ -54,12 +57,7 @@ class OnboardingDraft {
       const ['principiante', 'intermedio', 'avanzado'].contains(text('level'))
           ? null
           : 'Selecciona tu experiencia.',
-    5 =>
-      _range(number('days_per_week'), 2, 6) &&
-              number('days_per_week') ==
-                  number('days_per_week')!.roundToDouble()
-          ? null
-          : 'Selecciona de 2 a 6 días.',
+    5 => scheduleError,
     6 =>
       list('focus_zones').isNotEmpty &&
               list('focus_zones').every(
@@ -78,6 +76,10 @@ class OnboardingDraft {
       const ['omnivora', 'vegetariana', 'vegana'].contains(text('diet_mode'))
           ? null
           : 'Selecciona tu estilo de alimentación.',
+    9 =>
+      answers['pantry_strict'] == true && list('pantry_food_ids').isEmpty
+          ? 'Marca los ingredientes disponibles o desactiva la despensa estricta para preparar una lista de compras.'
+          : null,
     10 =>
       answers['allergies_confirmed'] == true
           ? null
@@ -92,6 +94,87 @@ class OnboardingDraft {
     }
     return null;
   }
+
+  static const weekdays = {
+    '1': 'Lunes',
+    '2': 'Martes',
+    '3': 'Miércoles',
+    '4': 'Jueves',
+    '5': 'Viernes',
+    '6': 'Sábado',
+    '7': 'Domingo',
+  };
+  Map<String, String> get trainingSchedule {
+    final value = answers['training_schedule'];
+    return value is Map
+        ? {for (final e in value.entries) '${e.key}': '${e.value}'}
+        : {};
+  }
+
+  String? get scheduleError {
+    final days = number('days_per_week');
+    if (!_range(days, 1, 7) || days != days!.roundToDouble()) {
+      return 'Elige de 1 a 7 días.';
+    }
+    // Existing drafts remain resumable; new schedule selections opt into v2.
+    if (answers['workflow_version'] != 2) return null;
+    final schedule = trainingSchedule;
+    if (schedule.length != days.toInt()) {
+      return 'Selecciona exactamente ${days.toInt()} días en el calendario.';
+    }
+    if (schedule.entries.any(
+      (e) =>
+          !weekdays.containsKey(e.key) ||
+          !['manana', 'tarde', 'noche'].contains(e.value),
+    )) {
+      return 'Elige mañana, tarde o noche para cada día.';
+    }
+    return null;
+  }
+
+  NutritionEstimate? get estimate {
+    if (_bodyError() != null ||
+        answers['professional_review'] == true ||
+        text('allergies').trim().isNotEmpty) {
+      return null;
+    }
+    return NutritionCalculator.estimate(
+      weightKg: number('weight_kg')!,
+      heightCm: number('height_cm')!,
+      age: number('age')!.toInt(),
+      sex: text('sex'),
+      activity: number('activity_factor') ?? 1.375,
+      goal: text('goal'),
+    );
+  }
+
+  String? get activityWarning {
+    final days = number('days_per_week');
+    final activity = number('activity_factor');
+    if (days == null ||
+        activity == null ||
+        activity == NutritionCalculator.suggestedActivity(days.toInt())) {
+      return null;
+    }
+    return 'Tus días sugieren otro nivel. Considera también tu trabajo y actividad diaria; puedes conservar tu elección.';
+  }
+
+  String? fieldError(String key) => switch (key) {
+    'weight_kg' =>
+      _range(number(key), 20, 400)
+          ? null
+          : 'Ingresa un peso entre 20 y 400 kg.',
+    'height_cm' =>
+      _range(number(key), 100, 250)
+          ? null
+          : 'Ingresa una altura entre 100 y 250 cm.',
+    'age' =>
+      _range(number(key), 14, 100) &&
+              number(key) == number(key)!.roundToDouble()
+          ? null
+          : 'Ingresa una edad entera entre 14 y 100 años.',
+    _ => null,
+  };
 
   String? _bodyError() {
     if (!_range(number('weight_kg'), 20, 400)) {

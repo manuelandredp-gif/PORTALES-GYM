@@ -4,6 +4,7 @@ library;
 export 'services/barbell_plate_calculator.dart';
 export 'services/hydration_service.dart';
 export 'services/metabolic_calculator.dart';
+export 'services/nutrition_calculator.dart';
 export 'services/progressive_overload_service.dart';
 export 'value_objects/macros.dart';
 export 'value_objects/member_code.dart';

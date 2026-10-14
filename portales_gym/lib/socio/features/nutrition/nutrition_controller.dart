@@ -8,12 +8,15 @@ import '../../../data/repositories/supabase_nutrition_repository.dart';
 
 import 'package:supabase_flutter/supabase_flutter.dart';
 
-final nutritionRepositoryProvider = Provider<NutritionRepository>(
-  (ref) => SupabaseNutritionRepository(
+final nutritionRepositoryProvider = Provider<NutritionRepository>((ref) {
+  final member = ref.watch(memberContextProvider).asData?.value;
+  final uid = ref.watch(identidadSesionProvider).asData?.value;
+  return SupabaseNutritionRepository(
     Supabase.instance.client,
     ref.watch(localDatabaseProvider),
-  ),
-);
+    gymId: member?.id == uid ? member?.gymId : null,
+  );
+});
 
 class NutritionState {
   const NutritionState({this.plan, this.busy = false, this.message});
@@ -25,7 +28,7 @@ class NutritionState {
 class NutritionController extends AsyncNotifier<NutritionState> {
   @override
   Future<NutritionState> build() async {
-    ref.watch(sesionProvider);
+    ref.watch(identidadSesionProvider);
     final result = await ref.watch(nutritionRepositoryProvider).loadPlan();
     if (result.falloOnull != null) throw result.falloOnull!;
     return NutritionState(plan: result.valorOnull);
@@ -81,6 +84,7 @@ final nutritionControllerProvider =
       retry: (_, _) => null,
     );
 final recipeCatalogProvider = FutureProvider<List<Recipe>>((ref) async {
+  ref.watch(identidadSesionProvider);
   final result = await ref.watch(nutritionRepositoryProvider).catalog();
   if (result.falloOnull != null) throw result.falloOnull!;
   return result.valorOnull!;

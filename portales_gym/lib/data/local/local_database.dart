@@ -99,6 +99,15 @@ class LocalDatabase extends GeneratedDatabase {
           [scope, id, jsonEncode(expected)],
         );
 
+  /// Known profile/plan changes must not replay an incompatible offline plan.
+  Future<void> invalidateNutritionForMember(
+    String uid, {
+    bool weightsChanged = false,
+  }) => customStatement(
+    "DELETE FROM cache WHERE (key='nutrition' OR (?=1 AND key='weights')) AND (scope=? OR substr(scope,1,?)=?)",
+    [weightsChanged ? 1 : 0, uid, uid.length + 1, '$uid:'],
+  );
+
   Future<void> clearScope(String scope) => transaction(() async {
     await customStatement('DELETE FROM cache WHERE scope=?', [scope]);
     // Las escrituras no sincronizadas se conservan para el mismo usuario.

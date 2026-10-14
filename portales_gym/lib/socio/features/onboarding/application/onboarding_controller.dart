@@ -1,3 +1,7 @@
+import '../../nutrition/nutrition_extras.dart';
+import '../../../../core/repositories/nutrition_extras_repository.dart';
+import '../../../../core/domain/services/nutrition_calculator.dart';
+
 import 'dart:async';
 
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -25,6 +29,8 @@ class OnboardingState {
 }
 
 class OnboardingController extends AsyncNotifier<OnboardingState> {
+  OnboardingController({this.editing = false});
+  final bool editing;
   int _generacion = 0;
   String? _uid;
   bool _vigente(int gen) =>
@@ -43,13 +49,45 @@ class OnboardingController extends AsyncNotifier<OnboardingState> {
     _uid = uid;
     final result = await ref.watch(memberRepositoryProvider).loadDraft();
     if (result.falloOnull != null) throw result.falloOnull!;
-    return OnboardingState(draft: result.valorOnull!);
+    var draft = result.valorOnull!;
+    if (editing) {
+      final repo = ref.read(nutritionRepositoryProvider);
+      if (repo is NutritionExtrasRepository) {
+        final weights = await (repo as NutritionExtrasRepository).weights();
+        if (!_vigente(gen)) throw const SesionNecesaria();
+        if (weights.falloOnull != null) throw weights.falloOnull!;
+        if (weights.valorOnull!.isNotEmpty) {
+          draft = draft.change(
+            'weight_kg',
+            weights.valorOnull!.last['weight_kg'],
+          );
+        }
+      }
+      draft = draft.change('review_mode', true).change('workflow_version', 2);
+      if (draft.step == 13) draft = draft.atStep(1);
+    } else if (draft.answers.isEmpty) {
+      draft = draft.change('workflow_version', 2).change('pantry_strict', true);
+    }
+    return OnboardingState(draft: draft);
   }
 
   void edit(String key, Object? value) {
     final current = state.value;
     if (current == null || current.saving) return;
-    state = AsyncData(OnboardingState(draft: current.draft.change(key, value)));
+    var draft = current.draft.change(key, value);
+    if (key == 'days_per_week' &&
+        draft.answers['activity_manual'] != true &&
+        draft.number(key) != null) {
+      draft = draft.change(
+        'activity_factor',
+        NutritionCalculator.suggestedActivity(draft.number(key)!.toInt()),
+      );
+    }
+    if (key == 'activity_factor') draft = draft.change('activity_manual', true);
+    if (key == 'days_per_week' || key == 'training_schedule') {
+      draft = draft.change('workflow_version', 2);
+    }
+    state = AsyncData(OnboardingState(draft: draft));
     // Guardado inmediato: también conserva lo editado antes de cambiar de paso.
     unawaited(_persistEdit(state.value!.draft));
   }
@@ -127,6 +165,8 @@ class OnboardingController extends AsyncNotifier<OnboardingState> {
       }
       ref.invalidate(routineProvider);
       ref.invalidate(nutritionControllerProvider);
+      ref.invalidate(recipeRecommendationsProvider);
+      ref.invalidate(weightHistoryProvider);
     }
     state = AsyncData(
       OnboardingState(
@@ -143,4 +183,9 @@ class OnboardingController extends AsyncNotifier<OnboardingState> {
 final onboardingControllerProvider =
     AsyncNotifierProvider.autoDispose<OnboardingController, OnboardingState>(
       OnboardingController.new,
+    );
+
+final onboardingReviewProvider =
+    AsyncNotifierProvider.autoDispose<OnboardingController, OnboardingState>(
+      () => OnboardingController(editing: true),
     );

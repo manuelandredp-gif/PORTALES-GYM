@@ -1,3 +1,5 @@
+import 'package:go_router/go_router.dart';
+
 import 'dart:convert';
 
 import 'package:qr_flutter/qr_flutter.dart';
@@ -75,6 +77,12 @@ class _ProfileFormState extends ConsumerState<ProfileForm> {
         description: 'Tu cuenta y tus datos de contacto.',
       ),
       MobileFeaturePanel(calm: true, child: _MemberPass(member: widget.member)),
+      const SizedBox(height: 16),
+      OutlinedButton.icon(
+        onPressed: _busy ? null : () => context.push('/preferencias'),
+        icon: const Icon(Icons.tune),
+        label: const Text('Revisar objetivos, medidas y horarios'),
+      ),
       const SizedBox(height: 16),
       _ProfileField(
         label: 'Nombre completo',

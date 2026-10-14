@@ -1,3 +1,5 @@
+import 'nutrition_calculator.dart';
+
 /// Plan metabólico: calorías objetivo, macros en gramos, BMR y factor usado.
 class MetabolicPlan {
   const MetabolicPlan({
@@ -9,7 +11,7 @@ class MetabolicPlan {
     required this.factor,
   });
 
-  /// Calorías objetivo del día (redondeadas a la decena).
+  /// Calorías para presentación, redondeadas a la unidad.
   final int kcal;
 
   /// Proteína objetivo en gramos.
@@ -30,23 +32,16 @@ class MetabolicPlan {
 
 /// Cálculos fisiológicos (BMR, TDEE, calorías y macros) con Mifflin-St Jeor.
 ///
-/// Portado fielmente de `src/domain/services/metaboliccalculator.js`,
-/// conservando fórmulas, constantes y redondeos.
+/// Adaptador de la API del MVP al cálculo estricto compartido con el formulario.
+/// NutritionCalculator conserva precisión hasta la presentación.
 abstract final class MetabolicCalculator {
   /// Multiplicadores de actividad física fuera del gimnasio.
   static const Map<int, double> activityMultipliers = {
     1: 1.2, // Sedentario
     2: 1.375, // Ligeramente activo
-    3: 1.55, // Activo
-  };
-
-  /// Ajuste calórico según el objetivo.
-  static const Map<String, double> goalMultipliers = {
-    'grasa': 0.80, // déficit del 20 %
-    'musculo': 1.12, // superávit controlado del 12 %
-    'mantener': 1.00,
-    'rendimiento': 1.00,
-    'salud': 1.00,
+    3: 1.55, // Moderado
+    4: 1.725,
+    5: 1.9,
   };
 
   /// Calcula el metabolismo basal (BMR) en kcal. [sexo] es `'M'` o `'F'`.
@@ -88,27 +83,29 @@ abstract final class MetabolicCalculator {
     int act = 2,
     String goal = 'grasa',
   }) {
-    final w = peso.toDouble();
-    final bmr = calculateBMR(peso: peso, talla: talla, edad: edad, sexo: sexo);
-    final factor = activityMultipliers[act] ?? 1.375;
-    final goalMult = goalMultipliers[goal] ?? 1.0;
-
-    // Calorías objetivo redondeadas a la decena más cercana.
-    final rawTdee = bmr * factor * goalMult;
-    final kcal = (rawTdee / 10).round() * 10;
-
-    // Proteína: 2.0 g/kg en déficit (preserva masa magra), 1.8 g/kg en superávit.
-    final proteinRatio = goal == 'grasa' ? 2.0 : 1.8;
-    final p = (w * proteinRatio).round();
-
-    // Grasa: 0.75 g/kg de peso corporal.
-    final g = (w * 0.75).round();
-
-    // Carbohidratos: calorías restantes / 4.
-    final caloriesUsed = (p * 4) + (g * 9);
-    final cRaw = ((kcal - caloriesUsed) / 4).round();
-    final c = cRaw < 0 ? 0 : cRaw;
-
-    return MetabolicPlan(kcal: kcal, p: p, c: c, g: g, bmr: bmr, factor: factor);
+    calculateBMR(peso: peso, talla: talla, edad: edad, sexo: sexo);
+    final estimate = NutritionCalculator.estimate(
+      weightKg: peso.toDouble(),
+      heightCm: talla.toDouble(),
+      age: edad.toInt(),
+      sex: sexo == 'M'
+          ? 'masculino'
+          : sexo == 'F'
+          ? 'femenino'
+          : '',
+      activity: activityMultipliers[act] ?? 1.375,
+      goal: goal,
+    );
+    if (estimate == null) {
+      throw ArgumentError('Las medidas requieren revisión profesional');
+    }
+    return MetabolicPlan(
+      kcal: estimate.kcal.round(),
+      p: estimate.protein.round(),
+      c: estimate.carbs.round(),
+      g: estimate.fat.round(),
+      bmr: estimate.bmr.round(),
+      factor: activityMultipliers[act] ?? 1.375,
+    );
   }
 }

@@ -1,3 +1,8 @@
+import '../../../data/providers.dart';
+import '../../../core/domain/services/nutrition_calculator.dart';
+import 'nutrition_extras.dart';
+import 'favorite_button.dart';
+import '../../../core/models/recipe_filter.dart';
 import 'recipe_photo.dart';
 
 import 'package:flutter/material.dart';
@@ -20,6 +25,10 @@ class RecipeCatalogScreen extends ConsumerStatefulWidget {
 
 class _RecipeCatalogScreenState extends ConsumerState<RecipeCatalogScreen> {
   String _search = '';
+  int? _minutes;
+  double _maxKcal = double.infinity;
+  String? _category, _tag;
+  bool _favoritesOnly = false;
   @override
   Widget build(BuildContext context) => Scaffold(
     appBar: AppBar(title: const Text('Recetario')),
@@ -45,6 +54,111 @@ class _RecipeCatalogScreenState extends ConsumerState<RecipeCatalogScreen> {
                       onChanged: (value) =>
                           setState(() => _search = value.toLowerCase()),
                     ),
+                    Wrap(
+                      spacing: 8,
+                      runSpacing: 8,
+                      children: [
+                        PopupMenuButton<int>(
+                          tooltip: 'Tiempo máximo',
+                          onSelected: (v) =>
+                              setState(() => _minutes = v == 0 ? null : v),
+                          itemBuilder: (_) => [
+                            for (final v in [0, 15, 30, 60])
+                              PopupMenuItem(
+                                value: v,
+                                child: Text(
+                                  v == 0 ? 'Cualquier tiempo' : 'Hasta $v min',
+                                ),
+                              ),
+                          ],
+                          child: Chip(
+                            label: Text(
+                              _minutes == null ? 'Tiempo' : '≤ $_minutes min',
+                            ),
+                          ),
+                        ),
+                        PopupMenuButton<double>(
+                          tooltip: 'Calorías máximas',
+                          onSelected: (v) => setState(() => _maxKcal = v),
+                          itemBuilder: (_) => [
+                            for (final v in [
+                              300.0,
+                              500.0,
+                              800.0,
+                              double.infinity,
+                            ])
+                              PopupMenuItem(
+                                value: v,
+                                child: Text(
+                                  v.isFinite
+                                      ? 'Hasta $v kcal'
+                                      : 'Cualquier cantidad',
+                                ),
+                              ),
+                          ],
+                          child: Chip(
+                            label: Text(
+                              _maxKcal.isFinite
+                                  ? '≤ ${_maxKcal.round()} kcal'
+                                  : 'Calorías',
+                            ),
+                          ),
+                        ),
+                        PopupMenuButton<String>(
+                          tooltip: 'Categoría',
+                          onSelected: (v) =>
+                              setState(() => _category = v.isEmpty ? null : v),
+                          itemBuilder: (_) => [
+                            for (final v in [
+                              '',
+                              'desayuno',
+                              'almuerzo',
+                              'cena',
+                              'snack',
+                            ])
+                              PopupMenuItem(
+                                value: v,
+                                child: Text(
+                                  v.isEmpty ? 'Todas las categorías' : v,
+                                ),
+                              ),
+                          ],
+                          child: Chip(label: Text(_category ?? 'Categoría')),
+                        ),
+                        PopupMenuButton<String>(
+                          tooltip: 'Etiqueta',
+                          onSelected: (v) =>
+                              setState(() => _tag = v.isEmpty ? null : v),
+                          itemBuilder: (_) => [
+                            for (final v in [
+                              '',
+                              'vegetariana',
+                              'sin_gluten',
+                              'economica',
+                              'alta_proteina',
+                            ])
+                              PopupMenuItem(
+                                value: v,
+                                child: Text(
+                                  v.isEmpty
+                                      ? 'Todas las etiquetas'
+                                      : v.replaceAll('_', ' '),
+                                ),
+                              ),
+                          ],
+                          child: Chip(
+                            label: Text(
+                              (_tag ?? 'Etiqueta').replaceAll('_', ' '),
+                            ),
+                          ),
+                        ),
+                        FilterChip(
+                          label: const Text('Favoritas'),
+                          selected: _favoritesOnly,
+                          onSelected: (v) => setState(() => _favoritesOnly = v),
+                        ),
+                      ],
+                    ),
                     const SizedBox(height: 16),
                   ],
                 ),
@@ -64,7 +178,20 @@ class _RecipeCatalogScreenState extends ConsumerState<RecipeCatalogScreen> {
                   ),
                   data: (recipes) {
                     final filtered = recipes
-                        .where((r) => r.name.toLowerCase().contains(_search))
+                        .where(
+                          (r) =>
+                              RecipeFilter(
+                                search: _search,
+                                maxMinutes: _minutes,
+                                maxKcal: _maxKcal,
+                                category: _category,
+                                tag: _tag,
+                                favoritesOnly: _favoritesOnly,
+                              ).matches(
+                                r,
+                                ref.watch(recipeFavoritesProvider).value ?? {},
+                              ),
+                        )
                         .toList();
                     if (filtered.isEmpty) {
                       return const SliverToBoxAdapter(
@@ -79,16 +206,25 @@ class _RecipeCatalogScreenState extends ConsumerState<RecipeCatalogScreen> {
                         itemCount: filtered.length,
                         itemBuilder: (context, index) {
                           final recipe = filtered[index];
-                          return RecipePhotoCard(
+                          return Column(
                             key: ValueKey(recipe.id),
-                            recipe: recipe,
-                            detail:
-                                '${recipe.kcal.toStringAsFixed(0)} kcal · ${recipe.minutes} min${recipe.vegan
-                                    ? ' · Vegana'
-                                    : recipe.vegetarian
-                                    ? ' · Vegetariana'
-                                    : ''}',
-                            onTap: () => context.push('/recetas/${recipe.id}'),
+                            children: [
+                              Align(
+                                alignment: AlignmentDirectional.centerEnd,
+                                child: FavoriteButton(recipeId: recipe.id),
+                              ),
+                              RecipePhotoCard(
+                                recipe: recipe,
+                                detail:
+                                    '${recipe.kcal.toStringAsFixed(0)} kcal · ${recipe.minutes} min${recipe.vegan
+                                        ? ' · Vegana'
+                                        : recipe.vegetarian
+                                        ? ' · Vegetariana'
+                                        : ''}',
+                                onTap: () =>
+                                    context.push('/recetas/${recipe.id}'),
+                              ),
+                            ],
                           );
                         },
                       ),
@@ -106,6 +242,7 @@ final recipeDetailProvider = FutureProvider.autoDispose.family<Recipe, String>((
   ref,
   id,
 ) async {
+  ref.watch(identidadSesionProvider);
   final result = await ref.watch(nutritionRepositoryProvider).recipe(id);
   if (result.falloOnull != null) throw result.falloOnull!;
   return result.valorOnull!;
@@ -125,7 +262,28 @@ class RecipeDetailScreen extends ConsumerWidget {
               const Center(child: Text('La receta no está disponible.')),
           data: (recipe) => MobilePage(
             children: [
-              RecipeTitle(name: recipe.name),
+              Row(
+                children: [
+                  Expanded(child: RecipeTitle(name: recipe.name)),
+                  FavoriteButton(recipeId: recipe.id),
+                ],
+              ),
+              Text('Dificultad: ${recipe.difficulty}'),
+              if (recipe.recommendedGoals.isNotEmpty)
+                Text(
+                  'Metas: ${recipe.recommendedGoals.map((g) => NutritionCalculator.goals[g] ?? g).join(', ')}',
+                ),
+              Text(
+                'Proteína ${recipe.protein.round()} g · Carbohidratos ${recipe.carbs.round()} g · Grasas ${recipe.fat.round()} g',
+              ),
+              if (recipe.tags.isNotEmpty)
+                Wrap(
+                  spacing: 8,
+                  children: [
+                    for (final tag in recipe.tags)
+                      Chip(label: Text(tag.replaceAll('_', ' '))),
+                  ],
+                ),
               Text(
                 '${recipe.kcal.toStringAsFixed(0)} kcal por porción base · ${recipe.minutes} min',
               ),

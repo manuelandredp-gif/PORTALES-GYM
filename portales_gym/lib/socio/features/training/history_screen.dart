@@ -1,3 +1,5 @@
+import 'weight_history_panel.dart';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:intl/intl.dart';
@@ -14,6 +16,8 @@ class HistoryScreen extends ConsumerWidget {
         title: 'Tu progreso',
         description: 'Cada sesión cuenta. Aquí encuentras las que has sincronizado con tu gimnasio.',
       ),
+      const WeightHistoryPanel(),
+      const SizedBox(height: 24),
       ref
           .watch(workoutHistoryProvider)
           .when(

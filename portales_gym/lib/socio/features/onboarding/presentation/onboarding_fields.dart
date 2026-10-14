@@ -1,4 +1,9 @@
-import 'onboarding_visuals.dart';
+import 'onboarding_answer_fields.dart';
+export 'onboarding_answer_fields.dart';
+import 'pantry_fields.dart';
+import 'onboarding_schedule.dart';
+import 'onboarding_choices.dart';
+export 'onboarding_choices.dart';
 
 import 'package:flutter/material.dart';
 
@@ -23,7 +28,8 @@ class OnboardingFields extends StatelessWidget {
       values: const {
         'grasa': 'Reducir grasa',
         'musculo': 'Ganar músculo',
-        'mantener': 'Mantener',
+        'mantener': 'Mantener peso',
+        'tonificar': 'Tonificar',
         'rendimiento': 'Rendimiento',
         'salud': 'Bienestar',
       },
@@ -32,16 +38,25 @@ class OnboardingFields extends StatelessWidget {
     ),
     2 => Column(
       children: [
+        Choices(
+          field: 'units',
+          values: const {'metric': 'kg / cm', 'imperial': 'lb / pulgadas'},
+          draft: draft,
+          onChange: onChange,
+        ),
+        const SizedBox(height: 16),
         AnswerField(
           field: 'weight_kg',
-          label: 'Peso (kg)',
+          label: draft.text('units') == 'imperial' ? 'Peso (lb)' : 'Peso (kg)',
           draft: draft,
           onChange: onChange,
           numeric: true,
         ),
         AnswerField(
           field: 'height_cm',
-          label: 'Talla (cm)',
+          label: draft.text('units') == 'imperial'
+              ? 'Altura (pulgadas)'
+              : 'Talla (cm)',
           draft: draft,
           onChange: onChange,
           numeric: true,
@@ -62,6 +77,8 @@ class OnboardingFields extends StatelessWidget {
         const Text(
           'Este dato se utiliza en la ecuación metabólica; el resultado es una estimación.',
         ),
+        const SizedBox(height: 16),
+        CaloriePreview(draft: draft),
       ],
     ),
     3 => Choices(
@@ -84,18 +101,7 @@ class OnboardingFields extends StatelessWidget {
       draft: draft,
       onChange: onChange,
     ),
-    5 => Choices(
-      field: 'days_per_week',
-      values: const {
-        '2': '2 días',
-        '3': '3 días',
-        '4': '4 días',
-        '5': '5 días',
-        '6': '6 días',
-      },
-      draft: draft,
-      onChange: onChange,
-    ),
+    5 => TrainingScheduleFields(draft: draft, onChange: onChange),
     6 => Choices(
       field: 'focus_zones',
       values: const {
@@ -139,26 +145,18 @@ class OnboardingFields extends StatelessWidget {
       draft: draft,
       onChange: onChange,
     ),
-    9 => Choices(
-      field: 'pantry',
-      values: const {
-        'pollo': 'Pollo',
-        'huevo': 'Huevos',
-        'arroz': 'Arroz',
-        'avena': 'Avena',
-        'quinua': 'Quinua',
-        'lenteja': 'Lentejas',
-        'palta': 'Palta',
-        'fruta': 'Frutas',
-        'verdura': 'Verduras',
-        'leche': 'Lácteos',
-      },
-      draft: draft,
-      onChange: onChange,
-      multiple: true,
-    ),
+    9 => PantryFields(draft: draft, onChange: onChange),
     10 => Column(
       children: [
+        const Text('Ingredientes que prefieres evitar'),
+        Choices(
+          field: 'excluded_allergens',
+          values: const {'gluten': 'Sin gluten', 'leche': 'Sin lácteos'},
+          draft: draft,
+          onChange: onChange,
+          multiple: true,
+        ),
+        const SizedBox(height: 24),
         Choices(
           field: 'allergens',
           values: const {
@@ -210,144 +208,4 @@ class OnboardingFields extends StatelessWidget {
       ],
     ),
   };
-}
-
-class Choices extends StatelessWidget {
-  const Choices({
-    super.key,
-    required this.field,
-    required this.values,
-    required this.draft,
-    required this.onChange,
-    this.multiple = false,
-  });
-  final String field;
-  final Map<String, String> values;
-  final OnboardingDraft draft;
-  final void Function(String, Object?) onChange;
-  final bool multiple;
-  @override
-  Widget build(BuildContext context) => LayoutBuilder(
-    builder: (context, constraints) {
-      final columns =
-          constraints.maxWidth >= 340 &&
-              MediaQuery.textScalerOf(context).scale(16) <= 20 &&
-              field != 'goal' &&
-              field != 'train_mode'
-          ? 2
-          : 1;
-      return Wrap(
-        spacing: 12,
-        runSpacing: 12,
-        children: [
-          for (final entry in values.entries)
-            SizedBox(
-              width: (constraints.maxWidth - (columns - 1) * 12) / columns,
-              child: QuestionChoiceCard(
-                label: entry.value,
-                subtitle: field == 'goal'
-                    ? const {
-                        'grasa': 'Cambiar tu composición corporal',
-                        'musculo': 'Desarrollar fuerza y masa muscular',
-                        'mantener': 'Conservar tu forma y tus hábitos',
-                        'rendimiento': 'Mejorar tu capacidad de entrenamiento',
-                        'salud': 'Moverte más y sentirte mejor',
-                      }[entry.key]
-                    : field == 'train_mode'
-                    ? const {
-                        'full_body': 'Trabaja todas las zonas en cada sesión',
-                        'upper_lower': 'Alterna torso y piernas',
-                        'ppl': 'Alterna empuje, tirón y piernas',
-                      }[entry.key]
-                    : null,
-                selected: multiple
-                    ? draft.list(field).contains(entry.key)
-                    : draft.text(field) == entry.key,
-                multiple: multiple,
-                onTap: () {
-                  if (!multiple) {
-                    onChange(field, entry.key);
-                    return;
-                  }
-                  final next = draft.list(field);
-                  if (next.contains(entry.key)) {
-                    next.remove(entry.key);
-                  } else {
-                    next.add(entry.key);
-                  }
-                  onChange(field, next);
-                },
-              ),
-            ),
-        ],
-      );
-    },
-  );
-}
-
-class AnswerField extends StatelessWidget {
-  const AnswerField({
-    super.key,
-    required this.field,
-    required this.label,
-    required this.draft,
-    required this.onChange,
-    this.numeric = false,
-    this.lines = 1,
-  });
-  final String field, label;
-  final OnboardingDraft draft;
-  final void Function(String, Object?) onChange;
-  final bool numeric;
-  final int lines;
-  @override
-  Widget build(BuildContext context) => Padding(
-    padding: const EdgeInsets.only(bottom: 16),
-    child: TextFormField(
-      key: ValueKey('${draft.step}:$field'),
-      initialValue: draft.text(field),
-      decoration: InputDecoration(
-        labelText: label,
-        prefixIcon: Icon(switch (field) {
-          'weight_kg' => Icons.monitor_weight_outlined,
-          'height_cm' => Icons.straighten,
-          'age' => Icons.cake_outlined,
-          'limitations' => Icons.health_and_safety_outlined,
-          _ => Icons.edit_note,
-        }),
-        counterText: '',
-      ),
-      maxLines: lines,
-      maxLength: numeric ? 8 : 500,
-      keyboardType: numeric
-          ? const TextInputType.numberWithOptions(decimal: true)
-          : TextInputType.text,
-      onChanged: (value) => onChange(field, value),
-    ),
-  );
-}
-
-class DraftSummary extends StatelessWidget {
-  const DraftSummary({super.key, required this.draft});
-  final OnboardingDraft draft;
-  @override
-  Widget build(BuildContext context) => Column(
-    crossAxisAlignment: CrossAxisAlignment.start,
-    children: [
-      Text(
-        'Objetivo: ${const {'grasa': 'Reducir grasa', 'musculo': 'Ganar músculo', 'mantener': 'Mantener', 'rendimiento': 'Rendimiento', 'salud': 'Bienestar'}[draft.text('goal')] ?? draft.text('goal')}',
-      ),
-      Text(
-        'Peso: ${draft.text('weight_kg')} kg · Talla: ${draft.text('height_cm')} cm',
-      ),
-      Text('Edad: ${draft.text('age')} · Días: ${draft.text('days_per_week')}'),
-      Text('Experiencia: ${draft.text('level')}'),
-      Text('Alimentación: ${draft.text('diet_mode')}'),
-      Text(
-        'Alergias: ${draft.list('allergens').join(', ')} ${draft.text('allergies')}',
-      ),
-      const SizedBox(height: 16),
-      const Text('Puedes volver atrás para corregir tus respuestas.'),
-    ],
-  );
 }

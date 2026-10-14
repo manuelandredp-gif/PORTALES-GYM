@@ -1,16 +1,19 @@
 class RecipeIngredient {
   const RecipeIngredient({
     required this.name,
+    this.foodId,
     required this.grams,
     required this.source,
     required this.state,
     required this.kcal,
   });
   final String name, source, state;
+  final String? foodId;
   final double grams, kcal;
   factory RecipeIngredient.fromJson(Map<String, dynamic> json) =>
       RecipeIngredient(
         name: json['name'] as String,
+        foodId: json['food_id'] as String?,
         grams: _number(json['grams']),
         source: json['source_url'] as String? ?? '',
         state: json['preparation_state'] as String? ?? '',
@@ -33,11 +36,19 @@ class Recipe {
     this.vegan = false,
     this.vegetarian = false,
     this.imageUrl,
+    this.thumbnailUrl,
+    this.difficulty = 'Sin especificar',
+    List<String> tags = const [],
+    List<String> recommendedGoals = const [],
   }) : instructions = List.unmodifiable(instructions),
        mealTypes = List.unmodifiable(mealTypes),
-       ingredients = List.unmodifiable(ingredients);
+       ingredients = List.unmodifiable(ingredients),
+       tags = List.unmodifiable(tags),
+       recommendedGoals = List.unmodifiable(recommendedGoals);
   final String id, name;
-  final String? imageUrl;
+  final String? imageUrl, thumbnailUrl;
+  final String difficulty;
+  final List<String> tags, recommendedGoals;
   final double kcal, protein, carbs, fat;
   final int minutes;
   final bool vegan, vegetarian;
@@ -47,6 +58,12 @@ class Recipe {
     id: json['id'] as String,
     name: json['name'] as String,
     imageUrl: json['image_url'] as String?,
+    thumbnailUrl: json['thumbnail_url'] as String?,
+    difficulty: json['difficulty'] as String? ?? 'Sin especificar',
+    tags: (json['tags'] as List?)?.whereType<String>().toList() ?? [],
+    recommendedGoals:
+        (json['recommended_goals'] as List?)?.whereType<String>().toList() ??
+        [],
     kcal: _number(json['kcal']),
     protein: _number(json['protein_g']),
     carbs: _number(json['carbs_g']),
@@ -102,11 +119,45 @@ class NutritionPlan {
     required List<PlannedMeal> meals,
     required this.policyId,
     required this.policyVersion,
-  }) : meals = List.unmodifiable(meals);
+    List<Map<String, dynamic>> week = const [],
+    this.pantryFoodIds = const [],
+  }) : meals = List.unmodifiable(meals),
+       week = List.unmodifiable(week);
   final String id, policyId;
   final int policyVersion;
   final double targetKcal, targetProtein, targetCarbs, targetFat;
   final List<PlannedMeal> meals;
+  final List<Map<String, dynamic>> week;
+  final List<String> pantryFoodIds;
+  Iterable<PlannedMeal> get allMeals => week.isEmpty
+      ? meals
+      : week.expand((d) => forDay(d['weekday'] as int).meals);
+  Map<String, dynamic>? day(int weekday) =>
+      week.where((d) => d['weekday'] == weekday).firstOrNull;
+  NutritionPlan forDay(int weekday) {
+    final daily = day(weekday);
+    if (daily == null) return this;
+    return NutritionPlan(
+      id: id,
+      targetKcal: targetKcal,
+      targetProtein: targetProtein,
+      targetCarbs: targetCarbs,
+      targetFat: targetFat,
+      policyId: policyId,
+      policyVersion: policyVersion,
+      week: week,
+      pantryFoodIds: pantryFoodIds,
+      meals: orderMealsForSlot(
+        (daily['meals'] as List)
+            .map(
+              (m) => PlannedMeal.fromJson(Map<String, dynamic>.from(m as Map)),
+            )
+            .toList(),
+        daily['training'] == true ? daily['slot'] as String? : null,
+      ),
+    );
+  }
+
   double get actualKcal => meals.fold(0.0, (sum, meal) => sum + meal.kcal);
   double get actualProtein =>
       meals.fold(0.0, (sum, meal) => sum + meal.protein);
@@ -114,6 +165,13 @@ class NutritionPlan {
   double get actualFat => meals.fold(0.0, (sum, meal) => sum + meal.fat);
   factory NutritionPlan.fromJson(Map<String, dynamic> json) => NutritionPlan(
     id: json['id'] as String,
+    pantryFoodIds:
+        (json['pantry_food_ids'] as List?)?.whereType<String>().toList() ?? [],
+    week:
+        (json['week'] as List?)
+            ?.map((d) => Map<String, dynamic>.from(d as Map))
+            .toList() ??
+        [],
     targetKcal: _number(json['kcal_target']),
     targetProtein: _number(json['protein_g']),
     targetCarbs: _number(json['carbs_g']),
@@ -132,3 +190,13 @@ class NutritionPlan {
 
 double _number(Object? value) =>
     value is num ? value.toDouble() : double.tryParse('$value') ?? 0;
+
+List<PlannedMeal> orderMealsForSlot(List<PlannedMeal> meals, String? slot) {
+  final order = switch (slot) {
+    'manana' => const ['desayuno', 'snack', 'almuerzo', 'cena'],
+    'noche' => const ['desayuno', 'almuerzo', 'cena', 'snack'],
+    _ => const ['desayuno', 'almuerzo', 'snack', 'cena'],
+  };
+  return [...meals]
+    ..sort((a, b) => order.indexOf(a.type).compareTo(order.indexOf(b.type)));
+}

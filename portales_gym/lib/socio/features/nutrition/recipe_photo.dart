@@ -11,8 +11,16 @@ class RecipePhoto extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final asset = RecipePhotoCatalog.asset(recipe.id, recipe.name);
-    final uri = Uri.tryParse(recipe.imageUrl ?? '');
+    final original = RecipePhotoCatalog.asset(recipe.id, recipe.name);
+    final asset = height < 220
+        ? original?.replaceFirst('recipes/', 'recipes/thumbs/')
+        : original;
+    final uri = Uri.tryParse(
+      (height < 220
+              ? recipe.thumbnailUrl ?? recipe.imageUrl
+              : recipe.imageUrl) ??
+          '',
+    );
     final remote = uri != null && uri.scheme == 'https' && uri.host.isNotEmpty;
     return SizedBox(
       height: height,
@@ -21,26 +29,41 @@ class RecipePhoto extends StatelessWidget {
           ? Image.network(
               uri.toString(),
               fit: BoxFit.cover,
-              cacheWidth: 720,
+              cacheWidth: height < 220 ? 360 : 720,
               excludeFromSemantics: true,
-              errorBuilder: (_, _, _) => RecipePhotoFallback(asset: asset),
-              loadingBuilder: (_, child, progress) =>
-                  progress == null ? child : RecipePhotoFallback(asset: asset),
+              errorBuilder: (_, _, _) => RecipePhotoFallback(
+                asset: asset,
+                decodeWidth: height < 220 ? 360 : 720,
+              ),
+              loadingBuilder: (_, child, progress) => progress == null
+                  ? child
+                  : RecipePhotoFallback(
+                      asset: asset,
+                      decodeWidth: height < 220 ? 360 : 720,
+                    ),
             )
-          : RecipePhotoFallback(asset: asset),
+          : RecipePhotoFallback(
+              asset: asset,
+              decodeWidth: height < 220 ? 360 : 720,
+            ),
     );
   }
 }
 
 class RecipePhotoFallback extends StatelessWidget {
-  const RecipePhotoFallback({super.key, required this.asset});
+  const RecipePhotoFallback({
+    super.key,
+    required this.asset,
+    this.decodeWidth = 720,
+  });
+  final int decodeWidth;
   final String? asset;
   @override
   Widget build(BuildContext context) => asset != null
       ? Image.asset(
           asset!,
           fit: BoxFit.cover,
-          cacheWidth: 720,
+          cacheWidth: decodeWidth,
           excludeFromSemantics: true,
         )
       : ColoredBox(

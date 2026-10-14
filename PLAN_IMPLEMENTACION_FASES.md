@@ -371,3 +371,14 @@
 **APK ligero (2026-10-13):** distribución por arquitectura con scripts/build_android_ligero.ps1 (ARM64 y ARM32, sin motor x86 de emulador dentro del APK móvil). Las 57 fotos utilizadas pasan a WebP, máximo 720 px de ancho, calidad 82; de 7,162,634 a 3,531,760 bytes. Mantiene las 50 fotos de recetas offline, cámara/QR, SQLite, vídeo y PDF. Eliminados WelcomeBackground y GymPhotoCard sin referencias y la foto antigua meal-chicken sin uso. Servicios de dominio usados por tests se conservan; el compilador ya excluye el Dart inalcanzable del APK. Sin dependencias nuevas ni cambios de SDK. Primer build ligero: ARM64 34.4 MiB, ARM32 30.5 MiB frente al universal anterior 87.6 MiB. Los APKs son de desarrollo con firma de pruebas existente.
 
 **Comidas operativas y cuestionario renovado (verificación final 2026-10-14):** autorización explícita del usuario para plan de 11 migraciones y catálogo en Supabase dev. Aplicadas 20261012000200/00300/00400/00500/00800/01000/01100/01200/01400/01500/01700, sin desplegar otras migraciones ni IA/Edge. Importado catálogo INS/50 recetas existente. Pruebas Postgres reales con BEGIN/ROLLBACK: generación y lectura de cuatro comidas/rutina, validación, bloqueo de otra identidad, grants y catálogo. API autenticada de Diego: perfil ya completado y consentido, lectura del plan HTTP 200 con cuatro comidas y catálogo HTTP 200 con 50 recetas; no respuestas inventadas ni reset permanente de su cuestionario. Cliente: consultas nutricionales limitadas a 12 s, errores de configuración/autorización diferenciados de red, sin usar caché ante rechazo explícito, reintentos manuales. Cuestionario: 14 preguntas con cabecera/progreso, tarjetas seleccionables y descripciones, campos con iconos, pie fijo y adaptación al teclado/letra grande. Guardado y validación existentes; paso final muestra resultados reales de creación de rutina/comidas y conserva el error cuando un plan no se genera. El contexto de socio se refresca al elegir Ir al inicio, permitiendo leer el cierre. Galería de capturas con respuestas de ejemplo en outputs/cuestionario-renovado/index.html.
+
+
+### Ampliación autorizada: perfil y nutrición V2 (2026-10-14)
+- [x] Cálculo puro exacto, actividad, ajustes fijos, unidades, mínimos y pruebas manuales/propiedades.
+- [x] Formulario visual, calendario 1–7/horarios, borrador, revisión desde Perfil y peso con tendencia.
+- [x] 50 recetas conservadas, filtros, fotos WebP/miniaturas, favoritas y caché por cuenta/gimnasio.
+- [x] Despensa estricta, exclusiones, semana entrenamiento/descanso, recuperación, sustituciones y compras.
+- [x] API PostgREST paginada/detalle y escritura owner/admin por gimnasio; pruebas negativas.
+- [x] Verificación local analyze/tests y PGlite con dependencias dev.
+- [ ] Aplicar las 3 migraciones V2 a Supabase dev con autorización específica y comprobar integración real.
+- [ ] Prueba en Android físico; iOS pendiente de Mac/Xcode/firma.
