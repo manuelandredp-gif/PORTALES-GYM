@@ -63,6 +63,98 @@ Future<SupabaseClient> _client(MockClient httpClient) async {
 
 void main() {
   test(
+    'reinicio remoto abre formulario vacío sin borrar otros datos',
+    () async {
+      final client = await _client(
+        MockClient((request) async {
+          return switch (request.url.pathSegments.last) {
+            'profiles' => _json({
+              ..._profile,
+              'onboarding_done': false,
+            }, request: request),
+            'memberships' => _json([], request: request),
+            'gyms' => _json({
+              'name': 'Gym A',
+              'slug': 'gym-a',
+              'timezone': 'America/Lima',
+            }, request: request),
+            'onboarding_drafts' => _json({
+              'step': 0,
+              'answers': <String, Object?>{},
+            }, request: request),
+            _ => throw StateError('Unexpected request'),
+          };
+        }),
+      );
+      final db = LocalDatabase(NativeDatabase.memory());
+      addTearDown(db.close);
+      await db.write('member-a', 'context', {
+        ..._profile,
+        'onboarding_done': true,
+      });
+      await db.enqueue(
+        'member-a',
+        'onboarding',
+        'draft',
+        {'old': true},
+        cacheKey: 'onboarding',
+        cached: {
+          'step': 13,
+          'answers': {'goal': 'grasa'},
+        },
+      );
+      await db.enqueue('member-a', 'workout-1', 'workout', {'reps': 10});
+      await db.write('member-a:gym-a', 'favorites', {
+        'ids': ['recipe-a'],
+      });
+      await db.write('member-b', 'onboarding', {'step': 7});
+      final repo = SupabaseMemberRepository(client, db, const Clock());
+      expect((await repo.loadContext()).valorOnull?.onboardingDone, false);
+      final draft = (await repo.loadDraft()).valorOnull;
+      expect(draft?.step, 0);
+      expect(draft?.answers, isEmpty);
+      expect((await db.pending('member-a')).single.kind, 'workout');
+      expect((await db.read('member-a:gym-a', 'favorites'))?['ids'], [
+        'recipe-a',
+      ]);
+      expect((await db.read('member-b', 'onboarding'))?['step'], 7);
+    },
+  );
+
+  test('un borrador incompleto se conserva cuando no hay reinicio', () async {
+    final client = await _client(
+      MockClient((request) async {
+        return switch (request.url.pathSegments.last) {
+          'profiles' => _json({
+            ..._profile,
+            'onboarding_done': false,
+          }, request: request),
+          'memberships' => _json([], request: request),
+          'gyms' => _json({
+            'name': 'Gym A',
+            'slug': 'gym-a',
+            'timezone': 'America/Lima',
+          }, request: request),
+          _ => throw StateError('Unexpected request'),
+        };
+      }),
+    );
+    final db = LocalDatabase(NativeDatabase.memory());
+    addTearDown(db.close);
+    await db.write('member-a', 'context', {
+      ..._profile,
+      'onboarding_done': false,
+    });
+    await db.write('member-a', 'onboarding', {
+      'step': 6,
+      'answers': {'goal': 'grasa'},
+    });
+    final repo = SupabaseMemberRepository(client, db, const Clock());
+    await repo.loadContext();
+    expect((await repo.loadDraft()).valorOnull?.step, 6);
+  });
+
+  test(
     'el arranque termina al restaurar el cliente, sin esperar la red',
     () async {
       final localReady = Completer<void>();

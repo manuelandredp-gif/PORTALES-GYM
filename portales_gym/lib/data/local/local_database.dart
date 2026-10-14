@@ -112,6 +112,19 @@ class LocalDatabase extends GeneratedDatabase {
     await customStatement('DELETE FROM cache WHERE scope=?', [scope]);
     // Las escrituras no sincronizadas se conservan para el mismo usuario.
   });
+
+  /// Un reinicio confirmado por el servidor descarta solo el formulario antiguo.
+  Future<void> resetOnboarding(String uid) => transaction(() async {
+    await customStatement(
+      "DELETE FROM cache WHERE scope=? AND key='onboarding'",
+      [uid],
+    );
+    await customStatement(
+      "DELETE FROM outbox WHERE scope=? AND id='onboarding' AND kind='draft'",
+      [uid],
+    );
+    await invalidateNutritionForMember(uid);
+  });
 }
 
 class PendingWrite {

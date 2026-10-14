@@ -31,6 +31,14 @@ class SupabaseMemberRepository implements MemberRepository {
       final context = await _fetchContext(uid)
           .timeout(const Duration(seconds: 8));
       if (_uid != uid) return const Fallo(SesionNecesaria());
+      if (!context.onboardingDone) {
+        final previous = await database.read(uid, 'context');
+        final draft = await database.read(uid, 'onboarding');
+        if (_uid != uid) return const Fallo(SesionNecesaria());
+        if (previous?['onboarding_done'] == true || draft?['step'] == 13) {
+          await database.resetOnboarding(uid);
+        }
+      }
       await database.write(uid, 'context', context.toJson());
       return Exito(context);
     } on PostgrestException {

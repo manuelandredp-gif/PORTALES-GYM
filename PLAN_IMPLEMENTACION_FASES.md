@@ -380,5 +380,8 @@
 - [x] Despensa estricta, exclusiones, semana entrenamiento/descanso, recuperación, sustituciones y compras.
 - [x] API PostgREST paginada/detalle y escritura owner/admin por gimnasio; pruebas negativas.
 - [x] Verificación local analyze/tests y PGlite con dependencias dev.
-- [ ] Aplicar las 3 migraciones V2 a Supabase dev con autorización específica y comprobar integración real.
+- [x] Aplicar las 3 migraciones V2 a Supabase dev con autorización específica y comprobar integración real (2026-10-14).
 - [ ] Prueba en Android físico; iOS pendiente de Mac/Xcode/firma.
+
+
+**Activación V2 y reinicio solicitado de Diego (2026-10-14):** autorización explícita «hazlo y resetea la cuenta de Diego Mamani para ver el formulario». Aplicadas exclusivamente las tres migraciones 20261014000100/00200/00300 a qvfjbrertdkamahnxugt con copia aislada, hashes verificados y dry-run; sin producción ni otras migraciones. Pruebas pgTAP reales dentro de BEGIN/ROLLBACK pasan visual_nutrition_v2_test y recipe_api_v2_test: cálculo, siete menús, descanso, recuperación, peso, despensa, RLS, CRUD, filtros y bloqueo de otro gimnasio/coach. API autenticada: login 200, catálogo 200 con 50 recetas. Reinicio limitado a Diego Mamani Quispe (diego@portales.test): onboarding_done=false y borrador vacío paso 0; se mantienen Auth/contraseña, consentimiento, membresías, respuestas anteriores hasta nueva confirmación y demás datos. Cliente detecta reversión de perfil completado a pendiente o borrador local finalizado y descarta solo el formulario/cola antiguos y caché nutricional; no borra entrenamientos ni favoritos. Pruebas verifican conservación de borradores incompletos y aislamiento de otros usuarios.
