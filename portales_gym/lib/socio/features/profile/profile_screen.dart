@@ -78,6 +78,12 @@ class _ProfileFormState extends ConsumerState<ProfileForm> {
       ),
       MobileFeaturePanel(calm: true, child: _MemberPass(member: widget.member)),
       const SizedBox(height: 16),
+      FilledButton.icon(
+        onPressed: () => context.push('/tarjeta'),
+        icon: const Icon(Icons.badge_outlined),
+        label: const Text('Ver mi tarjeta de socio'),
+      ),
+      const SizedBox(height: 12),
       OutlinedButton.icon(
         onPressed: _busy ? null : () => context.push('/preferencias'),
         icon: const Icon(Icons.tune),

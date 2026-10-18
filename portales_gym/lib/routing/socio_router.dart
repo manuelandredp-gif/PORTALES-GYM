@@ -18,6 +18,8 @@ import '../socio/features/nutrition/nutrition_screen.dart';
 import '../socio/features/nutrition/recipe_catalog_screen.dart';
 import '../socio/features/onboarding/presentation/onboarding_screen.dart';
 import '../socio/features/profile/profile_screen.dart';
+import '../socio/features/profile/member_card_screen.dart';
+import '../socio/features/attendance/attendance_screen.dart';
 import '../socio/features/training/training_screens.dart';
 import '../socio/features/training/workout_screen.dart';
 import '../socio/features/training/history_screen.dart';
@@ -164,6 +166,8 @@ final socioRouterProvider = Provider<GoRouter>((ref) {
         ),
       ),
       GoRoute(path: '/records', builder: (_, _) => const RecordsScreen()),
+      GoRoute(path: '/asistencia', builder: (_, _) => const AttendanceScreen()),
+      GoRoute(path: '/tarjeta', builder: (_, _) => const MemberCardScreen()),
       StatefulShellRoute.indexedStack(
         builder: (_, _, shell) => MemberShell(navigation: shell),
         branches: [

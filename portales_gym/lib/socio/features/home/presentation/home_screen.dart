@@ -56,6 +56,12 @@ class HomeScreen extends ConsumerWidget {
           detail: 'Escanea el QR para consultar una máquina o registrar tu entrada.',
           onTap: () => context.push('/escanear'),
         ),
+        MobileActionRow(
+          icon: Icons.local_fire_department_outlined,
+          title: 'Mi constancia',
+          detail: 'Tus días en el gym, tus rachas y un impulso para seguir.',
+          onTap: () => context.push('/asistencia'),
+        ),
         const SizedBox(height: 12),
         Text(
           'Si necesitas adaptar un ejercicio, consulta a tu entrenador.',

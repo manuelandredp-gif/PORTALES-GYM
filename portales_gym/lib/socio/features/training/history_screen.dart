@@ -3,6 +3,7 @@ import 'weight_history_panel.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:intl/intl.dart';
+import 'package:go_router/go_router.dart';
 
 import 'training_providers.dart';
 import '../../../design_system/design_system.dart';
@@ -18,6 +19,12 @@ class HistoryScreen extends ConsumerWidget {
       ),
       const WeightHistoryPanel(),
       const SizedBox(height: 24),
+      MobileActionRow(
+        icon: Icons.local_fire_department_outlined,
+        title: 'Tus días en el gym',
+        detail: 'Mira tu calendario de asistencia y celebra tu constancia.',
+        onTap: () => context.push('/asistencia'),
+      ),
       ref
           .watch(workoutHistoryProvider)
           .when(

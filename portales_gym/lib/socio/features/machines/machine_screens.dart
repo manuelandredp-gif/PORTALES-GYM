@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
 
+import '../attendance/attendance_controller.dart';
+
 import '../../../design_system/design_system.dart';
 
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -311,6 +313,7 @@ class _CheckInScreenState extends ConsumerState<CheckInScreen> {
           ? 'Tu asistencia quedó registrada.'
           : result.falloOnull?.mensaje;
     });
+    if (result.esExito) ref.invalidate(attendanceControllerProvider);
   }
 
   @override
@@ -337,6 +340,12 @@ class _CheckInScreenState extends ConsumerState<CheckInScreen> {
                 : 'Confirmar entrada',
           ),
         ),
+        if (_done)
+          OutlinedButton.icon(
+            onPressed: () => context.go('/asistencia'),
+            icon: const Icon(Icons.calendar_month),
+            label: const Text('Ver mis días'),
+          ),
       ],
     ),
   );

@@ -34,6 +34,8 @@ String? memberRedirect({
   if (!connected) return '/';
   if (!signedIn) return path == '/login' ? null : '/login';
   if (member == null) return path == '/cargando' ? null : '/cargando';
+  // La identificación no concede acceso; también permite consultar una vigencia vencida.
+  if (path == '/tarjeta') return null;
   if (!member.hasAccess(today)) {
     return path == '/membresia-vencida' ? null : '/membresia-vencida';
   }

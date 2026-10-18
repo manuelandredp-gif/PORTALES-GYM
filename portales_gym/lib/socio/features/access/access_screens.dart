@@ -262,6 +262,11 @@ class MembershipExpiredScreen extends ConsumerWidget {
             onPressed: () => ref.read(authRepositoryProvider).cerrarSesion(),
             child: const Text('Cerrar sesión'),
           ),
+          TextButton.icon(
+            onPressed: () => context.push('/tarjeta'),
+            icon: const Icon(Icons.badge_outlined),
+            label: const Text('Ver mi tarjeta de socio'),
+          ),
         ],
       ),
     );
