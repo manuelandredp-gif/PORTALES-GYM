@@ -54,11 +54,11 @@ class MemberCardContent extends StatelessWidget {
   @override
   Widget build(BuildContext context) => MobilePage(
     children: [
-      const GymHero(
+      GymHero(
         title: 'Tu lugar está aquí.',
         accent: 'está aquí.',
         compact: true,
-        eyebrow: 'PORTALES GYM · TARJETA DIGITAL',
+        eyebrow: '${data.member.gymName.toUpperCase()} · TARJETA DIGITAL',
         description: 'Lleva contigo lo que te identifica como parte del gym.',
       ),
       DigitalMemberCard(data: data),
@@ -109,7 +109,7 @@ class DigitalMemberCard extends StatelessWidget {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
-            const MemberCardBrand(),
+            MemberCardBrand(gymName: data.member.gymName),
             const SizedBox(height: 28),
             Align(
               alignment: AlignmentDirectional.centerStart,
@@ -129,7 +129,7 @@ class DigitalMemberCard extends StatelessWidget {
             const SizedBox(height: 24),
             Text('N.º DE SOCIO', style: theme.textTheme.labelSmall),
             const SizedBox(height: 6),
-            SelectableText(
+            Text(
               data.memberCode ?? 'Código pendiente',
               style: theme.textTheme.titleLarge?.copyWith(
                 color: theme.colorScheme.primary,
@@ -154,7 +154,8 @@ class DigitalMemberCard extends StatelessWidget {
 }
 
 class MemberCardBrand extends StatelessWidget {
-  const MemberCardBrand({super.key});
+  const MemberCardBrand({super.key, required this.gymName});
+  final String gymName;
   @override
   Widget build(BuildContext context) => Row(
     children: [
@@ -166,7 +167,7 @@ class MemberCardBrand extends StatelessWidget {
       const SizedBox(width: 10),
       Expanded(
         child: Text(
-          'PORTALES GYM',
+          gymName.toUpperCase(),
           style: Theme.of(context).textTheme.titleSmall,
         ),
       ),
@@ -268,7 +269,7 @@ class MemberCardQr extends StatelessWidget {
       : Column(
           children: [
             Semantics(
-              label: 'QR de identificación de ${data.member.name}',
+              label: 'QR de identificación de ${data.member.name} en ${data.member.gymName}',
               image: true,
               child: ExcludeSemantics(
                 child: DecoratedBox(

@@ -1,9 +1,15 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:portales_gym/core/models/attendance_history.dart';
+import 'package:portales_gym/core/models/member_context.dart';
 import 'package:portales_gym/data/providers.dart';
 import 'package:portales_gym/data/supabase/supabase_init.dart';
+import 'package:portales_gym/design_system/design_system.dart';
 import 'package:portales_gym/socio/socio_app.dart';
+import 'package:portales_gym/socio/features/attendance/attendance_screen.dart';
+import 'package:portales_gym/socio/features/profile/member_card_screen.dart';
+import 'package:portales_gym/socio/features/profile/member_pass_provider.dart';
 
 import '../support/fake_auth_repository.dart';
 
@@ -65,5 +71,72 @@ void main() {
 
     // Un desborde ("RenderFlex overflowed") se reporta como excepción.
     expect(tester.takeException(), isNull);
+  });
+
+  final member = MemberContext(
+    id: 'member-a',
+    gymId: 'gym-a',
+    name: 'Diego Mamani Quispe',
+    email: 'diego@portales.test',
+    role: 'socio',
+    memberCode: 'PG01428',
+    healthConsent: true,
+    onboardingDone: true,
+    gymName: 'Portales Gym',
+    membershipStatus: 'activa',
+    membershipStart: DateTime(2026, 10, 1),
+    membershipEnd: DateTime(2026, 10, 31),
+  );
+
+  testWidgets('pantalla de asistencia accesible', (tester) async {
+    final handle = tester.ensureSemantics();
+    final history = AttendanceHistory(
+      days: [DateTime.utc(2026, 10, 12), DateTime.utc(2026, 10, 13)],
+      today: DateTime.utc(2026, 10, 14),
+    );
+    await tester.pumpWidget(
+      MaterialApp(
+        theme: TemaSocio.oscuro,
+        home: Scaffold(
+          body: AttendanceContent(
+            data: AttendanceViewState(history: history),
+            previous: () {},
+            next: () {},
+            select: (_) {},
+            refresh: () {},
+          ),
+        ),
+      ),
+    );
+    await tester.pumpAndSettle();
+    await expectLater(tester, meetsGuideline(androidTapTargetGuideline));
+    await expectLater(tester, meetsGuideline(iOSTapTargetGuideline));
+    await expectLater(tester, meetsGuideline(labeledTapTargetGuideline));
+    await expectLater(tester, meetsGuideline(textContrastGuideline));
+    handle.dispose();
+  });
+
+  testWidgets('pantalla de tarjeta de socio accesible', (tester) async {
+    final handle = tester.ensureSemantics();
+    await tester.pumpWidget(
+      MaterialApp(
+        theme: TemaSocio.oscuro,
+        home: Scaffold(
+          body: MemberCardContent(
+            data: MemberPassData(
+              member: member,
+              today: DateTime(2026, 10, 14),
+            ),
+            refresh: () {},
+          ),
+        ),
+      ),
+    );
+    await tester.pumpAndSettle();
+    await expectLater(tester, meetsGuideline(androidTapTargetGuideline));
+    await expectLater(tester, meetsGuideline(iOSTapTargetGuideline));
+    await expectLater(tester, meetsGuideline(labeledTapTargetGuideline));
+    await expectLater(tester, meetsGuideline(textContrastGuideline));
+    handle.dispose();
   });
 }

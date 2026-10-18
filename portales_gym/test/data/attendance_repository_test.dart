@@ -133,6 +133,10 @@ void main() {
     );
     expect(denied.esExito, isFalse);
     expect(denied.valorOnull, isNull);
+    expect(
+      denied.falloOnull?.mensaje,
+      contains('verificar el acceso'),
+    );
     expect(calls, 1);
   });
 }
