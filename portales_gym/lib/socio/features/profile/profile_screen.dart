@@ -78,16 +78,26 @@ class _ProfileFormState extends ConsumerState<ProfileForm> {
       ),
       MobileFeaturePanel(calm: true, child: _MemberPass(member: widget.member)),
       const SizedBox(height: 16),
-      FilledButton.icon(
-        onPressed: () => context.push('/tarjeta'),
-        icon: const Icon(Icons.badge_outlined),
-        label: const Text('Ver mi tarjeta de socio'),
-      ),
+      _MembershipCard(member: widget.member),
       const SizedBox(height: 12),
-      OutlinedButton.icon(
-        onPressed: _busy ? null : () => context.push('/preferencias'),
-        icon: const Icon(Icons.tune),
-        label: const Text('Revisar objetivos, medidas y horarios'),
+      Row(
+        children: [
+          Expanded(
+            child: FilledButton.icon(
+              onPressed: () => context.push('/tarjeta'),
+              icon: const Icon(Icons.badge_outlined),
+              label: const Text('Mi tarjeta'),
+            ),
+          ),
+          const SizedBox(width: 10),
+          Expanded(
+            child: OutlinedButton.icon(
+              onPressed: _busy ? null : () => context.push('/preferencias'),
+              icon: const Icon(Icons.tune),
+              label: const Text('Mis datos'),
+            ),
+          ),
+        ],
       ),
       const SizedBox(height: 16),
       _ProfileField(
@@ -271,6 +281,79 @@ class _ProfileField extends StatelessWidget {
           ),
         ],
       ),
+    ),
+  );
+}
+
+class _MembershipCard extends StatelessWidget {
+  const _MembershipCard({required this.member});
+  final MemberContext member;
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    final status = member.membershipStatus;
+    final (icon, color, label) = switch (status) {
+      'activa' => (Icons.check_circle, const Color(0xFF34C759), 'Activa'),
+      'por_vencer' => (Icons.warning_amber_rounded, const Color(0xFFFF9F0A), 'Por vencer'),
+      'vencida' => (Icons.cancel_outlined, const Color(0xFFFF453A), 'Vencida'),
+      _ => (Icons.help_outline, theme.colorScheme.onSurfaceVariant, 'Sin membresía'),
+    };
+
+    return MobileFeaturePanel(
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Row(
+            children: [
+              Icon(icon, color: color, size: 22),
+              const SizedBox(width: 8),
+              Expanded(
+                child: Text(
+                  'Membresía: $label',
+                  style: theme.textTheme.titleSmall?.copyWith(color: color),
+                ),
+              ),
+            ],
+          ),
+          if (member.membershipStart != null || member.membershipEnd != null) ...[
+            const SizedBox(height: 8),
+            if (member.membershipStart != null)
+              _InfoRow(
+                label: 'Desde',
+                value: _formatDate(member.membershipStart!),
+              ),
+            if (member.membershipEnd != null)
+              _InfoRow(
+                label: 'Hasta',
+                value: _formatDate(member.membershipEnd!),
+              ),
+          ],
+        ],
+      ),
+    );
+  }
+
+  static String _formatDate(DateTime date) =>
+      '${date.day}/${date.month.toString().padLeft(2, '0')}/${date.year}';
+}
+
+class _InfoRow extends StatelessWidget {
+  const _InfoRow({required this.label, required this.value});
+  final String label, value;
+  @override
+  Widget build(BuildContext context) => Padding(
+    padding: const EdgeInsets.only(top: 4),
+    child: Row(
+      children: [
+        SizedBox(
+          width: 60,
+          child: Text(label, style: Theme.of(context).textTheme.bodySmall),
+        ),
+        Expanded(
+          child: Text(value, style: Theme.of(context).textTheme.bodyMedium),
+        ),
+      ],
     ),
   );
 }
