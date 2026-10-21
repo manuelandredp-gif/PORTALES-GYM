@@ -224,7 +224,7 @@
 **Depende de:** Fases II y III · **Arquitectura:** §6
 
 - [x] `socio_router` con redirecciones y shell de 5 pestañas; retorno QR probado con el router real y repositorios falsos (2026-10-12).
-- [ ] Pantalla de **membresía vencida** (reemplaza la simulación con clave `1234` del MVP).
+- [x] Pantalla de **membresía vencida**: ícono circular rojo, tarjeta informativa con pasos claros, botón "Ya renové: comprobar", acceso a tarjeta de socio y cerrar sesión (2026-10-21).
 - [x] **Inicio**: saludo según hora, tarjeta de entrenamiento, tarjeta de nutrición con kcal y macros, racha + logros mini, acceso rápido (QR, recetas, tarjeta, logros). Rediseño completo (2026-10-21).
 - [x] **Consentimiento de datos de salud** antes del cuestionario, con RPC autorizada.
 - [x] **Cuestionario de 14 pasos** con guardado parcial, reanudación y validaciones; cierre probado mediante controlador con fallo/reintento y logout durante guardado.
