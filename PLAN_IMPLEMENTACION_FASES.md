@@ -225,12 +225,12 @@
 
 - [x] `socio_router` con redirecciones y shell de 5 pestañas; retorno QR probado con el router real y repositorios falsos (2026-10-12).
 - [ ] Pantalla de **membresía vencida** (reemplaza la simulación con clave `1234` del MVP).
-- [ ] **Inicio**: saludo, entrenamiento de hoy, kcal del día, último aviso, banners.
+- [x] **Inicio**: saludo según hora, tarjeta de entrenamiento, tarjeta de nutrición con kcal y macros, racha + logros mini, acceso rápido (QR, recetas, tarjeta, logros). Rediseño completo (2026-10-21).
 - [x] **Consentimiento de datos de salud** antes del cuestionario, con RPC autorizada.
 - [x] **Cuestionario de 14 pasos** con guardado parcial, reanudación y validaciones; cierre probado mediante controlador con fallo/reintento y logout durante guardado.
-- [ ] **Perfil**: ver y editar datos, cerrar sesión.
+- [x] **Perfil**: avatar, QR de socio, tarjeta de membresía (activa/por vencer/vencida), editar nombre/teléfono, cerrar sesión. Rediseño completo (2026-10-21).
 - [ ] Textos en español (`app_es.arb`) y formatos (fechas, kg, kcal).
-- [ ] Widgets: tarjeta, hero banner, chips, barra de progreso, estados de carga, vacío y error, toast.
+- [x] Widgets: tarjeta de membresía, hero banner, chips de acción rápida, barra de progreso de kcal, pills de macros, mini-cards de racha/logros, stat cards, exercise detail chips, rest timer circular. Implementados en las pantallas rediseñadas (2026-10-21).
 - [x] Pruebas del flujo del cuestionario y navegación de acceso (repositorios falsos y SQLite local; prueba móvil/backend real pendiente).
 - [ ] (opcional, con tu aprobación) Pruebas de punta a punta con `flutter-skill`: instalar la herramienta, agregar `flutter_skill` como dependencia **solo en `lib/main_e2e.dart`** (sin tocar `main.dart`) y recorrer login → cuestionario → inicio.
 - [ ] Ampliar la auditoría de accesibilidad a cada pantalla nueva (mismas pautas + letra al 200 %).
@@ -247,7 +247,7 @@
 - [x] Portar a Dart los cálculos del MVP con sus pruebas: `MetabolicCalculator`, `Macros`, `WeightKg`, `MemberCode`, `HydrationService`, `ProgressiveOverloadService`, `BarbellPlateCalculator` → `lib/core/domain/` con **24 pruebas portadas** de los tests JS (fórmulas, constantes y redondeos conservados). En verde.
 - [ ] Edge Functions `generar-rutina` y `generar-nutricion`: prompts, JSON con esquema, validación contra el catálogo, respaldo con las plantillas del MVP, *prompt caching*, topes de uso. **Pendiente** (depende de la clave de IA y de acceso dev para desplegar/probar).
 - [ ] Flujo asíncrono: `ai_generations` + Realtime + pantalla "Generando tu plan".
-- [ ] Pantallas **Rutinas**, **Día**, **Sesión** (registro de series, peso sugerido, discos, descanso) y **Récords**.
+- [x] Pantallas **Rutinas** (cards por día con icono y color por grupo muscular, racha motivacional), **Día** (ejercicios numerados con chips de sets/reps/descanso, tip de calentamiento), **Sesión** (header de estado, timer circular de descanso, registro peso+reps lado a lado, series registradas con número) y **Récords** (cards con medalla, nombre de ejercicio). Rediseño completo (2026-10-21).
 - [ ] Plan de **nutrición** (comidas del día, kcal y macros).
 - [ ] Base local (Drift) y cola de sincronización: registrar series sin internet.
 

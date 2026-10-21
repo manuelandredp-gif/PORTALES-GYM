@@ -130,12 +130,13 @@ class _WorkoutScreenState extends ConsumerState<WorkoutScreen> {
 
   @override
   Widget build(BuildContext context) {
+    final theme = Theme.of(context);
     ref.watch(workoutSyncProvider);
     if (_loading) {
       return const Scaffold(body: Center(child: CircularProgressIndicator()));
     }
     return Scaffold(
-      appBar: AppBar(title: const Text('Portales Gym')),
+      appBar: AppBar(title: const Text('Registrar entrenamiento')),
       body: ref
           .watch(routineProvider)
           .when(
@@ -157,53 +158,163 @@ class _WorkoutScreenState extends ConsumerState<WorkoutScreen> {
                               .inSeconds ??
                           0)
                       .clamp(0, 600);
+              final setCount = _workout?.sets.length ?? 0;
+
               return MobilePage(
                 children: [
-                  GymHero(
-                    title: day.name,
-                    eyebrow: 'REGISTRAR ENTRENAMIENTO',
-                    image: GymImages.athlete(
-                      ref.watch(memberContextProvider).value?.sex,
-                    ),
-                    description: 'Registra cada serie. Se guarda en tu dispositivo y se sincroniza al recuperar conexión.',
-                  ),
-                  if (_error != null) Text(_error!),
-                  const SizedBox(height: 16),
-                  TextButton.icon(
-                    onPressed: () => showDialog<void>(
-                      context: context,
-                      builder: (_) => const BarbellTool(),
-                    ),
-                    icon: const Icon(Icons.fitness_center),
-                    label: const Text('Calculadora de discos para barra'),
-                  ),
-                  if (finished) ...[
-                    const Text('Sesión terminada y guardada.'),
-                    FilledButton(
-                      onPressed: _busy
-                          ? null
-                          : () => _save(
-                              WorkoutLog(
-                                id: const Uuid().v4(),
-                                dayId: day.id,
-                                startedAt: ref.read(clockProvider).now(),
+                  // -- Session header --
+                  MobileFeaturePanel(
+                    child: Row(
+                      children: [
+                        Container(
+                          width: 48,
+                          height: 48,
+                          decoration: BoxDecoration(
+                            color: finished
+                                ? const Color(0xFF34C759).withValues(alpha: .15)
+                                : theme.colorScheme.primaryContainer,
+                            borderRadius: BorderRadius.circular(12),
+                          ),
+                          child: Icon(
+                            finished
+                                ? Icons.check_circle_rounded
+                                : Icons.fitness_center,
+                            color: finished
+                                ? const Color(0xFF34C759)
+                                : theme.colorScheme.onPrimaryContainer,
+                          ),
+                        ),
+                        const SizedBox(width: 14),
+                        Expanded(
+                          child: Column(
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            children: [
+                              Text(
+                                day.name,
+                                style: theme.textTheme.titleMedium,
                               ),
+                              Text(
+                                finished
+                                    ? 'Sesión terminada · $setCount series'
+                                    : setCount > 0
+                                    ? '$setCount ${setCount == 1 ? 'serie registrada' : 'series registradas'}'
+                                    : 'Registra cada serie para guardarla.',
+                                style: theme.textTheme.bodySmall,
+                              ),
+                            ],
+                          ),
+                        ),
+                      ],
+                    ),
+                  ),
+
+                  if (_error != null)
+                    Padding(
+                      padding: const EdgeInsets.only(top: 12),
+                      child: Text(
+                        _error!,
+                        style: theme.textTheme.bodySmall?.copyWith(
+                          color: theme.colorScheme.error,
+                        ),
+                      ),
+                    ),
+
+                  const SizedBox(height: 12),
+                  Align(
+                    alignment: Alignment.centerLeft,
+                    child: TextButton.icon(
+                      onPressed: () => showDialog<void>(
+                        context: context,
+                        builder: (_) => const BarbellTool(),
+                      ),
+                      icon: const Icon(Icons.calculate_outlined, size: 18),
+                      label: const Text('Calculadora de discos'),
+                    ),
+                  ),
+
+                  // -- Rest timer --
+                  if (remaining > 0) ...[
+                    const SizedBox(height: 8),
+                    MobileFeaturePanel(
+                      child: Row(
+                        children: [
+                          SizedBox(
+                            width: 48,
+                            height: 48,
+                            child: Stack(
+                              alignment: Alignment.center,
+                              children: [
+                                SizedBox(
+                                  width: 44,
+                                  height: 44,
+                                  child: CircularProgressIndicator(
+                                    value: remaining / 120,
+                                    strokeWidth: 4,
+                                    backgroundColor: theme
+                                        .colorScheme
+                                        .surfaceContainerHighest,
+                                    color: const Color(0xFF007AFF),
+                                  ),
+                                ),
+                                Icon(
+                                  Icons.timer,
+                                  size: 20,
+                                  color: const Color(0xFF007AFF),
+                                ),
+                              ],
                             ),
-                      child: const Text('Comenzar otra sesión'),
+                          ),
+                          const SizedBox(width: 14),
+                          Text(
+                            'Descanso: $remaining s',
+                            style: theme.textTheme.titleSmall?.copyWith(
+                              color: const Color(0xFF007AFF),
+                            ),
+                          ),
+                        ],
+                      ),
+                    ),
+                    const SizedBox(height: 12),
+                  ],
+
+                  if (finished) ...[
+                    const SizedBox(height: 12),
+                    SizedBox(
+                      width: double.infinity,
+                      child: FilledButton.icon(
+                        onPressed: _busy
+                            ? null
+                            : () => _save(
+                                WorkoutLog(
+                                  id: const Uuid().v4(),
+                                  dayId: day.id,
+                                  startedAt: ref.read(clockProvider).now(),
+                                ),
+                              ),
+                        icon: const Icon(Icons.replay),
+                        label: const Text('Comenzar otra sesión'),
+                      ),
                     ),
                   ] else ...[
+                    // -- Input card --
                     Card(
                       child: Padding(
                         padding: const EdgeInsets.all(18),
                         child: Column(
                           crossAxisAlignment: CrossAxisAlignment.stretch,
                           children: [
+                            Text(
+                              'Registrar serie',
+                              style: theme.textTheme.titleSmall,
+                            ),
+                            const SizedBox(height: 14),
                             DropdownButtonFormField<String>(
                               itemHeight: null,
                               initialValue: _selected(day),
                               isExpanded: true,
                               decoration: const InputDecoration(
                                 labelText: 'Ejercicio',
+                                prefixIcon: Icon(Icons.fitness_center),
                               ),
                               items: day.items
                                   .map(
@@ -218,71 +329,110 @@ class _WorkoutScreenState extends ConsumerState<WorkoutScreen> {
                                   : (value) =>
                                         setState(() => _exercise = value),
                             ),
-                            const SizedBox(height: 16),
-                            TextField(
-                              controller: _weight,
-                              keyboardType:
-                                  const TextInputType.numberWithOptions(
-                                    decimal: true,
+                            const SizedBox(height: 14),
+                            Row(
+                              children: [
+                                Expanded(
+                                  child: TextField(
+                                    controller: _weight,
+                                    keyboardType:
+                                        const TextInputType.numberWithOptions(
+                                          decimal: true,
+                                        ),
+                                    decoration: const InputDecoration(
+                                      labelText: 'Peso (kg)',
+                                      prefixIcon: Icon(Icons.monitor_weight_outlined),
+                                    ),
                                   ),
-                              decoration: const InputDecoration(
-                                labelText: 'Peso (kg)',
-                                helperText: 'Escribe 0 para ejercicios con tu peso corporal.',
-                                helperMaxLines: 3,
-                              ),
+                                ),
+                                const SizedBox(width: 12),
+                                Expanded(
+                                  child: TextField(
+                                    controller: _reps,
+                                    keyboardType: TextInputType.number,
+                                    decoration: const InputDecoration(
+                                      labelText: 'Repeticiones',
+                                      prefixIcon: Icon(Icons.repeat),
+                                    ),
+                                  ),
+                                ),
+                              ],
                             ),
-                            const SizedBox(height: 16),
-                            TextField(
-                              controller: _reps,
-                              keyboardType: TextInputType.number,
-                              decoration: const InputDecoration(
-                                labelText: 'Repeticiones',
-                              ),
-                            ),
-                            const SizedBox(height: 24),
-                            FilledButton(
+                            const SizedBox(height: 18),
+                            FilledButton.icon(
                               onPressed: _busy ? null : () => _record(day),
-                              child: Text(
+                              icon: Icon(_busy ? Icons.hourglass_top : Icons.add),
+                              label: Text(
                                 _busy ? 'Guardando…' : 'Guardar serie',
+                              ),
+                              style: FilledButton.styleFrom(
+                                padding: const EdgeInsets.symmetric(
+                                  vertical: 14,
+                                ),
                               ),
                             ),
                           ],
                         ),
                       ),
                     ),
-                    if (remaining > 0)
-                      Padding(
-                        padding: const EdgeInsets.symmetric(vertical: 24),
-                        child: Text(
-                          'Descanso: $remaining segundos',
-                          style: Theme.of(context).textTheme.headlineSmall,
-                        ),
-                      ),
                     const SizedBox(height: 16),
                     if (_workout != null)
-                      OutlinedButton(
-                        onPressed: _busy
-                            ? null
-                            : () => _save(
-                                _workout!.finish(ref.read(clockProvider).now()),
-                              ),
-                        child: const Text('Terminar sesión'),
+                      SizedBox(
+                        width: double.infinity,
+                        child: OutlinedButton.icon(
+                          onPressed: _busy
+                              ? null
+                              : () => _save(
+                                  _workout!
+                                      .finish(ref.read(clockProvider).now()),
+                                ),
+                          icon: const Icon(Icons.check),
+                          label: const Text('Terminar sesión'),
+                        ),
                       ),
                   ],
-                  for (final s in _workout?.sets ?? <Map<String, Object?>>[])
-                    ListTile(
-                      title: Text(
-                        day.items
-                                .where((i) => i.exerciseId == s['exercise_id'])
-                                .firstOrNull
-                                ?.name ??
-                            'Ejercicio',
-                      ),
-                      subtitle: Text(
-                        'Serie ${s['set_number']} · ${s['reps']} rep · ${s['weight_kg']} kg',
-                      ),
+
+                  // -- Logged sets --
+                  if ((_workout?.sets ?? []).isNotEmpty) ...[
+                    const SizedBox(height: 20),
+                    Text(
+                      'Series registradas',
+                      style: theme.textTheme.titleSmall,
                     ),
-                  OutlinedButton(
+                    const SizedBox(height: 8),
+                    for (final s in _workout!.sets.reversed)
+                      Card(
+                        margin: const EdgeInsets.only(bottom: 6),
+                        child: ListTile(
+                          leading: CircleAvatar(
+                            radius: 18,
+                            backgroundColor:
+                                theme.colorScheme.primaryContainer,
+                            child: Text(
+                              '${s['set_number']}',
+                              style: theme.textTheme.labelMedium?.copyWith(
+                                color: theme.colorScheme.onPrimaryContainer,
+                              ),
+                            ),
+                          ),
+                          title: Text(
+                            day.items
+                                    .where(
+                                      (i) => i.exerciseId == s['exercise_id'],
+                                    )
+                                    .firstOrNull
+                                    ?.name ??
+                                'Ejercicio',
+                          ),
+                          subtitle: Text(
+                            '${s['weight_kg']} kg · ${s['reps']} rep',
+                          ),
+                        ),
+                      ),
+                  ],
+
+                  const SizedBox(height: 16),
+                  OutlinedButton.icon(
                     onPressed: _busy
                         ? null
                         : () async {
@@ -300,7 +450,8 @@ class _WorkoutScreenState extends ConsumerState<WorkoutScreen> {
                               );
                             }
                           },
-                    child: const Text('Comprobar sincronización'),
+                    icon: const Icon(Icons.sync),
+                    label: const Text('Comprobar sincronización'),
                   ),
                 ],
               );

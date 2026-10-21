@@ -2,7 +2,7 @@
 
 > **Léeme primero.** Este archivo resume el proyecto y dice dónde está cada cosa, para no tener que leer archivo por archivo.
 > Detalle técnico: [ARQUITECTURA.md](ARQUITECTURA.md) · Plan y estado: [PLAN_IMPLEMENTACION_FASES.md](PLAN_IMPLEMENTACION_FASES.md)
-> Actualizado: 2026-10-11 · Repositorio privado: `github.com/manuelandredp-gif/PORTALES-GYM`
+> Actualizado: 2026-10-21 · Repositorio privado: `github.com/manuelandredp-gif/PORTALES-GYM`
 
 ## 1. De qué trata
 
@@ -24,19 +24,19 @@ Parte de una **maqueta web** ya aprobada por la gerencia (`Maqueta MVP del appli
 | **III** Catálogos reales y panel admin base | ⏳ En curso: **base del panel admin lista** (III.3): entrada web `main_admin.dart`, login con verificación de rol (solo staff), menú lateral y tabla de socios con búsqueda. Pendientes: catálogos (III.1 máquinas/ejercicios, III.2 alimentos), alta de socio y membresías |
 | IV a X | Pendientes (ver el plan por fases) |
 
-**Lo que ya existe en la app del socio:** pantalla de arranque con el logo, tema oscuro del MVP (colores, letras Big Shoulders + Inter incluidas), verificación de conexión con Supabase en segundo plano, **login real** (entrar, recuperar clave), ícono y pantalla de carga del gimnasio. Funciona en el emulador de Android y en Chrome.
+**Lo que ya existe en la app del socio:** arranque con logo, tema oscuro, login real, menú de 5 pestañas (Inicio · Logros · + · Entreno · Perfil), **inicio** con saludo/entrenamiento/nutrición/racha/logros/acceso rápido, **80 logros progresivos** calculados en el servidor, **perfil** con avatar/QR/membresía/editar datos, **rutinas** con cards por grupo muscular, **día** con ejercicios numerados y chips, **sesión** con timer circular de descanso y registro de series, **récords** con cards y medalla, **progreso** con stats/peso/historial, asistencia y racha. Funciona en emulador Android y Chrome.
 
 **Lo que ya existe en el panel admin (web):** login solo para staff (owner/admin/coach; a un socio se le niega y se cierra su sesión), menú lateral (Socios activo; Dashboard/Máquinas/Avisos marcados "próximamente"), tabla de socios con búsqueda. Arranca con `main_admin.dart`.
 
 **Actualización Codex (2026-10-12, tras agotarse la cuota de Claude):** corrección de identidad de cuenta y respuestas fuera de orden en nutrición admin; cierre del cuestionario protegido ante logout; prueba real de navegación QR → login → consentimiento → cuestionario → destino; vínculos máquina–ejercicio desde el panel y acceso QR al ejercicio de la rutina vigente. Coach no puede editar máquinas ni vínculos. Despensa precalculada por receta y reimportación del catálogo verificada con datos alterados y segunda ejecución idempotente.
 
-**Pruebas locales:** 101 pruebas Flutter, análisis limpio y **29 migraciones + 8 suites SQL** en PGlite (más prueba de reimportación). Las compilaciones web se verifican por separado; no equivalen a una prueba contra el backend remoto.
+**Pruebas locales:** 261 pruebas Flutter, análisis limpio y **29 migraciones + 8 suites SQL** en PGlite (más prueba de reimportación). Las compilaciones web se verifican por separado; no equivalen a una prueba contra el backend remoto.
 
 > ⚠️ **PGlite ≠ Supabase real.** El harness usa PostgreSQL WASM con *stubs* de auth/storage/grants; valida sintaxis y lógica, **no** RLS/Auth/Storage reales, pgTAP, ni la API de IA (sin despliegue ni credenciales). Validación real pendiente de Docker/dev. Ver `supabase/README.md`.
 
 > **Alcance ampliado (traspaso Codex 2026-10-12):** cuestionario de 14 pasos con Drift/outbox/reanudación, navegación privada + QR, rutinas/series offline, nutrición/sustituciones, escáner/video/asistencia, panel de máquinas/QR/invitaciones/membresías, **administración nutricional por gimnasio**, catálogo global INS (1125 alimentos + 50 recetas), Edge Functions con respaldo. **No** probado contra API pagada ni Supabase real; fases III–VI **no** cerradas (faltan validaciones humanas e insumos).
 
-**Dominio portado (Fase V):** cálculos del MVP en Dart puro (`lib/core/domain/`): `WeightKg`, `Macros`, `MemberCode`, `MetabolicCalculator`, `HydrationService`, `ProgressiveOverloadService`, `BarbellPlateCalculator`, con sus 24 pruebas. Aún sin UI de entrenamiento ni IA.
+**Dominio portado (Fase V):** cálculos del MVP en Dart puro (`lib/core/domain/`): `WeightKg`, `Macros`, `MemberCode`, `MetabolicCalculator`, `HydrationService`, `ProgressiveOverloadService`, `BarbellPlateCalculator`, con sus 24 pruebas. UI de entrenamiento completa (rutinas, día, sesión, récords); IA pendiente de credenciales.
 
 ## 3. Qué se hizo (resumen)
 
@@ -70,7 +70,7 @@ APP Portales Gym/                      ← repositorio Git (rama main)
 | `lib/main_admin.dart` | Arranque del **panel admin** (Flutter Web): `flutter run -d chrome -t lib/main_admin.dart` |
 | `lib/socio/socio_app.dart` | Tema + pantalla de arranque **provisional**; "Entrar" lleva al login |
 | `lib/socio/features/auth/` | Login real: pantallas (login, recuperar/nueva clave), `auth_controller` |
-| `lib/socio/features/home/` | Inicio **provisional** tras login (solo saludo + cerrar sesión; el real es Fase IV) |
+| `lib/socio/features/home/` | Inicio rediseñado: saludo por hora, tarjetas de entrenamiento y nutrición (kcal + macros), mini-cards de racha y logros, chips de acceso rápido |
 | `lib/socio/member_shell.dart` | Menú inferior: Inicio · Logros · **+** · Entreno · Perfil. El **+** abre Registrar entrada, Mi constancia, Comidas y Mi progreso |
 | `lib/socio/features/achievements/` | 80 logros (dificultad 1..80). El servidor calcula y desbloquea con `refresh_my_achievements`; la app solo lee |
 | `lib/admin/admin_app.dart` | Raíz del panel + "gate" (conexión → sesión → rol decide qué mostrar) |
@@ -83,13 +83,15 @@ APP Portales Gym/                      ← repositorio Git (rama main)
 | `lib/core/models/` | Modelos simples (`SocioResumen`) |
 | `lib/data/repositories/` | Implementaciones Supabase (`SupabaseAuthRepository`, `SupabasePerfilRepository`, `SupabaseSociosRepository`) |
 | `lib/shared/utils/validadores.dart` | Validaciones de formularios (correo, contraseña) |
-| `lib/design_system/widgets/` | Widgets base: `boton_primario`, `boton_secundario`, `campo_texto`, `caja_error` |
+| `lib/socio/features/training/` | Rutinas (cards por grupo muscular), día de entrenamiento (ejercicios numerados + chips), sesión (registro de series + timer de descanso circular), récords (cards con medalla) |
+| `lib/socio/features/profile/` | Perfil: avatar, QR, tarjeta de membresía (activa/por vencer/vencida), editar nombre y teléfono, cerrar sesión |
+| `lib/design_system/widgets/` | Widgets base: `boton_primario`, `boton_secundario`, `campo_texto`, `caja_error`, `MobilePage`, `MobileFeaturePanel`, `MobileActionRow`, `GymHero`, `GymBackdrop` |
 | `lib/data/providers.dart` | Providers de Riverpod: config, conexión, `authRepositoryProvider`, `sesionProvider`, `perfilRepositoryProvider`, `sociosRepositoryProvider` |
 | `lib/data/supabase/supabase_init.dart` | Inicia Supabase y restaura sesión local, sin health check bloqueante |
 | `lib/shared/config/` | `AppConfig` y `Entorno`: leen las claves pasadas al compilar |
 | `lib/design_system/tokens/` | Colores, tipografía, espaciado, radios, sombras y animaciones del MVP |
 | `lib/design_system/theme/` | `tema_socio.dart` (app, oscuro) y `tema_admin.dart` (panel web) |
-| `test/socio/`, `test/admin/`, `test/core/domain/`, `test/shared/`, `test/support/` | 65 pruebas: config, arranque, auth, panel, dominio portado, búsqueda/concurrencia, fakes y accesibilidad |
+| `test/socio/`, `test/admin/`, `test/core/domain/`, `test/shared/`, `test/support/` | 261 pruebas: config, arranque, auth, panel, dominio portado, navegación, cuestionario, accesibilidad, recetas, logros, entrenamiento |
 | `config/example.json` | Plantilla de configuración (sí va a Git) |
 | `config/dev.json` | Claves reales de Supabase dev (**NO va a Git**) |
 | `assets/fonts/` | Inter (400/600/700) y Big Shoulders (700/800/900) + sus licencias OFL |
