@@ -25,7 +25,17 @@ for(const file of migrations){
   catch(e){console.error('FAILED '+file,e.message);process.exit(1);}
 }
 const seed = await readFile(root+'/supabase/seed/nutrition/catalog.sql','utf8');
-await db.exec(seed);
+const deltaIndex = process.argv.indexOf('--catalog-delta');
+if (deltaIndex >= 0) {
+  await db.exec(await readFile(process.argv[deltaIndex+1], 'utf8'));
+  await db.exec(await readFile(process.argv[deltaIndex+2], 'utf8'));
+  const deltaSnapshot = await catalogSnapshot();
+  await db.exec(seed);
+  if (deltaSnapshot !== await catalogSnapshot()) throw new Error('Delta no equivale a semilla completa');
+  console.log('PASS catalog_delta_250_to_1200');
+} else {
+  await db.exec(seed);
+}
 // Una reimportación restaura metadatos y quita ingredientes obsoletos sin
 // alterar identidades. La segunda ejecución debe dejar el mismo catálogo.
 async function catalogSnapshot() {
@@ -55,7 +65,7 @@ console.log('PASS catalog_reimport_idempotent');
 console.log('CATALOG', (await db.query('select count(*) foods from food_library')).rows,
   (await db.query('select count(*) recipes from recipe_nutrients where nutrients_complete')).rows);
 await db.exec(await readFile(root+'/scripts/pg_assertions.sql','utf8'));
-for(const file of (await readdir(root+'/supabase/tests')).filter(x=>x.endsWith('.sql') && (!developmentScope || ['member_nutrition_test.sql','recipe_api_v2_test.sql','visual_nutrition_v2_test.sql','recipe_search_scaling_test.sql'].includes(x))).sort()){
+for(const file of (await readdir(root+'/supabase/tests')).filter(x=>x.endsWith('.sql') && (!developmentScope || ['member_nutrition_test.sql','recipe_api_v2_test.sql','visual_nutrition_v2_test.sql','recipe_search_scaling_test.sql','recipe_catalog_1200_test.sql'].includes(x))).sort()){
   const sql=(await readFile(root+'/supabase/tests/'+file,'utf8')).replace(/create extension if not exists pgtap;/gi,'');
   try {await db.exec(sql);console.log('PASS '+file);}
   catch(e){console.error('TEST FAILED '+file,e.message,e.code,e.where);await db.close();process.exit(1);}

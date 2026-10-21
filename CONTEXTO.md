@@ -71,6 +71,8 @@ APP Portales Gym/                      ← repositorio Git (rama main)
 | `lib/socio/socio_app.dart` | Tema + pantalla de arranque **provisional**; "Entrar" lleva al login |
 | `lib/socio/features/auth/` | Login real: pantallas (login, recuperar/nueva clave), `auth_controller` |
 | `lib/socio/features/home/` | Inicio **provisional** tras login (solo saludo + cerrar sesión; el real es Fase IV) |
+| `lib/socio/member_shell.dart` | Menú inferior: Inicio · Logros · **+** · Entreno · Perfil. El **+** abre Registrar entrada, Mi constancia, Comidas y Mi progreso |
+| `lib/socio/features/achievements/` | 80 logros (dificultad 1..80). El servidor calcula y desbloquea con `refresh_my_achievements`; la app solo lee |
 | `lib/admin/admin_app.dart` | Raíz del panel + "gate" (conexión → sesión → rol decide qué mostrar) |
 | `lib/admin/admin_shell.dart` | Menú lateral + barra superior (rol y "salir"); navegación por estado |
 | `lib/admin/features/auth/` | Login del panel con **verificación de rol** (`admin_auth_controller`, `rol_panel`) |
@@ -124,6 +126,7 @@ Carpetas que todavía no existen y se crearán por fase (`core/`, `admin/`, `fea
 | `migrations/` | Esquema por pasos: enums, tablas, triggers, índices, hook de token, RLS y Storage (10 archivos, orden por fecha) |
 | `seed/seed.sql` | Datos de desarrollo: Portales Gym, planes y 2 socios de prueba (`diego`/`rosa` @portales.test, clave `portales123`) |
 | `tests/rls_matriz_test.sql` | Prueba pgTAP de seguridad: 2 gimnasios, 16 casos, objetivo 0 fugas |
+| `migrations/20261018000100_achievements.sql` + `tests/achievements_test.sql` | Logros: catálogo de 80, cálculo de métricas, desbloqueo solo en servidor y eventos (tarjeta/recetas) |
 | `README.md` | Cómo aplicar las migraciones y **activar el hook** (paso manual imprescindible) |
 
 > Para aplicar/validar hace falta la **Supabase CLI** (tarea conjunta de II.1). Ver `supabase/README.md`.

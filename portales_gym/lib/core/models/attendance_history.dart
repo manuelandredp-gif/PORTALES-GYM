@@ -47,11 +47,19 @@ class AttendanceHistory {
   int visitsInMonth(DateTime month) => days
       .where((day) => day.year == month.year && day.month == month.month)
       .length;
-  int get visitsThisWeek {
-    final monday = today.subtract(Duration(days: today.weekday - 1));
-    return days.where((day) => !day.isBefore(monday)).length;
+  DateTime get _monday => today.subtract(Duration(days: today.weekday - 1));
+  int get visitsThisWeek => days.where((day) => !day.isBefore(_monday)).length;
+  int get visitsLastWeek {
+    final previous = _monday.subtract(const Duration(days: 7));
+    return days
+        .where((day) => !day.isBefore(previous) && day.isBefore(_monday))
+        .length;
   }
 }
+
+const streakGoals = [3, 7, 14, 21, 30, 60, 90, 180, 365];
+int nextStreakGoal(int streak) =>
+    streakGoals.firstWhere((goal) => goal > streak, orElse: () => streak + 1);
 
 const attendanceMonths = [
   'enero',
@@ -125,12 +133,19 @@ class AttendanceViewState {
     streak = history.currentStreak;
     best = history.bestStreak;
     monthVisits = history.visitsInMonth(this.month);
+    previousMonthVisits = history.visitsInMonth(
+      DateTime.utc(this.month.year, this.month.month - 1),
+    );
     weekVisits = history.visitsThisWeek;
+    lastWeekVisits = history.visitsLastWeek;
   }
   final AttendanceHistory history;
   final DateTime month, selected;
   late final List<AttendanceDayCell?> cells;
-  late final int streak, best, monthVisits, weekVisits;
+  late final int streak, best, monthVisits, previousMonthVisits;
+  late final int weekVisits, lastWeekVisits;
+  int get nextGoal => nextStreakGoal(streak);
+  bool get isRecordStreak => streak > 0 && streak == best;
   String get monthLabel => '${attendanceMonths[month.month - 1]} ${month.year}';
   bool get canPrevious => month.isAfter(history.firstDay);
   bool get canNext =>

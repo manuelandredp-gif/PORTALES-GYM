@@ -5,6 +5,7 @@ import 'package:go_router/go_router.dart';
 import '../../../core/errors/failure.dart';
 import '../../../core/models/attendance_history.dart';
 import '../../../design_system/design_system.dart';
+import '../achievements/achievements_screen.dart' show AppBarBadge;
 import 'attendance_controller.dart';
 import 'attendance_calendar.dart';
 import 'attendance_streak_panel.dart';
@@ -15,6 +16,7 @@ class AttendanceScreen extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) => Scaffold(
     appBar: AppBar(
       title: const Text('Mi constancia'),
+      actions: const [AppBarBadge(icon: Icons.local_fire_department_rounded)],
       leading: BackButton(
         onPressed: () {
           if (context.canPop()) {
@@ -93,22 +95,29 @@ class AttendanceContent extends StatelessWidget {
       ),
       const SizedBox(height: 16),
       MobileFeaturePanel(
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
+        child: Row(
           children: [
             Icon(
               data.history.days.contains(data.selected)
                   ? Icons.check_circle_outline
                   : Icons.favorite_border,
+              size: 30,
               color: Theme.of(context).colorScheme.primary,
             ),
-            const SizedBox(height: 12),
-            Text(
-              data.selectedLabel,
-              style: Theme.of(context).textTheme.titleMedium,
+            const SizedBox(width: 14),
+            Expanded(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text(
+                    data.selectedLabel,
+                    style: Theme.of(context).textTheme.titleMedium,
+                  ),
+                  const SizedBox(height: 4),
+                  Text(data.selectedMessage),
+                ],
+              ),
             ),
-            const SizedBox(height: 8),
-            Text(data.selectedMessage),
           ],
         ),
       ),
@@ -123,12 +132,63 @@ class AttendanceContent extends StatelessWidget {
         icon: const Icon(Icons.refresh),
         label: const Text('Actualizar mis visitas'),
       ),
-      const SizedBox(height: 12),
-      const Text(
-        'La racha cuenta días consecutivos con entrada registrada. '
-        'Descansar también forma parte del camino: vuelve a tu ritmo.',
-      ),
+      const SizedBox(height: 8),
+      const AchievementsLink(),
       const SizedBox(height: 16),
     ],
   );
+}
+
+class AchievementsLink extends StatelessWidget {
+  const AchievementsLink({super.key});
+  @override
+  Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    return Card(
+      margin: EdgeInsets.zero,
+      clipBehavior: Clip.antiAlias,
+      child: InkWell(
+        onTap: () => context.go('/logros'),
+        child: Padding(
+          padding: const EdgeInsetsDirectional.fromSTEB(16, 14, 8, 14),
+          child: Row(
+            children: [
+              Icon(
+                Icons.emoji_events,
+                size: 28,
+                color: theme.colorScheme.primary,
+              ),
+              const SizedBox(width: 14),
+              Expanded(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(
+                      'Ver mis logros',
+                      style: theme.textTheme.titleSmall?.copyWith(
+                        fontWeight: FontWeight.w700,
+                      ),
+                    ),
+                    const SizedBox(height: 2),
+                    Text(
+                      'La racha cuenta días consecutivos con entrada '
+                      'registrada. Descansar también forma parte del '
+                      'camino: vuelve a tu ritmo.',
+                      style: theme.textTheme.bodySmall?.copyWith(
+                        color: theme.colorScheme.onSurfaceVariant,
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+              Icon(
+                Icons.chevron_right,
+                color: theme.colorScheme.onSurfaceVariant,
+              ),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
 }

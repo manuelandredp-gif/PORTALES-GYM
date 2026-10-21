@@ -1,8 +1,10 @@
+import 'dart:async';
 import 'dart:convert';
 
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../core/errors/failure.dart';
+import '../../../core/models/achievement.dart';
 import '../../../core/models/attendance_history.dart';
 import '../../../core/models/member_context.dart';
 import '../../../data/feature_providers.dart';
@@ -20,6 +22,11 @@ final memberPassProvider = FutureProvider.autoDispose<MemberPassData>((
       ref.read(identidadSesionProvider).value != uid) {
     throw const SesionNecesaria();
   }
+  unawaited(
+    ref
+        .read(achievementRepositoryProvider)
+        .recordEvent(memberId: uid, event: AchievementEvent.cardViewed),
+  );
   return MemberPassData(
     member: member,
     today: gymToday(ref.watch(clockProvider), timezone: member.gymTimezone),

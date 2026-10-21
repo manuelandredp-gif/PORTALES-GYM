@@ -20,6 +20,7 @@ import '../socio/features/onboarding/presentation/onboarding_screen.dart';
 import '../socio/features/profile/profile_screen.dart';
 import '../socio/features/profile/member_card_screen.dart';
 import '../socio/features/attendance/attendance_screen.dart';
+import '../socio/features/achievements/achievements_screen.dart';
 import '../socio/features/training/training_screens.dart';
 import '../socio/features/training/workout_screen.dart';
 import '../socio/features/training/history_screen.dart';
@@ -168,48 +169,7 @@ final socioRouterProvider = Provider<GoRouter>((ref) {
       GoRoute(path: '/records', builder: (_, _) => const RecordsScreen()),
       GoRoute(path: '/asistencia', builder: (_, _) => const AttendanceScreen()),
       GoRoute(path: '/tarjeta', builder: (_, _) => const MemberCardScreen()),
-      StatefulShellRoute.indexedStack(
-        builder: (_, _, shell) => MemberShell(navigation: shell),
-        branches: [
-          StatefulShellBranch(
-            routes: [
-              GoRoute(path: '/inicio', builder: (_, _) => const HomeScreen()),
-            ],
-          ),
-          StatefulShellBranch(
-            routes: [
-              GoRoute(
-                path: '/rutinas',
-                builder: (_, _) => const RoutinesScreen(),
-              ),
-            ],
-          ),
-          StatefulShellBranch(
-            routes: [
-              GoRoute(
-                path: '/nutricion',
-                builder: (_, _) => const NutritionScreen(),
-              ),
-            ],
-          ),
-          StatefulShellBranch(
-            routes: [
-              GoRoute(
-                path: '/progreso',
-                builder: (_, _) => const HistoryScreen(),
-              ),
-            ],
-          ),
-          StatefulShellBranch(
-            routes: [
-              GoRoute(
-                path: '/perfil',
-                builder: (_, _) => const ProfileScreen(),
-              ),
-            ],
-          ),
-        ],
-      ),
+      memberShellRoute(),
     ],
     errorBuilder: (_, _) => const Scaffold(
       body: Center(child: Text('Este enlace no está disponible.')),
@@ -221,3 +181,21 @@ final socioRouterProvider = Provider<GoRouter>((ref) {
   });
   return router;
 });
+
+/// Ramas en el orden de [MemberBranch].
+StatefulShellRoute memberShellRoute() => StatefulShellRoute.indexedStack(
+  builder: (_, _, shell) => MemberShell(navigation: shell),
+  branches: [
+    for (final (path, screen) in const <(String, Widget)>[
+      ('/inicio', HomeScreen()),
+      ('/logros', AchievementsScreen()),
+      ('/rutinas', RoutinesScreen()),
+      ('/perfil', ProfileScreen()),
+      ('/nutricion', NutritionScreen()),
+      ('/progreso', HistoryScreen()),
+    ])
+      StatefulShellBranch(
+        routes: [GoRoute(path: path, builder: (_, _) => screen)],
+      ),
+  ],
+);

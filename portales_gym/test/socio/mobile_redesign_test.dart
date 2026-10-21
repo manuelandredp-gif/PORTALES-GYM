@@ -16,25 +16,23 @@ import 'package:portales_gym/data/feature_providers.dart';
 import 'package:portales_gym/data/providers.dart';
 import 'package:portales_gym/data/supabase/supabase_init.dart';
 import 'package:portales_gym/design_system/design_system.dart';
-import 'package:portales_gym/socio/member_shell.dart';
+import 'package:portales_gym/routing/socio_router.dart';
 import 'package:portales_gym/socio/features/access/welcome_screen.dart';
 import 'package:portales_gym/socio/features/access/access_screens.dart';
 import 'package:portales_gym/socio/features/auth/presentation/login_screen.dart';
 import 'package:portales_gym/socio/features/auth/presentation/recuperar_clave_screen.dart';
 import 'package:portales_gym/socio/features/auth/presentation/nueva_clave_screen.dart';
 import 'package:portales_gym/socio/features/machines/machine_training_screen.dart';
-import 'package:portales_gym/socio/features/home/presentation/home_screen.dart';
 import 'package:portales_gym/socio/features/training/training_screens.dart';
 import 'package:portales_gym/socio/features/training/workout_screen.dart';
-import 'package:portales_gym/socio/features/training/history_screen.dart';
 import 'package:portales_gym/socio/features/training/training_providers.dart';
 import 'package:portales_gym/socio/features/nutrition/nutrition_screen.dart';
 import 'package:portales_gym/socio/features/nutrition/nutrition_controller.dart';
 import 'package:portales_gym/socio/features/nutrition/recipe_catalog_screen.dart';
-import 'package:portales_gym/socio/features/profile/profile_screen.dart';
 import 'package:portales_gym/socio/features/onboarding/presentation/onboarding_screen.dart';
 import 'package:portales_gym/socio/features/machines/machine_screens.dart';
 
+import '../support/achievement_catalog.dart';
 import '../support/fake_auth_repository.dart';
 import '../support/fake_member_repository.dart';
 import '../support/preview_repositories.dart';
@@ -125,48 +123,7 @@ Future<GoRouter> _mount(
         path: '/entrada/portales',
         builder: (_, _) => const CheckInScreen(slug: 'portales'),
       ),
-      StatefulShellRoute.indexedStack(
-        builder: (_, _, shell) => MemberShell(navigation: shell),
-        branches: [
-          StatefulShellBranch(
-            routes: [
-              GoRoute(path: '/inicio', builder: (_, _) => const HomeScreen()),
-            ],
-          ),
-          StatefulShellBranch(
-            routes: [
-              GoRoute(
-                path: '/rutinas',
-                builder: (_, _) => const RoutinesScreen(),
-              ),
-            ],
-          ),
-          StatefulShellBranch(
-            routes: [
-              GoRoute(
-                path: '/nutricion',
-                builder: (_, _) => const NutritionScreen(),
-              ),
-            ],
-          ),
-          StatefulShellBranch(
-            routes: [
-              GoRoute(
-                path: '/progreso',
-                builder: (_, _) => const HistoryScreen(),
-              ),
-            ],
-          ),
-          StatefulShellBranch(
-            routes: [
-              GoRoute(
-                path: '/perfil',
-                builder: (_, _) => const ProfileScreen(),
-              ),
-            ],
-          ),
-        ],
-      ),
+      memberShellRoute(),
     ],
   );
   addTearDown(router.dispose);
@@ -228,6 +185,9 @@ Future<GoRouter> _mount(
         nutritionRepositoryProvider.overrideWithValue(
           PreviewNutritionRepository(empty: empty),
         ),
+        achievementRepositoryProvider.overrideWithValue(
+          PreviewAchievementRepository(),
+        ),
       ],
       child: RepaintBoundary(
         key: const ValueKey('preview'),
@@ -272,6 +232,7 @@ void main() {
     ('/entrada/portales', 'asistencia'),
     ('/onboarding', 'cuestionario'),
     ('/inicio', 'inicio'),
+    ('/logros', 'logros'),
     ('/rutinas', 'rutinas'),
     ('/nutricion', 'comidas'),
     ('/progreso', 'progreso'),
@@ -364,13 +325,15 @@ void main() {
       await tester.pumpWidget(const SizedBox.shrink());
     },
   );
-  testWidgets('acción de inicio abre rutinas y navegación abre comidas', (
+  testWidgets('acción de inicio abre rutinas y el botón + abre comidas', (
     tester,
   ) async {
     final router = await _mount(tester, '/inicio');
     await tester.tap(find.text('Ver mi entrenamiento'));
     await tester.pumpAndSettle();
     expect(router.routeInformationProvider.value.uri.path, '/rutinas');
+    await tester.tap(find.byTooltip('Más opciones'));
+    await tester.pumpAndSettle();
     await tester.tap(find.text('Comidas'));
     await tester.pumpAndSettle();
     expect(router.routeInformationProvider.value.uri.path, '/nutricion');

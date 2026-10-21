@@ -1,12 +1,17 @@
+import 'dart:async';
+
 import '../../core/repositories/nutrition_extras_repository.dart';
 
 import 'package:supabase_flutter/supabase_flutter.dart';
 
 import '../../core/errors/failure.dart';
 import '../../core/errors/result.dart';
+import '../../core/models/achievement.dart';
 import '../../core/models/nutrition.dart';
 import '../../core/repositories/nutrition_repository.dart';
 import '../local/local_database.dart';
+import '../services/recipe_catalog_loader.dart';
+import 'supabase_achievement_repository.dart';
 
 part 'supabase_nutrition_extras.dart';
 
@@ -130,10 +135,9 @@ class SupabaseNutritionRepository
     final uid = _uid;
     if (uid.isEmpty) return const Fallo(SesionNecesaria());
     try {
-      final rows = <Map<String, dynamic>>[];
-      try {
-        var page = 0;
-        while (true) {
+      final rows = await RecipeCatalogLoader(
+        isCurrentSession: () => _uid == uid,
+        fetch: (page) async {
           final payload = await client
               .rpc(
                 'recipe_catalog_page',
@@ -141,27 +145,14 @@ class SupabaseNutritionRepository
               )
               .timeout(const Duration(seconds: 12));
           final data = Map<String, dynamic>.from(payload as Map);
-          final batch = (data['recipes'] as List)
-              .map((e) => Map<String, dynamic>.from(e as Map))
-              .toList();
-          rows.addAll(batch);
-          if (rows.length >= (data['total'] as num).toInt() || batch.isEmpty) {
-            break;
-          }
-          page++;
-          if (page > 100) break;
-        }
-      } on PostgrestException catch (e) {
-        if (e.code != 'PGRST202') rethrow;
-        rows.addAll(
-          await client
-              .from('recipe_nutrients')
-              .select()
-              .eq('nutrients_complete', true)
-              .order('name')
-              .timeout(const Duration(seconds: 12)),
-        );
-      }
+          return (
+            total: (data['total'] as num).toInt(),
+            rows: (data['recipes'] as List)
+                .map((row) => Map<String, dynamic>.from(row as Map))
+                .toList(),
+          );
+        },
+      ).load();
       if (_uid != uid) return const Fallo(SesionNecesaria());
       if (gymId != null &&
           rows.any((r) => r['gym_id'] != null && r['gym_id'] != gymId)) {
@@ -203,6 +194,13 @@ class SupabaseNutritionRepository
         return const Fallo(SesionNecesaria());
       }
       await database.write(_scopeFor(uid), 'recipe:$id', json);
+      unawaited(
+        SupabaseAchievementRepository(client).recordEvent(
+          memberId: uid,
+          event: AchievementEvent.recipeViewed,
+          recipeId: id,
+        ),
+      );
       return Exito(Recipe.fromJson(json));
     } on PostgrestException catch (error) {
       return Fallo(_failure(error));
