@@ -234,43 +234,174 @@ class MembershipExpiredScreen extends ConsumerWidget {
   const MembershipExpiredScreen({super.key});
   @override
   Widget build(BuildContext context, WidgetRef ref) {
+    final theme = Theme.of(context);
     final member = ref.watch(memberContextProvider).value;
     final date = member?.membershipEnd;
     final formatted = date == null
-        ? 'Sin membresía vigente'
-        : '${date.day}/${date.month}/${date.year}';
+        ? 'Sin fecha registrada'
+        : '${date.day}/${date.month.toString().padLeft(2, '0')}/${date.year}';
+    final gymName = member?.gymName ?? 'Portales Gym';
+
     return Scaffold(
       appBar: AppBar(title: const Text('Tu membresía')),
       body: MobilePage(
         children: [
-          const Icon(Icons.event_busy, size: 64),
-          const SizedBox(height: 20),
-          Text(
-            'Necesitas renovar tu membresía',
-            style: Theme.of(context).textTheme.headlineMedium,
+          const SizedBox(height: 16),
+
+          // -- Status card --
+          MobileFeaturePanel(
+            child: Column(
+              children: [
+                Container(
+                  width: 72,
+                  height: 72,
+                  decoration: BoxDecoration(
+                    color: const Color(0xFFFF453A).withValues(alpha: .12),
+                    shape: BoxShape.circle,
+                  ),
+                  child: const Icon(
+                    Icons.event_busy_rounded,
+                    size: 36,
+                    color: Color(0xFFFF453A),
+                  ),
+                ),
+                const SizedBox(height: 16),
+                Text(
+                  'Membresía vencida',
+                  style: theme.textTheme.headlineSmall?.copyWith(
+                    fontWeight: FontWeight.w700,
+                  ),
+                ),
+                const SizedBox(height: 8),
+                Text(
+                  date != null
+                      ? 'Venció el $formatted'
+                      : 'Sin membresía vigente',
+                  style: theme.textTheme.bodyMedium?.copyWith(
+                    color: theme.colorScheme.onSurfaceVariant,
+                  ),
+                ),
+              ],
+            ),
           ),
-          Text(formatted),
-          const SizedBox(height: 20),
-          const Text(
-            'Contacta con recepción para revisar o renovar tu plan. Tus registros se conservan.',
+          const SizedBox(height: 16),
+
+          // -- Info card --
+          MobileFeaturePanel(
+            calm: true,
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Row(
+                  children: [
+                    Icon(
+                      Icons.info_outline,
+                      size: 20,
+                      color: theme.colorScheme.primary,
+                    ),
+                    const SizedBox(width: 10),
+                    Expanded(
+                      child: Text(
+                        '¿Qué puedes hacer?',
+                        style: theme.textTheme.titleSmall,
+                      ),
+                    ),
+                  ],
+                ),
+                const SizedBox(height: 12),
+                _ExpiredInfoRow(
+                  icon: Icons.storefront_outlined,
+                  text: 'Acércate a recepción de $gymName para renovar.',
+                ),
+                const SizedBox(height: 8),
+                _ExpiredInfoRow(
+                  icon: Icons.cloud_done_outlined,
+                  text:
+                      'Tus registros, logros y rutinas se conservan y estarán disponibles al renovar.',
+                ),
+                const SizedBox(height: 8),
+                _ExpiredInfoRow(
+                  icon: Icons.badge_outlined,
+                  text:
+                      'Puedes mostrar tu tarjeta de socio en recepción para identificarte.',
+                ),
+              ],
+            ),
           ),
-          FilledButton(
-            onPressed: () => ref.invalidate(memberContextProvider),
-            child: const Text('Ya renové: comprobar'),
+          const SizedBox(height: 24),
+
+          // -- Actions --
+          SizedBox(
+            width: double.infinity,
+            child: FilledButton.icon(
+              onPressed: () => ref.invalidate(memberContextProvider),
+              icon: const Icon(Icons.refresh),
+              label: const Text('Ya renové: comprobar'),
+              style: FilledButton.styleFrom(
+                padding: const EdgeInsets.symmetric(vertical: 16),
+              ),
+            ),
           ),
-          OutlinedButton(
-            onPressed: () => ref.read(authRepositoryProvider).cerrarSesion(),
-            child: const Text('Cerrar sesión'),
+          const SizedBox(height: 10),
+          Row(
+            children: [
+              Expanded(
+                child: OutlinedButton.icon(
+                  onPressed: () => context.push('/tarjeta'),
+                  icon: const Icon(Icons.badge_outlined),
+                  label: const Text('Mi tarjeta'),
+                ),
+              ),
+              const SizedBox(width: 10),
+              Expanded(
+                child: OutlinedButton.icon(
+                  onPressed: () =>
+                      ref.read(authRepositoryProvider).cerrarSesion(),
+                  icon: const Icon(Icons.logout),
+                  label: const Text('Cerrar sesión'),
+                ),
+              ),
+            ],
           ),
-          TextButton.icon(
-            onPressed: () => context.push('/tarjeta'),
-            icon: const Icon(Icons.badge_outlined),
-            label: const Text('Ver mi tarjeta de socio'),
-          ),
+          const SizedBox(height: 24),
+
+          // -- Member info --
+          if (member != null)
+            Padding(
+              padding: const EdgeInsets.only(top: 8),
+              child: Text(
+                '${member.name} · ${member.email}',
+                style: theme.textTheme.bodySmall?.copyWith(
+                  color: theme.colorScheme.onSurfaceVariant,
+                ),
+                textAlign: TextAlign.center,
+              ),
+            ),
         ],
       ),
     );
   }
+}
+
+class _ExpiredInfoRow extends StatelessWidget {
+  const _ExpiredInfoRow({required this.icon, required this.text});
+  final IconData icon;
+  final String text;
+  @override
+  Widget build(BuildContext context) => Row(
+    crossAxisAlignment: CrossAxisAlignment.start,
+    children: [
+      Icon(
+        icon,
+        size: 18,
+        color: Theme.of(context).colorScheme.onSurfaceVariant,
+      ),
+      const SizedBox(width: 10),
+      Expanded(
+        child: Text(text, style: Theme.of(context).textTheme.bodySmall),
+      ),
+    ],
+  );
 }
 
 class _ConsentTopics extends StatelessWidget {

@@ -317,36 +317,131 @@ class _CheckInScreenState extends ConsumerState<CheckInScreen> {
   }
 
   @override
-  Widget build(BuildContext context) => Scaffold(
-    appBar: AppBar(title: const Text('Registrar asistencia')),
-    body: MobilePage(
-      children: [
-        Text(
-          ref.watch(memberContextProvider).value?.gymName ?? 'Tu gimnasio',
-          style: Theme.of(context).textTheme.headlineMedium,
-        ),
-        const Text(
-          'Confirma tu entrada. Puedes registrar una asistencia cada 3 horas.',
-        ),
-        if (_message != null) Text(_message!),
-        const SizedBox(height: 24),
-        FilledButton(
-          onPressed: _busy || _done ? null : _checkIn,
-          child: Text(
-            _busy
-                ? 'Confirmando…'
-                : _done
-                ? 'Asistencia registrada'
-                : 'Confirmar entrada',
+  Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    final gymName =
+        ref.watch(memberContextProvider).value?.gymName ?? 'Tu gimnasio';
+
+    return Scaffold(
+      appBar: AppBar(title: const Text('Registrar asistencia')),
+      body: MobilePage(
+        children: [
+          const SizedBox(height: 24),
+          Center(
+            child: Container(
+              width: 88,
+              height: 88,
+              decoration: BoxDecoration(
+                color: _done
+                    ? const Color(0xFF34C759).withValues(alpha: .12)
+                    : theme.colorScheme.primaryContainer,
+                shape: BoxShape.circle,
+              ),
+              child: Icon(
+                _done
+                    ? Icons.check_circle_rounded
+                    : Icons.location_on_rounded,
+                size: 42,
+                color: _done
+                    ? const Color(0xFF34C759)
+                    : theme.colorScheme.onPrimaryContainer,
+              ),
+            ),
           ),
-        ),
-        if (_done)
-          OutlinedButton.icon(
-            onPressed: () => context.go('/asistencia'),
-            icon: const Icon(Icons.calendar_month),
-            label: const Text('Ver mis días'),
+          const SizedBox(height: 20),
+          Center(
+            child: Text(
+              gymName,
+              style: theme.textTheme.headlineSmall?.copyWith(
+                fontWeight: FontWeight.w700,
+              ),
+              textAlign: TextAlign.center,
+            ),
           ),
-      ],
-    ),
-  );
+          const SizedBox(height: 8),
+          Center(
+            child: Text(
+              _done
+                  ? '¡Entrada registrada!'
+                  : 'Confirma tu entrada al gimnasio.',
+              style: theme.textTheme.bodyMedium?.copyWith(
+                color: theme.colorScheme.onSurfaceVariant,
+              ),
+              textAlign: TextAlign.center,
+            ),
+          ),
+          const SizedBox(height: 8),
+          if (!_done)
+            Center(
+              child: Text(
+                'Puedes registrar una asistencia cada 3 horas.',
+                style: theme.textTheme.bodySmall?.copyWith(
+                  color: theme.colorScheme.onSurfaceVariant,
+                ),
+                textAlign: TextAlign.center,
+              ),
+            ),
+          if (_message != null && !_done)
+            Padding(
+              padding: const EdgeInsets.only(top: 12),
+              child: Text(
+                _message!,
+                style: theme.textTheme.bodySmall?.copyWith(
+                  color: theme.colorScheme.error,
+                ),
+                textAlign: TextAlign.center,
+              ),
+            ),
+          const SizedBox(height: 32),
+          SizedBox(
+            width: double.infinity,
+            child: FilledButton.icon(
+              onPressed: _busy || _done ? null : _checkIn,
+              icon: Icon(
+                _busy
+                    ? Icons.hourglass_top
+                    : _done
+                    ? Icons.check
+                    : Icons.how_to_reg_rounded,
+              ),
+              label: Text(
+                _busy
+                    ? 'Confirmando…'
+                    : _done
+                    ? 'Asistencia registrada'
+                    : 'Confirmar entrada',
+              ),
+              style: FilledButton.styleFrom(
+                padding: const EdgeInsets.symmetric(vertical: 16),
+                backgroundColor: _done ? const Color(0xFF34C759) : null,
+              ),
+            ),
+          ),
+          if (_done) ...[
+            const SizedBox(height: 16),
+            Row(
+              children: [
+                Expanded(
+                  child: OutlinedButton.icon(
+                    onPressed: () => context.go('/asistencia'),
+                    icon: const Icon(Icons.calendar_month),
+                    label: const Text('Mis días'),
+                  ),
+                ),
+                const SizedBox(width: 10),
+                Expanded(
+                  child: OutlinedButton.icon(
+                    onPressed: () => context.go('/logros'),
+                    icon: const Icon(Icons.emoji_events_outlined),
+                    label: const Text('Mis logros'),
+                  ),
+                ),
+              ],
+            ),
+          ],
+          const SizedBox(height: 16),
+        ],
+      ),
+    );
+  }
 }
