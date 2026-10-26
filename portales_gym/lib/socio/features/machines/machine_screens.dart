@@ -9,6 +9,9 @@ import 'package:go_router/go_router.dart';
 import 'package:mobile_scanner/mobile_scanner.dart';
 import 'package:video_player/video_player.dart';
 
+import '../../../shared/utils/external_tutorial.dart';
+import 'tutorial_link.dart';
+
 import '../../../data/feature_providers.dart';
 
 /// Solo acepta los dos formatos definidos por el producto; no abre URLs arbitrarias.
@@ -231,7 +234,7 @@ class _MachineVideoState extends State<MachineVideo> {
   @override
   void initState() {
     super.initState();
-    _initialize();
+    if (tutorialUri(widget.url) == null) _initialize();
   }
 
   Future<void> _initialize() async {
@@ -258,6 +261,23 @@ class _MachineVideoState extends State<MachineVideo> {
 
   @override
   Widget build(BuildContext context) {
+    if (tutorialUri(widget.url) != null) {
+      return Card(
+        child: Padding(
+          padding: const EdgeInsets.all(16),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              const Text('Demostración externa de equipo equivalente'),
+              const Text(
+                'Los ajustes pueden diferir. Comprueba la placa de tu máquina.',
+              ),
+              TutorialLink(url: widget.url),
+            ],
+          ),
+        ),
+      );
+    }
     final controller = _controller;
     if (_failed) return const Text('El video no está disponible.');
     if (controller == null || !controller.value.isInitialized) {
@@ -338,9 +358,7 @@ class _CheckInScreenState extends ConsumerState<CheckInScreen> {
                 shape: BoxShape.circle,
               ),
               child: Icon(
-                _done
-                    ? Icons.check_circle_rounded
-                    : Icons.location_on_rounded,
+                _done ? Icons.check_circle_rounded : Icons.location_on_rounded,
                 size: 42,
                 color: _done
                     ? const Color(0xFF34C759)

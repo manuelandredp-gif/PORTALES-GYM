@@ -2,6 +2,8 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:file_picker/file_picker.dart';
 
+import 'machine_evidence_panel.dart';
+
 import '../operations/admin_operations_providers.dart';
 
 class MachineEditor extends ConsumerStatefulWidget {
@@ -102,6 +104,11 @@ class _MachineEditorState extends ConsumerState<MachineEditor> {
           mainAxisSize: MainAxisSize.min,
           children: [
             if (_error != null) Text(_error!),
+            if (widget.machine?['inventory_evidence'] case final Map evidence
+                when evidence.isNotEmpty)
+              MachineEvidencePanel(
+                evidence: Map<String, dynamic>.from(evidence),
+              ),
             TextField(
               controller: _name,
               decoration: const InputDecoration(labelText: 'Nombre'),
@@ -141,7 +148,11 @@ class _MachineEditorState extends ConsumerState<MachineEditor> {
               initialValue: _status,
               decoration: const InputDecoration(labelText: 'Estado'),
               items: [
-                for (final status in ['operativa', 'mantenimiento'])
+                for (final status in [
+                  'por_verificar',
+                  'operativa',
+                  'mantenimiento',
+                ])
                   DropdownMenuItem(value: status, child: Text(status)),
               ],
               onChanged: _busy

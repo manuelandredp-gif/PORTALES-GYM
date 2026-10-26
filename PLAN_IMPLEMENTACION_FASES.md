@@ -4,6 +4,15 @@
 > Referencias: [CONTEXTO.md](CONTEXTO.md) (punto de entrada) · [ARQUITECTURA.md](ARQUITECTURA.md) (qué se construye).
 > Última actualización: **2026-10-10**.
 
+## Ejecución del diagnóstico nuevo — 26/10/2026
+
+La solicitud actual usa las fases **1–2 del diagnóstico nuevo**, no las fases I–II del cronograma histórico de abajo. Ese tablero conserva contexto histórico y no representa por sí solo el estado desplegado actual.
+
+- **Fase 1, consolidación backend y seguridad en desarrollo:** backfill pendiente aplicado tras simulación, controles vigentes restaurados, tres Edge Functions desplegadas, 15 suites SQL reales y regresión de las 1.200 recetas verificadas. Quedan fuera de esta validación correo de invitación entregado y proveedor IA de pago; no se declara producción lista.
+- **Fase 2, catálogo real de máquinas:** en curso. Lote 001 contiene seis equipos con dos fotos cada uno; cuatro tipos confirmados y dos provisionales. Se incorporaron músculos, fuentes, videos de referencia, evidencia administrativa y estado por_verificar. Ningún equipo se declara operativo por una foto. Inventario abierto hasta confirmación del usuario y aprobación física; no cerrar esta fase todavía.
+
+Detalle técnico actualizado en CONTEXTO.md; datos estructurados en supabase/seed/datos/inventario_maquinas_lote_001.json. El trabajo continúa independientemente; no coordinar con Claude. Sin push ni producción.
+
 ## Leyenda
 - `[x]` hecho · `[ ]` pendiente · `[~]` en curso o parcial
 - **(tú)** lo hace el desarrollador · **(juntos)** en sesión con Claude
