@@ -15,6 +15,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:portales_gym/core/models/nutrition.dart';
 import 'package:portales_gym/socio/features/nutrition/recipe_photo.dart';
 import 'package:portales_gym/socio/features/nutrition/recipe_photo_catalog.dart';
+import 'package:portales_gym/socio/features/nutrition/nutrition_screen.dart';
 
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
@@ -24,19 +25,32 @@ void main() {
   ) as List).cast<Map<String, dynamic>>();
 
   test(
-    'All 250 seed recipes have a distinct bundled photo by stable ID',
+    '1200 recipes have explicit bundled photos; references retain credits',
     () async {
       final bundled = (await AssetManifest.loadFromAssetBundle(rootBundle))
           .listAssets();
-      expect(recipes.length, 250);
+      expect(recipes.length, 1200);
       final assets = <String>{};
-      for (final row in recipes) {
+      for (var index = 0; index < recipes.length; index++) {
+        final row = recipes[index];
         final asset = RecipePhotoCatalog.asset(row['id'], row['name']);
         expect(asset, isNotNull, reason: row['name']);
         expect(File(asset!).existsSync(), isTrue, reason: asset);
         expect(bundled, contains(asset));
         expect(RecipePhotoCatalog.asset('legacy', row['name']), asset);
-        expect(assets.add(asset), isTrue, reason: row['name']);
+        if (index < 250) {
+          expect(assets.add(asset), isTrue, reason: row['name']);
+        } else {
+          final credit = RecipePhotoCatalog.reference(row['id'], row['name']);
+          expect(credit, isNotNull);
+          expect(credit!.author, isNotEmpty);
+          expect(credit.license, anyOf(startsWith('CC BY'), 'CC0'));
+          expect(
+            credit.sourceUrl,
+            startsWith('https://commons.wikimedia.org/'),
+          );
+          expect(RecipePhotoCatalog.reference('legacy', row['name']), credit);
+        }
       }
       expect(
         RecipePhotoCatalog.asset('unknown', 'Pollo con una salsa nueva'),
@@ -83,6 +97,56 @@ void main() {
   });
 
   for (final scale in [1.0, 2.0]) {
+    testWidgets('New recipe and photograph credits at scale $scale', (
+      tester,
+    ) async {
+      tester.view.physicalSize = const Size(360, 800);
+      tester.view.devicePixelRatio = 1;
+      tester.platformDispatcher.textScaleFactorTestValue = scale;
+      addTearDown(tester.view.reset);
+      addTearDown(tester.platformDispatcher.clearTextScaleFactorTestValue);
+      final row = recipes[250];
+      final nutrients = row['nutrition_per_serving'] as Map<String, dynamic>;
+      final recipe = Recipe.fromJson({
+        ...row,
+        'kcal': nutrients['kcal'],
+        'protein_g': nutrients['protein'],
+        'carbs_g': nutrients['carbs'],
+        'fat_g': nutrients['fat'],
+      });
+      await tester.pumpWidget(
+        RepaintBoundary(
+          key: const ValueKey('preview'),
+          child: MaterialApp(
+            theme: TemaSocio.oscuro,
+            home: Scaffold(
+              appBar: AppBar(title: Text(recipe.name)),
+              body: SingleChildScrollView(
+                padding: const EdgeInsets.all(18),
+                child: RecipePreparation(recipe: recipe),
+              ),
+            ),
+          ),
+        ),
+      );
+      await tester.pumpAndSettle();
+      final photo = tester.widget<Image>(find.byType(Image).first).image;
+      final imageContext = tester.element(find.byType(Image).first);
+      await tester.runAsync(() => precacheImage(photo, imageContext));
+      await tester.pumpAndSettle();
+      await captureLayoutPreview(tester, 'receta-nueva-$scale');
+      await tester.tap(find.byTooltip('Foto de referencia y créditos'));
+      await tester.pumpAndSettle();
+      expect(find.text('Fotografía de referencia'), findsOneWidget);
+      expect(find.text('Cerrar'), findsOneWidget);
+      expect(tester.takeException(), isNull);
+      await captureLayoutPreview(tester, 'creditos-foto-$scale');
+      await tester.tap(find.text('Cerrar'));
+      await tester.pumpAndSettle();
+      expect(find.text('Fotografía de referencia'), findsNothing);
+      expect(tester.takeException(), isNull);
+    });
+
     testWidgets('Full catalog photos, search and detail at scale $scale', (
       tester,
     ) async {
@@ -142,7 +206,11 @@ void main() {
       await tester.enterText(find.byType(TextField), 'Leche con avena');
       await tester.pumpAndSettle();
       final card = find.byType(RecipePhotoCard);
-      await tester.ensureVisible(card);
+      await tester.scrollUntilVisible(
+        card,
+        250,
+        scrollable: find.byType(Scrollable).first,
+      );
       await tester.pumpAndSettle();
       expect(
         tester.widget<RecipePhoto>(find.byType(RecipePhoto)).recipe.id,

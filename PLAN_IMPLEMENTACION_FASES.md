@@ -399,3 +399,10 @@
 ### Siguiente encargo del usuario: asistencia y tarjeta de socio
 - [ ] Vista de días asistidos y racha con mensajes positivos, basada en asistencia real.
 - [ ] Renovar tarjeta de socio con la misma identidad visual de la app y datos reales.
+
+### Recetario de 1.200 (2026-10-26)
+- [x] 950 formulaciones adicionales con conjuntos de ingredientes distintos, conservando las 250 iniciales; 7.564 filas de ingredientes.
+- [x] Auditoría Decimal de kcal/P/C/G de las 1.200 y cotejo de los 60 alimentos INS usados con la fuente.
+- [x] 21 fotos reales con licencia compartidas por familia, aviso y créditos; 250 originales preservadas. Sin nueva generación IA.
+- [x] Paginación 24×50, concurrencia máxima cuatro, sesión y catálogo íntegro; presentación diferida y pruebas de fotos/accesibilidad 100/200%.
+- [x] Publicación exclusiva de datos dev en lotes de borradores y activación atómica; SQL real con rollback y API autenticada 1200/31 detalles pasan. Sin nuevas migraciones ni cambios en miembros/planes.

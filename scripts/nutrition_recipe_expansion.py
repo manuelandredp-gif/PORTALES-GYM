@@ -276,7 +276,8 @@ def refine_original(recipe):
     recipe['instructions'] = steps + [END]
 
 
-COOKED = {'A2', 'A53', 'A67', 'B133', 'U37', 'T43', 'T53', 'J3', 'F82'}
+COOKED = {'A2', 'A17', 'A53', 'A67', 'B133', 'U37', 'T13', 'T16',
+          'T43', 'T53', 'T58', 'T61', 'T69', 'J3', 'F82'}
 READY = {'G11', 'G14', 'G20', 'D4', 'D44', 'D10', 'D16', 'D22', 'C34'}
 
 

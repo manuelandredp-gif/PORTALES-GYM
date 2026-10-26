@@ -2,8 +2,9 @@ import 'package:flutter/material.dart';
 
 import '../../../core/models/nutrition.dart';
 import 'recipe_photo_catalog.dart';
+import 'recipe_photo_credits.dart';
 
-/// Each catalog dish has its own bundled photograph, available offline.
+/// Explicit recipe binding; licensed reference photos can be shared by variants.
 class RecipePhoto extends StatelessWidget {
   const RecipePhoto({super.key, required this.recipe, this.height = 180});
   final Recipe recipe;
@@ -22,30 +23,42 @@ class RecipePhoto extends StatelessWidget {
           '',
     );
     final remote = uri != null && uri.scheme == 'https' && uri.host.isNotEmpty;
+    final reference = RecipePhotoCatalog.reference(recipe.id, recipe.name);
     return SizedBox(
       height: height,
       width: double.infinity,
-      child: remote
-          ? Image.network(
-              uri.toString(),
-              fit: BoxFit.cover,
-              cacheWidth: height < 220 ? 360 : 720,
-              excludeFromSemantics: true,
-              errorBuilder: (_, _, _) => RecipePhotoFallback(
-                asset: asset,
-                decodeWidth: height < 220 ? 360 : 720,
-              ),
-              loadingBuilder: (_, child, progress) => progress == null
-                  ? child
-                  : RecipePhotoFallback(
-                      asset: asset,
-                      decodeWidth: height < 220 ? 360 : 720,
-                    ),
-            )
-          : RecipePhotoFallback(
-              asset: asset,
-              decodeWidth: height < 220 ? 360 : 720,
+      child: Stack(
+        fit: StackFit.expand,
+        children: [
+          remote
+              ? Image.network(
+                  uri.toString(),
+                  fit: BoxFit.cover,
+                  cacheWidth: height < 220 ? 360 : 720,
+                  excludeFromSemantics: true,
+                  errorBuilder: (_, _, _) => RecipePhotoFallback(
+                    asset: asset,
+                    decodeWidth: height < 220 ? 360 : 720,
+                  ),
+                  loadingBuilder: (_, child, progress) => progress == null
+                      ? child
+                      : RecipePhotoFallback(
+                          asset: asset,
+                          decodeWidth: height < 220 ? 360 : 720,
+                        ),
+                )
+              : RecipePhotoFallback(
+                  asset: asset,
+                  decodeWidth: height < 220 ? 360 : 720,
+                ),
+          if (reference != null)
+            PositionedDirectional(
+              top: 4,
+              end: 4,
+              child: RecipePhotoCreditButton(reference: reference),
             ),
+        ],
+      ),
     );
   }
 }
@@ -111,7 +124,13 @@ class RecipePhotoCard extends StatelessWidget {
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
                       Text(
-                        caption,
+                        RecipePhotoCatalog.reference(recipe.id, recipe.name) ==
+                                null
+                            ? caption
+                            : caption.replaceAll(
+                                'Foto ilustrativa',
+                                'Foto de referencia',
+                              ),
                         style: Theme.of(context).textTheme.bodySmall,
                       ),
                       const SizedBox(height: 6),

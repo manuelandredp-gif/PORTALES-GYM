@@ -1,186 +1,407 @@
-// Generado por scripts/prepare_recipe_catalog_assets.py.
+// Generado por scripts/prepare_reviewed_recipe_assets.py.
 part of 'recipe_photo_catalog.dart';
 
 const _photoAssets4 = <String, String>{
-  "98b3830a-12cb-5f50-b14e-3ddfc58cbddd":
-      "assets/images/recipes/garbanzos-en-arroz-con-pimiento.webp",
-  "12b76aad-8a17-5bd9-a91e-06ac6ce20fb5":
-      "assets/images/recipes/garbanzos-con-quinua-y-espinaca-al-ajo.webp",
-  "193f64fe-c717-59dd-93ab-5408f97b945a":
-      "assets/images/recipes/garbanzos-con-yuca-y-ensalada-citrica.webp",
-  "c3de69c6-b1b5-5fa3-b5c4-111b159d66e5":
-      "assets/images/recipes/garbanzos-en-guiso-de-zapallo-y-arroz.webp",
-  "37216f30-f28b-55d1-99de-5209ed37ba41":
-      "assets/images/recipes/garbanzos-en-zapallito-relleno.webp",
-  "72700dff-d6d9-5830-9a3c-73f51b722a88": "assets/images/recipes/garbanzos-con-mote-de-trigo-en-salsa-de-tomate.webp",
-  "ce3cab8b-ba88-5dc0-81e8-bc0b19da2b93":
-      "assets/images/recipes/garbanzos-con-papa-al-horno-y-vainitas.webp",
-  "3628cfc5-6771-5d43-9045-bd31ebb14295": "assets/images/recipes/garbanzos-en-bol-de-lentejas-y-pimiento-verde.webp",
-  "252cd4a0-a9a5-5c1d-9859-6b79e9f645ff":
-      "assets/images/recipes/bol-de-garbanzos-palta-y-tomate-al-limon.webp",
-  "2f16d54e-353c-5129-bcd4-625582ac1593":
-      "assets/images/recipes/garbanzos-en-salteado-de-verduras-con-arroz.webp",
-  "fc9f615a-ba09-5112-9056-2aa8e095ebbf":
-      "assets/images/recipes/sopa-de-pollo-zapallo-y-quinua.webp",
-  "35d16088-f2db-5fd6-88de-3b6c74d168f8":
-      "assets/images/recipes/sopa-de-pollo-papa-y-espinaca.webp",
-  "e6c074be-eaac-5965-9f49-6400756183be":
-      "assets/images/recipes/sopa-de-pollo-zanahoria-y-arroz.webp",
-  "403bdb74-f1ed-588f-83f6-2547549bc8d8":
-      "assets/images/recipes/sopa-de-pollo-zapallito-y-mote-de-trigo.webp",
-  "a9eb6167-1f4e-5b4e-8d0f-fc01c944a8bc":
-      "assets/images/recipes/sopa-de-pollo-tomate-y-yuca.webp",
-  "d6754bec-b1dc-55f4-a1ef-47eadfc06425":
-      "assets/images/recipes/sopa-de-pavo-zapallo-y-quinua.webp",
-  "815619f6-3714-5feb-97bf-7651b8971251":
-      "assets/images/recipes/sopa-de-pavo-papa-y-espinaca.webp",
-  "05dad046-7a21-57cd-a526-0c07cee5703d":
-      "assets/images/recipes/sopa-de-pavo-zanahoria-y-arroz.webp",
-  "9649e492-c5d5-569e-8a2a-e6326a8b226e":
-      "assets/images/recipes/sopa-de-pavo-zapallito-y-mote-de-trigo.webp",
-  "9161518b-e3aa-5ee7-ab8a-d651f13a44e2":
-      "assets/images/recipes/sopa-de-pavo-tomate-y-yuca.webp",
-  "f10811e9-e82d-540d-98ec-b8c7b843c241":
-      "assets/images/recipes/sopa-de-lentejas-zapallo-y-quinua.webp",
-  "548ee033-a766-585f-b83c-79ee0b9d8a62":
-      "assets/images/recipes/sopa-de-lentejas-papa-y-espinaca.webp",
-  "0d864583-302c-513a-9b48-8c769577f50b":
-      "assets/images/recipes/sopa-de-lentejas-zanahoria-y-arroz.webp",
-  "cada9c85-deaf-50ca-a412-30677faeebc3":
-      "assets/images/recipes/sopa-de-lentejas-zapallito-y-mote-de-trigo.webp",
-  "73c1f723-f616-5caa-8e6d-6acbd977223d":
-      "assets/images/recipes/sopa-de-lentejas-tomate-y-yuca.webp",
-  "bbe7c37c-31a1-5330-8975-312c75772f0b":
-      "assets/images/recipes/sopa-de-garbanzos-zapallo-y-quinua.webp",
-  "21ea5cd5-e127-5b20-9f2d-b7179cfc0c25":
-      "assets/images/recipes/sopa-de-garbanzos-papa-y-espinaca.webp",
-  "9b763223-595b-51f0-adbe-798ddefa8b38":
-      "assets/images/recipes/sopa-de-garbanzos-zanahoria-y-arroz.webp",
-  "26d07740-ba7f-5e00-9fc8-bd8ab953a5bb":
-      "assets/images/recipes/sopa-de-garbanzos-zapallito-y-mote-de-trigo.webp",
-  "5c8aa2e3-cc2b-5d1d-b4a2-2e672fba287c":
-      "assets/images/recipes/sopa-de-garbanzos-tomate-y-yuca.webp",
-  "e08a7721-00a2-5842-9183-f5df66f6266f":
-      "assets/images/recipes/ensalada-de-quinua-y-palta-con-pollo.webp",
-  "4f11db96-156e-5ca0-abd4-f197fa19714d":
-      "assets/images/recipes/ensalada-de-arroz-y-vainitas-con-pollo.webp",
-  "9d5d85c9-c3c2-50e8-8f60-5012ec82bc73":
-      "assets/images/recipes/ensalada-de-papa-y-tomate-con-pollo.webp",
-  "ad70507e-66d4-52e5-b1ce-02b9029764ba":
-      "assets/images/recipes/ensalada-de-garbanzos-y-pimiento-con-pollo.webp",
-  "dbb2d569-a08b-552f-b3ae-ca680fb856cb":
-      "assets/images/recipes/ensalada-de-lentejas-y-zanahoria-con-pollo.webp",
-  "0921be90-48e7-5edc-b426-ec2936909e06":
-      "assets/images/recipes/ensalada-de-yuca-y-hojas-verdes-con-pollo.webp",
-  "eca0c9b6-b09c-5060-b31e-0ecc1caf2762":
-      "assets/images/recipes/ensalada-de-quinua-y-palta-con-huevo.webp",
-  "26f9a04c-6485-561b-ae01-f821f5912195":
-      "assets/images/recipes/ensalada-de-arroz-y-vainitas-con-huevo.webp",
-  "4554f1b1-3ebc-51a5-ba09-78ae89c6f743":
-      "assets/images/recipes/ensalada-de-papa-y-tomate-con-huevo.webp",
-  "3088ca29-ee9e-56c9-8c5d-26262c46e982":
-      "assets/images/recipes/ensalada-de-garbanzos-y-pimiento-con-huevo.webp",
-  "9970cc7b-5dc4-5029-bd12-7c9ae336304f":
-      "assets/images/recipes/ensalada-de-lentejas-y-zanahoria-con-huevo.webp",
-  "7f2b4c61-aa1a-53b4-83b3-fdd7f4aeb9da":
-      "assets/images/recipes/ensalada-de-yuca-y-hojas-verdes-con-huevo.webp",
-  "7bce431b-3309-5b22-ab31-5f6901f5948a":
-      "assets/images/recipes/ensalada-de-quinua-y-palta-con-bonito.webp",
-  "d4660790-695e-5988-9c94-99416c7012d4":
-      "assets/images/recipes/ensalada-de-arroz-y-vainitas-con-bonito.webp",
-  "cd728c1d-0b7e-523e-a836-e490a0b396d5":
-      "assets/images/recipes/ensalada-de-papa-y-tomate-con-bonito.webp",
-  "6a19d74e-3f74-5ee0-b99f-bdb2708427cb":
-      "assets/images/recipes/ensalada-de-garbanzos-y-pimiento-con-bonito.webp",
-  "3be064c1-1d1e-56ea-8194-c66f72bb4779":
-      "assets/images/recipes/ensalada-de-lentejas-y-zanahoria-con-bonito.webp",
-  "54d21cae-2729-57d5-94fb-efea1b3eaea5":
-      "assets/images/recipes/ensalada-de-yuca-y-hojas-verdes-con-bonito.webp",
-  "6b9c66a2-1da5-54f1-a5dc-2a676e9bff75":
-      "assets/images/recipes/ensalada-de-quinua-y-palta-con-queso-fresco.webp",
-  "b8c06827-1a58-571e-b696-00656eb20442": "assets/images/recipes/ensalada-de-arroz-y-vainitas-con-queso-fresco.webp",
+  "ce7e4ecb-c8a5-59e0-9a74-80c2c85c91a8":
+      "assets/images/recipes/reference-pescado-papillote.webp",
+  "6091b987-e1f3-54c0-a909-12a2785c34da":
+      "assets/images/recipes/reference-pimiento-relleno.webp",
+  "f559d983-1642-5872-b38d-534e34145953":
+      "assets/images/recipes/reference-plato-tibio.webp",
+  "b311c5dc-05f7-55dd-8028-654ab9b2bcbc":
+      "assets/images/recipes/reference-pure-acompanado.webp",
+  "21b580a2-e6f2-5688-afd0-a78dfe1a6e44":
+      "assets/images/recipes/reference-queso-frutas.webp",
+  "9eab298c-15a7-548b-9bc5-27f6bbd5b3fe":
+      "assets/images/recipes/reference-quinua-leche.webp",
+  "18b18890-744b-562c-bdf4-bd6e5a3524fc":
+      "assets/images/recipes/reference-quinua-yogur.webp",
+  "13e2a35f-02f7-5ff6-935d-2d34b3a97620":
+      "assets/images/recipes/reference-rollitos.webp",
+  "07e73206-14f9-5aff-bc90-46ec461942fa":
+      "assets/images/recipes/reference-sopa-clara.webp",
+  "727c2ec1-8f28-52e5-be5f-696017a62d10":
+      "assets/images/recipes/reference-tortilla.webp",
+  "b5793ac1-2ce8-5e72-bf14-8f1e4cc8eb81":
+      "assets/images/recipes/reference-tortitas-legumbres.webp",
+  "c04e4243-08ce-5182-a16b-01a8b18cbd26":
+      "assets/images/recipes/reference-yogur-frutas.webp",
+  "1ec75223-47ad-5373-a9b5-a6b3601cb6d5":
+      "assets/images/recipes/reference-zapallito-relleno.webp",
+  "b6a563d7-6cd5-5eaf-b44a-df45140fcbbc":
+      "assets/images/recipes/reference-avena-cremosa.webp",
+  "e02cd447-6921-571d-b521-6e8a6ef6bdfd":
+      "assets/images/recipes/reference-batido.webp",
+  "04c2a4fe-65d2-5b3a-9006-9bfb1599eb72":
+      "assets/images/recipes/reference-bowl-palta.webp",
+  "dc3e3c07-90a2-52f0-8080-ff538268a9d8":
+      "assets/images/recipes/reference-brochetas.webp",
+  "9cef89fb-ce4b-579b-9700-6c4f59cf9a2b":
+      "assets/images/recipes/reference-crema-zapallo.webp",
+  "51942d9e-cfaa-5d46-ba68-4c945d94bf4b":
+      "assets/images/recipes/reference-ensalada-cereal.webp",
+  "f7b6e99d-7a17-5da3-b5ac-39fb2da37ab4":
+      "assets/images/recipes/reference-fruta-tibia.webp",
+  "b750f280-887a-5556-9e1b-c6ecdaff7117":
+      "assets/images/recipes/reference-guiso-legumbres.webp",
+  "2ad4c8e8-5566-5f01-9862-ab489ef4d4af":
+      "assets/images/recipes/reference-pescado-papillote.webp",
+  "9229356e-716b-55e9-9cae-a487f38fb3fd":
+      "assets/images/recipes/reference-pimiento-relleno.webp",
+  "ad962fcf-1ea2-5b4b-8703-8a39ef4d5fea":
+      "assets/images/recipes/reference-plato-tibio.webp",
+  "735eb196-ab77-5d98-be75-6be49058da64":
+      "assets/images/recipes/reference-pure-acompanado.webp",
+  "b7c7014b-6e4f-546e-86f7-655a749e97c9":
+      "assets/images/recipes/reference-queso-frutas.webp",
+  "ea7f4862-6a05-543c-99d1-1b97f28cd1f4":
+      "assets/images/recipes/reference-quinua-leche.webp",
+  "acf936eb-e58a-5d15-b533-158c74e6c015":
+      "assets/images/recipes/reference-quinua-yogur.webp",
+  "f471a496-2246-5fa2-9a0e-26873153dd3d":
+      "assets/images/recipes/reference-rollitos.webp",
+  "e61e81ab-0f85-5ea3-8ca7-91aa53921fbb":
+      "assets/images/recipes/reference-sopa-clara.webp",
+  "ef9ee603-b71b-5915-8dc6-355a6a0c18dd":
+      "assets/images/recipes/reference-tortilla.webp",
+  "d2b661b3-6865-5cef-82a8-b43c716d5955":
+      "assets/images/recipes/reference-tortitas-legumbres.webp",
+  "4090d21f-2198-5a3c-9074-cc500fc3f446":
+      "assets/images/recipes/reference-yogur-frutas.webp",
+  "84f8c63b-0b29-503f-a1e3-32d524640696":
+      "assets/images/recipes/reference-zapallito-relleno.webp",
+  "3aacc790-5bd4-50c8-af10-505058949b07":
+      "assets/images/recipes/reference-avena-cremosa.webp",
+  "3b1967bb-2aa3-5dc3-bbb4-57de11e959a4":
+      "assets/images/recipes/reference-batido.webp",
+  "35786234-9616-53a8-9712-d9129702c82c":
+      "assets/images/recipes/reference-bowl-palta.webp",
+  "c18c560d-cff0-5699-9ada-544f77e13aaa":
+      "assets/images/recipes/reference-brochetas.webp",
+  "4c8e16f2-58c0-52cb-94d2-a1ce54ec523d":
+      "assets/images/recipes/reference-crema-zapallo.webp",
+  "64198fbf-8e36-5a53-9578-b81599edb52e":
+      "assets/images/recipes/reference-ensalada-cereal.webp",
+  "de54b2c0-081b-5775-b054-644b6acd4c4d":
+      "assets/images/recipes/reference-fruta-tibia.webp",
+  "fe0d903a-44ab-5372-894b-16c324dafcaf":
+      "assets/images/recipes/reference-guiso-legumbres.webp",
+  "70ebc947-d765-5ae1-b89e-028383fe13a0":
+      "assets/images/recipes/reference-pescado-papillote.webp",
+  "785e5717-7528-5f6c-87ad-6cacea8d5ddd":
+      "assets/images/recipes/reference-pimiento-relleno.webp",
+  "d4bfe35a-10b4-56af-a111-ff579c9e12cc":
+      "assets/images/recipes/reference-plato-tibio.webp",
+  "cffce4e8-5045-5656-b89f-a9a84a34bdfe":
+      "assets/images/recipes/reference-pure-acompanado.webp",
+  "a522fe46-4fdb-514f-9d4c-00ee472374f3":
+      "assets/images/recipes/reference-queso-frutas.webp",
+  "4510af60-5887-56a3-a95e-8b875e108688":
+      "assets/images/recipes/reference-quinua-leche.webp",
+  "c2dbdfe3-e1e1-5310-8df2-85b55ed413a5":
+      "assets/images/recipes/reference-quinua-yogur.webp",
+  "3c3e4940-a771-5d39-bd54-5e9953caebfb":
+      "assets/images/recipes/reference-rollitos.webp",
+  "90d6bc23-cd1b-51ca-9ae1-eb0e08dd8616":
+      "assets/images/recipes/reference-sopa-clara.webp",
+  "01b1e113-2b78-554e-98ac-8e7ebc276a7c":
+      "assets/images/recipes/reference-tortilla.webp",
+  "30a25940-9311-59ef-bec2-58512d490dcc":
+      "assets/images/recipes/reference-tortitas-legumbres.webp",
+  "9769c6d9-63bd-5726-935f-017dc3e79314":
+      "assets/images/recipes/reference-yogur-frutas.webp",
+  "7d9cfc1a-f258-5809-b066-88deb0a7adab":
+      "assets/images/recipes/reference-zapallito-relleno.webp",
+  "61261f5a-963b-59a8-a1a7-4d1be1f78d54":
+      "assets/images/recipes/reference-avena-cremosa.webp",
+  "0cf2c3b2-9682-59c9-9351-5b1911ee6fd8":
+      "assets/images/recipes/reference-batido.webp",
+  "75616ee1-e495-5c20-8b4b-273e82d22182":
+      "assets/images/recipes/reference-bowl-palta.webp",
+  "4478bbe6-a7d1-51ab-bbac-27e7c1221ce6":
+      "assets/images/recipes/reference-brochetas.webp",
+  "e87a0da3-e6f4-5e76-9da5-e69a807bb9af":
+      "assets/images/recipes/reference-crema-zapallo.webp",
+  "f0970a7b-14b7-5bbc-9dd8-5ff4e0d9d4b0":
+      "assets/images/recipes/reference-ensalada-cereal.webp",
+  "143797a6-4d8a-5a4b-955a-4fb9a2b71493":
+      "assets/images/recipes/reference-fruta-tibia.webp",
+  "5451839c-e5a2-5149-b3a7-635cd1284df6":
+      "assets/images/recipes/reference-guiso-legumbres.webp",
+  "3981b874-eb75-5bc7-a675-4b1098588e60":
+      "assets/images/recipes/reference-pescado-papillote.webp",
+  "24c25756-6226-5dd2-97c8-dda222747ac1":
+      "assets/images/recipes/reference-pimiento-relleno.webp",
+  "bf5f4393-9722-5880-85b1-870f365130c7":
+      "assets/images/recipes/reference-plato-tibio.webp",
+  "3aff41a1-4a19-53ef-95d3-8d16b973f17d":
+      "assets/images/recipes/reference-pure-acompanado.webp",
+  "977e60d4-d7dc-5664-8a41-c961cc1907b7":
+      "assets/images/recipes/reference-queso-frutas.webp",
+  "15ea7534-7f49-57db-9a3e-3087a7b8f6ea":
+      "assets/images/recipes/reference-quinua-leche.webp",
+  "d6318a0d-f86c-53e6-b76f-2892b8e5bbd3":
+      "assets/images/recipes/reference-quinua-yogur.webp",
+  "7087a76b-d335-595f-8a3d-55848bd5b8d7":
+      "assets/images/recipes/reference-rollitos.webp",
+  "b2f18d65-ec01-5c25-bd3a-a52587387445":
+      "assets/images/recipes/reference-sopa-clara.webp",
+  "cd7672cc-974f-55aa-b709-ab23945b3e8e":
+      "assets/images/recipes/reference-tortilla.webp",
+  "aa8105ca-4b4f-5a9d-88cf-5033e2e02669":
+      "assets/images/recipes/reference-tortitas-legumbres.webp",
+  "f6dc2527-a0d0-5434-a42f-0ec181cf07af":
+      "assets/images/recipes/reference-yogur-frutas.webp",
+  "0ca8d645-9c86-519e-9418-a84f535aa9de":
+      "assets/images/recipes/reference-zapallito-relleno.webp",
+  "f60bba64-21cd-50e3-ae16-2b4cc2db27bc":
+      "assets/images/recipes/reference-avena-cremosa.webp",
+  "09cb7ac7-1f65-5b96-9f9c-21782be66e43":
+      "assets/images/recipes/reference-batido.webp",
+  "e97144f0-bc4b-590f-a086-12b030868c31":
+      "assets/images/recipes/reference-bowl-palta.webp",
+  "e031f117-0f95-5729-b755-43155026ead4":
+      "assets/images/recipes/reference-brochetas.webp",
+  "e68f6597-8dfa-53a1-a827-f453f9ee4d3d":
+      "assets/images/recipes/reference-crema-zapallo.webp",
+  "b2ff0032-0290-5527-ae4b-40e72af0c7ed":
+      "assets/images/recipes/reference-ensalada-cereal.webp",
+  "e8ba2511-de36-5540-be6f-c9cd6e4acc11":
+      "assets/images/recipes/reference-fruta-tibia.webp",
+  "c28931a2-9117-5861-b467-bca275f15c6a":
+      "assets/images/recipes/reference-guiso-legumbres.webp",
+  "317d3c1d-0030-5b27-8bb6-9a9a0802ed16":
+      "assets/images/recipes/reference-pescado-papillote.webp",
+  "d76c6a3c-c2a4-5edc-9d3f-f97ae50421a6":
+      "assets/images/recipes/reference-pimiento-relleno.webp",
+  "785cbcb0-04d9-51d6-8b21-49ee58ad2f83":
+      "assets/images/recipes/reference-plato-tibio.webp",
+  "99b4648b-5e4f-58a4-a866-501666ac5a27":
+      "assets/images/recipes/reference-pure-acompanado.webp",
+  "e6b0813d-30db-55cc-af2c-c829f1de34e4":
+      "assets/images/recipes/reference-queso-frutas.webp",
+  "9a3fa85a-3892-51b3-91b2-e15b904fdb0f":
+      "assets/images/recipes/reference-quinua-leche.webp",
+  "57b6f937-ae01-5a40-9f21-cdcc87ef2c83":
+      "assets/images/recipes/reference-quinua-yogur.webp",
+  "0f0c8a97-8f4d-5149-9231-e7a3bc64508b":
+      "assets/images/recipes/reference-rollitos.webp",
+  "0ce42e98-57c8-516d-82e8-22225ef13b28":
+      "assets/images/recipes/reference-sopa-clara.webp",
+  "f9d4343d-4a14-5968-b0eb-d56e08a1ac7a":
+      "assets/images/recipes/reference-tortilla.webp",
+  "bf2de91f-b974-594b-b03b-bec9a236259e":
+      "assets/images/recipes/reference-tortitas-legumbres.webp",
+  "05c3ed6c-b71d-5300-ae44-6b5f564dba99":
+      "assets/images/recipes/reference-yogur-frutas.webp",
+  "8c73a0a1-9885-597f-8387-7ae9147596c1":
+      "assets/images/recipes/reference-zapallito-relleno.webp",
+  "983460c4-054c-53fd-90df-6001af3294ba":
+      "assets/images/recipes/reference-avena-cremosa.webp",
+  "7df8690e-fb2c-5732-930e-88147d271e5f":
+      "assets/images/recipes/reference-batido.webp",
+  "a294cb76-cbb6-59b0-8a1f-1c39495cca70":
+      "assets/images/recipes/reference-bowl-palta.webp",
 };
 
 const _photoNames4 = <String, String>{
-  "garbanzos en arroz con pimiento": "98b3830a-12cb-5f50-b14e-3ddfc58cbddd",
-  "garbanzos con quinua y espinaca al ajo":
-      "12b76aad-8a17-5bd9-a91e-06ac6ce20fb5",
-  "garbanzos con yuca y ensalada cítrica":
-      "193f64fe-c717-59dd-93ab-5408f97b945a",
-  "garbanzos en guiso de zapallo y arroz":
-      "c3de69c6-b1b5-5fa3-b5c4-111b159d66e5",
-  "garbanzos en zapallito relleno": "37216f30-f28b-55d1-99de-5209ed37ba41",
-  "garbanzos con mote de trigo en salsa de tomate":
-      "72700dff-d6d9-5830-9a3c-73f51b722a88",
-  "garbanzos con papa al horno y vainitas":
-      "ce3cab8b-ba88-5dc0-81e8-bc0b19da2b93",
-  "garbanzos en bol de lentejas y pimiento verde":
-      "3628cfc5-6771-5d43-9045-bd31ebb14295",
-  "bol de garbanzos, palta y tomate al limón":
-      "252cd4a0-a9a5-5c1d-9859-6b79e9f645ff",
-  "garbanzos en salteado de verduras con arroz":
-      "2f16d54e-353c-5129-bcd4-625582ac1593",
-  "sopa de pollo, zapallo y quinua": "fc9f615a-ba09-5112-9056-2aa8e095ebbf",
-  "sopa de pollo, papa y espinaca": "35d16088-f2db-5fd6-88de-3b6c74d168f8",
-  "sopa de pollo, zanahoria y arroz": "e6c074be-eaac-5965-9f49-6400756183be",
-  "sopa de pollo, zapallito y mote de trigo":
-      "403bdb74-f1ed-588f-83f6-2547549bc8d8",
-  "sopa de pollo, tomate y yuca": "a9eb6167-1f4e-5b4e-8d0f-fc01c944a8bc",
-  "sopa de pavo, zapallo y quinua": "d6754bec-b1dc-55f4-a1ef-47eadfc06425",
-  "sopa de pavo, papa y espinaca": "815619f6-3714-5feb-97bf-7651b8971251",
-  "sopa de pavo, zanahoria y arroz": "05dad046-7a21-57cd-a526-0c07cee5703d",
-  "sopa de pavo, zapallito y mote de trigo":
-      "9649e492-c5d5-569e-8a2a-e6326a8b226e",
-  "sopa de pavo, tomate y yuca": "9161518b-e3aa-5ee7-ab8a-d651f13a44e2",
-  "sopa de lentejas, zapallo y quinua": "f10811e9-e82d-540d-98ec-b8c7b843c241",
-  "sopa de lentejas, papa y espinaca": "548ee033-a766-585f-b83c-79ee0b9d8a62",
-  "sopa de lentejas, zanahoria y arroz": "0d864583-302c-513a-9b48-8c769577f50b",
-  "sopa de lentejas, zapallito y mote de trigo":
-      "cada9c85-deaf-50ca-a412-30677faeebc3",
-  "sopa de lentejas, tomate y yuca": "73c1f723-f616-5caa-8e6d-6acbd977223d",
-  "sopa de garbanzos, zapallo y quinua": "bbe7c37c-31a1-5330-8975-312c75772f0b",
-  "sopa de garbanzos, papa y espinaca": "21ea5cd5-e127-5b20-9f2d-b7179cfc0c25",
-  "sopa de garbanzos, zanahoria y arroz":
-      "9b763223-595b-51f0-adbe-798ddefa8b38",
-  "sopa de garbanzos, zapallito y mote de trigo":
-      "26d07740-ba7f-5e00-9fc8-bd8ab953a5bb",
-  "sopa de garbanzos, tomate y yuca": "5c8aa2e3-cc2b-5d1d-b4a2-2e672fba287c",
-  "ensalada de quinua y palta con pollo":
-      "e08a7721-00a2-5842-9183-f5df66f6266f",
-  "ensalada de arroz y vainitas con pollo":
-      "4f11db96-156e-5ca0-abd4-f197fa19714d",
-  "ensalada de papa y tomate con pollo": "9d5d85c9-c3c2-50e8-8f60-5012ec82bc73",
-  "ensalada de garbanzos y pimiento con pollo":
-      "ad70507e-66d4-52e5-b1ce-02b9029764ba",
-  "ensalada de lentejas y zanahoria con pollo":
-      "dbb2d569-a08b-552f-b3ae-ca680fb856cb",
-  "ensalada de yuca y hojas verdes con pollo":
-      "0921be90-48e7-5edc-b426-ec2936909e06",
-  "ensalada de quinua y palta con huevo":
-      "eca0c9b6-b09c-5060-b31e-0ecc1caf2762",
-  "ensalada de arroz y vainitas con huevo":
-      "26f9a04c-6485-561b-ae01-f821f5912195",
-  "ensalada de papa y tomate con huevo": "4554f1b1-3ebc-51a5-ba09-78ae89c6f743",
-  "ensalada de garbanzos y pimiento con huevo":
-      "3088ca29-ee9e-56c9-8c5d-26262c46e982",
-  "ensalada de lentejas y zanahoria con huevo":
-      "9970cc7b-5dc4-5029-bd12-7c9ae336304f",
-  "ensalada de yuca y hojas verdes con huevo":
-      "7f2b4c61-aa1a-53b4-83b3-fdd7f4aeb9da",
-  "ensalada de quinua y palta con bonito":
-      "7bce431b-3309-5b22-ab31-5f6901f5948a",
-  "ensalada de arroz y vainitas con bonito":
-      "d4660790-695e-5988-9c94-99416c7012d4",
-  "ensalada de papa y tomate con bonito":
-      "cd728c1d-0b7e-523e-a836-e490a0b396d5",
-  "ensalada de garbanzos y pimiento con bonito":
-      "6a19d74e-3f74-5ee0-b99f-bdb2708427cb",
-  "ensalada de lentejas y zanahoria con bonito":
-      "3be064c1-1d1e-56ea-8194-c66f72bb4779",
-  "ensalada de yuca y hojas verdes con bonito":
-      "54d21cae-2729-57d5-94fb-efea1b3eaea5",
-  "ensalada de quinua y palta con queso fresco":
-      "6b9c66a2-1da5-54f1-a5dc-2a676e9bff75",
-  "ensalada de arroz y vainitas con queso fresco":
-      "b8c06827-1a58-571e-b696-00656eb20442",
+  "bonito en papillote con camote y zapallo y coliflor":
+      "ce7e4ecb-c8a5-59e0-9a74-80c2c85c91a8",
+  "pimiento relleno de frejol negro, cebada y champiñones y espinaca":
+      "6091b987-e1f3-54c0-a909-12a2785c34da",
+  "plato tibio de garbanzos, quinua y arvejas y choclo":
+      "f559d983-1642-5872-b38d-534e34145953",
+  "puré de papa amarilla con pavo y zapallito y zanahoria":
+      "b311c5dc-05f7-55dd-8028-654ab9b2bcbc",
+  "queso fresco con fresa, piña y maní": "21b580a2-e6f2-5688-afd0-a78dfe1a6e44",
+  "quinua con leche, mango, durazno y almendras":
+      "9eab298c-15a7-548b-9bc5-27f6bbd5b3fe",
+  "bol de quinua y yogur con piña, naranja y nueces":
+      "18b18890-744b-562c-bdf4-bd6e5a3524fc",
+  "rollitos de lentejas, cebada y vainitas y champiñones":
+      "13e2a35f-02f7-5ff6-935d-2d34b3a97620",
+  "sopa de garbanzos, cebada y vainitas y champiñones":
+      "07e73206-14f9-5aff-bc90-46ec461942fa",
+  "tortilla de zapallo y coliflor con camote y queso fresco":
+      "727c2ec1-8f28-52e5-be5f-696017a62d10",
+  "tortitas de frejol negro con mote de trigo y tomate y espinaca":
+      "b5793ac1-2ce8-5e72-bf14-8f1e4cc8eb81",
+  "yogur en capas con piña, durazno y nueces":
+      "c04e4243-08ce-5182-a16b-01a8b18cbd26",
+  "zapallito relleno de pallares, cebada y vainitas y champiñones":
+      "1ec75223-47ad-5373-a9b5-a6b3601cb6d5",
+  "avena cremosa de papaya, plátano y nueces":
+      "b6a563d7-6cd5-5eaf-b44a-df45140fcbbc",
+  "batido de fresa, papaya y nueces con avena":
+      "e02cd447-6921-571d-b521-6e8a6ef6bdfd",
+  "bowl de pavo, quinua y vainitas y champiñones con palta":
+      "04c2a4fe-65d2-5b3a-9006-9bfb1599eb72",
+  "brochetas de pollo, arroz y champiñones y espinaca":
+      "dc3e3c07-90a2-52f0-8080-ff538268a9d8",
+  "crema de zapallo con frejol canario, mote de trigo y zanahoria y vainitas":
+      "9cef89fb-ce4b-579b-9700-6c4f59cf9a2b",
+  "ensalada de pallares, mote de trigo y vainitas y champiñones":
+      "51942d9e-cfaa-5d46-ba68-4c945d94bf4b",
+  "fruta tibia de durazno, plátano y maní con yogur":
+      "f7b6e99d-7a17-5da3-b5ac-39fb2da37ab4",
+  "guiso de garbanzos, mote de trigo y champiñones y espinaca":
+      "b750f280-887a-5556-9e1b-c6ecdaff7117",
+  "bonito en papillote con arroz y champiñones y espinaca":
+      "2ad4c8e8-5566-5f01-9862-ab489ef4d4af",
+  "pimiento relleno de garbanzos, mote de trigo y betarraga y tomate":
+      "9229356e-716b-55e9-9cae-a487f38fb3fd",
+  "plato tibio de pavo, papa amarilla y vainitas y champiñones":
+      "ad962fcf-1ea2-5b4b-8703-8a39ef4d5fea",
+  "puré de camote con bonito y zapallo y coliflor":
+      "735eb196-ab77-5d98-be75-6be49058da64",
+  "queso fresco con durazno, mandarina y almendras":
+      "b7c7014b-6e4f-546e-86f7-655a749e97c9",
+  "quinua con leche, manzana, papaya y almendras":
+      "ea7f4862-6a05-543c-99d1-1b97f28cd1f4",
+  "bol de quinua y yogur con fresa, mandarina y nueces":
+      "acf936eb-e58a-5d15-b533-158c74e6c015",
+  "rollitos de res, quinua y zanahoria y vainitas":
+      "f471a496-2246-5fa2-9a0e-26873153dd3d",
+  "sopa de pollo, mote de trigo y coliflor y pimiento verde":
+      "e61e81ab-0f85-5ea3-8ca7-91aa53921fbb",
+  "tortilla de zapallito y zanahoria con quinua y queso fresco":
+      "ef9ee603-b71b-5915-8dc6-355a6a0c18dd",
+  "tortitas de arveja partida con mote de trigo y zanahoria y vainitas":
+      "d2b661b3-6865-5cef-82a8-b43c716d5955",
+  "yogur en capas con piña, naranja y nueces":
+      "4090d21f-2198-5a3c-9074-cc500fc3f446",
+  "zapallito relleno de lentejas, cebada y arvejas y choclo":
+      "84f8c63b-0b29-503f-a1e3-32d524640696",
+  "avena cremosa de mango, papaya y almendras":
+      "3aacc790-5bd4-50c8-af10-505058949b07",
+  "batido de papaya, durazno y maní con avena":
+      "3b1967bb-2aa3-5dc3-bbb4-57de11e959a4",
+  "bowl de pallares, mote de trigo y arvejas y choclo con palta":
+      "35786234-9616-53a8-9712-d9129702c82c",
+  "brochetas de res, camote y champiñones y espinaca":
+      "c18c560d-cff0-5699-9ada-544f77e13aaa",
+  "crema de zapallo con pallares, arroz y zapallito y zanahoria":
+      "4c8e16f2-58c0-52cb-94d2-a1ce54ec523d",
+  "ensalada de queso fresco, quinua y arvejas y choclo":
+      "64198fbf-8e36-5a53-9578-b81599edb52e",
+  "fruta tibia de mango, piña y nueces con yogur":
+      "de54b2c0-081b-5775-b054-644b6acd4c4d",
+  "guiso de frejol negro, quinua y arvejas y choclo":
+      "fe0d903a-44ab-5372-894b-16c324dafcaf",
+  "bonito en papillote con arroz y vainitas y champiñones":
+      "70ebc947-d765-5ae1-b89e-028383fe13a0",
+  "pimiento relleno de pallares, quinua y zanahoria y vainitas":
+      "785e5717-7528-5f6c-87ad-6cacea8d5ddd",
+  "plato tibio de pollo, mote de trigo y champiñones y espinaca":
+      "d4bfe35a-10b4-56af-a111-ff579c9e12cc",
+  "puré de camote con garbanzos y tomate y espinaca":
+      "cffce4e8-5045-5656-b89f-a9a84a34bdfe",
+  "queso fresco con manzana, mandarina y maní":
+      "a522fe46-4fdb-514f-9d4c-00ee472374f3",
+  "quinua con leche, fresa, plátano y almendras":
+      "4510af60-5887-56a3-a95e-8b875e108688",
+  "bol de quinua y yogur con fresa, papaya y almendras":
+      "c2dbdfe3-e1e1-5310-8df2-85b55ed413a5",
+  "rollitos de lentejas, mote de trigo y coliflor y pimiento verde":
+      "3c3e4940-a771-5d39-bd54-5e9953caebfb",
+  "sopa de lentejas, papa amarilla y arvejas y choclo":
+      "90d6bc23-cd1b-51ca-9ae1-eb0e08dd8616",
+  "tortilla de arvejas y choclo con mote de trigo y queso fresco":
+      "01b1e113-2b78-554e-98ac-8e7ebc276a7c",
+  "tortitas de frejol blanco con mote de trigo y coliflor y pimiento verde":
+      "30a25940-9311-59ef-bec2-58512d490dcc",
+  "yogur en capas con papaya, durazno y maní":
+      "9769c6d9-63bd-5726-935f-017dc3e79314",
+  "zapallito relleno de lentejas, mote de trigo y coliflor y pimiento verde":
+      "7d9cfc1a-f258-5809-b066-88deb0a7adab",
+  "avena cremosa de mango, plátano y almendras":
+      "61261f5a-963b-59a8-a1a7-4d1be1f78d54",
+  "batido de mango, durazno y almendras con avena":
+      "0cf2c3b2-9682-59c9-9351-5b1911ee6fd8",
+  "bowl de res, quinua y zapallo y coliflor con palta":
+      "75616ee1-e495-5c20-8b4b-273e82d22182",
+  "brochetas de pavo, camote y arvejas y choclo":
+      "4478bbe6-a7d1-51ab-bbac-27e7c1221ce6",
+  "crema de zapallo con frejol canario, cebada y champiñones y espinaca":
+      "e87a0da3-e6f4-5e76-9da5-e69a807bb9af",
+  "ensalada de pallares, quinua y coliflor y pimiento verde":
+      "f0970a7b-14b7-5bbc-9dd8-5ff4e0d9d4b0",
+  "fruta tibia de piña, durazno y maní con yogur":
+      "143797a6-4d8a-5a4b-955a-4fb9a2b71493",
+  "guiso de garbanzos, cebada y champiñones y espinaca":
+      "5451839c-e5a2-5149-b3a7-635cd1284df6",
+  "bonito en papillote con quinua y tomate y espinaca":
+      "3981b874-eb75-5bc7-a675-4b1098588e60",
+  "pimiento relleno de pallares, arroz y coliflor y pimiento verde":
+      "24c25756-6226-5dd2-97c8-dda222747ac1",
+  "plato tibio de res, yuca y betarraga y tomate":
+      "bf5f4393-9722-5880-85b1-870f365130c7",
+  "puré de camote con bonito y vainitas y champiñones":
+      "3aff41a1-4a19-53ef-95d3-8d16b973f17d",
+  "queso fresco con papaya, durazno y maní":
+      "977e60d4-d7dc-5664-8a41-c961cc1907b7",
+  "quinua con leche, manzana, papaya y nueces":
+      "15ea7534-7f49-57db-9a3e-3087a7b8f6ea",
+  "bol de quinua y yogur con mango, naranja y maní":
+      "d6318a0d-f86c-53e6-b76f-2892b8e5bbd3",
+  "rollitos de huevo sancochado, arroz y zapallo y coliflor":
+      "7087a76b-d335-595f-8a3d-55848bd5b8d7",
+  "sopa de bonito, quinua y champiñones y espinaca":
+      "b2f18d65-ec01-5c25-bd3a-a52587387445",
+  "tortilla de tomate y espinaca con yuca y queso fresco":
+      "cd7672cc-974f-55aa-b709-ab23945b3e8e",
+  "tortitas de frejol blanco con quinua y betarraga y tomate":
+      "aa8105ca-4b4f-5a9d-88cf-5033e2e02669",
+  "yogur en capas con mango, naranja y almendras":
+      "f6dc2527-a0d0-5434-a42f-0ec181cf07af",
+  "zapallito relleno de res, arroz y vainitas y champiñones":
+      "0ca8d645-9c86-519e-9418-a84f535aa9de",
+  "avena cremosa de fresa, manzana y nueces":
+      "f60bba64-21cd-50e3-ae16-2b4cc2db27bc",
+  "batido de papaya, durazno y almendras con avena":
+      "09cb7ac7-1f65-5b96-9f9c-21782be66e43",
+  "bowl de res, mote de trigo y zanahoria y vainitas con palta":
+      "e97144f0-bc4b-590f-a086-12b030868c31",
+  "brochetas de res, quinua y champiñones y espinaca":
+      "e031f117-0f95-5729-b755-43155026ead4",
+  "crema de zapallo con frejol negro, cebada y champiñones y espinaca":
+      "e68f6597-8dfa-53a1-a827-f453f9ee4d3d",
+  "ensalada de pavo, arroz y vainitas y champiñones":
+      "b2ff0032-0290-5527-ae4b-40e72af0c7ed",
+  "fruta tibia de mango, plátano y nueces con yogur":
+      "e8ba2511-de36-5540-be6f-c9cd6e4acc11",
+  "guiso de arveja partida, cebada y champiñones y espinaca":
+      "c28931a2-9117-5861-b467-bca275f15c6a",
+  "bonito en papillote con quinua y vainitas y champiñones":
+      "317d3c1d-0030-5b27-8bb6-9a9a0802ed16",
+  "pimiento relleno de bonito, cebada y zapallito y zanahoria":
+      "d76c6a3c-c2a4-5edc-9d3f-f97ae50421a6",
+  "plato tibio de pollo, camote y coliflor y pimiento verde":
+      "785cbcb0-04d9-51d6-8b21-49ee58ad2f83",
+  "puré de yuca con pallares y arvejas y choclo":
+      "99b4648b-5e4f-58a4-a866-501666ac5a27",
+  "queso fresco con durazno, naranja y nueces":
+      "e6b0813d-30db-55cc-af2c-c829f1de34e4",
+  "quinua con leche, manzana, papaya y maní":
+      "9a3fa85a-3892-51b3-91b2-e15b904fdb0f",
+  "bol de quinua y yogur con papaya, naranja y nueces":
+      "57b6f937-ae01-5a40-9f21-cdcc87ef2c83",
+  "rollitos de huevo sancochado, quinua y tomate y espinaca":
+      "0f0c8a97-8f4d-5149-9231-e7a3bc64508b",
+  "sopa de pavo, yuca y coliflor y pimiento verde":
+      "0ce42e98-57c8-516d-82e8-22225ef13b28",
+  "tortilla de vainitas y champiñones con quinua y queso fresco":
+      "f9d4343d-4a14-5968-b0eb-d56e08a1ac7a",
+  "tortitas de lentejas con quinua y tomate y espinaca":
+      "bf2de91f-b974-594b-b03b-bec9a236259e",
+  "yogur en capas con piña, mandarina y almendras":
+      "05c3ed6c-b71d-5300-ae44-6b5f564dba99",
+  "zapallito relleno de garbanzos, arroz y coliflor y pimiento verde":
+      "8c73a0a1-9885-597f-8387-7ae9147596c1",
+  "avena cremosa de manzana, papaya y almendras":
+      "983460c4-054c-53fd-90df-6001af3294ba",
+  "batido de manzana, mango y maní con avena":
+      "7df8690e-fb2c-5732-930e-88147d271e5f",
+  "bowl de queso fresco, arroz y tomate y espinaca con palta":
+      "a294cb76-cbb6-59b0-8a1f-1c39495cca70",
 };

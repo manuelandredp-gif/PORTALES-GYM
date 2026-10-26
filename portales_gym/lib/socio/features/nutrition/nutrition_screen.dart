@@ -1,6 +1,7 @@
 import 'meal_completion.dart';
 import 'shopping_list.dart';
 import 'recipe_photo.dart';
+import 'recipe_photo_credits.dart';
 import 'recipe_ingredient_row.dart';
 import '../../../core/errors/failure.dart';
 
@@ -566,10 +567,7 @@ class RecipePreparation extends StatelessWidget {
         child: RecipePhoto(recipe: recipe, height: 220),
       ),
       const SizedBox(height: 8),
-      Text(
-        'Foto ilustrativa; consulta las cantidades de tu receta.',
-        style: Theme.of(context).textTheme.bodySmall,
-      ),
+      RecipePhotoNotice(recipe: recipe),
       const SizedBox(height: 24),
       Text('Ingredientes', style: Theme.of(context).textTheme.titleLarge),
       for (final ingredient in recipe.ingredients)

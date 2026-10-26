@@ -46,6 +46,14 @@ class _RecipeCatalogScreenState extends ConsumerState<RecipeCatalogScreen> {
                       title: 'Recetas para tu día',
                       description: 'Ingredientes y preparación paso a paso. Tu plan aplica tus preferencias y alergias.',
                     ),
+                    if (ref.watch(recipeCatalogProvider).value
+                        case final recipes?)
+                      Padding(
+                        padding: const EdgeInsets.only(bottom: 16),
+                        child: Text(
+                          '${recipes.length} recetas con gramos y cálculo INS',
+                        ),
+                      ),
                     TextField(
                       decoration: const InputDecoration(
                         labelText: 'Buscar receta',

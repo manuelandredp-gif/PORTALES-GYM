@@ -5,6 +5,7 @@ import uuid
 from decimal import Decimal
 from pathlib import Path
 from nutrition_recipe_expansion import expand, refine_original, preparation_state
+from nutrition_recipe_catalog_1200 import expand_reviewed
 
 ROOT = Path(__file__).resolve().parents[1]
 DEST = ROOT / 'supabase/seed/nutrition'
@@ -127,6 +128,9 @@ def main():
     assert len(recipes) == 250
     assert len({r['slug'] for r in recipes}) == 250
     assert len({tuple(sorted((i['source_code'], i['grams']) for i in r['ingredients'])) for r in recipes}) == 250
+    expand_reviewed(recipe, recipes, by_code)
+    assert len(recipes) == 1200
+    assert len({r['slug'] for r in recipes}) == 1200
     reviewed = sorted({i['source_code'] for r in recipes for i in r['ingredients']})
     for code in reviewed:
       f = by_code[code]
@@ -150,6 +154,8 @@ def main():
         i['kcal']=float(Decimal(str(i['kcal_per_100g']))*Decimal(str(i['grams']))/100/Decimal(str(r['servings'])))
       statements.append('insert into public.recipe_library(id,slug,name,meal_types,servings,minutes,instructions,tags,status) values('+','.join([sql(rid),sql(r['slug']),sql(r['name']),array(r['meal_types'])+'::public.meal_type[]',str(r['servings']),str(r['minutes']),array(r['instructions']),array(r['tags']),"'published'"])+') on conflict(slug) do update set name=excluded.name,meal_types=excluded.meal_types,servings=excluded.servings,minutes=excluded.minutes,instructions=excluded.instructions,tags=excluded.tags,status=excluded.status;')
       statements.append('update public.recipe_library set difficulty='+sql(r['difficulty'])+',recommended_goals='+array(r['recommended_goals'])+' where id='+sql(rid)+';')
+      if r.get('instructions_source'):
+        statements.append('update public.recipe_library set instructions_source='+sql(r['instructions_source'])+' where id='+sql(rid)+';')
       food_ids=[uid('ins:'+i['source_code']) for i in r['ingredients']]
       # Quita ingredientes obsoletos: los que ya no pertenecen a la receta.
       statements.append('delete from public.recipe_ingredients where recipe_id='+sql(rid)+' and food_id not in ('+','.join(sql(fid) for fid in food_ids)+');')
