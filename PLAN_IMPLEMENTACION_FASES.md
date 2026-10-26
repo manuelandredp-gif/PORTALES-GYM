@@ -406,3 +406,4 @@
 - [x] 21 fotos reales con licencia compartidas por familia, aviso y créditos; 250 originales preservadas. Sin nueva generación IA.
 - [x] Paginación 24×50, concurrencia máxima cuatro, sesión y catálogo íntegro; presentación diferida y pruebas de fotos/accesibilidad 100/200%.
 - [x] Publicación exclusiva de datos dev en lotes de borradores y activación atómica; SQL real con rollback y API autenticada 1200/31 detalles pasan. Sin nuevas migraciones ni cambios en miembros/planes.
+- [x] Analyze sin incidencias y 261 tests actuales; release ARM64/ARM32 compilado, fotos/miniaturas y firma de actualización verificados. Informe/APKs entregados; instalación física pendiente del usuario.
