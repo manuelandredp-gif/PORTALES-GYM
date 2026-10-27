@@ -1,4 +1,5 @@
 import 'package:flutter/services.dart';
+import 'package:portales_gym/data/providers.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:portales_gym/design_system/design_system.dart';
@@ -194,6 +195,9 @@ void main() {
         ProviderScope(
           overrides: [
             recipeCatalogProvider.overrideWith((_) async => catalog),
+            identidadSesionProvider.overrideWith((_) async* {
+              yield 'preview-user';
+            }),
             recipeDetailProvider.overrideWith(
               (_, id) async => catalog.singleWhere((r) => r.id == id),
             ),
@@ -239,6 +243,12 @@ void main() {
       await tester.tap(card);
       await tester.pumpAndSettle();
       expect(find.byType(RecipeDetailScreen), findsOneWidget);
+      await tester.scrollUntilVisible(
+        find.byType(RecipePhoto),
+        200,
+        scrollable: find.byType(Scrollable).first,
+      );
+      await tester.pumpAndSettle();
       expect(
         tester.widget<RecipePhoto>(find.byType(RecipePhoto)).recipe.id,
         searchedRecipe.id,

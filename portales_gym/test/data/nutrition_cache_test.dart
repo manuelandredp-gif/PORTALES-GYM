@@ -127,6 +127,11 @@ void main() {
     addTearDown(db.close);
     await db.write('member-a:gym-a', 'nutrition', {'id': 'old'});
     await db.write('member-a:gym-a', 'weights', {'rows': []});
+    await db.write('member-a:gym-a', 'extra_foods_v1', {'rows': []});
+    await db.write('member-a:gym-a', 'meal_extras:2026-10-26', {'rows': []});
+    await db.write('member-b:gym-a', 'meal_extras:2026-10-26', {
+      'rows': ['other'],
+    });
     await db.write('member-b:gym-a', 'nutrition', {'id': 'other'});
     await db.write('member-a:gym-a', 'recipe_favorites', {
       'ids': ['r'],
@@ -134,6 +139,12 @@ void main() {
     await db.invalidateNutritionForMember('member-a', weightsChanged: true);
     expect(await db.read('member-a:gym-a', 'nutrition'), isNull);
     expect(await db.read('member-a:gym-a', 'weights'), isNull);
+    expect(await db.read('member-a:gym-a', 'extra_foods_v1'), isNull);
+    expect(await db.read('member-a:gym-a', 'meal_extras:2026-10-26'), isNull);
+    expect(
+      (await db.read('member-b:gym-a', 'meal_extras:2026-10-26'))!['rows'],
+      ['other'],
+    );
     expect((await db.read('member-b:gym-a', 'nutrition'))!['id'], 'other');
     expect((await db.read('member-a:gym-a', 'recipe_favorites'))!['ids'], [
       'r',

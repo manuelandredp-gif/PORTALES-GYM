@@ -5,6 +5,7 @@ import 'favorite_button.dart';
 import '../../../core/models/recipe_filter.dart';
 import '../../../core/domain/services/recipe_discovery.dart';
 import 'recipe_photo.dart';
+import 'meal_extras_editor.dart';
 
 import 'package:flutter/material.dart';
 
@@ -292,6 +293,23 @@ class RecipeDetailScreen extends ConsumerWidget {
                 '${recipe.kcalForPortion(1).toStringAsFixed(2)} kcal por porción base · ${recipe.minutes} min',
               ),
               const SizedBox(height: 20),
+              ExpansionTile(
+                title: const Text('Personalizar porción'),
+                leading: const Icon(Icons.add_circle_outline),
+                children: [
+                  MealExtrasEditor(
+                    key: ValueKey(
+                      '${ref.watch(identidadSesionProvider).value}:${recipe.id}',
+                    ),
+                    meal: PlannedMeal(
+                      id: recipe.id,
+                      type: recipe.mealTypes.firstOrNull ?? 'almuerzo',
+                      recipe: recipe,
+                      multiplier: 1,
+                    ),
+                  ),
+                ],
+              ),
               RecipePreparation(recipe: recipe),
             ],
           ),

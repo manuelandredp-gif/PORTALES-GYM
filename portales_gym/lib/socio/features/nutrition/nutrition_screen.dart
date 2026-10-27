@@ -3,6 +3,11 @@ import 'shopping_list.dart';
 import 'recipe_photo.dart';
 import 'recipe_photo_credits.dart';
 import 'recipe_ingredient_row.dart';
+import 'meal_extras_editor.dart';
+import 'nutrition_extras.dart';
+import '../../../core/models/meal_extra.dart';
+import '../../../core/errors/result.dart';
+import '../../../data/providers.dart';
 import '../../../core/errors/failure.dart';
 
 import 'dart:async';
@@ -79,8 +84,27 @@ class _NutritionScreenState extends ConsumerState<NutritionScreen> {
           ],
         ),
         data: (state) {
-          final plan = state.plan?.forDay(_date.weekday);
-          final day = state.plan?.day(_date.weekday);
+          final selectedDate = _date;
+          final start = nutritionDateKey(nutritionWeekStart(selectedDate));
+          final additions = state.plan == null
+              ? null
+              : ref.watch(mealExtrasProvider(start));
+          if (additions?.isLoading == true) {
+            return const Center(child: CircularProgressIndicator());
+          }
+          if (additions?.hasError == true) {
+            return _ExtrasLoadError(
+              onRetry: () => ref.invalidate(mealExtrasProvider(start)),
+            );
+          }
+          final plan = state.plan == null
+              ? null
+              : personalPlanForDate(
+                  state.plan!,
+                  selectedDate,
+                  additions?.value ?? [],
+                );
+          final day = state.plan?.day(selectedDate.weekday);
           return MobilePage(
             children: [
               Row(
@@ -119,12 +143,12 @@ class _NutritionScreenState extends ConsumerState<NutritionScreen> {
                 ],
               ),
               Text(
-                '${state.plan?.week.isNotEmpty == true ? 'Plan semanal' : 'Vista del plan vigente'} · ${_date.day}/${_date.month}/${_date.year}',
+                '${state.plan?.week.isNotEmpty == true ? 'Plan semanal' : 'Vista del plan vigente'} · ${selectedDate.day}/${selectedDate.month}/${selectedDate.year}',
                 style: Theme.of(context).textTheme.bodySmall,
               ),
               const SizedBox(height: 12),
               _PlanWeek(
-                selected: _date,
+                selected: selectedDate,
                 week: state.plan?.week ?? [],
                 onChanged: (date) => setState(() => _selectedDate = date),
               ),
@@ -166,8 +190,7 @@ class _NutritionScreenState extends ConsumerState<NutritionScreen> {
                     children: [
                       MealCompletion(
                         meal: meal,
-                        date:
-                            '${_date.year}-${_date.month.toString().padLeft(2, '0')}-${_date.day.toString().padLeft(2, '0')}',
+                        date: nutritionDateKey(selectedDate),
                       ),
                       RecipePhotoCard(
                         recipe: meal.recipe,
@@ -177,8 +200,9 @@ class _NutritionScreenState extends ConsumerState<NutritionScreen> {
                             day?['training'] == true && meal.type == 'snack'
                             ? 'Recuperación después de entrenar · ${day?['slot']}'
                             : '${_mealName(meal.type)} · Foto ilustrativa',
-                        onTap: () =>
-                            context.push('/nutricion/comida/${meal.id}'),
+                        onTap: () => context.push(
+                          '/nutricion/comida/${meal.id}?date=${nutritionDateKey(selectedDate)}',
+                        ),
                       ),
                     ],
                   ),
@@ -331,6 +355,10 @@ class _NutritionNumbers extends StatelessWidget {
         style: Theme.of(context).textTheme.titleMedium,
       ),
       const SizedBox(height: 12),
+      if (plan.meals.any((meal) => meal.extras.isNotEmpty))
+        const Text(
+          'Incluye tus ingredientes extra guardados. El objetivo diario no cambia.',
+        ),
       LayoutBuilder(
         builder: (context, constraints) {
           final ring = _PlanEnergy(plan: plan);
@@ -478,80 +506,168 @@ class _MacroBar extends StatelessWidget {
 }
 
 class MealDetailScreen extends ConsumerWidget {
-  const MealDetailScreen({super.key, required this.mealId});
+  const MealDetailScreen({super.key, required this.mealId, this.date});
   final String mealId;
+  final DateTime? date;
   @override
-  Widget build(BuildContext context, WidgetRef ref) => Scaffold(
-    appBar: AppBar(title: const Text('Tu comida')),
-    body: ref
-        .watch(nutritionControllerProvider)
-        .when(
-          loading: () => const Center(child: CircularProgressIndicator()),
-          error: (_, _) =>
-              const Center(child: Text('No se pudo cargar la comida.')),
-          data: (value) {
-            final meals =
-                value.plan?.allMeals
-                    .where((meal) => meal.id == mealId)
-                    .toList() ??
-                [];
-            if (meals.isEmpty) {
-              return const Center(
-                child: Text('Esta comida ya no pertenece al plan activo.'),
-              );
-            }
-            final meal = meals.first;
-            return MobilePage(
-              children: [
-                RecipeTitle(name: meal.recipe.name),
-                Text(
-                  '${meal.kcal.toStringAsFixed(2)} kcal · P ${meal.protein.toStringAsFixed(1)} g · C ${meal.carbs.toStringAsFixed(1)} g · G ${meal.fat.toStringAsFixed(1)} g',
-                ),
-                const SizedBox(height: 20),
-                RecipePreparation(
-                  recipe: meal.recipe,
-                  multiplier: meal.multiplier,
-                ),
-                const SizedBox(height: 20),
-                if (value.message != null) Text(value.message!),
-                Text(
-                  'Sustituir por una receta compatible',
-                  style: Theme.of(context).textTheme.titleLarge,
-                ),
-                ref
-                    .watch(recipeRecommendationsProvider(meal.type))
-                    .when(
-                      loading: () => const LinearProgressIndicator(),
-                      error: (_, _) =>
-                          const Text('No se pudieron cargar las alternativas.'),
-                      data: (recipes) => Column(
-                        children: [
-                          for (final recipe in recipes.where(
-                            (r) => r.id != meal.recipe.id,
-                          ))
-                            RecipePhotoCard(
-                              recipe: recipe,
-                              detail:
-                                  '${recipe.kcalForPortion(1).toStringAsFixed(2)} kcal por porción base',
-                              caption: 'Sustituir por esta receta · Foto ilustrativa',
-                              onTap: value.busy
-                                  ? null
-                                  : () => unawaited(
-                                      ref
-                                          .read(
-                                            nutritionControllerProvider
-                                                .notifier,
-                                          )
-                                          .substitute(mealId, recipe.id),
-                                    ),
-                            ),
-                        ],
-                      ),
+  Widget build(BuildContext context, WidgetRef ref) {
+    final selectedDate =
+        date ??
+        gymToday(
+          ref.read(clockProvider),
+          timezone:
+              ref.read(memberContextProvider).value?.gymTimezone ??
+              'America/Lima',
+        );
+    final start = nutritionDateKey(nutritionWeekStart(selectedDate));
+    return Scaffold(
+      appBar: AppBar(title: const Text('Tu comida')),
+      body: ref
+          .watch(nutritionControllerProvider)
+          .when(
+            loading: () => const Center(child: CircularProgressIndicator()),
+            error: (_, _) =>
+                const Center(child: Text('No se pudo cargar la comida.')),
+            data: (value) {
+              final additions = ref.watch(mealExtrasProvider(start));
+              if (additions.isLoading) {
+                return const Center(child: CircularProgressIndicator());
+              }
+              if (additions.hasError) {
+                return _ExtrasLoadError(
+                  onRetry: () => ref.invalidate(mealExtrasProvider(start)),
+                );
+              }
+              final plan = value.plan == null
+                  ? null
+                  : personalPlanForDate(
+                      value.plan!,
+                      selectedDate,
+                      additions.value ?? [],
+                    );
+              final meals =
+                  plan?.meals.where((meal) => meal.id == mealId).toList() ?? [];
+              if (meals.isEmpty) {
+                return const Center(
+                  child: Text('Esta comida ya no pertenece al plan activo.'),
+                );
+              }
+              final meal = meals.first;
+              return MobilePage(
+                children: [
+                  RecipeTitle(name: meal.recipe.name),
+                  Text(
+                    '${meal.kcal.toStringAsFixed(2)} kcal · P ${meal.protein.toStringAsFixed(1)} g · C ${meal.carbs.toStringAsFixed(1)} g · G ${meal.fat.toStringAsFixed(1)} g',
+                  ),
+                  const SizedBox(height: 20),
+                  ExpansionTile(
+                    title: const Text('Ingredientes extra'),
+                    subtitle: Text(
+                      '${meal.extras.length} añadidos · ${nutritionDateKey(selectedDate)}',
                     ),
-              ],
-            );
-          },
-        ),
+                    leading: const Icon(Icons.add_circle_outline),
+                    children: [
+                      MealExtrasEditor(
+                        key: ValueKey(
+                          '${plan!.id}:$mealId:${nutritionDateKey(selectedDate)}',
+                        ),
+                        meal: meal,
+                        otherMealsKcal: plan.actualKcal - meal.kcal,
+                        targetKcal: plan.targetKcal,
+                        onReload: () {
+                          ref.invalidate(nutritionControllerProvider);
+                          ref.invalidate(mealExtrasProvider(start));
+                        },
+                        onSave: (extras) async {
+                          final uid = ref.read(identidadSesionProvider).value;
+                          final repo = ref.read(
+                            nutritionExtrasRepositoryProvider,
+                          );
+                          if (uid == null || repo == null) {
+                            return const Fallo(SesionNecesaria());
+                          }
+                          final result = await repo.saveMealExtras(
+                            planId: plan.id,
+                            date: nutritionDateKey(selectedDate),
+                            mealId: mealId,
+                            recipeId: meal.recipe.id,
+                            extras: extras,
+                          );
+                          if (!context.mounted) {
+                            return const Fallo(SesionNecesaria());
+                          }
+                          if (ref.read(identidadSesionProvider).value != uid) {
+                            return const Fallo(SesionNecesaria());
+                          }
+                          if (result.esExito) {
+                            ref.invalidate(mealExtrasProvider(start));
+                          }
+                          return result;
+                        },
+                      ),
+                    ],
+                  ),
+                  RecipePreparation(
+                    recipe: meal.recipe,
+                    multiplier: meal.multiplier,
+                  ),
+                  const SizedBox(height: 20),
+                  if (value.message != null) Text(value.message!),
+                  Text(
+                    'Sustituir por una receta compatible',
+                    style: Theme.of(context).textTheme.titleLarge,
+                  ),
+                  ref
+                      .watch(recipeRecommendationsProvider(meal.type))
+                      .when(
+                        loading: () => const LinearProgressIndicator(),
+                        error: (_, _) => const Text(
+                          'No se pudieron cargar las alternativas.',
+                        ),
+                        data: (recipes) => Column(
+                          children: [
+                            for (final recipe in recipes.where(
+                              (r) => r.id != meal.recipe.id,
+                            ))
+                              RecipePhotoCard(
+                                recipe: recipe,
+                                detail:
+                                    '${recipe.kcalForPortion(1).toStringAsFixed(2)} kcal por porción base',
+                                caption: 'Sustituir por esta receta · Foto ilustrativa',
+                                onTap: value.busy
+                                    ? null
+                                    : () => unawaited(
+                                        ref
+                                            .read(
+                                              nutritionControllerProvider
+                                                  .notifier,
+                                            )
+                                            .substitute(mealId, recipe.id),
+                                      ),
+                              ),
+                          ],
+                        ),
+                      ),
+                ],
+              );
+            },
+          ),
+    );
+  }
+}
+
+class _ExtrasLoadError extends StatelessWidget {
+  const _ExtrasLoadError({required this.onRetry});
+  final VoidCallback onRetry;
+  @override
+  Widget build(BuildContext context) => MobilePage(
+    children: [
+      const MobileHeading(
+        title: 'Tus ingredientes extra',
+        description: 'No pudimos comprobar los añadidos de esta semana.',
+      ),
+      FilledButton(onPressed: onRetry, child: const Text('Reintentar')),
+    ],
   );
 }
 
@@ -580,7 +696,7 @@ class RecipePreparation extends StatelessWidget {
       if (recipe.ingredients.isNotEmpty) ...[
         const Divider(),
         Text(
-          'Total de esta porción: ${recipe.kcalForPortion(multiplier).toStringAsFixed(2)} kcal',
+          'Receta base en esta porción: ${recipe.kcalForPortion(multiplier).toStringAsFixed(2)} kcal',
           style: Theme.of(context).textTheme.titleMedium,
         ),
         const Text('Suma de los ingredientes mostrados · Fuente: tablas INS'),

@@ -157,7 +157,10 @@ final socioRouterProvider = Provider<GoRouter>((ref) {
       ),
       GoRoute(
         path: '/nutricion/comida/:id',
-        builder: (_, s) => MealDetailScreen(mealId: s.pathParameters['id']!),
+        builder: (_, s) => MealDetailScreen(
+          mealId: s.pathParameters['id']!,
+          date: DateTime.tryParse(s.uri.queryParameters['date'] ?? ''),
+        ),
       ),
       GoRoute(
         path: '/rutinas/dia/:id',

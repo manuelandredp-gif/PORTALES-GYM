@@ -2,6 +2,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../core/errors/result.dart';
 import '../../../core/models/pantry.dart';
+import '../../../core/models/meal_extra.dart';
 import '../../../core/repositories/nutrition_extras_repository.dart';
 import '../../../data/providers.dart';
 import 'nutrition_controller.dart';
@@ -26,6 +27,21 @@ final pantryFoodsProvider = FutureProvider<List<Map<String, dynamic>>>((
   final repo = ref.watch(nutritionExtrasRepositoryProvider);
   return repo == null ? [] : _value(await repo.foods());
 }, retry: (_, _) => null);
+final extraFoodsProvider = FutureProvider.autoDispose<List<ExtraFood>>((
+  ref,
+) async {
+  ref.watch(identidadSesionProvider);
+  final repo = ref.watch(nutritionExtrasRepositoryProvider);
+  if (repo == null) return [];
+  return _value(await repo.extraFoods());
+}, retry: (_, _) => null);
+final mealExtrasProvider = FutureProvider.autoDispose
+    .family<List<Map<String, dynamic>>, String>((ref, start) async {
+      ref.watch(identidadSesionProvider);
+      final repo = ref.watch(nutritionExtrasRepositoryProvider);
+      if (repo == null) return [];
+      return _value(await repo.mealExtras(start));
+    }, retry: (_, _) => null);
 final pantryFoodIndexProvider = Provider<AsyncValue<List<PantryFood>>>(
   (ref) => ref
       .watch(pantryFoodsProvider)

@@ -1,3 +1,5 @@
+import 'meal_extra.dart';
+
 class RecipeIngredient {
   const RecipeIngredient({
     required this.name,
@@ -116,19 +118,32 @@ class PlannedMeal {
     required this.type,
     required this.recipe,
     required this.multiplier,
+    this.extras = const [],
   });
   final String id, type;
   final Recipe recipe;
   final double multiplier;
-  double get kcal => recipe.kcalForPortion(multiplier);
-  double get protein => recipe.protein * multiplier;
-  double get carbs => recipe.carbs * multiplier;
-  double get fat => recipe.fat * multiplier;
+  final List<MealExtra> extras;
+  double get extraKcal => extras.fold(0.0, (total, e) => total + e.kcal);
+  double get kcal => recipe.kcalForPortion(multiplier) + extraKcal;
+  double get protein =>
+      recipe.protein * multiplier +
+      extras.fold(0.0, (total, e) => total + e.protein);
+  double get carbs =>
+      recipe.carbs * multiplier +
+      extras.fold(0.0, (total, e) => total + e.carbs);
+  double get fat =>
+      recipe.fat * multiplier + extras.fold(0.0, (total, e) => total + e.fat);
   factory PlannedMeal.fromJson(Map<String, dynamic> json) => PlannedMeal(
     id: json['id'] as String,
     type: json['type'] as String,
     multiplier: _number(json['portion_multiplier']),
     recipe: Recipe.fromJson(Map<String, dynamic>.from(json['recipe'] as Map)),
+    extras: List.unmodifiable(
+      (json['extras'] as List? ?? const []).map(
+        (e) => MealExtra.fromJson(Map<String, dynamic>.from(e as Map)),
+      ),
+    ),
   );
 }
 
@@ -157,6 +172,92 @@ class NutritionPlan {
       : week.expand((d) => forDay(d['weekday'] as int).meals);
   Map<String, dynamic>? day(int weekday) =>
       week.where((d) => d['weekday'] == weekday).firstOrNull;
+  NutritionPlan withWeekExtras(
+    DateTime weekStart,
+    List<Map<String, dynamic>> rows,
+  ) {
+    List<Map<String, dynamic>> additions(String date, PlannedMeal meal) => rows
+        .where(
+          (r) =>
+              r['plan_id'] == id &&
+              r['date'] == date &&
+              r['meal_id'] == meal.id &&
+              r['recipe_id'] == meal.recipe.id,
+        )
+        .toList();
+    Map<String, dynamic> decorate(Map<String, dynamic> raw, String date) {
+      final meal = PlannedMeal.fromJson(raw);
+      return {...raw, 'extras': additions(date, meal)};
+    }
+
+    final decorated = [
+      for (final d in week)
+        {
+          ...d,
+          'meals': [
+            for (final m in d['meals'] as List)
+              decorate(
+                Map<String, dynamic>.from(m as Map),
+                nutritionDateKey(
+                  DateTime(
+                    weekStart.year,
+                    weekStart.month,
+                    weekStart.day + (d['weekday'] as int) - 1,
+                  ),
+                ),
+              ),
+          ],
+        },
+    ];
+    // Legacy daily plans have no weekday template; callers select their date.
+    return NutritionPlan(
+      id: id,
+      targetKcal: targetKcal,
+      targetProtein: targetProtein,
+      targetCarbs: targetCarbs,
+      targetFat: targetFat,
+      meals: meals,
+      policyId: policyId,
+      policyVersion: policyVersion,
+      week: decorated,
+      pantryFoodIds: pantryFoodIds,
+    );
+  }
+
+  NutritionPlan withDailyExtras(
+    DateTime date,
+    List<Map<String, dynamic>> rows,
+  ) => NutritionPlan(
+    id: id,
+    targetKcal: targetKcal,
+    targetProtein: targetProtein,
+    targetCarbs: targetCarbs,
+    targetFat: targetFat,
+    policyId: policyId,
+    policyVersion: policyVersion,
+    week: week,
+    pantryFoodIds: pantryFoodIds,
+    meals: [
+      for (final meal in meals)
+        PlannedMeal(
+          id: meal.id,
+          type: meal.type,
+          recipe: meal.recipe,
+          multiplier: meal.multiplier,
+          extras: List.unmodifiable(
+            rows
+                .where(
+                  (r) =>
+                      r['plan_id'] == id &&
+                      r['date'] == nutritionDateKey(date) &&
+                      r['meal_id'] == meal.id &&
+                      r['recipe_id'] == meal.recipe.id,
+                )
+                .map(MealExtra.fromJson),
+          ),
+        ),
+    ],
+  );
   NutritionPlan forDay(int weekday) {
     final daily = day(weekday);
     if (daily == null) return this;
@@ -223,3 +324,13 @@ List<PlannedMeal> orderMealsForSlot(List<PlannedMeal> meals, String? slot) {
   return [...meals]
     ..sort((a, b) => order.indexOf(a.type).compareTo(order.indexOf(b.type)));
 }
+
+NutritionPlan personalPlanForDate(
+  NutritionPlan plan,
+  DateTime date,
+  List<Map<String, dynamic>> extras,
+) => plan.week.isEmpty
+    ? plan.withDailyExtras(date, extras)
+    : plan
+          .withWeekExtras(nutritionWeekStart(date), extras)
+          .forDay(date.weekday);

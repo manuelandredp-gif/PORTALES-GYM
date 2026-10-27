@@ -104,7 +104,7 @@ class LocalDatabase extends GeneratedDatabase {
     String uid, {
     bool weightsChanged = false,
   }) => customStatement(
-    "DELETE FROM cache WHERE (key='nutrition' OR (?=1 AND key='weights')) AND (scope=? OR substr(scope,1,?)=?)",
+    "DELETE FROM cache WHERE (key='nutrition' OR key='extra_foods_v1' OR substr(key,1,12)='meal_extras:' OR (?=1 AND key='weights')) AND (scope=? OR substr(scope,1,?)=?)",
     [weightsChanged ? 1 : 0, uid, uid.length + 1, '$uid:'],
   );
 

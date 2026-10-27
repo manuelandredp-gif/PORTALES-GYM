@@ -9,6 +9,90 @@ mixin _NutritionExtras implements NutritionExtrasRepository {
   Future<Result<void>> _write(String rpc, Map<String, Object?> params);
   Failure _failure(PostgrestException error);
   @override
+  Future<Result<List<ExtraFood>>> extraFoods() async {
+    final result = await _cachedRows(
+      'extra_foods_v1',
+      () async => (await client.rpc(
+        'get_recipe_extra_foods',
+        params: {'p_member': _uid},
+      ) as List).map((e) => Map<String, dynamic>.from(e as Map)).toList(),
+    );
+    if (result.falloOnull != null) return Fallo(result.falloOnull!);
+    return Exito(result.valorOnull!.map(ExtraFood.fromJson).toList());
+  }
+
+  @override
+  Future<Result<List<Map<String, dynamic>>>> mealExtras(
+    String weekStart,
+  ) async {
+    final result = await _cachedRows(
+      'meal_extras:$weekStart',
+      () async => (await client.rpc(
+        'get_member_meal_extras',
+        params: {'p_member': _uid, 'p_week_start': weekStart},
+      ) as List).map((e) => Map<String, dynamic>.from(e as Map)).toList(),
+    );
+    if (!result.esExito) return result;
+    try {
+      for (final row in result.valorOnull!) {
+        MealExtra.fromJson(row);
+      }
+    } catch (_) {
+      return const Fallo(
+        DatosInvalidos('No pudimos comprobar el cálculo de tus añadidos.'),
+      );
+    }
+    return result;
+  }
+
+  @override
+  Future<Result<void>> saveMealExtras({
+    required String planId,
+    required String date,
+    required String mealId,
+    required String recipeId,
+    required List<MealExtra> extras,
+  }) async {
+    final uid = _uid;
+    if (uid.isEmpty) return const Fallo(SesionNecesaria());
+    try {
+      final rows =
+          (await client
+                      .rpc(
+                        'set_member_meal_extras',
+                        params: {
+                          'p_member': uid,
+                          'p_plan': planId,
+                          'p_date': date,
+                          'p_meal': mealId,
+                          'p_recipe': recipeId,
+                          'p_extras': extras
+                              .map((e) => e.toWriteJson())
+                              .toList(),
+                        },
+                      )
+                      .timeout(const Duration(seconds: 20))
+                  as List)
+              .map((e) => Map<String, dynamic>.from(e as Map))
+              .toList();
+      if (_uid != uid ||
+          gymId != null && rows.any((row) => row['gym_id'] != gymId)) {
+        return const Fallo(SesionNecesaria());
+      }
+      for (final row in rows) {
+        MealExtra.fromJson(row);
+      }
+      final week = nutritionDateKey(nutritionWeekStart(DateTime.parse(date)));
+      await database.write(_scopeFor(uid), 'meal_extras:$week', {'rows': rows});
+      return _uid == uid ? Result.ok() : const Fallo(SesionNecesaria());
+    } on PostgrestException catch (error) {
+      return Fallo(_failure(error));
+    } catch (_) {
+      return const Fallo(NoSePudoGuardar());
+    }
+  }
+
+  @override
   Future<Result<List<Map<String, dynamic>>>> foods() =>
       _cachedRows('pantry_foods_v2', () async {
         final result = <Map<String, dynamic>>[];

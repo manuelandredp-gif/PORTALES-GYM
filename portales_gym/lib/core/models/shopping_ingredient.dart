@@ -24,6 +24,15 @@ List<ShoppingIngredient> shoppingIngredients(NutritionPlan plan) {
         grams,
       );
     }
+    for (final extra in meal.extras) {
+      if (plan.pantryFoodIds.contains(extra.food.id)) continue;
+      final key = '${extra.food.id}:${extra.food.state}';
+      quantities[key] = ShoppingIngredient(
+        extra.food.name,
+        extra.food.state,
+        (quantities[key]?.grams ?? 0) + extra.grams,
+      );
+    }
   }
   return quantities.values.toList()..sort((a, b) => a.name.compareTo(b.name));
 }
