@@ -31,7 +31,8 @@ def main():
             instructions += 'Identificación provisional; confirma el tipo y los seguros con el entrenador antes de utilizarla.'
         else:
             instructions += '\n'.join(e['instruction'] for e in m['exercises'])
-        video = m['videos'][0]['url'] if m['confidence'] == 'confirmed_from_placard' else None
+        # Research links remain provenance only. Runtime demos are bundled loops.
+        video = None
         values = [q(m['id'])+'::uuid','g',q(m['qr_code']),q(m['name']),q(m['brand_visible']),
                   q(m['zone'])+'::body_zone',"'por_verificar'::machine_status",q(instructions),q(video),
                   q(m['source_id']),q(json.dumps(m,ensure_ascii=False))+'::jsonb']

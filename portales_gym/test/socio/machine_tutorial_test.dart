@@ -2,42 +2,27 @@ import 'dart:convert';
 import 'dart:io';
 
 import 'package:flutter/material.dart';
-import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:portales_gym/admin/features/machines/machine_evidence_panel.dart';
-import 'package:portales_gym/shared/utils/external_tutorial.dart';
-import 'package:portales_gym/socio/features/machines/machine_screens.dart';
+import 'package:portales_gym/socio/features/machines/machine_animation.dart';
 
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
-  const channel = MethodChannel('pe.portalesgym/external_tutorial');
-  test('Only explicit HTTPS YouTube video links are accepted', () async {
-    var calls = 0;
-    TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger
-        .setMockMethodCallHandler(channel, (_) async {
-          calls++;
-          return true;
-        });
-    addTearDown(
-      () => TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger
-          .setMockMethodCallHandler(channel, null),
-    );
-    for (final value in [
-      'javascript:alert(1)',
-      'https://youtube.com.evil.test/watch?v=ON8kg47QpOY',
-      'https://user@youtube.com/watch?v=ON8kg47QpOY',
-      'http://youtube.com/watch?v=ON8kg47QpOY',
-      'https://youtube.com:8443/watch?v=ON8kg47QpOY',
-      'https://youtube.com/watch?v=bad',
-    ]) {
-      expect(await openTutorial(value), isFalse);
+  test('Confirmed equipment has six distinct bundled demonstrations', () {
+    final catalog = MachineAnimationCatalog.byCode;
+    expect(catalog['PORTALES-001'], hasLength(2));
+    expect(catalog['PORTALES-005'], hasLength(2));
+    expect(catalog.containsKey('PORTALES-002'), isFalse);
+    expect(catalog.containsKey('PORTALES-004'), isFalse);
+    final assets = catalog.values
+        .expand((clips) => clips)
+        .map((clip) => clip.asset)
+        .toSet();
+    expect(assets, hasLength(6));
+    for (final asset in assets) {
+      expect(File(asset).existsSync(), isTrue);
+      expect(File(asset).lengthSync(), greaterThan(1000));
     }
-    expect(calls, 0);
-    expect(
-      await openTutorial('https://www.youtube.com/watch?v=ON8kg47QpOY'),
-      isTrue,
-    );
-    expect(calls, 1);
   });
   testWidgets('YouTube tutorials never initialize the MP4 player', (
     tester,
@@ -52,10 +37,11 @@ void main() {
       ),
     );
     await tester.pumpAndSettle();
-    expect(find.text('Ver cómo se hace'), findsOneWidget);
+    expect(find.text('Ver cómo se hace'), findsNothing);
+    expect(find.text('Demostración no disponible.'), findsOneWidget);
     expect(
       find.text('Demostración externa de equipo equivalente'),
-      findsOneWidget,
+      findsNothing,
     );
     expect(tester.takeException(), isNull);
   });
@@ -86,7 +72,10 @@ void main() {
         expect(machine['operational_state'], 'not_verified');
         for (final v
             in (machine['videos'] as List).cast<Map<String, dynamic>>()) {
-          expect(tutorialUri(v['url'] as String), isNotNull);
+          expect(
+            v['url'],
+            startsWith('https://'),
+          ); // Research provenance retained, never opened by the UI.
         }
       }
     },

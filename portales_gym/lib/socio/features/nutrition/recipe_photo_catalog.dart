@@ -1,4 +1,4 @@
-// 1200 recetas; originales conservados y referencias reales con licencia.
+// 1200 recetas; asociaciones explícitas por receta y procedencia revisada.
 import 'recipe_photo_reference.dart';
 part 'recipe_photo_catalog_part_1.dart';
 part 'recipe_photo_catalog_part_2.dart';
@@ -46,9 +46,7 @@ abstract final class RecipePhotoCatalog {
   static String? asset(String id, String name) =>
       byId[id] ?? byId[byName[name.trim().toLowerCase()]];
   static RecipePhotoReference? reference(String id, String name) {
-    final resolved = byId.containsKey(id)
-        ? id
-        : byName[name.trim().toLowerCase()];
+    final resolved = byId.containsKey(id) ? id : byName[name.trim().toLowerCase()];
     return _photoReferences[_referenceFamilies[resolved]];
   }
 }

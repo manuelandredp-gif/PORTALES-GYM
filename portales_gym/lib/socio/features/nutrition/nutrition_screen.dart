@@ -111,6 +111,11 @@ class _NutritionScreenState extends ConsumerState<NutritionScreen> {
                     tooltip: 'Elegir día del plan',
                     icon: const Icon(Icons.calendar_month_outlined),
                   ),
+                  IconButton(
+                    onPressed: () => context.push('/despensa'),
+                    tooltip: 'Mis alimentos disponibles',
+                    icon: const Icon(Icons.kitchen_outlined),
+                  ),
                 ],
               ),
               Text(

@@ -1,4 +1,5 @@
 import 'nutrition.dart';
+import 'pantry.dart';
 
 class RecipeFilter {
   const RecipeFilter({
@@ -17,7 +18,7 @@ class RecipeFilter {
   final String? category, tag, goal;
   final bool favoritesOnly;
   bool matches(Recipe recipe, Set<String> favorites) =>
-      recipe.name.toLowerCase().contains(search.toLowerCase()) &&
+      pantrySearchText(recipe.name).contains(pantrySearchText(search)) &&
       (maxMinutes == null || recipe.minutes <= maxMinutes!) &&
       recipe.kcal >= minKcal &&
       recipe.kcal <= maxKcal &&

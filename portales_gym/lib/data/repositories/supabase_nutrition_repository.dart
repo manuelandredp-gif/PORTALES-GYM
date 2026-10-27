@@ -8,6 +8,7 @@ import '../../core/errors/failure.dart';
 import '../../core/errors/result.dart';
 import '../../core/models/achievement.dart';
 import '../../core/models/nutrition.dart';
+import '../../core/models/pantry.dart';
 import '../../core/repositories/nutrition_repository.dart';
 import '../local/local_database.dart';
 import '../services/recipe_catalog_loader.dart';

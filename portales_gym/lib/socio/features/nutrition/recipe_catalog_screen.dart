@@ -3,6 +3,7 @@ import '../../../core/domain/services/nutrition_calculator.dart';
 import 'nutrition_extras.dart';
 import 'favorite_button.dart';
 import '../../../core/models/recipe_filter.dart';
+import '../../../core/domain/services/recipe_discovery.dart';
 import 'recipe_photo.dart';
 
 import 'package:flutter/material.dart';
@@ -185,22 +186,25 @@ class _RecipeCatalogScreenState extends ConsumerState<RecipeCatalogScreen> {
                     ),
                   ),
                   data: (recipes) {
-                    final filtered = recipes
-                        .where(
-                          (r) =>
-                              RecipeFilter(
-                                search: _search,
-                                maxMinutes: _minutes,
-                                maxKcal: _maxKcal,
-                                category: _category,
-                                tag: _tag,
-                                favoritesOnly: _favoritesOnly,
-                              ).matches(
-                                r,
-                                ref.watch(recipeFavoritesProvider).value ?? {},
-                              ),
-                        )
-                        .toList();
+                    final filtered = diversifyRecipes(
+                      recipes
+                          .where(
+                            (r) =>
+                                RecipeFilter(
+                                  search: _search,
+                                  maxMinutes: _minutes,
+                                  maxKcal: _maxKcal,
+                                  category: _category,
+                                  tag: _tag,
+                                  favoritesOnly: _favoritesOnly,
+                                ).matches(
+                                  r,
+                                  ref.watch(recipeFavoritesProvider).value ??
+                                      {},
+                                ),
+                          )
+                          .toList(),
+                    );
                     if (filtered.isEmpty) {
                       return const SliverToBoxAdapter(
                         child: Center(
@@ -214,25 +218,17 @@ class _RecipeCatalogScreenState extends ConsumerState<RecipeCatalogScreen> {
                         itemCount: filtered.length,
                         itemBuilder: (context, index) {
                           final recipe = filtered[index];
-                          return Column(
+                          return RecipePhotoCard(
                             key: ValueKey(recipe.id),
-                            children: [
-                              Align(
-                                alignment: AlignmentDirectional.centerEnd,
-                                child: FavoriteButton(recipeId: recipe.id),
-                              ),
-                              RecipePhotoCard(
-                                recipe: recipe,
-                                detail:
-                                    '${recipe.kcalForPortion(1).toStringAsFixed(2)} kcal · ${recipe.minutes} min${recipe.vegan
-                                        ? ' · Vegana'
-                                        : recipe.vegetarian
-                                        ? ' · Vegetariana'
-                                        : ''}',
-                                onTap: () =>
-                                    context.push('/recetas/${recipe.id}'),
-                              ),
-                            ],
+                            recipe: recipe,
+                            trailingAction: FavoriteButton(recipeId: recipe.id),
+                            detail:
+                                '${recipe.kcalForPortion(1).toStringAsFixed(2)} kcal · ${recipe.minutes} min${recipe.vegan
+                                    ? ' · Vegana'
+                                    : recipe.vegetarian
+                                    ? ' · Vegetariana'
+                                    : ''}',
+                            onTap: () => context.push('/recetas/${recipe.id}'),
                           );
                         },
                       ),

@@ -79,6 +79,12 @@ class _ProfileFormState extends ConsumerState<ProfileForm> {
       MobileFeaturePanel(calm: true, child: _MemberPass(member: widget.member)),
       const SizedBox(height: 16),
       _MembershipCard(member: widget.member),
+      ListTile(
+        leading: const Icon(Icons.kitchen_outlined),
+        title: const Text('Mis alimentos disponibles'),
+        trailing: const Icon(Icons.chevron_right),
+        onTap: () => context.push('/despensa'),
+      ),
       const SizedBox(height: 12),
       Row(
         children: [
@@ -295,9 +301,17 @@ class _MembershipCard extends StatelessWidget {
     final status = member.membershipStatus;
     final (icon, color, label) = switch (status) {
       'activa' => (Icons.check_circle, const Color(0xFF34C759), 'Activa'),
-      'por_vencer' => (Icons.warning_amber_rounded, const Color(0xFFFF9F0A), 'Por vencer'),
+      'por_vencer' => (
+        Icons.warning_amber_rounded,
+        const Color(0xFFFF9F0A),
+        'Por vencer',
+      ),
       'vencida' => (Icons.cancel_outlined, const Color(0xFFFF453A), 'Vencida'),
-      _ => (Icons.help_outline, theme.colorScheme.onSurfaceVariant, 'Sin membresía'),
+      _ => (
+        Icons.help_outline,
+        theme.colorScheme.onSurfaceVariant,
+        'Sin membresía',
+      ),
     };
 
     return MobileFeaturePanel(
@@ -316,7 +330,8 @@ class _MembershipCard extends StatelessWidget {
               ),
             ],
           ),
-          if (member.membershipStart != null || member.membershipEnd != null) ...[
+          if (member.membershipStart != null ||
+              member.membershipEnd != null) ...[
             const SizedBox(height: 8),
             if (member.membershipStart != null)
               _InfoRow(

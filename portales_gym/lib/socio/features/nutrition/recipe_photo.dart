@@ -4,7 +4,7 @@ import '../../../core/models/nutrition.dart';
 import 'recipe_photo_catalog.dart';
 import 'recipe_photo_credits.dart';
 
-/// Explicit recipe binding; licensed reference photos can be shared by variants.
+/// Explicit recipe binding; reviewed generated originals replace shared sources.
 class RecipePhoto extends StatelessWidget {
   const RecipePhoto({super.key, required this.recipe, this.height = 180});
   final Recipe recipe;
@@ -22,7 +22,12 @@ class RecipePhoto extends StatelessWidget {
               : recipe.imageUrl) ??
           '',
     );
-    final remote = uri != null && uri.scheme == 'https' && uri.host.isNotEmpty;
+    final reviewedOriginal = original?.endsWith('-own.webp') == true;
+    final remote =
+        !reviewedOriginal &&
+        uri != null &&
+        uri.scheme == 'https' &&
+        uri.host.isNotEmpty;
     final reference = RecipePhotoCatalog.reference(recipe.id, recipe.name);
     return SizedBox(
       height: height,
@@ -101,10 +106,12 @@ class RecipePhotoCard extends StatelessWidget {
     required this.detail,
     required this.onTap,
     this.caption = 'Foto ilustrativa',
+    this.trailingAction,
   });
   final Recipe recipe;
   final String detail, caption;
   final VoidCallback? onTap;
+  final Widget? trailingAction;
 
   @override
   Widget build(BuildContext context) => Card(
@@ -114,7 +121,21 @@ class RecipePhotoCard extends StatelessWidget {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
-          RecipePhoto(recipe: recipe),
+          Stack(
+            children: [
+              RecipePhoto(recipe: recipe),
+              if (trailingAction != null)
+                PositionedDirectional(
+                  top: 10,
+                  start: 10,
+                  child: Material(
+                    color: Colors.black.withValues(alpha: .68),
+                    shape: const CircleBorder(),
+                    child: trailingAction,
+                  ),
+                ),
+            ],
+          ),
           Padding(
             padding: const EdgeInsets.all(18),
             child: Row(

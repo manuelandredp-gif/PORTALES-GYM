@@ -1,0 +1,56 @@
+[
+  {
+    "name": "pectoral-fly",
+    "asset": "assets/videos/machines/pectoral-fly.mp4",
+    "bytes": 41903,
+    "sha256": "bb2b27260ac1ddf30f6dafa8278b27b543248f79d00299926db0b4ba26c866d2",
+    "duration_seconds": 6.0,
+    "method": "Original schematic 3D animation, Three.js / HyperFrames",
+    "exact_machine_model": false
+  },
+  {
+    "name": "reverse-fly",
+    "asset": "assets/videos/machines/reverse-fly.mp4",
+    "bytes": 25593,
+    "sha256": "fefc3eee13a98c0185e08d47bb2764da61ae61afb877c951c18590f6526bb435",
+    "duration_seconds": 6.0,
+    "method": "Original schematic 3D animation, Three.js / HyperFrames",
+    "exact_machine_model": false
+  },
+  {
+    "name": "shoulder-press",
+    "asset": "assets/videos/machines/shoulder-press.mp4",
+    "bytes": 34413,
+    "sha256": "f32df19be5fa52b1a7f2aedb954b36b2c01882beee3fbae5218620ef78b55d56",
+    "duration_seconds": 6.0,
+    "method": "Original schematic 3D animation, Three.js / HyperFrames",
+    "exact_machine_model": false
+  },
+  {
+    "name": "hip-abduction",
+    "asset": "assets/videos/machines/hip-abduction.mp4",
+    "bytes": 36818,
+    "sha256": "ecf8cb7827e005c16165d4196f9e69fe92ae867be88976d3fdb9ea9ecc9e011b",
+    "duration_seconds": 6.0,
+    "method": "Original schematic 3D animation, Three.js / HyperFrames",
+    "exact_machine_model": false
+  },
+  {
+    "name": "hip-adduction",
+    "asset": "assets/videos/machines/hip-adduction.mp4",
+    "bytes": 37365,
+    "sha256": "70ce9c6b824e5e983a943c135c2206048fb3227be07faaaabfa5b0f64a9e4671",
+    "duration_seconds": 6.0,
+    "method": "Original schematic 3D animation, Three.js / HyperFrames",
+    "exact_machine_model": false
+  },
+  {
+    "name": "biceps-curl",
+    "asset": "assets/videos/machines/biceps-curl.mp4",
+    "bytes": 29942,
+    "sha256": "17b18b70eefb2b7ba45e904f6dd8808e83005c23ba32cc80ac073881580df233",
+    "duration_seconds": 6.0,
+    "method": "Original schematic 3D animation, Three.js / HyperFrames",
+    "exact_machine_model": false
+  }
+]

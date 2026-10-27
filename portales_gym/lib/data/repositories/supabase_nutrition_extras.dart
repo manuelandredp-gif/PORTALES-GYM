@@ -9,15 +9,78 @@ mixin _NutritionExtras implements NutritionExtrasRepository {
   Future<Result<void>> _write(String rpc, Map<String, Object?> params);
   Failure _failure(PostgrestException error);
   @override
-  Future<Result<List<Map<String, dynamic>>>> foods() => _cachedRows(
-    'pantry_foods',
-    () async => await client
-        .from('food_library')
-        .select('id,name,food_group,allergens')
-        .eq('ingredient_reviewed', true)
-        .order('food_group')
-        .order('name'),
-  );
+  Future<Result<List<Map<String, dynamic>>>> foods() =>
+      _cachedRows('pantry_foods_v2', () async {
+        final result = <Map<String, dynamic>>[];
+        final seen = <String>{};
+        for (var offset = 0; offset < 10000; offset += 250) {
+          final page = await client
+              .from('food_library')
+              .select('id,name,food_group,allergens')
+              .order('food_group')
+              .order('name')
+              .order('id')
+              .range(offset, offset + 249);
+          for (final food in page) {
+            if (!seen.add(food['id'] as String)) {
+              throw const FormatException('Duplicate pantry food');
+            }
+            result.add(food);
+          }
+          if (page.length < 250) return result;
+        }
+        throw const FormatException('Incomplete pantry catalog');
+      });
+  @override
+  Future<Result<PantrySelection>> loadPantry() async {
+    final uid = _uid;
+    if (uid.isEmpty) return const Fallo(SesionNecesaria());
+    try {
+      final value = Map<String, dynamic>.from(
+        await client
+                .rpc('get_member_pantry', params: {'p_member': uid})
+                .timeout(const Duration(seconds: 12))
+            as Map,
+      );
+      if (_uid != uid || gymId != null && value['gym_id'] != gymId) {
+        return const Fallo(SesionNecesaria());
+      }
+      await database.write(_scopeFor(uid), 'pantry_selection', value);
+      return Exito(PantrySelection.fromJson(value));
+    } on PostgrestException catch (error) {
+      return Fallo(_failure(error));
+    } catch (_) {
+      final cached = await database.read(_scopeFor(uid), 'pantry_selection');
+      if (_uid != uid) return const Fallo(SesionNecesaria());
+      return cached == null
+          ? const Fallo(SinConexion())
+          : Exito(PantrySelection.fromJson(cached));
+    }
+  }
+
+  @override
+  Future<Result<void>> savePantry(PantrySelection selection) async {
+    final uid = _uid;
+    if (uid.isEmpty) return const Fallo(SesionNecesaria());
+    final result = await _write('update_member_pantry', {
+      'p_food_ids': selection.foodIds.toList(),
+      'p_strict': selection.strict,
+      'p_expected_gym': gymId,
+    });
+    if (_uid != uid) return const Fallo(SesionNecesaria());
+    if (result.esExito) {
+      try {
+        await database.write(_scopeFor(uid), 'pantry_selection', {
+          'food_ids': selection.foodIds.toList(),
+          'strict': selection.strict,
+        });
+      } catch (_) {
+        return const Fallo(NoSePudoGuardar());
+      }
+    }
+    return result;
+  }
+
   @override
   Future<Result<List<Map<String, dynamic>>>> weights() =>
       _cachedRows('weights', () async {

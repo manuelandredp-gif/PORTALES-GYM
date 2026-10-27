@@ -1,0 +1,159 @@
+import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+
+import 'nutrition_extras.dart';
+
+class PantryFoodPicker extends ConsumerStatefulWidget {
+  const PantryFoodPicker({
+    super.key,
+    required this.selectedIds,
+    required this.onToggle,
+    this.enabled = true,
+  });
+  final Set<String> selectedIds;
+  final void Function(String, bool) onToggle;
+  final bool enabled;
+  @override
+  ConsumerState<PantryFoodPicker> createState() => _PantryFoodPickerState();
+}
+
+class _PantryFoodPickerState extends ConsumerState<PantryFoodPicker> {
+  final _search = TextEditingController();
+  String _query = '', _group = '', _selectedKey = '';
+  bool _selectedOnly = false;
+  @override
+  void initState() {
+    super.initState();
+    _updateKey();
+  }
+
+  @override
+  void didUpdateWidget(covariant PantryFoodPicker oldWidget) {
+    super.didUpdateWidget(oldWidget);
+    _updateKey();
+  }
+
+  void _updateKey() {
+    final ids = widget.selectedIds.toList()..sort();
+    _selectedKey = ids.join(',');
+  }
+
+  @override
+  void dispose() {
+    _search.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final result = ref.watch(
+      pantrySearchProvider((
+        query: _query,
+        group: _group,
+        selected: _selectedOnly ? _selectedKey : null,
+      )),
+    );
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        TextField(
+          controller: _search,
+          enabled: widget.enabled,
+          textInputAction: TextInputAction.search,
+          decoration: InputDecoration(
+            labelText: 'Buscar alimentos que tienes',
+            hintText: 'Busca uno: arroz, pollo o plátano',
+            prefixIcon: const Icon(Icons.search),
+            suffixIcon: IconButton(
+              tooltip: 'Limpiar búsqueda',
+              onPressed: widget.enabled
+                  ? () {
+                      _search.clear();
+                      setState(() => _query = '');
+                    }
+                  : null,
+              icon: const Icon(Icons.close),
+            ),
+          ),
+          onChanged: (value) => setState(() => _query = value),
+          onSubmitted: (_) => FocusScope.of(context).unfocus(),
+        ),
+        const SizedBox(height: 12),
+        FilterChip(
+          label: Text('Ver marcados (${widget.selectedIds.length})'),
+          selected: _selectedOnly,
+          onSelected: widget.enabled
+              ? (value) => setState(() => _selectedOnly = value)
+              : null,
+        ),
+        result.when(
+          loading: () => const Padding(
+            padding: EdgeInsets.all(24),
+            child: Center(child: CircularProgressIndicator()),
+          ),
+          error: (_, _) => TextButton(
+            onPressed: () => ref.invalidate(pantryFoodsProvider),
+            child: const Text('Reintentar alimentos'),
+          ),
+          data: (data) => Column(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              DropdownButtonFormField<String>(
+                key: ValueKey(_group),
+                initialValue: _group,
+                isExpanded: true,
+                itemHeight: null,
+                decoration: const InputDecoration(
+                  labelText: 'Grupo de alimentos',
+                ),
+                items: [
+                  const DropdownMenuItem(
+                    value: '',
+                    child: Text('Todos los grupos'),
+                  ),
+                  for (final group in data.groups)
+                    DropdownMenuItem(value: group, child: Text(group)),
+                ],
+                onChanged: widget.enabled
+                    ? (value) => setState(() => _group = value ?? '')
+                    : null,
+              ),
+              const SizedBox(height: 8),
+              Text(
+                '${data.total} alimentos disponibles · ${data.foods.length} resultados',
+              ),
+              const SizedBox(height: 8),
+              if (data.foods.isEmpty)
+                const Padding(
+                  padding: EdgeInsets.all(20),
+                  child: Text(
+                    'No hay coincidencias. Prueba otro nombre o grupo.',
+                  ),
+                )
+              else
+                SizedBox(
+                  height: 360,
+                  child: ListView.builder(
+                    key: ValueKey('$_query:$_group:$_selectedOnly'),
+                    itemCount: data.foods.length,
+                    itemBuilder: (context, index) {
+                      final food = data.foods[index];
+                      return CheckboxListTile(
+                        key: ValueKey(food.id),
+                        title: Text(food.name),
+                        value: widget.selectedIds.contains(food.id),
+                        controlAffinity: ListTileControlAffinity.leading,
+                        onChanged: widget.enabled
+                            ? (value) => widget.onToggle(food.id, value == true)
+                            : null,
+                      );
+                    },
+                  ),
+                ),
+            ],
+          ),
+        ),
+      ],
+    );
+  }
+}

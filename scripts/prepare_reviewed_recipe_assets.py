@@ -15,6 +15,8 @@ def main():
     manifest = {r['id']: r for r in json.loads(
         (ROOT/'RECURSOS_FOTOGRAFICOS_RECETAS.json').read_text(encoding='utf-8'))}
     references = json.loads((ROOT/'RECURSOS_FOTOGRAFICOS_REFERENCIAS.json').read_text(encoding='utf-8'))
+    active_families={item.get('reference_family') for item in manifest.values()}
+    references=[item for item in references if item['family'] in active_families]
     assert len(recipes) == len(manifest) == 1200
     for r in recipes:
         item = manifest[r['id']]
@@ -23,7 +25,7 @@ def main():
         thumb = item.get('thumbnail', item['asset'].replace('recipes/', 'recipes/thumbs/'))
         assert (ROOT/'portales_gym'/thumb).is_file()
     count = (len(recipes)+99)//100
-    source = '// 1200 recetas; originales conservados y referencias reales con licencia.\n'
+    source = '// 1200 recetas; asociaciones explícitas por receta y procedencia revisada.\n'
     source += "import 'recipe_photo_reference.dart';\n"
     source += ''.join(f"part 'recipe_photo_catalog_part_{n}.dart';\n" for n in range(1,count+1))
     source += "part 'recipe_photo_references.dart';\n\nabstract final class RecipePhotoCatalog {\n"
@@ -60,10 +62,11 @@ def main():
         source += '  ),\n'
     source += '};\n\nconst _referenceFamilies = <String, String>{\n'
     for r in recipes[250:]:
-        source += f'  {dart(r["id"])}: {dart(manifest[r["id"]]["reference_family"])},\n'
+        if 'reference_family' in manifest[r['id']]:
+            source += f'  {dart(r["id"])}: {dart(manifest[r["id"]]["reference_family"])},\n'
     source += '};\n'
     (FEATURE/'recipe_photo_references.dart').write_text(source,encoding='utf-8')
-    print(f'{len(recipes)} asociaciones; {len(references)} referencias con autor/licencia; sin IA.')
+    print(f'{len(recipes)} asociaciones; procedencia explícita, sin sustitución entre recetas.')
 
 
 if __name__=='__main__':

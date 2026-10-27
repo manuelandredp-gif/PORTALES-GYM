@@ -7,10 +7,9 @@ import '../../../design_system/design_system.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:mobile_scanner/mobile_scanner.dart';
-import 'package:video_player/video_player.dart';
 
-import '../../../shared/utils/external_tutorial.dart';
-import 'tutorial_link.dart';
+import 'machine_animation.dart';
+export 'machine_animation.dart' show MachineVideo;
 
 import '../../../data/feature_providers.dart';
 
@@ -193,7 +192,13 @@ class MachineScreen extends ConsumerWidget {
                         ),
                       ),
                     ),
-                    if (machine['video_url'] is String)
+                    if (MachineAnimationCatalog.byCode.containsKey(
+                      machine['qr_code'],
+                    ))
+                      MachineDemonstration(
+                        machineCode: machine['qr_code'] as String,
+                      )
+                    else if (machine['video_url'] is String)
                       MachineVideo(url: machine['video_url'])
                     else
                       const Card(
@@ -219,93 +224,6 @@ class MachineScreen extends ConsumerWidget {
                 ),
         ),
   );
-}
-
-class MachineVideo extends StatefulWidget {
-  const MachineVideo({super.key, required this.url});
-  final String url;
-  @override
-  State<MachineVideo> createState() => _MachineVideoState();
-}
-
-class _MachineVideoState extends State<MachineVideo> {
-  VideoPlayerController? _controller;
-  bool _failed = false;
-  @override
-  void initState() {
-    super.initState();
-    if (tutorialUri(widget.url) == null) _initialize();
-  }
-
-  Future<void> _initialize() async {
-    final uri = Uri.tryParse(widget.url);
-    if (uri == null || uri.scheme != 'https') {
-      setState(() => _failed = true);
-      return;
-    }
-    final controller = VideoPlayerController.networkUrl(uri);
-    _controller = controller;
-    try {
-      await controller.initialize();
-      if (mounted) setState(() {});
-    } catch (_) {
-      if (mounted) setState(() => _failed = true);
-    }
-  }
-
-  @override
-  void dispose() {
-    _controller?.dispose();
-    super.dispose();
-  }
-
-  @override
-  Widget build(BuildContext context) {
-    if (tutorialUri(widget.url) != null) {
-      return Card(
-        child: Padding(
-          padding: const EdgeInsets.all(16),
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              const Text('Demostración externa de equipo equivalente'),
-              const Text(
-                'Los ajustes pueden diferir. Comprueba la placa de tu máquina.',
-              ),
-              TutorialLink(url: widget.url),
-            ],
-          ),
-        ),
-      );
-    }
-    final controller = _controller;
-    if (_failed) return const Text('El video no está disponible.');
-    if (controller == null || !controller.value.isInitialized) {
-      return const Center(child: CircularProgressIndicator());
-    }
-    return Column(
-      children: [
-        AspectRatio(
-          aspectRatio: controller.value.aspectRatio,
-          child: VideoPlayer(controller),
-        ),
-        IconButton(
-          tooltip: controller.value.isPlaying ? 'Pausar' : 'Reproducir',
-          onPressed: () {
-            if (controller.value.isPlaying) {
-              controller.pause();
-            } else {
-              controller.play();
-            }
-            setState(() {});
-          },
-          icon: Icon(
-            controller.value.isPlaying ? Icons.pause : Icons.play_arrow,
-          ),
-        ),
-      ],
-    );
-  }
 }
 
 class CheckInScreen extends ConsumerStatefulWidget {

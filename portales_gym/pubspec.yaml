@@ -72,6 +72,7 @@ flutter:
     - assets/images/
     - assets/images/recipes/
     - assets/images/recipes/thumbs/
+    - assets/videos/machines/
     # Solo las licencias: las letras ya se incluyen en "fonts" (no repetir la carpeta).
     - assets/fonts/OFL-Inter.txt
     - assets/fonts/OFL-BigShoulders.txt

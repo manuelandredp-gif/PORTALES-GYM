@@ -1,4 +1,7 @@
 import 'package:flutter/material.dart';
+
+import '../socio/features/nutrition/pantry_screen.dart';
+
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
@@ -104,6 +107,7 @@ final socioRouterProvider = Provider<GoRouter>((ref) {
         path: '/preferencias',
         builder: (_, _) => const OnboardingScreen(editing: true),
       ),
+      GoRoute(path: '/despensa', builder: (_, _) => const PantryScreen()),
       GoRoute(path: '/', builder: (_, _) => const WelcomeScreen()),
       GoRoute(path: '/login', builder: (_, _) => const LoginScreen()),
       GoRoute(

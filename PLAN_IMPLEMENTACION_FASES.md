@@ -13,6 +13,8 @@ La solicitud actual usa las fases **1–2 del diagnóstico nuevo**, no las fases
 
 Detalle técnico actualizado en CONTEXTO.md; datos estructurados en supabase/seed/datos/inventario_maquinas_lote_001.json. El trabajo continúa independientemente; no coordinar con Claude. Sin push ni producción.
 
+Avance 27/10/2026: despensa ampliada a 1.125 alimentos, edición posterior al formulario y selección semanal con variedad, desplegadas dos migraciones únicamente en desarrollo y comprobadas con 16 suites SQL. Las 1.200 recetas conservan sus cálculos. Se sustituyen progresivamente las fotos compartidas por originales propios: 545 recetas con foto propia integrada, 655 pendientes. Seis demostraciones MP4 esquemáticas locales para cuatro tipos confirmados sustituyen los enlaces YouTube; los dos equipos provisionales y el inventario siguen abiertos. Falta completar/revisar todas las fotos, compilar nueva entrega y verificarla en dispositivo. La tarea no está terminada.
+
 ## Leyenda
 - `[x]` hecho · `[ ]` pendiente · `[~]` en curso o parcial
 - **(tú)** lo hace el desarrollador · **(juntos)** en sesión con Claude

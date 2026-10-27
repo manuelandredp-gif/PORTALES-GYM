@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 
-import '../../../socio/features/machines/tutorial_link.dart';
+import '../../../socio/features/machines/machine_animation.dart';
 
 class MachineEvidencePanel extends StatelessWidget {
   const MachineEvidencePanel({super.key, required this.evidence});
@@ -39,13 +39,9 @@ class MachineEvidencePanel extends StatelessWidget {
             Text('Secundarios: ${(raw['secondary'] as List).join(', ')}'),
           ],
           const SizedBox(height: 12),
-          const Text(
-            'Videos de equipo equivalente: marca, ajustes y seguros pueden diferir. Active Life no es Life Fitness.',
+          MachineDemonstration(
+            machineCode: evidence['qr_code'] as String? ?? '',
           ),
-          for (final raw in records('videos')) ...[
-            Text('${raw['title']} · ${raw['author']}'),
-            TutorialLink(url: raw['url'] as String),
-          ],
           for (final item in evidence['pending'] as List? ?? const [])
             Text('Por confirmar: $item'),
         ],

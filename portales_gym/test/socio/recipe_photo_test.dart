@@ -23,6 +23,12 @@ void main() {
   final recipes = (jsonDecode(
     File('../supabase/seed/nutrition/recipes.json').readAsStringSync(),
   ) as List).cast<Map<String, dynamic>>();
+  final provenance = {
+    for (final entry in (jsonDecode(
+      File('../RECURSOS_FOTOGRAFICOS_RECETAS.json').readAsStringSync(),
+    ) as List).cast<Map<String, dynamic>>())
+      entry['id'] as String: entry,
+  };
 
   test(
     '1200 recipes have explicit bundled photos; references retain credits',
@@ -38,8 +44,9 @@ void main() {
         expect(File(asset!).existsSync(), isTrue, reason: asset);
         expect(bundled, contains(asset));
         expect(RecipePhotoCatalog.asset('legacy', row['name']), asset);
-        if (index < 250) {
+        if (!provenance[row['id']]!.containsKey('reference_family')) {
           expect(assets.add(asset), isTrue, reason: row['name']);
+          expect(RecipePhotoCatalog.reference(row['id'], row['name']), isNull);
         } else {
           final credit = RecipePhotoCatalog.reference(row['id'], row['name']);
           expect(credit, isNotNull);
@@ -135,15 +142,18 @@ void main() {
       await tester.runAsync(() => precacheImage(photo, imageContext));
       await tester.pumpAndSettle();
       await captureLayoutPreview(tester, 'receta-nueva-$scale');
-      await tester.tap(find.byTooltip('Foto de referencia y créditos'));
-      await tester.pumpAndSettle();
-      expect(find.text('Fotografía de referencia'), findsOneWidget);
-      expect(find.text('Cerrar'), findsOneWidget);
-      expect(tester.takeException(), isNull);
-      await captureLayoutPreview(tester, 'creditos-foto-$scale');
-      await tester.tap(find.text('Cerrar'));
-      await tester.pumpAndSettle();
-      expect(find.text('Fotografía de referencia'), findsNothing);
+      if (RecipePhotoCatalog.reference(recipe.id, recipe.name) != null) {
+        await tester.tap(find.byTooltip('Foto de referencia y créditos'));
+        await tester.pumpAndSettle();
+        expect(find.text('Fotografía de referencia'), findsOneWidget);
+        expect(find.text('Cerrar'), findsOneWidget);
+        await captureLayoutPreview(tester, 'creditos-foto-$scale');
+        await tester.tap(find.text('Cerrar'));
+        await tester.pumpAndSettle();
+        expect(find.text('Fotografía de referencia'), findsNothing);
+      } else {
+        expect(find.byTooltip('Foto de referencia y créditos'), findsNothing);
+      }
       expect(tester.takeException(), isNull);
     });
 
