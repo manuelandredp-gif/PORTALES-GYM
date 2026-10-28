@@ -1,6 +1,7 @@
 param(
     [string]$ConfigFile = 'config/dev.json',
-    [string]$GradleTempDirectory = (Join-Path $env:LOCALAPPDATA 'PortalesGymBuild')
+    [string]$GradleTempDirectory = (Join-Path $env:LOCALAPPDATA 'PortalesGymBuild'),
+    [ValidateRange(0,2100000000)][int]$BuildNumber = 0
 )
 
 # Un APK por arquitectura: no transportar motores para otros teléfonos.
@@ -16,7 +17,9 @@ try {
     (Get-Process -Id $PID).PriorityClass = 'BelowNormal'
     $env:JAVA_TOOL_OPTIONS = "$taskOldJava -Djdk.net.unixdomain.tmpdir=`"$taskSocketPath`"".Trim()
     $env:GRADLE_OPTS = "$taskOldGradle -Dorg.gradle.workers.max=1 -Dorg.gradle.parallel=false -Dorg.gradle.jvmargs=-Xmx2g".Trim()
-    flutter build apk --release --split-per-abi --target-platform android-arm,android-arm64 --target lib/main.dart "--dart-define-from-file=$ConfigFile"
+    $taskVersionArguments = @()
+    if ($BuildNumber -gt 0) { $taskVersionArguments += "--build-number=$BuildNumber" }
+    flutter build apk --release --split-per-abi --target-platform android-arm,android-arm64 --target lib/main.dart "--dart-define-from-file=$ConfigFile" @taskVersionArguments
     $taskExitCode = $LASTEXITCODE
 } finally {
     $env:JAVA_TOOL_OPTIONS = $taskOldJava

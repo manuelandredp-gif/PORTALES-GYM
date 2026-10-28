@@ -2,18 +2,18 @@
 
 > App del socio (Android + iOS) + panel admin (web) · Flutter + Supabase · desarrollo en Windows, iOS vía Codemagic.
 > Referencias: [CONTEXTO.md](CONTEXTO.md) (punto de entrada) · [ARQUITECTURA.md](ARQUITECTURA.md) (qué se construye).
-> Última actualización: **2026-10-10**.
+> Última actualización: **2026-10-28**.
 
 ## Ejecución del diagnóstico nuevo — 26/10/2026
 
 La solicitud actual usa las fases **1–2 del diagnóstico nuevo**, no las fases I–II del cronograma histórico de abajo. Ese tablero conserva contexto histórico y no representa por sí solo el estado desplegado actual.
 
-- **Fase 1, consolidación backend y seguridad en desarrollo:** backfill pendiente aplicado tras simulación, controles vigentes restaurados, tres Edge Functions desplegadas, 15 suites SQL reales y regresión de las 1.200 recetas verificadas. Quedan fuera de esta validación correo de invitación entregado y proveedor IA de pago; no se declara producción lista.
-- **Fase 2, catálogo real de máquinas:** en curso. Lote 001 contiene seis equipos con dos fotos cada uno; cuatro tipos confirmados y dos provisionales. Se incorporaron músculos, fuentes, videos de referencia, evidencia administrativa y estado por_verificar. Ningún equipo se declara operativo por una foto. Inventario abierto hasta confirmación del usuario y aprobación física; no cerrar esta fase todavía.
+- **Fase 1, consolidación backend y seguridad en desarrollo:** backfill pendiente aplicado tras simulación, controles vigentes restaurados, tres Edge Functions desplegadas, 17 suites SQL reales y regresión de las 1.200 recetas verificadas. Quedan fuera de esta validación correo de invitación entregado y proveedor IA de pago; no se declara producción lista.
+- **Fase 2, catálogo real de máquinas:** en curso. Lote 001 contiene seis equipos con dos fotos cada uno; cuatro tipos confirmados y dos provisionales. Se incorporaron músculos, fuentes, demostraciones locales, evidencia administrativa y estado por_verificar. Ningún equipo se declara operativo por una foto. Inventario abierto hasta confirmación del usuario y aprobación física; no cerrar esta fase todavía.
 
 Detalle técnico actualizado en CONTEXTO.md; datos estructurados en supabase/seed/datos/inventario_maquinas_lote_001.json. El trabajo continúa independientemente; no coordinar con Claude. Sin push ni producción.
 
-Avance 27/10/2026: despensa ampliada a 1.125 alimentos, edición posterior al formulario y selección semanal con variedad. El usuario amplió el alcance a AMBAS opciones: también se guardan ingredientes extra por comida/fecha, con calorías y macros recalculados, sin cambiar la receta compartida. Tres migraciones nuevas únicamente en desarrollo, 17 suites SQL reales, 279 pruebas Flutter en la última suite completa y una prueba adicional de aislamiento al cambiar de cuenta. Las 1.200 recetas conservan sus cálculos. Fotos propias integradas: 746; pendientes: 454. Seis demostraciones MP4 esquemáticas locales para cuatro tipos confirmados sustituyen los enlaces YouTube; los dos equipos provisionales y el inventario siguen abiertos. Falta completar/revisar todas las fotos, compilar nueva entrega y verificarla en dispositivo. La tarea no está terminada.
+Avance 28/10/2026: despensa ampliada a 1.125 alimentos, edición posterior al formulario y selección semanal con variedad. El alcance incluye AMBAS opciones: ingredientes disponibles en casa e ingredientes extra por comida/fecha, con calorías y macros recalculados. Tres migraciones nuevas únicamente en desarrollo y 17 suites SQL reales pasan; la suite Flutter final pasa 280 pruebas y el análisis queda limpio. Las 1.200 composiciones y sus 7.564 filas de ingredientes pasan la auditoría de calorías. Las 1.200 fotos propias están revisadas e integradas; cero referencias compartidas activas. Se archivaron y retiraron 42 archivos antiguos sin uso. Las imágenes disponen de WebP de detalle y miniatura con presupuestos de 45/12 KB. Seis demostraciones MP4 esquemáticas locales cubren cuatro tipos confirmados; los dos equipos provisionales y el inventario siguen abiertos. La entrega Android final incorpora ambas opciones y todas las fotos: ARM64 95,86 MiB y ARM32 92,01 MiB, firmas y contenido verificados. Falta la comprobación en teléfono físico. No cerrar la fase 2 por estos avances nutricionales.
 
 ## Leyenda
 - `[x]` hecho · `[ ]` pendiente · `[~]` en curso o parcial
