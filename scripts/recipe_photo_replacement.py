@@ -86,13 +86,15 @@ def main():
     image=Image.open(source).convert('RGB')
     assert image.width>=600 and image.height>=400
     outputs=[]
-    for width,limit,folder in [(720,65000,'recipes'),(360,18000,'recipes/thumbs')]:
+    for width,limit,folder in [(720,45000,'recipes'),(360,12000,'recipes/thumbs')]:
         target=ROOT/'portales_gym/assets/images'/folder/(recipe['slug']+'-own.webp')
         target.parent.mkdir(parents=True,exist_ok=True)
-        copy=image.copy()
-        copy.thumbnail((width,width),Image.Resampling.LANCZOS)
-        for quality in range(82,35,-4):
-            copy.save(target,'WEBP',quality=quality,method=6)
+        for maximum in [width, int(width*.94), int(width*.88)]:
+            copy=image.copy()
+            copy.thumbnail((maximum,maximum),Image.Resampling.LANCZOS)
+            for quality in range(82,31,-4):
+                copy.save(target,'WEBP',quality=quality,method=6)
+                if target.stat().st_size<=limit: break
             if target.stat().st_size<=limit: break
         assert target.stat().st_size<=limit
         outputs.append({'asset':target.relative_to(ROOT/'portales_gym').as_posix(),

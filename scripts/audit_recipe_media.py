@@ -36,6 +36,13 @@ def main():
     if args.complete:
         assert len(originals)==950 and references==0
         assert len({r['asset'] for r in records})==1200
+        content_hashes={hashlib.sha256((ROOT/'portales_gym'/r['asset']).read_bytes()).hexdigest()
+                        for r in records}
+        assert len(content_hashes)==1200, 'Repeated photo bytes across recipes'
+        for r in records:
+            detail=ROOT/'portales_gym'/r['asset']
+            thumb=ROOT/'portales_gym'/r.get('thumbnail',r['asset'].replace('recipes/','recipes/thumbs/'))
+            assert detail.stat().st_size<=45000 and thumb.stat().st_size<=12000
     print(json.dumps({'recipes':1200,'retained_originals':250,'reviewed_replacements':len(originals),
                       'shared_references_remaining':references,'complete':len(originals)==950 and references==0}))
 
