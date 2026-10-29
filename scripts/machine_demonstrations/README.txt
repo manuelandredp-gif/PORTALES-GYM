@@ -1,3 +1,8 @@
+ESTADO 2026-10-29: generador esquemático retirado de la entrega móvil.
+El usuario eligió grabaciones propias de Portales Gym. Los seis MP4 de
+muñecos se retiraron de assets y el manifiesto publicado quedó vacío.
+Este código se conserva solo como referencia histórica reproducible.
+
 PORTALES GYM — ORIGINAL SCHEMATIC MOVEMENT LOOPS
 
 Six 6-second chapters: pectoral fly, reverse fly, shoulder press, hip abduction,

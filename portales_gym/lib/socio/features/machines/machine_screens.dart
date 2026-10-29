@@ -197,6 +197,9 @@ class MachineScreen extends ConsumerWidget {
                     ))
                       MachineDemonstration(
                         machineCode: machine['qr_code'] as String,
+                        videoUrl: machine['video_url'] is String
+                            ? machine['video_url'] as String
+                            : null,
                       )
                     else if (machine['video_url'] is String)
                       MachineVideo(url: machine['video_url'])

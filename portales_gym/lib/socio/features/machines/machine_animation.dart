@@ -3,6 +3,8 @@ import 'dart:async';
 import 'package:flutter/material.dart';
 import 'package:video_player/video_player.dart';
 
+import 'machine_usage_guide.dart';
+
 class MachineAnimation {
   const MachineAnimation(
     this.title,
@@ -11,7 +13,6 @@ class MachineAnimation {
     this.secondaryMuscles,
   );
   final String title, file, primaryMuscles, secondaryMuscles;
-  String get asset => 'assets/videos/machines/$file.mp4';
 }
 
 abstract final class MachineAnimationCatalog {
@@ -64,8 +65,13 @@ abstract final class MachineAnimationCatalog {
 }
 
 class MachineDemonstration extends StatefulWidget {
-  const MachineDemonstration({super.key, required this.machineCode});
+  const MachineDemonstration({
+    super.key,
+    required this.machineCode,
+    this.videoUrl,
+  });
   final String machineCode;
+  final String? videoUrl;
   @override
   State<MachineDemonstration> createState() => _MachineDemonstrationState();
 }
@@ -87,9 +93,38 @@ class _MachineDemonstrationState extends State<MachineDemonstration> {
       );
     }
     final clip = clips[_selected];
+    final guide = MachineUsageGuide.byExercise[clip.file]!;
+    final video = widget.videoUrl;
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
+        Text(
+          'Cómo usar esta máquina',
+          style: Theme.of(context).textTheme.titleLarge,
+        ),
+        const SizedBox(height: 12),
+        if (video != null && MachineVideo.isSupported(video)) ...[
+          const Text('Video publicado por el gimnasio'),
+          MachineVideo(key: ValueKey(video), url: video),
+        ] else
+          const Card(
+            child: Padding(
+              padding: EdgeInsets.all(16),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Icon(Icons.ondemand_video_outlined),
+                  SizedBox(height: 8),
+                  Text('Video de demostración pendiente'),
+                  Text(
+                    'Pide al entrenador que te muestre los ajustes '
+                    'y el movimiento antes de usar esta máquina.',
+                  ),
+                ],
+              ),
+            ),
+          ),
+        const SizedBox(height: 12),
         if (clips.length > 1)
           Wrap(
             spacing: 8,
@@ -106,9 +141,31 @@ class _MachineDemonstrationState extends State<MachineDemonstration> {
         Text('Principal: ${clip.primaryMuscles}'),
         Text('También trabaja: ${clip.secondaryMuscles}'),
         const SizedBox(height: 8),
-        MachineVideo(key: ValueKey(clip.asset), url: clip.asset),
+        for (final section in [
+          ('1. Prepara la máquina', guide.setup),
+          ('2. Colócate', guide.posture),
+          ('3. Haz el movimiento', guide.movement),
+          ('Errores que debes evitar', guide.mistakes),
+        ])
+          Card(
+            child: Padding(
+              padding: const EdgeInsets.all(16),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.stretch,
+                children: [
+                  Text(
+                    section.$1,
+                    style: Theme.of(context).textTheme.titleSmall,
+                  ),
+                  const SizedBox(height: 8),
+                  Text(section.$2),
+                ],
+              ),
+            ),
+          ),
         const Text(
-          'Animación orientativa del movimiento. Comprueba los ajustes y seguros con tu entrenador.',
+          'Si sientes dolor, detén el ejercicio. Los ajustes y seguros '
+          'de tu equipo deben confirmarse con el entrenador.',
         ),
       ],
     );
@@ -118,6 +175,15 @@ class _MachineDemonstrationState extends State<MachineDemonstration> {
 class MachineVideo extends StatefulWidget {
   const MachineVideo({super.key, required this.url});
   final String url;
+  static bool isSupported(String source) {
+    final uri = Uri.tryParse(source);
+    return uri != null &&
+        uri.scheme == 'https' &&
+        uri.host.isNotEmpty &&
+        uri.userInfo.isEmpty &&
+        uri.path.toLowerCase().endsWith('.mp4');
+  }
+
   @override
   State<MachineVideo> createState() => _MachineVideoState();
 }
@@ -146,28 +212,16 @@ class _MachineVideoState extends State<MachineVideo> {
     if (previous != null) await previous.dispose();
     if (!mounted || request != _request) return;
     final source = widget.url;
-    final uri = Uri.tryParse(source);
-    final local = MachineAnimationCatalog.byCode.values
-        .expand((clips) => clips)
-        .any((clip) => clip.asset == source);
-    final remote =
-        uri != null &&
-        uri.scheme == 'https' &&
-        uri.userInfo.isEmpty &&
-        uri.path.toLowerCase().endsWith('.mp4');
-    if (!local && !remote) {
+    if (!MachineVideo.isSupported(source)) {
       setState(() => _failed = true);
       return;
     }
-    final controller = local
-        ? VideoPlayerController.asset(source)
-        : VideoPlayerController.networkUrl(uri!);
+    final controller = VideoPlayerController.networkUrl(Uri.parse(source));
     _controller = controller;
     try {
       await controller.initialize();
       if (!mounted || request != _request) return;
-      await controller.setLooping(true);
-      if (local) await controller.setVolume(0);
+      await controller.setLooping(false);
       if (mounted && request == _request) setState(() {});
     } catch (_) {
       if (mounted && request == _request) setState(() => _failed = true);
@@ -180,6 +234,9 @@ class _MachineVideoState extends State<MachineVideo> {
     if (controller.value.isPlaying) {
       await controller.pause();
     } else {
+      if (controller.value.position >= controller.value.duration) {
+        await controller.seekTo(Duration.zero);
+      }
       await controller.play();
     }
     if (mounted) setState(() {});
@@ -203,25 +260,91 @@ class _MachineVideoState extends State<MachineVideo> {
         child: Center(child: CircularProgressIndicator()),
       );
     }
-    return Column(
-      children: [
-        ClipRRect(
-          borderRadius: BorderRadius.circular(16),
-          child: AspectRatio(
-            aspectRatio: controller.value.aspectRatio,
-            child: VideoPlayer(controller),
-          ),
-        ),
-        IconButton(
-          tooltip: controller.value.isPlaying
-              ? 'Pausar'
-              : 'Reproducir en bucle',
-          onPressed: _toggle,
-          icon: Icon(
-            controller.value.isPlaying ? Icons.pause : Icons.play_arrow,
-          ),
-        ),
-      ],
-    );
+    return MachineTutorialPlayer(controller: controller, onToggle: _toggle);
   }
+}
+
+class MachineTutorialPlayer extends StatelessWidget {
+  const MachineTutorialPlayer({
+    super.key,
+    required this.controller,
+    required this.onToggle,
+    this.fullscreen = false,
+  });
+  final VideoPlayerController controller;
+  final Future<void> Function() onToggle;
+  final bool fullscreen;
+
+  static String _time(Duration duration) =>
+      '${duration.inMinutes}:${(duration.inSeconds % 60).toString().padLeft(2, '0')}';
+
+  @override
+  Widget build(
+    BuildContext context,
+  ) => ValueListenableBuilder<VideoPlayerValue>(
+    valueListenable: controller,
+    builder: (context, value, child) {
+      final length = value.duration.inMilliseconds.toDouble();
+      return Column(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          child!,
+          if (length > 0)
+            Slider(
+              semanticFormatterCallback: (position) =>
+                  _time(Duration(milliseconds: position.round())),
+              label: 'Posición del video',
+              value: value.position.inMilliseconds.toDouble().clamp(0, length),
+              max: length,
+              onChanged: (position) =>
+                  controller.seekTo(Duration(milliseconds: position.round())),
+            ),
+          Wrap(
+            crossAxisAlignment: WrapCrossAlignment.center,
+            children: [
+              IconButton(
+                tooltip: value.isPlaying ? 'Pausar' : 'Reproducir',
+                onPressed: onToggle,
+                icon: Icon(value.isPlaying ? Icons.pause : Icons.play_arrow),
+              ),
+              IconButton(
+                tooltip: 'Volver al inicio',
+                onPressed: () => controller.seekTo(Duration.zero),
+                icon: const Icon(Icons.replay),
+              ),
+              Text('${_time(value.position)} / ${_time(value.duration)}'),
+              if (!fullscreen)
+                IconButton(
+                  tooltip: 'Ver en pantalla completa',
+                  icon: const Icon(Icons.fullscreen),
+                  onPressed: () => Navigator.of(context).push<void>(
+                    MaterialPageRoute(
+                      builder: (_) => Scaffold(
+                        appBar: AppBar(title: const Text('Demostración')),
+                        body: Center(
+                          child: SingleChildScrollView(
+                            child: MachineTutorialPlayer(
+                              controller: controller,
+                              onToggle: onToggle,
+                              fullscreen: true,
+                            ),
+                          ),
+                        ),
+                      ),
+                    ),
+                  ),
+                ),
+            ],
+          ),
+        ],
+      );
+    },
+    child: ClipRRect(
+      borderRadius: BorderRadius.circular(16),
+      child: AspectRatio(
+        aspectRatio: controller.value.aspectRatio,
+        child: VideoPlayer(controller),
+      ),
+    ),
+  );
 }

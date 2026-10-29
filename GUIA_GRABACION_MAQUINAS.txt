@@ -1,0 +1,92 @@
+VIDEOS DE USO — PORTALES GYM
+29 de octubre de 2026
+
+Objetivo: que el socio vea cómo preparar su máquina, colocarse y realizar
+el movimiento. Grabaciones propias del gimnasio, según tu elección.
+
+PRIMER VIDEO
+Empieza por PORTALES-003: press de hombros. Un video de 30–45 segundos
+es suficiente para comprobar el encuadre, la explicación y el movimiento
+antes de grabar los demás.
+
+CÓMO GRABAR
+Usa la cámara trasera del celular, a 1080p y 30 fps si está disponible.
+Pon el móvil horizontal y estable, aproximadamente a la altura del pecho.
+Encuadra el equipo, el cuerpo completo, las manos y los pies. Durante el
+movimiento no acerques la cámara ni cortes las empuñaduras o los apoyos.
+El entrenador debe demostrar los ajustes reales del equipo. Su explicación
+puede quedar en el audio original. Un fondo sin otras personas facilita la edición.
+
+ESTRUCTURA DE CADA CLIP
+0–5 s: nombre del ejercicio y vista completa del equipo.
+5–15 s: mostrar cómo ajustar el asiento, los apoyos y el selector de carga.
+15–20 s: colocación de espalda, manos y pies.
+20–35 s: dos repeticiones completas y controladas, sin cortes.
+35–45 s: explicar uno o dos errores habituales, sin ejecutarlos con carga.
+Estos tiempos son orientativos; lo importante es que el movimiento se vea entero.
+
+ARCHIVOS A GRABAR: SEIS EJERCICIOS EN CUATRO MÁQUINAS CONFIRMADAS
+
+1. PORTALES-001-pectoral-fly.mp4 — Aperturas de pecho
+Mostrar el ajuste de los brazos para pecho y la altura del asiento.
+Espalda apoyada, pies firmes y codos ligeramente flexionados.
+Acercar las empuñaduras por delante del pecho y regresar con control.
+Explicar: no despegar la espalda ni forzar la apertura.
+Ángulo: frontal a tres cuartos; deben verse ambas empuñaduras.
+
+2. PORTALES-001-reverse-fly.mp4 — Aperturas inversas / deltoides posterior
+Mostrar cómo se cambia la configuración respecto al ejercicio de pecho.
+El usuario se sienta mirando el apoyo, con el pecho apoyado.
+Abrir los brazos hacia los lados y volver con control.
+Explicar: no mover el tronco ni elevar los hombros para terminar la repetición.
+Ángulo: posterior a tres cuartos, mostrando las manos y el apoyo del pecho.
+
+3. PORTALES-003-shoulder-press.mp4 — Press de hombros
+Mostrar el ajuste del asiento y cómo seleccionar la carga con las placas en reposo.
+Empuñaduras aproximadamente a la altura de los hombros, espalda apoyada,
+pies firmes y muñecas alineadas con los antebrazos.
+Empujar hacia arriba y regresar despacio.
+Explicar: no arquear la espalda ni usar impulso.
+Ángulo: frontal a tres cuartos; las manos deben permanecer dentro del cuadro
+también en la parte más alta del recorrido.
+
+4. PORTALES-005-hip-abduction.mp4 — Abducción: abrir las piernas
+Mostrar el mecanismo para configurar la apertura y orientar los apoyos.
+Los apoyos deben contactar con la parte EXTERIOR de los muslos cerca de las rodillas.
+Espalda apoyada, pies en los soportes y manos en las asas.
+Separar las piernas y volver despacio.
+Explicar la diferencia entre abrir (abducción) y cerrar (aducción).
+Ángulo: frontal a tres cuartos; deben verse los apoyos y ambas piernas.
+
+5. PORTALES-005-hip-adduction.mp4 — Aducción: cerrar las piernas
+Mostrar el cambio de configuración respecto a la abducción.
+Los apoyos deben contactar con la parte INTERIOR de los muslos cerca de las rodillas.
+Fijar una apertura inicial cómoda con el mecanismo real del equipo.
+Acercar las piernas y volver despacio.
+Explicar: no forzar la apertura ni balancear el tronco.
+Ángulo: frontal a tres cuartos; debe verse claramente que los apoyos son interiores.
+
+6. PORTALES-006-biceps-curl.mp4 — Curl de bíceps en máquina
+Mostrar el ajuste del asiento y la posición del codo respecto al eje de giro.
+Brazos apoyados en la almohadilla, pies firmes y muñecas alineadas.
+Flexionar los codos sin levantar los brazos del apoyo y bajar con control.
+Explicar: no impulsarse con la espalda ni despegar los codos.
+Ángulo: lateral a tres cuartos; deben verse codos, almohadilla y empuñaduras.
+
+DESPUÉS DE RECIBIR LAS GRABACIONES
+Se revisarán el encuadre, el movimiento y los controles mostrados.
+Se editarán la explicación y los títulos en español y se comprimirán a MP4
+compatible con la app, conservando el audio útil del entrenador.
+El panel actual acepta MP4 propios de hasta 20 MB por archivo.
+Como el panel guarda un video por máquina, los dos clips de PORTALES-001
+y los dos de PORTALES-005 se podrán montar por secciones en su video correspondiente.
+
+INVENTARIO ABIERTO
+PORTALES-002 y PORTALES-004 siguen con identificación provisional.
+No se les asignan ejercicios o ajustes definitivos todavía. Una grabación
+completa de sus mecanismos también ayudará a confirmar su identificación.
+
+ESTADO ACTUAL
+Las seis guías escritas están preparadas en el código de la app.
+Las grabaciones de Portales Gym aún no se han recibido.
+No hay videos propios terminados ni publicación nueva en el servidor.
