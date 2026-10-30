@@ -28,6 +28,7 @@ String? memberRedirect({
       path == '/nueva-clave' ||
       RegExp(r'^/m/[^/]+$').hasMatch(path) ||
       path == '/maquinas' ||
+      RegExp(r'^/maquinas/guias/PORTALES-00[1-6]$').hasMatch(path) ||
       path == '/escanear') {
     return null;
   }

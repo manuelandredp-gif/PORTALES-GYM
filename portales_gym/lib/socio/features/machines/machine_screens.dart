@@ -9,6 +9,7 @@ import 'package:go_router/go_router.dart';
 import 'package:mobile_scanner/mobile_scanner.dart';
 
 import 'machine_animation.dart';
+import 'machine_guide_catalog.dart';
 export 'machine_animation.dart' show MachineVideo;
 
 import '../../../data/feature_providers.dart';
@@ -42,14 +43,45 @@ class _MachineLookupScreenState extends State<MachineLookupScreen> {
 
   @override
   Widget build(BuildContext context) => Scaffold(
-    appBar: AppBar(title: const Text('Consultar una máquina')),
+    appBar: AppBar(title: const Text('Máquinas de Portales')),
     body: MobilePage(
       children: [
         const MobileHeading(
-          title: 'Conoce tu máquina',
-          description:
-              'Consulta su uso y ejercicios con el código impreso o la cámara.',
+          title: 'Conoce tus máquinas',
+          description: 'Guías y demostraciones de las máquinas del gimnasio, también sin conexión.',
         ),
+        for (final entry in MachineGuideCatalog.entries)
+          Card(
+            clipBehavior: Clip.antiAlias,
+            child: ListTile(
+              contentPadding: const EdgeInsets.all(14),
+              leading: ClipRRect(
+                borderRadius: BorderRadius.circular(10),
+                child: Image.asset(
+                  entry.thumbnail,
+                  width: 70,
+                  height: 64,
+                  fit: BoxFit.cover,
+                  errorBuilder: (_, _, _) => const SizedBox(
+                    width: 70,
+                    child: Icon(Icons.fitness_center),
+                  ),
+                ),
+              ),
+              title: Text(entry.name),
+              subtitle: Text(
+                '${entry.zone} · ${entry.provisional ? 'Por confirmar' : 'Ver ejercicios'}',
+              ),
+              trailing: const Icon(Icons.chevron_right),
+              onTap: () => context.push('/maquinas/guias/${entry.code}'),
+            ),
+          ),
+        const SizedBox(height: 24),
+        Text(
+          'Consultar un código del gimnasio',
+          style: Theme.of(context).textTheme.titleMedium,
+        ),
+        const SizedBox(height: 12),
         TextField(
           controller: _code,
           decoration: const InputDecoration(labelText: 'Código o enlace QR'),

@@ -86,7 +86,15 @@ PORTALES-002 y PORTALES-004 siguen con identificación provisional.
 No se les asignan ejercicios o ajustes definitivos todavía. Una grabación
 completa de sus mecanismos también ayudará a confirmar su identificación.
 
-ESTADO ACTUAL
-Las seis guías escritas están preparadas en el código de la app.
-Las grabaciones de Portales Gym aún no se han recibido.
-No hay videos propios terminados ni publicación nueva en el servidor.
+ESTADO AL 30 DE OCTUBRE DE 2026
+La app incluye un catálogo educativo local de las seis máquinas y seis
+demostraciones 3D para los ejercicios de las cuatro identificadas por placa.
+Son reconstrucciones de equipo equivalente, no grabaciones de Portales Gym.
+Los MP4 se incluyen en la APK y se seleccionan por ejercicio, incluso en las
+máquinas con dos configuraciones. La consulta operativa del servidor sigue
+validando el estado del equipo y el acceso del socio de forma independiente.
+PORTALES-002 y PORTALES-004 mantienen su identificación provisional.
+Las grabaciones reales aún no se han recibido. Este documento se conserva
+como guía para sustituir las demostraciones por grabaciones del equipo real.
+La procedencia y los hashes de los videos están en
+RECURSOS_ANIMACIONES_MAQUINAS.json. No se ha publicado nada en el servidor.

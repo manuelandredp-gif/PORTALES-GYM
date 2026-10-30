@@ -4,6 +4,7 @@ import 'package:flutter/material.dart';
 import 'package:video_player/video_player.dart';
 
 import 'machine_usage_guide.dart';
+import 'machine_guide_catalog.dart';
 
 class MachineAnimation {
   const MachineAnimation(
@@ -94,7 +95,13 @@ class _MachineDemonstrationState extends State<MachineDemonstration> {
     }
     final clip = clips[_selected];
     final guide = MachineUsageGuide.byExercise[clip.file]!;
-    final video = widget.videoUrl;
+    final remote = widget.videoUrl;
+    final asset = MachineMediaAssets.byExercise[clip.file];
+    final video =
+        clips.length == 1 && remote != null && MachineVideo.isSupported(remote)
+        ? remote
+        : asset;
+    final bundled = video != null && MachineMediaAssets.contains(video);
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
@@ -103,8 +110,12 @@ class _MachineDemonstrationState extends State<MachineDemonstration> {
           style: Theme.of(context).textTheme.titleLarge,
         ),
         const SizedBox(height: 12),
-        if (video != null && MachineVideo.isSupported(video)) ...[
-          const Text('Video publicado por el gimnasio'),
+        if (video != null && (bundled || MachineVideo.isSupported(video))) ...[
+          Text(
+            bundled
+                ? 'Demostración 3D de equipo equivalente'
+                : 'Video publicado por el gimnasio',
+          ),
           MachineVideo(key: ValueKey(video), url: video),
         ] else
           const Card(
@@ -212,11 +223,14 @@ class _MachineVideoState extends State<MachineVideo> {
     if (previous != null) await previous.dispose();
     if (!mounted || request != _request) return;
     final source = widget.url;
-    if (!MachineVideo.isSupported(source)) {
+    if (!MachineVideo.isSupported(source) &&
+        !MachineMediaAssets.contains(source)) {
       setState(() => _failed = true);
       return;
     }
-    final controller = VideoPlayerController.networkUrl(Uri.parse(source));
+    final controller = MachineMediaAssets.contains(source)
+        ? VideoPlayerController.asset(source)
+        : VideoPlayerController.networkUrl(Uri.parse(source));
     _controller = controller;
     try {
       await controller.initialize();

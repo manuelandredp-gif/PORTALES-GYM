@@ -39,10 +39,7 @@ class HomeScreen extends ConsumerWidget {
           title: 'Entrenamiento',
           onTap: () => context.go('/rutinas'),
         ),
-        _TrainingCard(
-          routine: routine,
-          onTap: () => context.go('/rutinas'),
-        ),
+        _TrainingCard(routine: routine, onTap: () => context.go('/rutinas')),
         const SizedBox(height: 20),
 
         // -- Nutrition card --
@@ -79,15 +76,17 @@ class HomeScreen extends ConsumerWidget {
         const SizedBox(height: 24),
 
         // -- Quick actions --
-        Text(
-          'Acceso rápido',
-          style: Theme.of(context).textTheme.titleMedium,
-        ),
+        Text('Acceso rápido', style: Theme.of(context).textTheme.titleMedium),
         const SizedBox(height: 12),
         Wrap(
           spacing: 10,
           runSpacing: 10,
           children: [
+            _QuickChip(
+              icon: Icons.fitness_center,
+              label: 'Máquinas',
+              onTap: () => context.push('/maquinas'),
+            ),
             _QuickChip(
               icon: Icons.qr_code_scanner,
               label: 'Escanear QR',
@@ -155,9 +154,7 @@ class _SectionHeader extends StatelessWidget {
         children: [
           Icon(icon, size: 20, color: theme.colorScheme.primary),
           const SizedBox(width: 8),
-          Expanded(
-            child: Text(title, style: theme.textTheme.titleMedium),
-          ),
+          Expanded(child: Text(title, style: theme.textTheme.titleMedium)),
           TextButton(
             onPressed: onTap,
             style: TextButton.styleFrom(
@@ -165,9 +162,12 @@ class _SectionHeader extends StatelessWidget {
               minimumSize: const Size(48, 48),
               tapTargetSize: MaterialTapTargetSize.padded,
             ),
-            child: Text('Ver todo', style: theme.textTheme.labelMedium?.copyWith(
-              color: theme.colorScheme.primary,
-            )),
+            child: Text(
+              'Ver todo',
+              style: theme.textTheme.labelMedium?.copyWith(
+                color: theme.colorScheme.primary,
+              ),
+            ),
           ),
         ],
       ),
@@ -357,16 +357,13 @@ class _MacroPill extends StatelessWidget {
           children: [
             Text(
               value,
-              style: Theme.of(context).textTheme.labelLarge?.copyWith(
-                color: color,
-                fontWeight: FontWeight.w700,
-              ),
+              style: Theme.of(context).textTheme.labelLarge
+                  ?.copyWith(color: color, fontWeight: FontWeight.w700),
             ),
             Text(
               label,
-              style: Theme.of(context).textTheme.bodySmall?.copyWith(
-                fontSize: 11,
-              ),
+              style: Theme.of(context).textTheme.bodySmall
+                  ?.copyWith(fontSize: 11),
             ),
           ],
         ),

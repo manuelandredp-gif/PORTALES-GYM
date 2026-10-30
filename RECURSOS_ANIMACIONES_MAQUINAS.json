@@ -1,1 +1,158 @@
-[]
+[
+  {
+    "machine_code": "PORTALES-001",
+    "exercise": "pectoral-fly",
+    "asset": "assets/videos/machines/pectoral-fly.mp4",
+    "media_type": "rendered_3d_equivalent_equipment",
+    "not_actual_gym_footage": true,
+    "author": "Portales Gym — producción 3D local",
+    "sources": [
+      {
+        "name": "MakeHuman / MPFB body and clothing assets",
+        "license": "CC0"
+      },
+      {
+        "name": "Renderpeople Eric free sample — rendered head/hair only",
+        "url": "https://renderpeople.com/free-3d-people/",
+        "terms": "https://renderpeople.com/general-terms-and-conditions/",
+        "raw_model_redistributed": false
+      }
+    ],
+    "duration_seconds": 16.0,
+    "width": 640,
+    "height": 640,
+    "frames": 384,
+    "bytes": 428268,
+    "sha256": "f584e6b0e9aef702a615a79548901dbffa19c159a7574e24ff2ce6ef020b815e"
+  },
+  {
+    "machine_code": "PORTALES-001",
+    "exercise": "reverse-fly",
+    "asset": "assets/videos/machines/reverse-fly.mp4",
+    "media_type": "rendered_3d_equivalent_equipment",
+    "not_actual_gym_footage": true,
+    "author": "Portales Gym — producción 3D local",
+    "sources": [
+      {
+        "name": "MakeHuman / MPFB body and clothing assets",
+        "license": "CC0"
+      },
+      {
+        "name": "Renderpeople Eric free sample — rendered head/hair only",
+        "url": "https://renderpeople.com/free-3d-people/",
+        "terms": "https://renderpeople.com/general-terms-and-conditions/",
+        "raw_model_redistributed": false
+      }
+    ],
+    "duration_seconds": 16.0,
+    "width": 640,
+    "height": 640,
+    "frames": 384,
+    "bytes": 420502,
+    "sha256": "538c741e613ce4f88d8e91beb3f9c1ae45012ad038706c8ea68bf8b8e5d9e5ff"
+  },
+  {
+    "machine_code": "PORTALES-005",
+    "exercise": "hip-abduction",
+    "asset": "assets/videos/machines/hip-abduction.mp4",
+    "media_type": "rendered_3d_equivalent_equipment",
+    "not_actual_gym_footage": true,
+    "author": "Portales Gym — producción 3D local",
+    "sources": [
+      {
+        "name": "MakeHuman / MPFB body and clothing assets",
+        "license": "CC0"
+      },
+      {
+        "name": "Renderpeople Eric free sample — rendered head/hair only",
+        "url": "https://renderpeople.com/free-3d-people/",
+        "terms": "https://renderpeople.com/general-terms-and-conditions/",
+        "raw_model_redistributed": false
+      }
+    ],
+    "duration_seconds": 16.0,
+    "width": 640,
+    "height": 640,
+    "frames": 384,
+    "bytes": 349641,
+    "sha256": "f3fda170bcdea125e550170886aec96c3b74f5a330a4128bbd184fd0d31ade99"
+  },
+  {
+    "machine_code": "PORTALES-005",
+    "exercise": "hip-adduction",
+    "asset": "assets/videos/machines/hip-adduction.mp4",
+    "media_type": "rendered_3d_equivalent_equipment",
+    "not_actual_gym_footage": true,
+    "author": "Portales Gym — producción 3D local",
+    "sources": [
+      {
+        "name": "MakeHuman / MPFB body and clothing assets",
+        "license": "CC0"
+      },
+      {
+        "name": "Renderpeople Eric free sample — rendered head/hair only",
+        "url": "https://renderpeople.com/free-3d-people/",
+        "terms": "https://renderpeople.com/general-terms-and-conditions/",
+        "raw_model_redistributed": false
+      }
+    ],
+    "duration_seconds": 16.0,
+    "width": 640,
+    "height": 640,
+    "frames": 384,
+    "bytes": 349521,
+    "sha256": "601fdb34d0d2a505466dca328e81a5160f42be0297c3c305104b4df0fd2b8f98"
+  },
+  {
+    "machine_code": "PORTALES-006",
+    "exercise": "biceps-curl",
+    "asset": "assets/videos/machines/biceps-curl.mp4",
+    "media_type": "rendered_3d_equivalent_equipment",
+    "not_actual_gym_footage": true,
+    "author": "Portales Gym — producción 3D local",
+    "sources": [
+      {
+        "name": "MakeHuman / MPFB body and clothing assets",
+        "license": "CC0"
+      },
+      {
+        "name": "Renderpeople Eric free sample — rendered head/hair only",
+        "url": "https://renderpeople.com/free-3d-people/",
+        "terms": "https://renderpeople.com/general-terms-and-conditions/",
+        "raw_model_redistributed": false
+      }
+    ],
+    "duration_seconds": 16.0,
+    "width": 640,
+    "height": 640,
+    "frames": 384,
+    "bytes": 302159,
+    "sha256": "15ba4c548df4f447cd12d2e6dcccff625c793e067e993bfd55bacf980d4ae851"
+  },
+  {
+    "machine_code": "PORTALES-003",
+    "exercise": "shoulder-press",
+    "asset": "assets/videos/machines/shoulder-press.mp4",
+    "media_type": "rendered_3d_equivalent_equipment",
+    "not_actual_gym_footage": true,
+    "author": "Portales Gym — producción 3D local",
+    "sources": [
+      {
+        "name": "MakeHuman / MPFB body and clothing assets",
+        "license": "CC0"
+      },
+      {
+        "name": "Renderpeople Eric free sample — rendered head/hair only",
+        "url": "https://renderpeople.com/free-3d-people/",
+        "terms": "https://renderpeople.com/general-terms-and-conditions/",
+        "raw_model_redistributed": false
+      }
+    ],
+    "duration_seconds": 16.0,
+    "width": 768,
+    "height": 768,
+    "frames": 384,
+    "bytes": 478347,
+    "sha256": "3fb023f267393c84d0d6a308c9831c6d7237e27f586134a82a5fcb66dbeb3ac1"
+  }
+]

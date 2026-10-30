@@ -48,7 +48,7 @@ void main() {
     expect(tester.takeException(), isNull);
   });
   testWidgets(
-    'Dual machine teaches the selected exercise without robot video',
+    'Dual machine switches the bundled video and its movement guide',
     (tester) async {
       tester.view.physicalSize = const Size(360, 800);
       tester.view.devicePixelRatio = 1;
@@ -65,8 +65,14 @@ void main() {
         ),
       );
       await tester.pumpAndSettle();
-      expect(find.text('Video de demostración pendiente'), findsOneWidget);
-      expect(find.byType(MachineVideo), findsNothing);
+      expect(
+        find.text('Demostración 3D de equipo equivalente'),
+        findsOneWidget,
+      );
+      expect(
+        tester.widget<MachineVideo>(find.byType(MachineVideo)).url,
+        'assets/videos/machines/hip-abduction.mp4',
+      );
       expect(
         find.textContaining('parte exterior de los muslos'),
         findsOneWidget,
@@ -80,11 +86,15 @@ void main() {
         findsOneWidget,
       );
       expect(find.textContaining('parte exterior de los muslos'), findsNothing);
+      expect(
+        tester.widget<MachineVideo>(find.byType(MachineVideo)).url,
+        'assets/videos/machines/hip-adduction.mp4',
+      );
       expect(find.text('1. Prepara la máquina'), findsOneWidget);
       expect(find.text('2. Colócate'), findsOneWidget);
       expect(find.text('3. Haz el movimiento'), findsOneWidget);
       expect(find.text('Errores que debes evitar'), findsOneWidget);
-      expect(find.textContaining('equipo equivalente'), findsNothing);
+      expect(find.textContaining('equipo equivalente'), findsOneWidget);
       await tester.pumpWidget(const MaterialApp(home: SizedBox()));
       await tester.pumpAndSettle();
       expect(tester.takeException(), isNull);

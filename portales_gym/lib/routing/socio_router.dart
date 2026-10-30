@@ -16,6 +16,7 @@ import '../socio/features/auth/presentation/recuperar_clave_screen.dart';
 import '../socio/features/auth/presentation/nueva_clave_screen.dart';
 import '../socio/features/home/presentation/home_screen.dart';
 import '../socio/features/machines/machine_screens.dart';
+import '../socio/features/machines/machine_guide_screen.dart';
 import '../socio/features/machines/machine_training_screen.dart';
 import '../socio/features/nutrition/nutrition_screen.dart';
 import '../socio/features/nutrition/recipe_catalog_screen.dart';
@@ -134,6 +135,10 @@ final socioRouterProvider = Provider<GoRouter>((ref) {
       GoRoute(
         path: '/maquinas',
         builder: (_, _) => const MachineLookupScreen(),
+      ),
+      GoRoute(
+        path: '/maquinas/guias/:code',
+        builder: (_, s) => MachineGuideScreen(code: s.pathParameters['code']!),
       ),
       GoRoute(path: '/escanear', builder: (_, _) => const QrScannerScreen()),
       GoRoute(
