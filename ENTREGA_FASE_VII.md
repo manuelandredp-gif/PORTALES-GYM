@@ -72,3 +72,26 @@ Renders de pruebas de widgets con dobles (no dispositivo, no servidor): `C:\User
 4. `index.ts` de `eliminar-cuenta` no se comprobó con `deno check` (Deno no está instalado aquí). Revisar tipos y desplegar con `verify_jwt` activo.
 5. Al desplegar: aplicar las 4 migraciones en orden (0300 depende de `member_risk_snapshot` de 0200), `NOTIFY pgrst, 'reload schema'`, y probar con cuentas desechables.
 6. Integración Fase VIII: push al publicar con `notice_audience_members`; estados sin conexión para medidas/fotos; medición de rendimiento de métricas antes de materializar.
+
+## 9. Corrección de la revisión de Codex (R1–R4, base `8c6dd62`)
+
+Commits nuevos (sin reescribir los anteriores, sin push ni despliegue):
+`315340a` R1 · `835c016` R2 · `b3ae5e5` R3/R4 SQL · `7b62721` R3/R4 cliente · y este informe.
+
+| Hallazgo | Corrección | Prueba |
+|---|---|---|
+| **R1** borrado de Storage incompleto | `listTree` recorre subcarpetas y pagina (offset/limit, orden por nombre); límites explícitos `pageSize/maxPages/maxObjects/maxDepth/maxSweeps`. Agotar un límite, un nombre extraño o un objeto que reaparece → `StorageLimitError` → 502 `retry`, sin `deleteUser` ni `deleted:true`. Avatar: solo `{member_id}.{jpg,jpeg,png,webp}` exactos, en todas las páginas, y se comprueba que no quede. | Node con dobles (10/10): carpetas anidadas, >1 página (pageSize 2), avatar en página posterior, parecidos (`{id}-copia.jpg`, `{id}.jpg.bak`, otro socio, `{id}x/`) intactos, agotamiento de páginas/objetos/profundidad y objeto persistente sin falso éxito. |
+| **R2** cambio de cuenta durante la baja | La pantalla captura la cuenta al abrir y la revalida antes y después del diálogo; el repositorio exige `expectedMemberId`, lee identidad y token **juntos** y fija `Authorization`; devuelve `AccountDeletionReceipt(memberId)`. La limpieza local usa solo ese id; si la sesión ya es otra, no se cierra ni se anuncia la baja. El texto «Tu cuenta no se modificó» se sustituyó por «No pudimos confirmar si la cuenta se eliminó…». | `MockClient` real: con la respuesta retenida y cambio A→B, el comprobante es de A y **la cabecera enviada es la de A** (antes salía con el token de B: `functions.invoke` lee el token tras un `await`; fallo real encontrado por esta prueba). Widgets: A→B con éxito de A → B sin `cerrarSesion`, sin limpiar `member-b`, `member-a` y `member-a:gym-a` limpios; cambio durante la confirmación → no se envía nada. |
+| **R3** registro de foto incierto | `addPhoto` anota la ruta (UUID estable) en `progress_pending_photos` antes de subir; ante timeout/red conserva archivo y entrada; `load()` reconcilia: si la foto ya figura se descarta la entrada, si no se reintenta `register_progress_photo` con la misma ruta; solo un rechazo `22023/42501` borra el archivo. SQL: el reintento de una ruta ya registrada devuelve el estado **antes** del control de cupo. | `MockClient` + SQLite: confirmación tardía (registro hecho, respuesta perdida) sin DELETE y reconciliada sin segundo registro; timeout y reintento con la misma ruta; rechazo explícito con DELETE. PGlite: reintento con 60 fotos devuelve 60 sin error. |
+| **R4** identidad/gimnasio en caché | Ámbito local `uid:gym_id` (ya cubierto por `forgetAccount`); el `gym_id` viene del servidor (`get_my_progress`, cada aviso) y debe coincidir con el contexto cargado; sin conexión solo se lee la copia de ese gimnasio. `photoUrl`, `addPhoto`, `deletePhoto`, `markRead` y `load` revalidan socio+gimnasio tras cada espera; rutas de foto fuera de `{gym}/{uid}/` se rechazan sin petición. Providers (`readInScope`, `MyNoticesController`) descartan resultados si el contexto cambió. | `MockClient` + SQLite (11): copia por uid/gimnasio y no reutilizada con otro gimnasio, respuesta del servidor con otro `gym_id`, mismo uid cambia de gimnasio durante la espera, URL firmada retenida + cambio de cuenta, `markRead` retenido + cambio, avisos de otro gimnasio no se guardan. |
+
+**Comandos y resultados reales (todo local; ninguna verificación contra Supabase):**
+- `node --test supabase/functions/_shared/account_deletion_test.ts` → 10/10 PASS (dobles).
+- `node scripts/check_database.mjs` (PGlite) → 43 migraciones, 21/21 suites PASS, incluida la nueva aserción R3.
+- `flutter analyze` → No issues found. `flutter test` → **343 PASS** (17 nuevas: 11 de ámbito, 4 del repositorio de baja, 2 de widgets R2).
+- **Bloqueo:** `deno check supabase/functions/eliminar-cuenta/index.ts` no se pudo ejecutar (Deno no está instalado y no se instalan runtimes). El adaptador `list` ahora pasa `limit/offset/search/sortBy` y marca carpetas con `id === null`; revisar sus tipos con ese comando.
+
+**Notas para la segunda revisión:**
+- Las migraciones 0100 y 0300 se modificaron en commit nuevo porque nunca se desplegaron; si alguna ya se hubiera aplicado en algún entorno, convertir el cambio en migración incremental.
+- La política `avatars_write` permite subir cualquier nombre que contenga el uid (`position(uid in name)>0`); la baja solo borra los nombres exactos que exige R1. Convendría restringir la política a `{gym}/{uid}.{ext}` para que no puedan existir avatares fuera de ese patrón.
+- Fase VII sigue **no cerrada**: criterios de salida pendientes de despliegue autorizado y prueba con cuentas desechables.
