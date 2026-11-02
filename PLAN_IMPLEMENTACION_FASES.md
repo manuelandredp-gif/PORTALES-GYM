@@ -30,7 +30,7 @@ Avance 28/10/2026: despensa ampliada a 1.125 alimentos, edición posterior al fo
 | IV | App del socio: navegación, inicio, cuestionario y perfil | S4 | Pendiente |
 | V | IA de rutinas y nutrición + entrenamiento | S5 | ⏳ En curso (dominio del MVP portado a Dart con 24 pruebas; IA/Edge Functions pendientes de credenciales) |
 | VI | QR de máquinas, asistencia y nutrición detallada | S6 | Pendiente |
-| VII | Progreso, avisos, retención y eliminación de cuenta | S7 | Pendiente |
+| VII | Progreso, avisos, retención y eliminación de cuenta | S7 | ⏳ En curso (rama `feat/fase-vii-claude`: código, migraciones y pruebas locales; sin desplegar ni validar en servidor real) |
 | VIII | Notificaciones, legal, robustez y optimización | S8 | Pendiente |
 | IX | Beta y publicación (Google Play → App Store) | S9 (+S10 colchón) | Pendiente |
 | X | Operación y mejora continua (post-lanzamiento) | Continuo | Pendiente |
@@ -287,15 +287,16 @@ Avance 28/10/2026: despensa ampliada a 1.125 alimentos, edición posterior al fo
 **Semana:** S7 · **Objetivo:** cerrar los módulos del socio y las métricas del gimnasio.
 **Depende de:** Fase VI · **Arquitectura:** §4.5, §4.8, §6, §7
 
-- [ ] **Progreso**: peso y medidas, historial, gráfico y **fotos privadas** (comprimidas, URLs firmadas).
-- [ ] **Avisos, eventos y clases** en la app, con detalle y estado de leído.
-- [ ] Panel: crear, editar y programar avisos con audiencia.
-- [ ] Vistas de métricas (`v_member_adherence`, `v_churn_risk`, `v_occupancy_hourly`, `v_dashboard_kpis`) materializadas y refrescadas con `pg_cron`.
-- [ ] Panel: **dashboard**, **retención** y **asistencia**.
-- [ ] (tú) Validar con el dueño las reglas de riesgo de abandono (10 días = alto, 5 = medio).
-- [ ] **Eliminar cuenta** dentro de la app (Edge Function `eliminar-cuenta`): borra, anonimiza y cierra sesión.
+- [~] **Progreso**: peso (existente, reutilizado), medidas, historial, gráfico y **fotos privadas** (reducidas en el teléfono, bucket privado, URLs firmadas de 1 h). Código y pruebas locales/PGlite listos; falta desplegar `20261102000100` y probar en teléfono real.
+- [~] **Avisos, eventos y clases** en la app, con detalle y estado de leído (lista guardada para ver sin conexión). Falta despliegue de `20261102000300`.
+- [~] Panel: crear, editar, programar, archivar y elegir audiencia (todos / activos / en riesgo). Falta despliegue.
+- [~] Métricas en SQL **en vivo** (`admin_dashboard`, `member_risk_snapshot`): asistencia, adherencia, llegadas por hora, riesgo y vencimientos. **No** se materializaron ni se programó `pg_cron`: queda para medir con volumen real (Fase VIII / Codex).
+- [~] Panel: **dashboard**, **retención** y **asistencia** en una sola sección. Falta despliegue y datos reales.
+- [ ] (tú) Validar con el dueño las reglas de riesgo de abandono. Son configurables y quedan **pendientes de validación**; solo el rol owner puede validarlas desde el panel.
+- [~] **Eliminar cuenta** (Edge Function `eliminar-cuenta` + `20261102000400`): confirmación explícita, borrado/anonimización en servidor, fotos y avatar del Storage, usuario de Auth y cierre de sesión. Probado con dobles y fixtures PGlite; **no** desplegado ni probado contra Supabase real.
 
 **Criterios de salida:** el admin publica un aviso y aparece en la app; el dashboard muestra métricas reales; una cuenta de prueba eliminada no puede volver a entrar y sus fotos ya no existen.
+> Estado 2026-11-02 (Claude, rama `feat/fase-vii-claude`): ninguno de los tres criterios está demostrado contra el servidor real porque las migraciones y la función no se desplegaron (sin autorización). Fase VII **no cerrada**. Detalle e instrucciones en `ENTREGA_FASE_VII.md`.
 
 ---
 

@@ -8,8 +8,15 @@ import '../../../../data/feature_providers.dart';
 import '../../../../design_system/design_system.dart';
 import '../../achievements/achievement_provider.dart';
 import '../../attendance/attendance_controller.dart';
+import '../../notices/notices_controller.dart';
 import '../../nutrition/nutrition_controller.dart';
 import '../../training/training_providers.dart';
+
+/// Etiqueta del acceso a avisos con el número sin leer (texto, no solo color).
+String _noticesLabel(WidgetRef ref) {
+  final unread = ref.watch(myNoticesProvider).value?.unread ?? 0;
+  return unread == 0 ? 'Avisos' : 'Avisos ($unread nuevos)';
+}
 
 class HomeScreen extends ConsumerWidget {
   const HomeScreen({super.key});
@@ -82,6 +89,11 @@ class HomeScreen extends ConsumerWidget {
           spacing: 10,
           runSpacing: 10,
           children: [
+            _QuickChip(
+              icon: Icons.campaign_outlined,
+              label: _noticesLabel(ref),
+              onTap: () => context.push('/avisos'),
+            ),
             _QuickChip(
               icon: Icons.fitness_center,
               label: 'Máquinas',

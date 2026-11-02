@@ -15,10 +15,22 @@ la fase VII, el despliegue remoto ni una beta en dispositivos físicos.
 | VIII-08 | Media | Volver del segundo plano dependía de esperar al siguiente intervalo de sincronización. | Reintento al reanudar la app, sin superposición y con liberación del observador. |
 | VIII-09 | Media | Algunas vistas de entrenamiento llamaban «Sin conexión» a cualquier fallo y no ofrecían reintento. | Mensaje de negocio diferenciado y reintento explícito; comprobación a 200 % en pantalla pequeña. |
 
-## Pendientes de integración y comprobación externa
+## Revisión de la integración VII + VIII
 
-- Integrar y revisar la rama de Claude de la fase VII antes de declarar el
-  conjunto listo. No aplicar automáticamente migraciones o borrado de cuentas.
+- VII-10: al salir de la pantalla durante un borrado confirmado se omitía la
+  limpieza local. Ahora continúa para la cuenta confirmada aunque la vista se
+  desmonte; dos pruebas comprueban también que otra sesión permanece abierta.
+- VII-11: la política histórica de avatares aceptaba nombres por coincidencia
+  parcial. La quinta migración local exige rutas canónicas y detiene su aplicación
+  si encuentra objetos antiguos ambiguos, sin borrar ni renombrar archivos.
+- Integración verificada: análisis limpio, 367 pruebas Flutter, 44 migraciones
+  y 22 suites SQL en PGlite, 10 pruebas Node de la lógica de eliminación.
+
+## Pendientes de comprobación externa
+
+- La rama de Claude VII ya está integrada tras las correcciones R1–R4 y las
+  anteriores. Las cinco migraciones y la función Edge siguen sin desplegar.
+  No ejecutar borrado de cuentas reales ni anunciar esas funciones como activas.
 - Firebase, push real, Sentry y dominio/legal no están configurados. El usuario
   confirmó que se continúe con el trabajo local; no se simula su funcionamiento.
 - Medir arranque, fluidez y consumo en teléfono físico. Una prueba de widgets
