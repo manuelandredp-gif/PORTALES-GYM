@@ -24,6 +24,7 @@ String? memberRedirect({
   required DateTime today,
 }) {
   if (path == '/' ||
+      path == '/licencias' ||
       path == '/recuperar' ||
       path == '/nueva-clave' ||
       RegExp(r'^/m/[^/]+$').hasMatch(path) ||

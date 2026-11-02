@@ -444,3 +444,9 @@ Avance 28/10/2026: despensa ampliada a 1.125 alimentos, edición posterior al fo
 - [ ] Firebase, Sentry y dominio/legal publicados. Usuario confirmó que no existen.
 
 Las fases completas siguen abiertas. Ver ENTREGA_INTEGRACION_LOCAL_2026_11_02.txt.
+
+### Continuación local VIII — licencias (02/11/2026)
+- [x] Acceso a las licencias desde bienvenida, perfil y panel, también sin sesión/red.
+- [x] Textos originales OFL y registro compartido de fuentes, diferido hasta abrir la vista.
+- [x] Cuatro pruebas nuevas: textos completos, inicialización/configuración/red al 200 % y límites de rutas públicas. Batería completa: 371 PASS, análisis limpio.
+- Las políticas publicadas, Firebase/Sentry, backend VII, dispositivos físicos y tiendas siguen pendientes. Esta entrega no sustituye políticas ni cierra la fase VIII.

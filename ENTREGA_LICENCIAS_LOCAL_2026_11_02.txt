@@ -1,0 +1,38 @@
+CONTINUACIÓN LOCAL — LICENCIAS Y ESTADO DEL PROYECTO
+02/11/2026
+
+Se añadió acceso a las licencias desde bienvenida, perfil y panel administrativo.
+La ruta exacta /licencias permanece accesible durante la inicialización del SDK,
+sin sesión y sin red. No abre otras rutas privadas ni requiere consentimiento o
+membresía para leer los avisos de software.
+
+La página usa el visor completo de Flutter, con etiquetas de navegación en
+español y los textos originales. Se unificó el registro de Inter y Big Shoulders
+en shared/licenses/font_licenses.dart, leído de assets solo al abrir licencias.
+No hay descarga ni espera adicional antes de runApp, ni dependencias nuevas.
+Esto no sustituye una política de privacidad ni términos publicados.
+
+Validación:
+- Cuatro pruebas nuevas: avisos completos de ambas fuentes, acceso durante
+  inicialización seguido de estado sin configurar/sin red al 200 %, y límites
+  de las rutas públicas. Las lecturas de archivos y navegación se prueban por
+  separado con los mismos textos reales, evitando I/O bajo reloj simulado.
+- Verificar.ps1: análisis limpio y 371 pruebas Flutter PASS.
+- Web socio release PASS (241,5 s); panel release PASS (184,7 s).
+- Android release dividido por ABI PASS (619,5 s), build base 20261103.
+  Es un contador incrementado respecto de 20261102, no una fecha de entrega.
+- Firma verificada y mismo certificado de pruebas; ABI único y CRC correctos.
+  Las 2400 imágenes de recetas, 6 MP4 y 6 miniaturas de máquinas coinciden con
+  los archivos fuente por SHA-256. Sin modelos de trabajo incluidos en el APK.
+- El AOT ARM64 cambió y contiene el nuevo texto de acceso a licencias.
+- ADB no detectó teléfonos ni emuladores: instalación y medición física pendientes.
+
+APKs en outputs de la tarea Codex:
+portales-gym-licencias-2026-11-02-arm64.apk — código 20263103.
+portales-gym-licencias-2026-11-02-arm32.apk — código 20262103.
+Ver licencias-apks-verificacion-2026-11-02.json para tamaños y hashes.
+
+Se actualizó el resumen inicial de CONTEXTO.md, que aún mostraba datos antiguos.
+Los cambios locales previos del usuario se preservan en el repositorio principal.
+Sin despliegue ni push, sin cambios en cuentas reales. Backend VII, Firebase,
+Sentry, dominio/legal, firma de tiendas e iOS real siguen pendientes.

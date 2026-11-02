@@ -32,6 +32,7 @@ import '../socio/features/notices/notice_detail_screen.dart';
 import '../socio/features/notices/notices_screen.dart';
 import '../socio/features/profile/delete_account_screen.dart';
 import 'member_redirect.dart';
+import '../shared/licenses/app_licenses_page.dart';
 
 class RouterRefresh extends ChangeNotifier {
   void refresh() => notifyListeners();
@@ -54,6 +55,9 @@ final socioRouterProvider = Provider<GoRouter>((ref) {
           connection == EstadoConexion.conectado ||
           connection == EstadoConexion.sinRespuesta;
       final path = state.uri.path;
+      // Bundled legal notices must remain readable before SDK initialization,
+      // without a session and without being remembered as a private return URL.
+      if (path == '/licencias') return null;
       if (!ready) {
         if (path != '/') pendingInitial ??= state.uri.toString();
         return path == '/' ? null : '/';
@@ -113,6 +117,7 @@ final socioRouterProvider = Provider<GoRouter>((ref) {
       ),
       GoRoute(path: '/despensa', builder: (_, _) => const PantryScreen()),
       GoRoute(path: '/', builder: (_, _) => const WelcomeScreen()),
+      GoRoute(path: '/licencias', builder: (_, _) => const AppLicensesPage()),
       GoRoute(path: '/login', builder: (_, _) => const LoginScreen()),
       GoRoute(
         path: '/recuperar',
@@ -187,7 +192,8 @@ final socioRouterProvider = Provider<GoRouter>((ref) {
       GoRoute(path: '/avisos', builder: (_, _) => const NoticesScreen()),
       GoRoute(
         path: '/avisos/:id',
-        builder: (_, s) => NoticeDetailScreen(noticeId: s.pathParameters['id']!),
+        builder: (_, s) =>
+            NoticeDetailScreen(noticeId: s.pathParameters['id']!),
       ),
       GoRoute(
         path: '/perfil/eliminar',

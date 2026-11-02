@@ -2,7 +2,7 @@
 
 > **Léeme primero.** Este archivo resume el proyecto y dice dónde está cada cosa, para no tener que leer archivo por archivo.
 > Detalle técnico: [ARQUITECTURA.md](ARQUITECTURA.md) · Plan y estado: [PLAN_IMPLEMENTACION_FASES.md](PLAN_IMPLEMENTACION_FASES.md)
-> Actualizado: 2026-10-21 · Repositorio privado: `github.com/manuelandredp-gif/PORTALES-GYM`
+> Actualizado: 2026-11-02 · Repositorio privado: `github.com/manuelandredp-gif/PORTALES-GYM`
 
 ## 1. De qué trata
 
@@ -17,20 +17,32 @@ Parte de una **maqueta web** ya aprobada por la gerencia (`Maqueta MVP del appli
 
 ## 2. Estado actual
 
-| Fase | Estado |
+| Fase | Estado local vigente al 02/11/2026 |
 |---|---|
-| **I** Planificación, entorno y base del proyecto | ✅ Completada |
-| **II** Cuentas, backend y seguridad (Supabase + login real) | ⏳ Casi lista: proyecto dev (`qvfjbrertdkamahnxugt`, Ohio) con esquema+RLS+Storage+hook aplicados; **login real de la app escrito y probado** (II.4). Falta: **activar el hook en el Dashboard**, probar login en Android Studio con un socio real, y correr la prueba RLS en local |
-| **III** Catálogos reales y panel admin base | ⏳ En curso: **base del panel admin lista** (III.3): entrada web `main_admin.dart`, login con verificación de rol (solo staff), menú lateral y tabla de socios con búsqueda. Pendientes: catálogos (III.1 máquinas/ejercicios, III.2 alimentos), alta de socio y membresías |
-| IV a X | Pendientes (ver el plan por fases) |
+| I | Base y estructura del proyecto existentes. |
+| II–VI | Login, cuestionario, entrenamiento offline, nutrición, máquinas y panel implementados en gran parte. El desarrollo remoto conserva el esquema anterior; quedan comprobaciones físicas y equipos provisionales. No declarar cerradas todas las fases. |
+| VII | Código integrado de progreso/fotos privadas, avisos, dashboard/retención y eliminación. Cinco migraciones y Edge Function nuevas SIN desplegar. |
+| VIII | Robustez local verificada y licencias accesibles. Firebase/push, Sentry, dominio/legal y medición física pendientes; el usuario pidió continuar solo local. |
+| IX | Preflight, protección de firma, protocolo beta, borradores y flujos manuales preparados. Sin publicación, firma de tienda ni compilación iOS real. |
+| X | Operación posterior al lanzamiento todavía pendiente. |
 
-**Lo que ya existe en la app del socio:** arranque con logo, tema oscuro, login real, menú de 5 pestañas (Inicio · Logros · + · Entreno · Perfil), **inicio** con saludo/entrenamiento/nutrición/racha/logros/acceso rápido, **80 logros progresivos** calculados en el servidor, **perfil** con avatar/QR/membresía/editar datos, **rutinas** con cards por grupo muscular, **día** con ejercicios numerados y chips, **sesión** con timer circular de descanso y registro de series, **récords** con cards y medalla, **progreso** con stats/peso/historial, asistencia y racha. Funciona en emulador Android y Chrome.
+**Código del socio:** inicio, perfil/tarjeta/QR, asistencia/racha, logros,
+cuestionario y despensa, rutina/series/historial/récords, 1.200 recetas con foto
+propia y miniatura, ingredientes/porciones/extras y seis demostraciones animadas.
+Las licencias se consultan sin sesión, sin red y durante la inicialización.
+Dos de los seis equipos fotografiados siguen provisionales; inventario abierto.
 
-**Lo que ya existe en el panel admin (web):** login solo para staff (owner/admin/coach; a un socio se le niega y se cierra su sesión), menú lateral (Socios activo; Dashboard/Máquinas/Avisos marcados "próximamente"), tabla de socios con búsqueda. Arranca con `main_admin.dart`.
+**Código del panel:** socios, membresías, máquinas/vínculos/QR e invitaciones;
+además dashboard/retención y avisos de VII, que necesitan el nuevo backend para
+funcionar. No confundir código local o fixtures con servicios activados.
 
+**Entrega integrada:** repo principal en `feat/fases-iii-vi`; conservar sus cambios
+locales previos. Ver `ENTREGA_INTEGRACION_LOCAL_2026_11_02.txt`, `BUGS.md` y
+`release/BETA_LOCAL.md`. No hay autorización para desplegar este bloque ni tocar
+cuentas reales. El texto siguiente conserva el historial del desarrollo.
 **Actualización Codex (2026-10-12, tras agotarse la cuota de Claude):** corrección de identidad de cuenta y respuestas fuera de orden en nutrición admin; cierre del cuestionario protegido ante logout; prueba real de navegación QR → login → consentimiento → cuestionario → destino; vínculos máquina–ejercicio desde el panel y acceso QR al ejercicio de la rutina vigente. Coach no puede editar máquinas ni vínculos. Despensa precalculada por receta y reimportación del catálogo verificada con datos alterados y segunda ejecución idempotente.
 
-**Pruebas locales:** 261 pruebas Flutter, análisis limpio y **29 migraciones + 8 suites SQL** en PGlite (más prueba de reimportación). Las compilaciones web se verifican por separado; no equivalen a una prueba contra el backend remoto.
+**Validación local vigente (02/11):** 371 pruebas Flutter y análisis limpio; 44 migraciones y 22 suites SQL en PGlite, más reimportación idempotente del catálogo. Node: 10 pruebas de eliminación y 10 del preflight. Las compilaciones web se verifican por separado; nada de esto equivale a probar el nuevo backend remoto.
 
 > ⚠️ **PGlite ≠ Supabase real.** El harness usa PostgreSQL WASM con *stubs* de auth/storage/grants; valida sintaxis y lógica, **no** RLS/Auth/Storage reales, pgTAP, ni la API de IA (sin despliegue ni credenciales). Validación real pendiente de Docker/dev. Ver `supabase/README.md`.
 

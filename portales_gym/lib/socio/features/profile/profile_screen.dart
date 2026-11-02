@@ -134,6 +134,12 @@ class _ProfileFormState extends ConsumerState<ProfileForm> {
         child: const Text('Cerrar sesión'),
       ),
       const SizedBox(height: 8),
+      ListTile(
+        leading: const Icon(Icons.info_outline),
+        title: const Text('Licencias de la aplicación'),
+        trailing: const Icon(Icons.chevron_right),
+        onTap: () => context.push('/licencias'),
+      ),
       TextButton.icon(
         onPressed: _busy ? null : () => context.push('/perfil/eliminar'),
         icon: const Icon(Icons.delete_forever_outlined),

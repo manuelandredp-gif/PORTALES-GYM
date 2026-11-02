@@ -110,6 +110,12 @@ class _WelcomeActions extends StatelessWidget {
             child: const Text('Reintentar conexión'),
           ),
         ],
+        const SizedBox(height: 12),
+        TextButton.icon(
+          onPressed: () => context.push('/licencias'),
+          icon: const Icon(Icons.info_outline, size: 18),
+          label: const Text('Licencias de la aplicación'),
+        ),
       ],
     );
   }

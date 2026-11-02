@@ -1,4 +1,7 @@
 import 'package:flutter/material.dart';
+
+import '../shared/licenses/app_licenses_page.dart';
+
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../data/providers.dart';
@@ -132,6 +135,13 @@ class _BarraSuperior extends StatelessWidget {
             side: const BorderSide(color: AppColores.borde),
           ),
           const SizedBox(width: AppEspaciado.m),
+          IconButton(
+            tooltip: 'Licencias de la aplicación',
+            icon: const Icon(Icons.info_outline),
+            onPressed: () => Navigator.of(context).push(
+              MaterialPageRoute<void>(builder: (_) => const AppLicensesPage()),
+            ),
+          ),
           OutlinedButton.icon(
             onPressed: onSalir,
             icon: const Icon(Icons.logout, size: 18),

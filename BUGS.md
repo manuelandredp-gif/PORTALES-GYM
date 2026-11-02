@@ -14,6 +14,7 @@ la fase VII, el despliegue remoto ni una beta en dispositivos físicos.
 | VIII-07 | Media | Un segundo llamante de sincronización podía terminar antes de que acabara el envío activo. | Los llamantes esperan el mismo drenaje; una edición nueva no se elimina al confirmar una versión anterior. |
 | VIII-08 | Media | Volver del segundo plano dependía de esperar al siguiente intervalo de sincronización. | Reintento al reanudar la app, sin superposición y con liberación del observador. |
 | VIII-09 | Media | Algunas vistas de entrenamiento llamaban «Sin conexión» a cualquier fallo y no ofrecían reintento. | Mensaje de negocio diferenciado y reintento explícito; comprobación a 200 % en pantalla pequeña. |
+| VIII-10 | Media | Las fuentes tenían sus avisos incluidos pero no había acceso a las licencias desde la interfaz. | Vista de licencias desde bienvenida/perfil/panel, disponible durante inicialización y sin sesión/red. Textos originales incluidos; cuatro pruebas nuevas y batería de 371 PASS. |
 
 ## Revisión de la integración VII + VIII
 
