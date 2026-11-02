@@ -133,6 +133,12 @@ class _ProfileFormState extends ConsumerState<ProfileForm> {
         onPressed: _busy ? null : _logout,
         child: const Text('Cerrar sesión'),
       ),
+      const SizedBox(height: 8),
+      TextButton.icon(
+        onPressed: _busy ? null : () => context.push('/perfil/eliminar'),
+        icon: const Icon(Icons.delete_forever_outlined),
+        label: const Text('Eliminar mi cuenta'),
+      ),
     ],
   );
 }

@@ -28,6 +28,9 @@ import '../socio/features/achievements/achievements_screen.dart';
 import '../socio/features/training/training_screens.dart';
 import '../socio/features/training/workout_screen.dart';
 import '../socio/features/training/history_screen.dart';
+import '../socio/features/notices/notice_detail_screen.dart';
+import '../socio/features/notices/notices_screen.dart';
+import '../socio/features/profile/delete_account_screen.dart';
 import 'member_redirect.dart';
 
 class RouterRefresh extends ChangeNotifier {
@@ -181,6 +184,15 @@ final socioRouterProvider = Provider<GoRouter>((ref) {
       GoRoute(path: '/records', builder: (_, _) => const RecordsScreen()),
       GoRoute(path: '/asistencia', builder: (_, _) => const AttendanceScreen()),
       GoRoute(path: '/tarjeta', builder: (_, _) => const MemberCardScreen()),
+      GoRoute(path: '/avisos', builder: (_, _) => const NoticesScreen()),
+      GoRoute(
+        path: '/avisos/:id',
+        builder: (_, s) => NoticeDetailScreen(noticeId: s.pathParameters['id']!),
+      ),
+      GoRoute(
+        path: '/perfil/eliminar',
+        builder: (_, _) => const DeleteAccountScreen(),
+      ),
       memberShellRoute(),
     ],
     errorBuilder: (_, _) => const Scaffold(

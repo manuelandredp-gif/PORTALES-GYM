@@ -1,4 +1,6 @@
 import 'weight_history_panel.dart';
+import '../progress/measurements_panel.dart';
+import '../progress/progress_photos_panel.dart';
 
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -61,6 +63,10 @@ class HistoryScreen extends ConsumerWidget {
 
         // -- Weight history --
         const WeightHistoryPanel(),
+        const SizedBox(height: 20),
+        const MeasurementsPanel(),
+        const SizedBox(height: 20),
+        const ProgressPhotosPanel(),
         const SizedBox(height: 20),
 
         // -- Quick links --
