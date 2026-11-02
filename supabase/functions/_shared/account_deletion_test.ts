@@ -1,82 +1,161 @@
 // Pruebas con dobles (no tocan Supabase). Node 24: node --test supabase/functions/_shared/account_deletion_test.ts
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
-import {deleteMemberAccount,PortError,type DeletionPorts} from './account_deletion.ts';
+import {
+  deleteMemberAccount,
+  listTree,
+  PortError,
+  StorageLimitError,
+  type DeletionPorts,
+  type SweepLimits,
+} from './account_deletion.ts';
 
 const member = '7a000000-0000-0000-0000-000000000001';
+const other = '7a000000-0000-0000-0000-000000000002';
 const gym = '7b000000-0000-0000-0000-00000000000a';
+const small: SweepLimits = {pageSize: 2, maxPages: 50, maxObjects: 100, maxDepth: 4, maxSweeps: 3};
 
-function fakePorts(overrides: Partial<DeletionPorts> = {}) {
-  const files: Record<string, string[]> = {
-    'progress-photos': [`${gym}/${member}/a.png`, `${gym}/${member}/b.webp`],
-    avatars: [`${gym}/${member}.jpg`, `${gym}/otro-socio.jpg`],
-  };
+/**
+ * Storage en memoria que imita list(): contenido directo de la carpeta,
+ * subcarpetas como entradas, orden por nombre y paginación offset/limit.
+ * Ignora `search` a propósito (peor caso: el servidor no filtra).
+ */
+function fakeStorage(initial: Record<string, string[]>) {
+  const files: Record<string, string[]> = Object.fromEntries(
+    Object.entries(initial).map(([bucket, paths]) => [bucket, [...paths]]),
+  );
   const calls: string[] = [];
-  const ports: DeletionPorts = {
+  const list: DeletionPorts['list'] = async (bucket, folder, page) => {
+    const names = new Map<string, boolean>();
+    for (const path of files[bucket] ?? []) {
+      if (!path.startsWith(`${folder}/`)) continue;
+      const rest = path.slice(folder.length + 1).split('/');
+      names.set(rest[0], rest.length > 1 || names.get(rest[0]) === true);
+    }
+    return [...names.entries()]
+      .sort(([a], [b]) => a.localeCompare(b))
+      .slice(page.offset, page.offset + page.limit)
+      .map(([name, folder]) => ({name, folder}));
+  };
+  const remove: DeletionPorts['remove'] = async (bucket, paths) => {
+    calls.push(`remove:${bucket}:${paths.length}`);
+    files[bucket] = (files[bucket] ?? []).filter((p) => !paths.includes(p));
+  };
+  return {files, calls, list, remove};
+}
+
+function ports(storage: ReturnType<typeof fakeStorage>, overrides: Partial<DeletionPorts> = {}) {
+  const calls = storage.calls;
+  const p: DeletionPorts = {
     begin: async () => { calls.push('begin'); return {gymId: gym, profileRemoved: false}; },
-    list: async (bucket, folder) => files[bucket].filter((p) => p.startsWith(`${folder}/`)),
-    remove: async (bucket, paths) => {
-      calls.push(`remove:${bucket}:${paths.length}`);
-      files[bucket] = files[bucket].filter((p) => !paths.includes(p));
-    },
+    list: storage.list,
+    remove: storage.remove,
     deleteUser: async () => { calls.push('deleteUser'); },
     finish: async (_id, removed) => { calls.push(`finish:${removed}`); },
     ...overrides,
   };
-  return {ports, files, calls};
+  return p;
 }
+
+const ok = {confirmation: 'ELIMINAR'};
 
 test('exige la confirmación exacta y no toca nada si falta', async () => {
   for (const body of [null, {}, {confirmation: 'eliminar'}, {confirmation: 'ELIMINAR', extra: 1}, ['ELIMINAR']]) {
-    const {ports, calls} = fakePorts();
-    const outcome = await deleteMemberAccount(member, body, ports);
+    const storage = fakeStorage({});
+    const outcome = await deleteMemberAccount(member, body, ports(storage));
     assert.equal(outcome.status, 400);
-    assert.deepEqual(calls, []);
+    assert.deepEqual(storage.calls, []);
   }
 });
 
-test('borra fotos y solo el avatar propio antes de eliminar el usuario', async () => {
-  const {ports, files, calls} = fakePorts();
-  const outcome = await deleteMemberAccount(member, {confirmation: 'ELIMINAR'}, ports);
+test('recorre subcarpetas y varias páginas; no toca la carpeta de otro socio', async () => {
+  const mine = [
+    ...Array.from({length: 5}, (_, i) => `${gym}/${member}/f${i}.png`),
+    `${gym}/${member}/2026/11/a.png`,
+    `${gym}/${member}/2026/11/b.png`,
+    `${gym}/${member}/2026/c.webp`,
+  ];
+  const theirs = [`${gym}/${other}/x.png`, `${gym}/${member}x/y.png`];
+  const storage = fakeStorage({'progress-photos': [...mine, ...theirs], avatars: []});
+  const outcome = await deleteMemberAccount(member, ok, ports(storage), small);
   assert.equal(outcome.status, 200);
-  assert.deepEqual(outcome.body, {deleted: true, photos_removed: 2});
-  assert.deepEqual(files['progress-photos'], []);
-  assert.deepEqual(files.avatars, [`${gym}/otro-socio.jpg`]);
-  assert.deepEqual(calls, ['begin', 'remove:progress-photos:2', 'remove:avatars:1', 'deleteUser', 'finish:2']);
+  assert.deepEqual(outcome.body, {deleted: true, photos_removed: mine.length});
+  assert.deepEqual(storage.files['progress-photos'], theirs);
+  assert.ok(storage.calls.includes('deleteUser'));
+});
+
+test('encuentra el avatar exacto en una página posterior y respeta los parecidos', async () => {
+  const avatars = [
+    ...Array.from({length: 7}, (_, i) => `${gym}/0000000${i}-socio.jpg`),
+    `${gym}/${member}.webp`,
+    `${gym}/${member}-copia.jpg`,
+    `${gym}/${member}.jpg.bak`,
+    `${gym}/${other}.jpg`,
+  ];
+  const storage = fakeStorage({'progress-photos': [], avatars});
+  const outcome = await deleteMemberAccount(member, ok, ports(storage), small);
+  assert.equal(outcome.status, 200);
+  assert.ok(!storage.files.avatars.includes(`${gym}/${member}.webp`));
+  assert.equal(storage.files.avatars.length, avatars.length - 1);
+});
+
+test('agotar un límite es un fallo recuperable: no borra el usuario ni da éxito', async () => {
+  const many = Array.from({length: 30}, (_, i) => `${gym}/${member}/p${String(i).padStart(2, '0')}.png`);
+  for (const limits of [
+    {...small, maxPages: 3},
+    {...small, maxObjects: 10},
+  ]) {
+    const storage = fakeStorage({'progress-photos': many, avatars: []});
+    const outcome = await deleteMemberAccount(member, ok, ports(storage), limits);
+    assert.equal(outcome.status, 502);
+    assert.equal(outcome.body.retry, true);
+    assert.notEqual(outcome.body.deleted, true);
+    assert.ok(!storage.calls.includes('deleteUser'));
+  }
+  const deep = fakeStorage({'progress-photos': [`${gym}/${member}/a/b/c/d/e/f.png`], avatars: []});
+  const outcome = await deleteMemberAccount(member, ok, ports(deep), small);
+  assert.equal(outcome.status, 502);
+  assert.ok(!deep.calls.includes('deleteUser'));
+});
+
+test('si un objeto reaparece tras cada barrido no declara éxito', async () => {
+  const storage = fakeStorage({'progress-photos': [`${gym}/${member}/a.png`], avatars: []});
+  const sticky = ports(storage, {remove: async (bucket) => { storage.calls.push(`remove:${bucket}`); }});
+  const outcome = await deleteMemberAccount(member, ok, sticky, small);
+  assert.equal(outcome.status, 502);
+  assert.ok(!storage.calls.includes('deleteUser'));
+});
+
+test('listTree pagina hasta la última página corta', async () => {
+  const storage = fakeStorage({b: Array.from({length: 4}, (_, i) => `r/${i}.png`)});
+  assert.equal((await listTree(ports(storage), 'b', 'r', small)).length, 4);
+  await assert.rejects(listTree(ports(storage), 'b', 'r', {...small, maxPages: 2}), StorageLimitError);
 });
 
 test('el personal no puede darse de baja desde la app', async () => {
-  const {ports, calls} = fakePorts({begin: async () => { throw new PortError('42501'); }});
-  const outcome = await deleteMemberAccount(member, {confirmation: 'ELIMINAR'}, ports);
+  const storage = fakeStorage({});
+  const outcome = await deleteMemberAccount(member, ok, ports(storage, {begin: async () => { throw new PortError('42501'); }}));
   assert.equal(outcome.status, 403);
-  assert.deepEqual(calls, []);
+  assert.deepEqual(storage.calls, []);
 });
 
 test('si falla Storage no elimina el usuario y permite reintentar', async () => {
-  const {ports, calls} = fakePorts({remove: async () => { throw new Error('storage caído'); }});
-  const outcome = await deleteMemberAccount(member, {confirmation: 'ELIMINAR'}, ports);
+  const storage = fakeStorage({'progress-photos': [`${gym}/${member}/a.png`], avatars: []});
+  const outcome = await deleteMemberAccount(member, ok, ports(storage, {remove: async () => { throw new Error('caído'); }}));
   assert.equal(outcome.status, 502);
-  assert.equal(outcome.body.retry, true);
-  assert.ok(!calls.includes('deleteUser'));
-});
-
-test('rechaza rutas fuera de la carpeta del socio', async () => {
-  const {ports, calls} = fakePorts({list: async (bucket) => bucket === 'progress-photos' ? [`${gym}/otro/x.png`] : []});
-  const outcome = await deleteMemberAccount(member, {confirmation: 'ELIMINAR'}, ports);
-  assert.equal(outcome.status, 502);
-  assert.ok(!calls.some((c) => c.startsWith('remove')));
+  assert.ok(!storage.calls.includes('deleteUser'));
 });
 
 test('si falla Auth responde error y no cierra el registro', async () => {
-  const {ports, calls} = fakePorts({deleteUser: async () => { throw new Error('auth'); }});
-  const outcome = await deleteMemberAccount(member, {confirmation: 'ELIMINAR'}, ports);
+  const storage = fakeStorage({'progress-photos': [], avatars: []});
+  const outcome = await deleteMemberAccount(member, ok, ports(storage, {deleteUser: async () => { throw new Error('auth'); }}));
   assert.equal(outcome.status, 502);
-  assert.ok(!calls.some((c) => c.startsWith('finish')));
+  assert.ok(!storage.calls.some((c) => c.startsWith('finish')));
 });
 
 test('un reintento con el perfil ya eliminado no vuelve a borrar el usuario', async () => {
-  const {ports, calls} = fakePorts({begin: async () => ({gymId: gym, profileRemoved: true})});
-  const outcome = await deleteMemberAccount(member, {confirmation: 'ELIMINAR'}, ports);
+  const storage = fakeStorage({'progress-photos': [], avatars: []});
+  const outcome = await deleteMemberAccount(member, ok, ports(storage, {begin: async () => ({gymId: gym, profileRemoved: true})}));
   assert.equal(outcome.status, 200);
-  assert.ok(!calls.includes('deleteUser'));
+  assert.ok(!storage.calls.includes('deleteUser'));
 });

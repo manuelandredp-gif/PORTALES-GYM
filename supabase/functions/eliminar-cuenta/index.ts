@@ -23,11 +23,12 @@ Deno.serve(async (req: Request)=>{
    if(error)throw new PortError(error.code);
    return {gymId:String(data.gym_id),profileRemoved:data.profile_removed===true};
   },
-  list:async(bucket,folder)=>{
-   const {data,error}=await admin.storage.from(bucket).list(folder,{limit:1000});
+  list:async(bucket,folder,page)=>{
+   const {data,error}=await admin.storage.from(bucket).list(folder,{
+    limit:page.limit,offset:page.offset,search:page.search,sortBy:{column:'name',order:'asc'}});
    if(error)throw new PortError(undefined,error.message);
-   // Las entradas sin id son subcarpetas; las fotos viven en el primer nivel.
-   return (data??[]).filter((o)=>o.id!==null).map((o)=>`${folder}/${o.name}`);
+   // supabase-js marca las subcarpetas con id null; se recorren, no se descartan.
+   return (data??[]).map((o)=>({name:o.name,folder:o.id===null}));
   },
   remove:async(bucket,paths)=>{
    const {error}=await admin.storage.from(bucket).remove(paths);

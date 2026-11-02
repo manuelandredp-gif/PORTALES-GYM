@@ -5,10 +5,21 @@
 
 export const DELETION_CONFIRMATION = 'ELIMINAR';
 
+/** Entrada de un listado de Storage: archivo o subcarpeta (sin id en supabase-js). */
+export type StorageEntry = {name: string; folder: boolean};
+
 export interface DeletionPorts {
   begin(memberId: string): Promise<{gymId: string; profileRemoved: boolean}>;
-  /** Rutas completas de los objetos dentro de una carpeta del bucket. */
-  list(bucket: string, folder: string): Promise<string[]>;
+  /**
+   * Una página del contenido directo de [folder], ordenada por nombre.
+   * [search] es un filtro de prefijo opcional; el recorrido no depende de
+   * que el servidor lo respete.
+   */
+  list(
+    bucket: string,
+    folder: string,
+    page: {offset: number; limit: number; search?: string},
+  ): Promise<StorageEntry[]>;
   remove(bucket: string, paths: string[]): Promise<void>;
   deleteUser(memberId: string): Promise<void>;
   finish(memberId: string, photosRemoved: number): Promise<void>;
@@ -24,12 +35,123 @@ export class PortError extends Error {
   }
 }
 
-const MAX_SWEEPS = 20;
+/** Se alcanzó un límite del recorrido: el borrado no se puede dar por completo. */
+export class StorageLimitError extends Error {}
+
+/** Límites explícitos; agotarlos es un fallo recuperable, nunca un éxito. */
+export type SweepLimits = {
+  pageSize: number;
+  maxPages: number;
+  maxObjects: number;
+  maxDepth: number;
+  maxSweeps: number;
+};
+
+export const DEFAULT_LIMITS: SweepLimits = {
+  pageSize: 1000,
+  maxPages: 200,
+  maxObjects: 20000,
+  maxDepth: 4,
+  maxSweeps: 5,
+};
+
+export const AVATAR_EXTENSIONS = ['jpg', 'jpeg', 'png', 'webp'];
+
+/**
+ * Todos los objetos bajo [root] (subcarpetas incluidas), página a página.
+ * Lanza StorageLimitError si el recorrido no cabe en los límites.
+ */
+export async function listTree(
+  ports: DeletionPorts,
+  bucket: string,
+  root: string,
+  limits: SweepLimits = DEFAULT_LIMITS,
+): Promise<string[]> {
+  const files: string[] = [];
+  const pending: Array<{folder: string; depth: number}> = [{folder: root, depth: 0}];
+  let pages = 0;
+  while (pending.length > 0) {
+    const {folder, depth} = pending.shift()!;
+    for (let offset = 0; ; offset += limits.pageSize) {
+      if (++pages > limits.maxPages) throw new StorageLimitError('Demasiadas páginas en Storage');
+      const entries = await ports.list(bucket, folder, {offset, limit: limits.pageSize});
+      for (const entry of entries) {
+        if (!entry.name || entry.name.includes('/') || entry.name === '.' || entry.name === '..') {
+          throw new StorageLimitError('Nombre de objeto inesperado');
+        }
+        const path = `${folder}/${entry.name}`;
+        if (entry.folder) {
+          if (depth + 1 > limits.maxDepth) throw new StorageLimitError('Carpetas demasiado profundas');
+          pending.push({folder: path, depth: depth + 1});
+        } else {
+          files.push(path);
+          if (files.length > limits.maxObjects) throw new StorageLimitError('Demasiados objetos');
+        }
+      }
+      if (entries.length < limits.pageSize) break;
+    }
+  }
+  return files;
+}
+
+/** Nombres exactos del avatar del socio: `{member_id}.{ext}` (ARQUITECTURA §4.7). */
+export function avatarNames(memberId: string): Set<string> {
+  return new Set(AVATAR_EXTENSIONS.map((ext) => `${memberId}.${ext}`));
+}
+
+/** Avatares exactos del socio en la carpeta del gimnasio, recorriendo todas las páginas. */
+export async function findAvatars(
+  ports: DeletionPorts,
+  gymId: string,
+  memberId: string,
+  limits: SweepLimits = DEFAULT_LIMITS,
+): Promise<string[]> {
+  const wanted = avatarNames(memberId);
+  const found: string[] = [];
+  for (let offset = 0, pages = 0; ; offset += limits.pageSize) {
+    if (++pages > limits.maxPages) throw new StorageLimitError('Demasiadas páginas de avatares');
+    const entries = await ports.list('avatars', gymId, {offset, limit: limits.pageSize, search: memberId});
+    for (const entry of entries) {
+      if (!entry.folder && wanted.has(entry.name)) found.push(`${gymId}/${entry.name}`);
+    }
+    if (entries.length < limits.pageSize) return found;
+  }
+}
+
+async function removeInBatches(ports: DeletionPorts, bucket: string, paths: string[], size: number) {
+  for (let i = 0; i < paths.length; i += size) {
+    await ports.remove(bucket, paths.slice(i, i + size));
+  }
+}
+
+/**
+ * Borra todo bajo la carpeta del socio y comprueba que quede vacía.
+ * Devuelve cuántos objetos retiró.
+ */
+export async function sweepMemberFolder(
+  ports: DeletionPorts,
+  bucket: string,
+  folder: string,
+  limits: SweepLimits = DEFAULT_LIMITS,
+): Promise<number> {
+  let removed = 0;
+  for (let sweep = 0; sweep < limits.maxSweeps; sweep++) {
+    const paths = await listTree(ports, bucket, folder, limits);
+    if (paths.length === 0) return removed;
+    if (paths.some((path) => !path.startsWith(`${folder}/`))) {
+      throw new StorageLimitError('Ruta fuera de la carpeta del socio');
+    }
+    await removeInBatches(ports, bucket, paths, limits.pageSize);
+    removed += paths.length;
+  }
+  throw new StorageLimitError('La carpeta no quedó vacía');
+}
 
 export async function deleteMemberAccount(
   memberId: string,
   body: unknown,
   ports: DeletionPorts,
+  limits: SweepLimits = DEFAULT_LIMITS,
 ): Promise<DeletionOutcome> {
   if (
     body === null || typeof body !== 'object' || Array.isArray(body) ||
@@ -51,11 +173,12 @@ export async function deleteMemberAccount(
   }
   let photosRemoved = 0;
   try {
-    photosRemoved = await sweepFolder(ports, 'progress-photos', `${begun.gymId}/${memberId}`);
-    // Avatar: {gym_id}/{member_id}.ext (ARQUITECTURA §4.7).
-    const avatars = (await ports.list('avatars', begun.gymId))
-      .filter((path) => (path.split('/').pop() ?? '').startsWith(memberId));
+    photosRemoved = await sweepMemberFolder(ports, 'progress-photos', `${begun.gymId}/${memberId}`, limits);
+    const avatars = await findAvatars(ports, begun.gymId, memberId, limits);
     if (avatars.length > 0) await ports.remove('avatars', avatars);
+    if ((await findAvatars(ports, begun.gymId, memberId, limits)).length > 0) {
+      throw new StorageLimitError('El avatar sigue existiendo');
+    }
   } catch {
     // La cuenta ya está bloqueada y sin datos de salud; un reintento repite el barrido.
     return {status: 502, body: {error: 'Tu cuenta quedó bloqueada, pero faltan fotos por borrar. Vuelve a intentarlo.', retry: true}};
@@ -71,16 +194,4 @@ export async function deleteMemberAccount(
     // El usuario ya no existe; solo queda pendiente cerrar el registro operativo.
   }
   return {status: 200, body: {deleted: true, photos_removed: photosRemoved}};
-}
-
-async function sweepFolder(ports: DeletionPorts, bucket: string, folder: string): Promise<number> {
-  let removed = 0;
-  for (let i = 0; i < MAX_SWEEPS; i++) {
-    const paths = await ports.list(bucket, folder);
-    if (paths.length === 0) return removed;
-    if (paths.some((path) => !path.startsWith(`${folder}/`))) throw new Error('Ruta fuera de la carpeta del socio');
-    await ports.remove(bucket, paths);
-    removed += paths.length;
-  }
-  throw new Error('La carpeta no quedó vacía');
 }
