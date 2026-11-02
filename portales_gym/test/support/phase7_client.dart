@@ -13,6 +13,19 @@ http.Response jsonResponse(Object? body, {int status = 200}) => http.Response(
   headers: {'content-type': 'application/json'},
 );
 
+/// MockClient que asocia cada respuesta a su petición, como el transporte real
+/// (postgrest-dart lee `response.request`).
+MockClient fakeHttp(Future<http.Response> Function(http.Request) handler) =>
+    MockClient((request) async {
+      final response = await handler(request);
+      return http.Response(
+        response.body,
+        response.statusCode,
+        headers: response.headers,
+        request: request,
+      );
+    });
+
 /// Cambia la sesión local a [uid] sin red (simula otro inicio de sesión).
 Future<void> signInAs(SupabaseClient client, String uid) =>
     client.auth.setInitialSession(

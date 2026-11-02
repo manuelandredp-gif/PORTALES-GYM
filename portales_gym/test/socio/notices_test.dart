@@ -4,6 +4,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:go_router/go_router.dart';
 import 'package:portales_gym/core/errors/failure.dart';
 import 'package:portales_gym/core/models/gym_notice.dart';
+import 'package:portales_gym/data/feature_providers.dart';
 import 'package:portales_gym/data/providers.dart';
 import 'package:portales_gym/design_system/design_system.dart';
 import 'package:portales_gym/socio/features/notices/notice_detail_screen.dart';
@@ -51,6 +52,7 @@ Future<GoRouter> _mount(
       overrides: [
         noticeRepositoryProvider.overrideWithValue(repo),
         identidadSesionProvider.overrideWith((_) => Stream.value('member-a')),
+        memberContextProvider.overrideWith((_) async => phase7Member),
       ],
       child: RepaintBoundary(
         key: const ValueKey('preview'),

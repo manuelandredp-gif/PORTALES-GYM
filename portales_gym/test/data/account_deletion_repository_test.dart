@@ -2,7 +2,6 @@ import 'dart:async';
 
 import 'package:flutter_test/flutter_test.dart';
 import 'package:http/http.dart' as http;
-import 'package:http/testing.dart';
 import 'package:portales_gym/core/errors/failure.dart';
 import 'package:portales_gym/data/repositories/supabase_account_deletion_repository.dart';
 
@@ -13,7 +12,7 @@ void main() {
     final release = Completer<void>();
     final tokens = <String?>[];
     final client = await mockSupabase(
-      MockClient((request) async {
+      fakeHttp((request) async {
         expect(request.url.path, '/functions/v1/eliminar-cuenta');
         tokens.add(request.headers['Authorization']);
         await release.future;
@@ -34,7 +33,7 @@ void main() {
   test('no envía nada si la sesión ya no es la confirmada', () async {
     var calls = 0;
     final client = await mockSupabase(
-      MockClient((_) async {
+      fakeHttp((_) async {
         calls++;
         return jsonResponse({'deleted': true});
       }),
@@ -53,7 +52,7 @@ void main() {
       (_) async => throw http.ClientException('conexión cortada'),
       (_) async => jsonResponse({'error': 'interno'}, status: 500),
     ]) {
-      final client = await mockSupabase(MockClient(handler));
+      final client = await mockSupabase(fakeHttp(handler));
       final failure = (await SupabaseAccountDeletionRepository(
         client,
       ).deleteMyAccount('ELIMINAR', expectedMemberId: 'member-a')).falloOnull!;
@@ -64,7 +63,7 @@ void main() {
 
   test('el rechazo explícito del servidor se muestra tal cual', () async {
     final client = await mockSupabase(
-      MockClient(
+      fakeHttp(
         (_) async => jsonResponse({
           'error': 'Tu cuenta quedó bloqueada, pero faltan fotos por borrar.',
           'retry': true,

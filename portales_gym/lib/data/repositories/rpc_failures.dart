@@ -17,5 +17,9 @@ Failure rpcFailure(PostgrestException error, {required String fallback}) =>
       _ => DatosInvalidos(fallback),
     };
 
+/// Socio y gimnasio del contexto cargado en la app (no del token). Las
+/// copias locales de la Fase VII viven en el ámbito `memberId:gymId`.
+typedef MemberScope = ({String memberId, String gymId});
+
 String isoDay(DateTime day) =>
     '${day.year.toString().padLeft(4, '0')}-${day.month.toString().padLeft(2, '0')}-${day.day.toString().padLeft(2, '0')}';

@@ -39,8 +39,12 @@ class GymNotice {
     this.startsAt,
     this.endsAt,
     this.readAt,
+    this.gymId,
   });
   final String id;
+
+  /// Gimnasio dueño del aviso según el servidor; valida la copia local.
+  final String? gymId;
   final NoticeType type;
   final String title;
   final String? body, imageUrl;
@@ -59,10 +63,12 @@ class GymNotice {
     startsAt: startsAt,
     endsAt: endsAt,
     readAt: readAt ?? at,
+    gymId: gymId,
   );
 
   factory GymNotice.fromJson(Map<String, dynamic> json) => GymNotice(
     id: json['id'] as String,
+    gymId: json['gym_id'] as String?,
     type: NoticeType.parse(json['type']),
     title: json['title'] as String,
     body: json['body'] as String?,
@@ -75,6 +81,7 @@ class GymNotice {
 
   Map<String, Object?> toJson() => {
     'id': id,
+    'gym_id': gymId,
     'type': type.name,
     'title': title,
     'body': body,

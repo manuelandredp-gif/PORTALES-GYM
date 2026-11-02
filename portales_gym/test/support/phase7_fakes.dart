@@ -9,11 +9,24 @@ import 'package:portales_gym/core/errors/failure.dart';
 import 'package:portales_gym/core/errors/result.dart';
 import 'package:portales_gym/core/models/gym_dashboard.dart';
 import 'package:portales_gym/core/models/gym_notice.dart';
+import 'package:portales_gym/core/models/member_context.dart';
 import 'package:portales_gym/core/models/progress.dart';
 import 'package:portales_gym/core/repositories/account_deletion_repository.dart';
 import 'package:portales_gym/core/repositories/gym_metrics_repository.dart';
 import 'package:portales_gym/core/repositories/notice_repository.dart';
 import 'package:portales_gym/core/repositories/progress_repository.dart';
+
+/// Socio de prueba del gimnasio `gym-a` (coincide con FakeAuthRepository).
+const phase7Member = MemberContext(
+  id: 'member-a',
+  gymId: 'gym-a',
+  name: 'Socio de prueba',
+  email: 'socio@portales.test',
+  role: 'socio',
+  memberCode: 'PG-T1',
+  healthConsent: true,
+  onboardingDone: true,
+);
 
 /// Dobles en memoria de la Fase VII: registran llamadas y devuelven lo que
 /// cada prueba configura. No tocan Supabase.

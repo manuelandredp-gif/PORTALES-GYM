@@ -10,29 +10,49 @@ import '../local/local_database.dart';
 import 'rpc_failures.dart';
 
 /// Avisos del socio: el servidor decide audiencia, programación y gimnasio.
-/// Guarda la última lista por usuario para mostrarla sin conexión (§6.2).
+/// Guarda la última lista en el ámbito `uid:gym_id` para mostrarla sin
+/// conexión (§6.2) y solo la reutiliza si cada aviso es de ese gimnasio.
 class SupabaseNoticeRepository implements NoticeRepository {
-  SupabaseNoticeRepository(this.client, this.database);
+  SupabaseNoticeRepository(
+    this.client,
+    this.database, {
+    required this.currentScope,
+    this.timeout = const Duration(seconds: 12),
+  });
   final SupabaseClient client;
   final LocalDatabase database;
-  static const _timeout = Duration(seconds: 12);
+  final MemberScope? Function() currentScope;
+  final Duration timeout;
   static const _fallback = 'Los avisos no están disponibles. Inténtalo de nuevo.';
+
+  MemberScope? _scope() {
+    final scope = currentScope();
+    return scope != null && client.auth.currentUser?.id == scope.memberId
+        ? scope
+        : null;
+  }
+
+  bool _still(MemberScope scope) => _scope() == scope;
+
+  static bool _sameGym(List<GymNotice> notices, MemberScope scope) =>
+      notices.every((n) => n.gymId == scope.gymId);
 
   @override
   Future<Result<({List<GymNotice> notices, bool fromCache})>>
   myNotices() async {
-    final uid = client.auth.currentUser?.id;
-    if (uid == null) return const Fallo(SesionNecesaria());
+    final scope = _scope();
+    if (scope == null) return const Fallo(SesionNecesaria());
     try {
       final raw = await client
-          .rpc('list_my_notices', params: {'p_member': uid})
-          .timeout(_timeout);
-      if (client.auth.currentUser?.id != uid) {
-        return const Fallo(SesionNecesaria());
-      }
+          .rpc('list_my_notices', params: {'p_member': scope.memberId})
+          .timeout(timeout);
+      if (!_still(scope)) return const Fallo(SesionNecesaria());
       final notices = _parse(raw as List);
+      // Avisos de otro gimnasio: el contexto local caducó (traslado).
+      if (!_sameGym(notices, scope)) return const Fallo(SesionNecesaria());
       try {
-        await database.write(uid, 'notices', {
+        await database.write('${scope.memberId}:${scope.gymId}', 'notices', {
+          'gym_id': scope.gymId,
           'rows': [for (final n in notices) n.toJson()],
         });
       } catch (_) {
@@ -48,19 +68,24 @@ class SupabaseNoticeRepository implements NoticeRepository {
     } on Error {
       rethrow;
     } catch (_) {
-      return _cached(uid);
+      return _cached(scope);
     }
   }
 
   Future<Result<({List<GymNotice> notices, bool fromCache})>> _cached(
-    String uid,
+    MemberScope scope,
   ) async {
     try {
-      final cached = await database.read(uid, 'notices');
-      if (cached == null || client.auth.currentUser?.id != uid) {
+      final cached = await database.read(
+        '${scope.memberId}:${scope.gymId}',
+        'notices',
+      );
+      if (cached == null || cached['gym_id'] != scope.gymId || !_still(scope)) {
         return const Fallo(SinConexion());
       }
-      return Exito((notices: _parse(cached['rows'] as List), fromCache: true));
+      final notices = _parse(cached['rows'] as List);
+      if (!_sameGym(notices, scope)) return const Fallo(SinConexion());
+      return Exito((notices: notices, fromCache: true));
     } catch (_) {
       return const Fallo(SinConexion());
     }
@@ -68,15 +93,16 @@ class SupabaseNoticeRepository implements NoticeRepository {
 
   @override
   Future<Result<DateTime>> markRead(String noticeId) async {
-    final uid = client.auth.currentUser?.id;
-    if (uid == null) return const Fallo(SesionNecesaria());
+    final scope = _scope();
+    if (scope == null) return const Fallo(SesionNecesaria());
     try {
       final raw = await client
           .rpc(
             'mark_notice_read',
-            params: {'p_member': uid, 'p_notice': noticeId},
+            params: {'p_member': scope.memberId, 'p_notice': noticeId},
           )
-          .timeout(_timeout);
+          .timeout(timeout);
+      if (!_still(scope)) return const Fallo(SesionNecesaria());
       return Exito(DateTime.parse(raw as String));
     } on PostgrestException catch (error) {
       return Fallo(rpcFailure(error, fallback: _fallback));
