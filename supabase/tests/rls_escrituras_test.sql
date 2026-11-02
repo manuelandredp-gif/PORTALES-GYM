@@ -33,12 +33,16 @@ insert into profiles (id, gym_id, role, full_name) values
 -- Sesión como Socio A (gym A)
 select _login('1a000000-0000-0000-0000-000000000001', '10000000-0000-0000-0000-000000000001', 'socio');
 
--- 1) Puede crear una foto PROPIA en SU gym; rutinas ahora se guardan por RPC.
-select lives_ok(
+-- 1) Fase VII: ni siquiera en su gym escribe la fila directamente; las fotos se
+--    registran con register_progress_photo, que comprueba ruta y objeto subido
+--    (progress_tracking_test.sql). Rutinas también se guardan por RPC.
+select throws_ok(
   $$insert into progress_photos(gym_id,member_id,taken_on,storage_path)
     values('10000000-0000-0000-0000-000000000001','1a000000-0000-0000-0000-000000000001',current_date,
       '10000000-0000-0000-0000-000000000001/1a000000-0000-0000-0000-000000000001/test.jpg')$$,
-  'socioA crea una foto en su propio gym');
+  '42501',
+  null,
+  'socioA no escribe fotos directamente, ni en su propio gym');
 
 -- 2) NO puede crear una rutina propia con el gym_id de OTRO gimnasio (RLS 42501).
 select throws_ok(
