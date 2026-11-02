@@ -28,7 +28,9 @@ language plpgsql stable security definer set search_path=public,pg_temp as $$
 declare g uuid;
 begin
  g:=public.require_member(p_member);
+ -- gym_id permite al cliente guardar y reutilizar la copia local solo para ese gimnasio.
  return jsonb_build_object(
+  'gym_id',g,
   'measurements',coalesce((select jsonb_agg(public.progress_measurement_json(e) order by e.measured_on desc)
     from (select * from progress_entries where member_id=p_member and gym_id=g
           and coalesce(waist_cm,hip_cm,chest_cm,arm_cm,thigh_cm,body_fat_pct) is not null
@@ -89,6 +91,10 @@ begin
  if not exists(select 1 from storage.objects where bucket_id='progress-photos' and name=p_path) then
   raise exception 'La foto no se subió' using errcode='22023';end if;
  perform pg_advisory_xact_lock(hashtextextended(p_member::text,7));
+ -- Reintento de una subida ya registrada (respuesta perdida): devuelve el
+ -- estado actual sin consumir cupo ni crear otra fila.
+ if exists(select 1 from progress_photos where storage_path=p_path and member_id=p_member and gym_id=g) then
+  return public.get_my_progress(p_member);end if;
  if (select count(*) from progress_photos where member_id=p_member)>=60 then
   raise exception 'Llegaste al máximo de 60 fotos; elimina alguna antes de subir otra' using errcode='22023';end if;
  insert into progress_photos(gym_id,member_id,taken_on,storage_path) values(g,p_member,p_taken_on,p_path)

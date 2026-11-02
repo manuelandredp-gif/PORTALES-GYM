@@ -76,6 +76,9 @@ begin
  end loop;
  begin perform register_progress_photo(me,current_date,own||'00000000-0000-4000-8000-000000000160.webp');
   raise exception 'Superó el máximo de 60 fotos';exception when invalid_parameter_value then null;end;
+ -- R3: con el cupo lleno, reintentar una foto ya registrada devuelve el estado sin fallar ni duplicar.
+ p:=register_progress_photo(me,current_date,own||'00000000-0000-4000-8000-000000000158.webp');
+ if jsonb_array_length(p->'photos')<>60 or p->>'gym_id'<>auth_gym_id()::text then raise exception 'Reintento con cupo lleno: %',p->'gym_id';end if;
  photo:=(get_my_progress(me)->'photos'->0->>'id')::uuid;
  path:=forget_progress_photo(me,photo);
  if path not like own||'%' or exists(select 1 from progress_photos where id=photo) then raise exception 'No olvidó la foto';end if;

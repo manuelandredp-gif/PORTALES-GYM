@@ -61,7 +61,8 @@ revoke insert,update,delete on public.notice_reads from anon,authenticated;
 
 create or replace function public.notice_json(n public.notices) returns jsonb
 language sql immutable set search_path=public,pg_temp as $$
- select jsonb_build_object('id',n.id,'type',n.type,'title',n.title,'body',n.body,'image_url',n.image_url,
+ -- gym_id: el cliente solo guarda/reutiliza la copia local en el ámbito de ese gimnasio.
+ select jsonb_build_object('id',n.id,'gym_id',n.gym_id,'type',n.type,'title',n.title,'body',n.body,'image_url',n.image_url,
   'starts_at',n.starts_at,'ends_at',n.ends_at,'publish_at',n.publish_at,'updated_at',n.updated_at)
 $$;
 
