@@ -9,19 +9,38 @@ import 'package:uuid/uuid.dart';
 
 import '../../../core/models/training.dart';
 import '../../../data/feature_providers.dart';
+import '../../../data/providers.dart';
 import 'training_providers.dart';
 import 'training_screens.dart';
 import 'training_tools.dart';
+import 'training_error_state.dart';
 
-class WorkoutScreen extends ConsumerStatefulWidget {
+class WorkoutScreen extends ConsumerWidget {
   const WorkoutScreen({super.key, required this.dayId, this.exerciseId});
   final String dayId;
   final String? exerciseId;
+
   @override
-  ConsumerState<WorkoutScreen> createState() => _WorkoutScreenState();
+  Widget build(BuildContext context, WidgetRef ref) => _WorkoutContent(
+    key: ValueKey((
+      ref.watch(identidadSesionProvider).value,
+      ref.watch(trainingRepositoryProvider),
+    )),
+    dayId: dayId,
+    exerciseId: exerciseId,
+  );
 }
 
-class _WorkoutScreenState extends ConsumerState<WorkoutScreen> {
+/// A new account must never inherit the previous account's editable session.
+class _WorkoutContent extends ConsumerStatefulWidget {
+  const _WorkoutContent({super.key, required this.dayId, this.exerciseId});
+  final String dayId;
+  final String? exerciseId;
+  @override
+  ConsumerState<_WorkoutContent> createState() => _WorkoutScreenState();
+}
+
+class _WorkoutScreenState extends ConsumerState<_WorkoutContent> {
   WorkoutLog? _workout;
   bool _busy = false, _loading = true;
   String? _error;
@@ -141,8 +160,11 @@ class _WorkoutScreenState extends ConsumerState<WorkoutScreen> {
           .watch(routineProvider)
           .when(
             loading: () => const Center(child: CircularProgressIndicator()),
-            error: (_, _) => const Center(
-              child: Text('No está disponible la rutina guardada.'),
+            error: (error, _) => Center(
+              child: TrainingErrorState(
+                error: error,
+                onRetry: () => ref.invalidate(routineProvider),
+              ),
             ),
             data: (routine) {
               final day = dayById(routine, widget.dayId);
@@ -341,7 +363,9 @@ class _WorkoutScreenState extends ConsumerState<WorkoutScreen> {
                                         ),
                                     decoration: const InputDecoration(
                                       labelText: 'Peso (kg)',
-                                      prefixIcon: Icon(Icons.monitor_weight_outlined),
+                                      prefixIcon: Icon(
+                                        Icons.monitor_weight_outlined,
+                                      ),
                                     ),
                                   ),
                                 ),
@@ -361,7 +385,9 @@ class _WorkoutScreenState extends ConsumerState<WorkoutScreen> {
                             const SizedBox(height: 18),
                             FilledButton.icon(
                               onPressed: _busy ? null : () => _record(day),
-                              icon: Icon(_busy ? Icons.hourglass_top : Icons.add),
+                              icon: Icon(
+                                _busy ? Icons.hourglass_top : Icons.add,
+                              ),
                               label: Text(
                                 _busy ? 'Guardando…' : 'Guardar serie',
                               ),
@@ -383,8 +409,9 @@ class _WorkoutScreenState extends ConsumerState<WorkoutScreen> {
                           onPressed: _busy
                               ? null
                               : () => _save(
-                                  _workout!
-                                      .finish(ref.read(clockProvider).now()),
+                                  _workout!.finish(
+                                    ref.read(clockProvider).now(),
+                                  ),
                                 ),
                           icon: const Icon(Icons.check),
                           label: const Text('Terminar sesión'),
@@ -406,8 +433,7 @@ class _WorkoutScreenState extends ConsumerState<WorkoutScreen> {
                         child: ListTile(
                           leading: CircleAvatar(
                             radius: 18,
-                            backgroundColor:
-                                theme.colorScheme.primaryContainer,
+                            backgroundColor: theme.colorScheme.primaryContainer,
                             child: Text(
                               '${s['set_number']}',
                               style: theme.textTheme.labelMedium?.copyWith(

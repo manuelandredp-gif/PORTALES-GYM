@@ -1,0 +1,75 @@
+PORTALES GYM — BLOQUE INDEPENDIENTE DE ROBUSTEZ, FASE VIII
+2 de noviembre de 2026
+
+Rama: feat/fase-viii-codex, desde 8b41cb5.
+Worktree: C:\Users\Manuel_Dongo\Documents\Codex\2026-11-02\portales-codex-fase-viii
+Los 10 archivos modificados previamente y work/ del repositorio original
+permanecen intactos. No se añadieron dependencias ni se cambió el SDK.
+
+IMPLEMENTADO
+1. Login, recuperación y operaciones de autenticación tienen un límite de
+   transporte de 15 segundos, incluidos encabezados y cuerpo. La respuesta
+   tardía de un login fallido no llega al SDK para crear una sesión después.
+   Las consultas de datos, funciones y archivos conservan su streaming y
+   límites específicos; no se impone ese plazo al video o a la generación.
+2. Rutina, historial y récords: límite explícito, error de permisos/servicio
+   separado de la falta de conexión, sin usar caché ante denegación conocida.
+   La rutina se interpreta antes de reemplazar una copia válida.
+3. Caché y nuevas series pendientes separadas por socio y gimnasio. Las
+   rutinas antiguas solo sirven si incluyen el gimnasio correcto. Una sesión
+   antigua solo se recupera si su día pertenece a esa rutina del gimnasio.
+   Las escrituras antiguas no se eliminan: se intentan con el mismo ID y la
+   autorización del servidor sigue siendo obligatoria. Un rechazo conserva
+   el elemento pendiente; el nuevo scope se procesa antes del legado.
+4. Los llamantes de sincronización esperan el mismo drenaje en curso. La
+   confirmación de una versión anterior no elimina una edición posterior.
+5. El formulario de series se reinicia al cambiar de identidad o repositorio
+   del contexto. No arrastra las series editables de una cuenta a otra.
+6. Reintento al volver del segundo plano, sin trabajos de reanudación
+   superpuestos y sin excepciones asíncronas que derriben la interfaz.
+7. Consultas de ficha QR, ejercicios vinculados y entrada con límite de espera.
+   Reintento manual en proveedores críticos, sin bucles de solicitudes de UI.
+8. Rutinas, día, sesión y récords muestran fallos de negocio diferenciados y
+   permiten volver a cargar. Se comprobó el estado de error en pantalla pequeña
+   con texto al 200 %.
+
+VERIFICACIÓN REALIZADA
+- scripts/verificar.ps1: flutter pub get, flutter analyze sin incidencias y
+  suite Flutter completa: 310 pruebas correctas, cero fallos.
+- flutter build web --release --target lib/main.dart
+  --dart-define-from-file=config/dev.json --output build/web-socio-viii: PASS.
+- flutter build web --release --target lib/main_admin.dart
+  --dart-define-from-file=config/dev.json --output build/web-admin-viii: PASS.
+- python scripts/audit_recipe_media.py --complete: PASS. 1.200 recetas,
+  250 fotos retenidas + 950 reemplazos revisados, cero referencias compartidas.
+- git diff --check: PASS.
+
+Las pruebas HTTP usan el SDK real con MockClient; las colas usan SQLite en
+memoria. Los escenarios cubren respuestas retenidas, denegación, red caída,
+caché dañada, edición durante el envío, cambio de identidad y de gimnasio.
+Las pruebas de interfaz y ciclo de vida son locales. No se atribuyen estos
+resultados a Supabase remoto ni a un teléfono físico.
+
+RECURSOS Y RENDIMIENTO
+Fotos de detalle: 1.200 archivos, 52.060.914 bytes; máximo 44.998 bytes.
+Miniaturas de recetas: 1.200, 13.974.834 bytes; máximo 12.000 bytes.
+Videos de ejercicios: 6, 2.328.438 bytes; máximo 478.347 bytes.
+Miniaturas de máquinas: 6, 101.086 bytes.
+Total de assets fuente: 70.049.798 bytes.
+La app conserva las 1.200 fotos offline solicitadas. No se declara cumplida
+la meta histórica de descarga menor de 25 MB ni se confunde esta medición de
+archivos con el tamaño de descarga de Play Console.
+Los objetivos de arranque, cuadros por segundo, consumo y p95 de consultas
+requieren medición en dispositivo y servidor reales.
+
+PENDIENTES Y COORDINACIÓN
+El usuario confirmó que no hay proyecto Firebase ni dominio/legal publicados.
+No se simulan push, Sentry o publicación. No hubo despliegues, cambios de
+producción, push Git ni borrado de cuentas o datos reales.
+
+La fase VIII NO se declara completa: faltan esas integraciones y mediciones.
+BUGS.md registra los hallazgos corregidos y los límites de esta revisión.
+La fase VII de Claude se revisa antes de integrar. Se le enviaron hallazgos
+concretos sobre borrado completo de archivos, respuestas tardías de cuenta,
+registro incierto de fotos y aislamiento de progreso/avisos por gimnasio.
+Se mantendrán sus cambios aislados hasta corregir y comprobar esos casos.

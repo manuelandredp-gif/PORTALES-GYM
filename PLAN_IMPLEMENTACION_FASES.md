@@ -308,10 +308,10 @@ Avance 28/10/2026: despensa ampliada a 1.125 alimentos, edición posterior al fo
 - [ ] Push al publicar un aviso; recordatorios y "plan listo".
 - [ ] (tú) Política de privacidad y términos publicados en el dominio; enlazados en la app (pantallas legal y licencias).
 - [ ] Inscripción del banco de datos ante la ANPDP (a nombre del gimnasio) — §11.2.
-- [ ] Estados de carga, error y sin conexión en todas las pantallas.
+- [~] Estados de carga, error y sin conexión: bloque independiente de entrenamiento/máquinas verificado el 02/11/2026; pendiente la integración y revisión de la fase VII.
 - [ ] **Sentry** para errores (sin datos personales).
 - [ ] Optimización: arranque diferido de Firebase/Sentry, primera medición contra las metas de §16.1 en un teléfono real.
-- [ ] QA completo con checklist y `BUGS.md` → 0 bugs críticos.
+- [~] QA local y `BUGS.md`: 310 pruebas correctas y compilaciones web de socio/panel en el bloque Codex del 02/11/2026. Pendientes integración VII, beta y dispositivo físico; no se declara QA completo.
 
 **Criterios de salida:** llega un push de prueba al teléfono; las URLs legales están publicadas; 0 bugs críticos; metas de rendimiento medidas en un teléfono real.
 
@@ -418,3 +418,14 @@ Avance 28/10/2026: despensa ampliada a 1.125 alimentos, edición posterior al fo
 - [x] Paginación 24×50, concurrencia máxima cuatro, sesión y catálogo íntegro; presentación diferida y pruebas de fotos/accesibilidad 100/200%.
 - [x] Publicación exclusiva de datos dev en lotes de borradores y activación atómica; SQL real con rollback y API autenticada 1200/31 detalles pasan. Sin nuevas migraciones ni cambios en miembros/planes.
 - [x] Analyze sin incidencias y 261 tests actuales; release ARM64/ARM32 compilado, fotos/miniaturas y firma de actualización verificados. Informe/APKs entregados; instalación física pendiente del usuario.
+
+
+### Bloque independiente de fase VIII — Codex, 02/11/2026
+
+- Rama `feat/fase-viii-codex`, base `8b41cb5`, worktree propio. Sin modificar los cambios previos del directorio original.
+- Autenticación limitada en transporte a 15 s, incluidos encabezados y cuerpo: una respuesta tardía no crea una sesión tras mostrar el error. Las demás peticiones conservan su transmisión en streaming.
+- Entrenamiento: consultas con límite de espera, sin caché ante rechazo explícito, validación antes de guardar, caché/cola nuevas por socio y gimnasio y conservación de las series antiguas pendientes.
+- Reinicio del formulario de series al cambiar de cuenta/contexto, reintentos explícitos en vistas críticas y sincronización al volver del segundo plano.
+- Verificación: script Windows completo con análisis limpio y 310 pruebas; web release de socio y panel compiladas. Auditoría de las 1.200 fotos y sus miniaturas correcta. Detalle en `ENTREGA_FASE_VIII_CODEX.txt` y `BUGS.md`.
+- Firebase y dominio no existen todavía, confirmado por el usuario. Push real, URLs legales publicadas, Sentry, medición física y publicación siguen pendientes. No se cierra la fase VIII.
+- Se inició revisión independiente de la entrega de Claude de la fase VII; sus migraciones y borrado de cuentas no se han desplegado.

@@ -4,6 +4,7 @@ import 'package:go_router/go_router.dart';
 
 import '../../../core/models/training.dart';
 import 'training_providers.dart';
+import 'training_error_state.dart';
 import '../../../data/feature_providers.dart';
 import '../../../design_system/design_system.dart';
 import '../attendance/attendance_controller.dart';
@@ -87,20 +88,9 @@ class _RoutinesScreenState extends ConsumerState<RoutinesScreen> {
                 padding: EdgeInsets.symmetric(vertical: 48),
                 child: Center(child: CircularProgressIndicator()),
               ),
-              error: (_, _) => Column(
-                children: [
-                  const MobileEmptyState(
-                    icon: Icons.cloud_off_rounded,
-                    title: 'Sin conexión',
-                    detail:
-                        'No pudimos cargar tu rutina. Revisa tu conexión e inténtalo de nuevo.',
-                  ),
-                  FilledButton.icon(
-                    onPressed: () => ref.invalidate(routineProvider),
-                    icon: const Icon(Icons.refresh),
-                    label: const Text('Reintentar'),
-                  ),
-                ],
+              error: (error, _) => TrainingErrorState(
+                error: error,
+                onRetry: () => ref.invalidate(routineProvider),
               ),
               data: (routine) => routine == null
                   ? Column(
@@ -109,8 +99,7 @@ class _RoutinesScreenState extends ConsumerState<RoutinesScreen> {
                         const MobileEmptyState(
                           icon: Icons.fitness_center,
                           title: 'Tu plan empieza aquí',
-                          detail:
-                              'Puedes comenzar con una plantilla de ejercicios del catálogo. Tu entrenador puede adaptarla.',
+                          detail: 'Puedes comenzar con una plantilla de ejercicios del catálogo. Tu entrenador puede adaptarla.',
                         ),
                         FilledButton.icon(
                           onPressed: _busy ? null : _generate,
@@ -317,8 +306,12 @@ class TrainingDayScreen extends ConsumerWidget {
           .watch(routineProvider)
           .when(
             loading: () => const Center(child: CircularProgressIndicator()),
-            error: (_, _) =>
-                const Center(child: Text('No se pudo cargar la rutina.')),
+            error: (error, _) => Center(
+              child: TrainingErrorState(
+                error: error,
+                onRetry: () => ref.invalidate(routineProvider),
+              ),
+            ),
             data: (routine) {
               final day = dayById(routine, dayId);
               if (day == null) {
@@ -328,10 +321,7 @@ class TrainingDayScreen extends ConsumerWidget {
               }
               return MobilePage(
                 children: [
-                  Text(
-                    day.name,
-                    style: theme.textTheme.headlineMedium,
-                  ),
+                  Text(day.name, style: theme.textTheme.headlineMedium),
                   const SizedBox(height: 4),
                   Text(
                     '${day.items.length} ejercicios · Día ${day.index}',
@@ -374,8 +364,7 @@ class TrainingDayScreen extends ConsumerWidget {
                   SizedBox(
                     width: double.infinity,
                     child: FilledButton.icon(
-                      onPressed: () =>
-                          context.push('/rutinas/sesion/$dayId'),
+                      onPressed: () => context.push('/rutinas/sesion/$dayId'),
                       icon: const Icon(Icons.play_arrow_rounded),
                       label: const Text('Comenzar o retomar sesión'),
                       style: FilledButton.styleFrom(
@@ -444,7 +433,8 @@ class _ExerciseCard extends StatelessWidget {
                         if (item.weight > 0)
                           _DetailChip(
                             icon: Icons.fitness_center,
-                            label: '${item.weight.toStringAsFixed(item.weight == item.weight.roundToDouble() ? 0 : 1)} kg',
+                            label:
+                                '${item.weight.toStringAsFixed(item.weight == item.weight.roundToDouble() ? 0 : 1)} kg',
                           ),
                       ],
                     ),
@@ -528,21 +518,10 @@ class RecordsScreen extends ConsumerWidget {
           .watch(recordsProvider)
           .when(
             loading: () => const Center(child: CircularProgressIndicator()),
-            error: (_, _) => Center(
-              child: Column(
-                mainAxisSize: MainAxisSize.min,
-                children: [
-                  const MobileEmptyState(
-                    icon: Icons.cloud_off_rounded,
-                    title: 'Sin conexión',
-                    detail: 'No pudimos cargar tus récords.',
-                  ),
-                  FilledButton.icon(
-                    onPressed: () => ref.invalidate(recordsProvider),
-                    icon: const Icon(Icons.refresh),
-                    label: const Text('Reintentar'),
-                  ),
-                ],
+            error: (error, _) => Center(
+              child: TrainingErrorState(
+                error: error,
+                onRetry: () => ref.invalidate(recordsProvider),
               ),
             ),
             data: (rows) => MobilePage(
@@ -551,8 +530,7 @@ class RecordsScreen extends ConsumerWidget {
                   const MobileEmptyState(
                     icon: Icons.leaderboard_outlined,
                     title: 'Sin récords aún',
-                    detail:
-                        'Tus mejores marcas aparecen al sincronizar las series con peso.',
+                    detail: 'Tus mejores marcas aparecen al sincronizar las series con peso.',
                   ),
                 if (rows.isNotEmpty) ...[
                   MobileFeaturePanel(
@@ -576,8 +554,7 @@ class RecordsScreen extends ConsumerWidget {
                   ),
                   const SizedBox(height: 12),
                 ],
-                for (final row in rows)
-                  _RecordCard(row: row),
+                for (final row in rows) _RecordCard(row: row),
               ],
             ),
           ),

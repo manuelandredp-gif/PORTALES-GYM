@@ -1,6 +1,8 @@
 import 'package:supabase_flutter/supabase_flutter.dart';
+import 'package:http/http.dart' as http;
 
 import '../../shared/config/app_config.dart';
+import 'auth_deadline_client.dart';
 
 /// Estado del cliente necesario para leer la sesión local al arrancar.
 enum EstadoConexion {
@@ -36,5 +38,6 @@ Future<void> _inicializarCliente(AppConfig config) async {
   await Supabase.initialize(
     url: config.supabaseUrl,
     publishableKey: config.supabasePublishableKey,
+    httpClient: AuthDeadlineClient(http.Client()),
   );
 }

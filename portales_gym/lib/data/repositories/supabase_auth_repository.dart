@@ -1,6 +1,7 @@
 import 'dart:async';
 import 'dart:io';
 
+import 'package:http/http.dart' as http;
 import 'package:supabase_flutter/supabase_flutter.dart';
 
 import '../../core/errors/failure.dart';
@@ -18,7 +19,8 @@ class SupabaseAuthRepository implements AuthRepository {
   final String? recoveryRedirect;
 
   GoTrueClient get _auth => _client.auth;
-  @override String? get userId=>_auth.currentUser?.id;
+  @override
+  String? get userId => _auth.currentUser?.id;
 
   @override
   String? get correoActual => _auth.currentUser?.email;
@@ -73,6 +75,8 @@ class SupabaseAuthRepository implements AuthRepository {
       return const Fallo(SinConexion());
     } on TimeoutException {
       return const Fallo(SinConexion());
+    } on http.ClientException {
+      return const Fallo(SinConexion());
     } catch (e) {
       return Fallo(FallaDesconocida(e.toString()));
     }
@@ -80,6 +84,7 @@ class SupabaseAuthRepository implements AuthRepository {
 
   /// Mapea el error de Supabase al [Failure] correspondiente.
   Failure _traducir(AuthException e) {
+    if (e is AuthRetryableFetchException) return const SinConexion();
     final codigo = e.code;
     final mensaje = e.message.toLowerCase();
 

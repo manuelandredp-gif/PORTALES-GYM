@@ -17,7 +17,7 @@ final machineTargetsProvider = FutureProvider.autoDispose
           .workoutTargets(code);
       if (result.falloOnull != null) throw result.falloOnull!;
       return result.valorOnull!;
-    });
+    }, retry: (_, _) => null);
 
 class MachineTrainingScreen extends ConsumerWidget {
   const MachineTrainingScreen({super.key, required this.code});

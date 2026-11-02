@@ -45,6 +45,7 @@ final memberRepositoryProvider = Provider<MemberRepository>(
   ),
 );
 final memberSyncProvider = Provider.autoDispose<void>((ref) {
+  if (ref.watch(identidadSesionProvider).value == null) return;
   final repo = ref.watch(memberRepositoryProvider);
   unawaited(repo.synchronize());
   final timer = Timer.periodic(

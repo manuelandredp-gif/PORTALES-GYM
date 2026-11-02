@@ -171,7 +171,7 @@ final machineProvider = FutureProvider.autoDispose
       final result = await ref.watch(machineRepositoryProvider).byCode(code);
       if (result.falloOnull != null) throw result.falloOnull!;
       return result.valorOnull;
-    });
+    }, retry: (_, _) => null);
 
 class MachineScreen extends ConsumerWidget {
   const MachineScreen({super.key, required this.code});

@@ -4,43 +4,53 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 
 import '../../../core/models/training.dart';
+import '../../../core/errors/failure.dart';
 import '../../../core/repositories/training_repository.dart';
 import '../../../data/feature_providers.dart';
 import '../../../data/providers.dart';
 import '../../../data/repositories/supabase_training_repository.dart';
 
-final trainingRepositoryProvider = Provider<TrainingRepository>(
-  (ref) => SupabaseTrainingRepository(
+final trainingRepositoryProvider = Provider<TrainingRepository>((ref) {
+  final member = ref.watch(memberContextProvider).asData?.value;
+  final uid = ref.watch(identidadSesionProvider).asData?.value;
+  final gymId = member?.id == uid ? member?.gymId : null;
+  return SupabaseTrainingRepository(
     Supabase.instance.client,
     ref.watch(localDatabaseProvider),
-  ),
-);
+    gymId: gymId,
+    isCurrent: () => ref.mounted && gymId != null,
+  );
+});
 final routineProvider = FutureProvider.autoDispose<TrainingRoutine?>((
   ref,
 ) async {
-  ref.watch(sesionProvider);
+  final uid = await ref.watch(identidadSesionProvider.future);
+  if (uid == null || !ref.mounted) throw const SesionNecesaria();
   final result = await ref.watch(trainingRepositoryProvider).loadRoutine();
   if (result.falloOnull != null) throw result.falloOnull!;
   return result.valorOnull;
-});
+}, retry: (_, _) => null);
 final workoutHistoryProvider =
     FutureProvider.autoDispose<List<Map<String, dynamic>>>((ref) async {
-      ref.watch(sesionProvider);
+      final uid = await ref.watch(identidadSesionProvider.future);
+      if (uid == null || !ref.mounted) throw const SesionNecesaria();
       final result = await ref.watch(trainingRepositoryProvider).history();
       if (result.falloOnull != null) throw result.falloOnull!;
       return result.valorOnull!;
-    });
+    }, retry: (_, _) => null);
 final recordsProvider = FutureProvider.autoDispose<List<Map<String, dynamic>>>((
   ref,
 ) async {
-  ref.watch(sesionProvider);
+  final uid = await ref.watch(identidadSesionProvider.future);
+  if (uid == null || !ref.mounted) throw const SesionNecesaria();
   final result = await ref.watch(trainingRepositoryProvider).records();
   if (result.falloOnull != null) throw result.falloOnull!;
   return result.valorOnull!;
-});
+}, retry: (_, _) => null);
 
 /// Mientras la sesión está abierta, drena la cola al volver la conexión.
 final workoutSyncProvider = Provider.autoDispose<void>((ref) {
+  if (ref.watch(identidadSesionProvider).value == null) return;
   final repo = ref.watch(trainingRepositoryProvider);
   unawaited(repo.synchronize());
   final timer = Timer.periodic(
