@@ -7,7 +7,8 @@ import 'features/auth/rol_panel.dart';
 import 'features/socios/socios_screen.dart';
 import 'features/machines/admin_machines_screen.dart';
 import 'features/nutrition/nutrition_admin_screen.dart';
-import 'widgets/proximamente.dart';
+import 'features/dashboard/admin_dashboard_screen.dart';
+import 'features/notices/admin_notices_screen.dart';
 
 /// Una entrada del menú lateral del panel.
 class _Seccion {
@@ -44,7 +45,7 @@ class _AdminShellState extends ConsumerState<AdminShell> {
     _Seccion(
       'Dashboard',
       Icons.dashboard_outlined,
-      () => const Proximamente(titulo: 'Dashboard', fase: 'Fase VII'),
+      () => AdminDashboardScreen(rol: widget.rol),
     ),
     _Seccion(
       'Máquinas',
@@ -54,7 +55,7 @@ class _AdminShellState extends ConsumerState<AdminShell> {
     _Seccion(
       'Avisos',
       Icons.campaign_outlined,
-      () => const Proximamente(titulo: 'Avisos', fase: 'Fase VII'),
+      () => AdminNoticesScreen(rol: widget.rol),
     ),
   ];
 
