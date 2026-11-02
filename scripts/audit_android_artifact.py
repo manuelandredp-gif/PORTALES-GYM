@@ -30,7 +30,7 @@ import sys
 import unicodedata
 import zipfile
 from pathlib import Path, PurePosixPath
-from typing import Callable, Iterable
+from typing import BinaryIO, Callable, Iterable
 
 SCHEMA = 1
 TRACKS = ('dev', 'production')
@@ -380,8 +380,12 @@ def _in_case_scope(name: str) -> bool:
     return name.startswith(CASE_SENSITIVE_SCOPES)
 
 
-def scan_zip(apk: Path, report: Report) -> dict[str, str] | None:
-    """Recorre el ZIP una sola vez en streaming: CRC + SHA-256 de cada entrada."""
+def scan_zip(apk: Path | BinaryIO, report: Report) -> dict[str, str] | None:
+    """Recorre el ZIP una sola vez en streaming: CRC + SHA-256 de cada entrada.
+
+    Acepta el descriptor ya abierto por [ArtifactGuard] para que los medios se
+    lean del mismo archivo cuyo SHA-256 se informó.
+    """
     try:
         archive = zipfile.ZipFile(apk)
     except (zipfile.BadZipFile, OSError) as error:
@@ -599,24 +603,92 @@ def check_media(root: Path, hashes: dict[str, str], expect: Expectations, report
 # ------------------------------------------------------------------------ main
 
 
-def _sha256_apk(apk: Path, report: Report) -> None:
-    report.artifact['file'] = apk.name
-    report.artifact['bytes'] = apk.stat().st_size
-    report.artifact['sha256'] = _sha256_file(apk)
+def _identity(st: os.stat_result) -> tuple[int, int, int, int]:
+    return (st.st_dev, st.st_ino, st.st_size, st.st_mtime_ns)
+
+
+def _sha256_stream(handle: BinaryIO) -> str:
+    handle.seek(0)
+    digest = hashlib.sha256()
+    while chunk := handle.read(CHUNK):
+        digest.update(chunk)
+    return digest.hexdigest()
+
+
+class ArtifactGuard:
+    """Detecta si el APK cambia entre etapas de la auditoría.
+
+    Mantiene un descriptor abierto durante toda la auditoría (el ZIP se lee de
+    él) y compara, tras cada etapa, la identidad de la ruta (dispositivo,
+    inode/índice de archivo, tamaño, mtime) y la del descriptor con las
+    iniciales. Al final vuelve a calcular el SHA-256 por la ruta en streaming.
+    Detecta reemplazos por otro archivo y modificaciones en sitio, incluso si se
+    restauran tamaño y mtime. No es resistente a un atacante con acceso de
+    escritura que modifique y restaure el contenido entre dos comprobaciones.
+    """
+
+    def __init__(self, apk: Path) -> None:
+        self.apk = apk
+        self.handle: BinaryIO = apk.open('rb')
+        self.path_id = _identity(os.stat(apk))
+        self.handle_id = _identity(os.fstat(self.handle.fileno()))
+        self.sha256 = _sha256_stream(self.handle)
+        self.changes: list[str] = []
+        if self.path_id[1] and self.handle_id[1] and self.path_id[:2] != self.handle_id[:2]:
+            self.changes.append('apertura: la ruta y el descriptor no son el mismo archivo')
+
+    def check(self, stage: str) -> None:
+        try:
+            path_now = _identity(os.stat(self.apk))
+        except OSError:
+            self.changes.append(f'{stage}: la ruta ya no es accesible')
+            return
+        if path_now[:2] != self.path_id[:2]:
+            self.changes.append(f'{stage}: la ruta apunta a otro archivo (reemplazo)')
+        elif path_now != self.path_id:
+            self.changes.append(f'{stage}: tamaño o fecha de modificación distintos')
+        if _identity(os.fstat(self.handle.fileno())) != self.handle_id:
+            self.changes.append(f'{stage}: el archivo abierto se modificó en sitio')
+
+    def finish(self, report: Report) -> None:
+        self.check('final')
+        try:
+            final_sha = _sha256_file(self.apk)
+        except OSError:
+            final_sha = None
+        if final_sha != self.sha256:
+            self.changes.append('final: el SHA-256 de la ruta difiere del inicial')
+        if self.changes:
+            report.add('ARTIFACT_STABLE', 'fail', 'El APK cambió durante la auditoría: resultados no fiables',
+                       '; '.join(dict.fromkeys(self.changes)))
+        else:
+            report.add('ARTIFACT_STABLE', 'ok', 'El APK no cambió entre etapas (identidad y SHA-256 final)')
+
+    def close(self) -> None:
+        self.handle.close()
 
 
 def audit(opts: Options, runner: Runner = default_runner, expect: Expectations = Expectations()) -> Report:
     report = Report()
-    _sha256_apk(opts.apk, report)
-    check_signature(opts, runner, report)
-    check_badging(opts, runner, report)
-    hashes = scan_zip(opts.apk, report)
-    if hashes is None:
-        report.add('MEDIA', 'fail', 'Medios no comprobados: el ZIP no superó la integridad')
-        return report
-    check_zip_abi(hashes, opts.abi, report)
-    check_forbidden(hashes, report)
-    check_media(opts.source_root, hashes, expect, report)
+    guard = ArtifactGuard(opts.apk)
+    try:
+        report.artifact.update({'file': opts.apk.name, 'bytes': guard.handle_id[2], 'sha256': guard.sha256})
+        guard.check('hash inicial')
+        check_signature(opts, runner, report)
+        guard.check('apksigner')
+        check_badging(opts, runner, report)
+        guard.check('aapt')
+        hashes = scan_zip(guard.handle, report)
+        guard.check('lectura ZIP')
+        if hashes is None:
+            report.add('MEDIA', 'fail', 'Medios no comprobados: el ZIP no superó la integridad')
+        else:
+            check_zip_abi(hashes, opts.abi, report)
+            check_forbidden(hashes, report)
+            check_media(opts.source_root, hashes, expect, report)
+        guard.finish(report)
+    finally:
+        guard.close()
     return report
 
 

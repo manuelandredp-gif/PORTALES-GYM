@@ -6,7 +6,7 @@ Fecha: 02/11/2026 · Rama `feat/audit-apk-claude` desde `2b57a9d` · Sin push ni
 
 - `scripts/audit_android_artifact.py`: CLI en Python estándar que audita un APK
   ya compilado. Uso, comprobaciones y límites en `release/AUDITORIA_ANDROID.md`.
-- `scripts/audit_android_artifact_test.py`: 31 pruebas `unittest` con ZIP
+- `scripts/audit_android_artifact_test.py`: 36 pruebas `unittest` con ZIP
   temporales, runner inyectable que simula `aapt`/`apksigner`, y rutas con
   espacios en fuente, herramientas, JDK y APK.
 - No se modificaron Flutter, `release_preflight.mjs`, `CONTEXTO.md`,
@@ -31,11 +31,33 @@ Fecha: 02/11/2026 · Rama `feat/audit-apk-claude` desde `2b57a9d` · Sin push ni
 - **Fallo cerrado**: herramienta ausente, error de arranque, tiempo agotado o
   excepción interna → código 1, nunca 0.
 
+## Corrección R1 de Codex — estabilidad del artefacto
+
+Codex reprodujo un falso positivo: el SHA-256 se calculaba al inicio y un
+runner que añadía `res/added.xml` al invocar `aapt` dejaba `passed=True` con un
+hash que ya no correspondía al archivo final. Corrección (`ArtifactGuard`):
+
+- Un descriptor abierto toda la auditoría; el SHA-256 inicial y la lectura del
+  ZIP salen de él (medios y hash informado son del mismo archivo).
+- Tras cada etapa (hash, `apksigner`, `aapt`, ZIP) se comparan identidad de la
+  ruta (dispositivo, inode, tamaño, mtime) y del descriptor; al final se
+  recalcula el SHA-256 por la ruta en streaming. Diferencia → `ARTIFACT_STABLE`
+  falla (código 1).
+- Pruebas nuevas: reproducción de R1 (append en sitio durante `aapt`), cambio en
+  sitio conservando tamaño y mtime (lo detecta el SHA final, con CRC intacto),
+  reemplazo real con `os.replace` (en Windows lo impide el descriptor abierto:
+  la herramienta falla con PermissionError y la auditoría no pasa), reemplazo
+  simulado por otro inode con igual tamaño/mtime, y artefacto estable con
+  SHA-256 informado igual al final.
+- Límites documentados en `release/AUDITORIA_ANDROID.md`: no bloquea escritura
+  en sitio; un proceso que modifique y restaure el contenido entre
+  comprobaciones o manipule metadatos a propósito no es detectable.
+
 ## Evidencia
 
 | Comando (desde la raíz del worktree salvo indicación) | Resultado |
 |---|---|
-| `python -m unittest discover -s scripts -p "audit_android_artifact_test.py"` | 31 pruebas OK |
+| `python -m unittest discover -s scripts -p "audit_android_artifact_test.py"` | 36 pruebas OK (tras R1) |
 | Lógica de medios contra la fuente real (APK simulado con los mismos bytes) | recetas 2400/2400, MP4 6/6, miniaturas 6/6, OFL 2/2, TTF 6/6, sin .blend/.fbx |
 | `flutter analyze` (en `portales_gym/`) | No issues found |
 | `flutter test` (en `portales_gym/`) | 367 pruebas, All tests passed (rama base sin el trabajo de licencias de Codex) |

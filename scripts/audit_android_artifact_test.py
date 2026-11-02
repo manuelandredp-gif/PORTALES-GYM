@@ -11,6 +11,7 @@ from __future__ import annotations
 import hashlib
 import io
 import json
+import os
 import shutil
 import sys
 import tempfile
@@ -57,15 +58,19 @@ def badging_output(name=APP_ID, code='2001', abis=("arm64-v8a",), alt=(), debugg
 class FakeRunner:
     """Simula las herramientas y registra los argv recibidos."""
 
-    def __init__(self, signer=None, badging=None):
+    def __init__(self, signer=None, badging=None, on_call=None):
         self.calls: list[list[str]] = []
         self.signer = signer or audit.ToolResult(0, apksigner_output(GOOD_CERT), '')
         self.badging = badging or audit.ToolResult(0, badging_output(), '')
+        self.on_call = on_call  # simula que otro proceso toca el APK durante la herramienta
 
     def __call__(self, argv, timeout):
         assert isinstance(argv, list) and all(isinstance(a, str) for a in argv)
         self.calls.append(argv)
-        result = self.signer if '-jar' in argv else self.badging
+        tool = 'apksigner' if '-jar' in argv else 'aapt'
+        if self.on_call:
+            self.on_call(tool)
+        result = self.signer if tool == 'apksigner' else self.badging
         if isinstance(result, BaseException):
             raise result
         return result
@@ -439,6 +444,95 @@ class AuditTest(unittest.TestCase):
         self.fx.media['assets/fonts/OFL-Inter.txt'] = b'licencia desconocida'
         self.fx.write_apk(self.fx.default_entries())
         self.assert_fails(self.run_json(self.fx.args())[1], 'FONTS_OFL_TEXT')
+
+    # ------------------------------------------------- estabilidad del artefacto
+
+    def stable_status(self, data):
+        return self.statuses(data).get('ARTIFACT_STABLE')
+
+    def test_stable_artifact_reports_final_sha(self):
+        code, data, _ = self.run_json(self.fx.args())
+        self.assertEqual(code, 0)
+        self.assertEqual(self.stable_status(data), ['ok'])
+        self.assertEqual(data['artifact']['sha256'], hashlib.sha256(self.fx.apk.read_bytes()).hexdigest())
+
+    def test_in_place_append_during_aapt_fails_closed(self):
+        """Reproducción R1 de Codex: se añade res/added.xml conservando los medios."""
+        def append(tool):
+            if tool == 'aapt':
+                with zipfile.ZipFile(self.fx.apk, 'a') as zf:
+                    zf.writestr('res/added.xml', b'<nuevo/>')
+        code, data, _ = self.run_json(self.fx.args(), FakeRunner(on_call=append))
+        self.assertEqual(code, 1)
+        self.assertFalse(data['passed'])
+        self.assertEqual(self.stable_status(data), ['fail'])
+        detail = [c for c in data['checks'] if c['id'] == 'ARTIFACT_STABLE'][0]['detail']
+        self.assertIn('aapt', detail)
+        self.assertNotEqual(data['artifact']['sha256'], hashlib.sha256(self.fx.apk.read_bytes()).hexdigest())
+
+    def test_in_place_change_keeping_size_and_mtime_fails_closed(self):
+        """Cambia un campo no cubierto por CRC y restaura mtime: lo detecta el SHA final."""
+        original = self.fx.apk.stat()
+
+        def tamper(tool):
+            if tool != 'apksigner':
+                return
+            with self.fx.apk.open('r+b') as handle:
+                handle.seek(10)  # hora de modificación de la primera cabecera local
+                byte = handle.read(1)[0]
+                handle.seek(10)
+                handle.write(bytes([byte ^ 0x01]))
+            os.utime(self.fx.apk, ns=(original.st_atime_ns, original.st_mtime_ns))
+        code, data, _ = self.run_json(self.fx.args(), FakeRunner(on_call=tamper))
+        self.assertEqual(self.fx.apk.stat().st_size, original.st_size)
+        self.assertEqual(code, 1)
+        self.assertEqual(self.stable_status(data), ['fail'])
+        self.assertIn('ZIP_CRC', [c['id'] for c in data['checks'] if c['status'] == 'ok'])
+
+    def test_replacement_by_another_file_fails_closed(self):
+        """Reemplazo atómico con el mismo contenido. Windows lo impide mientras el
+        descriptor está abierto; en ambos casos la auditoría no puede pasar."""
+        copy = self.fx.apk.with_name('reemplazo.apk')
+        shutil.copy2(self.fx.apk, copy)
+        outcome = {}
+
+        def replace(tool):
+            if tool == 'apksigner':
+                try:
+                    os.replace(copy, self.fx.apk)
+                    outcome['replaced'] = True
+                except PermissionError:
+                    outcome['replaced'] = False
+                    raise
+        code, data, _ = self.run_json(self.fx.args(), FakeRunner(on_call=replace))
+        self.assertEqual(code, 1)
+        if outcome['replaced']:
+            self.assertEqual(self.stable_status(data), ['fail'])
+        else:
+            self.assert_fails(data, 'SIG_TOOL')
+
+    def test_replacement_with_same_size_and_mtime_is_detected_by_identity(self):
+        """Simula otro inode con igual tamaño/mtime/contenido (portable a Windows)."""
+        real_stat = os.stat
+
+        def fake_stat(path, *args, **kwargs):
+            st = real_stat(path, *args, **kwargs)
+            if Path(path) == self.fx.apk and self.fx_replaced:
+                values = list(st)
+                values[1] = st.st_ino + 1  # st_ino
+                return os.stat_result(values, {'st_mtime_ns': st.st_mtime_ns,
+                                               'st_atime_ns': st.st_atime_ns, 'st_ctime_ns': st.st_ctime_ns})
+            return st
+        self.fx_replaced = False
+
+        def mark(tool):
+            if tool == 'aapt':
+                self.fx_replaced = True
+        with mock.patch.object(audit.os, 'stat', side_effect=fake_stat):
+            code, data, _ = self.run_json(self.fx.args(), FakeRunner(on_call=mark))
+        self.assertEqual(code, 1)
+        detail = [c for c in data['checks'] if c['id'] == 'ARTIFACT_STABLE'][0]['detail']
+        self.assertIn('otro archivo', detail)
 
     def test_unsafe_asset_path_in_source_manifest_fails(self):
         records = [{'asset': '../../fuera.webp'}, {'asset': 'assets/images/recipes/receta-1.webp'}]

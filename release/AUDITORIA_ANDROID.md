@@ -55,6 +55,7 @@ reciben una lista de argumentos con `shell=False` y un límite de 300 s.
 | `MEDIA_RECIPES` | Las 2400 imágenes (detalle + miniatura) de `RECURSOS_FOTOGRAFICOS_RECETAS.json` existen y son idénticas por SHA-256; no sobran imágenes en `assets/images/recipes/`. |
 | `MEDIA_VIDEOS` | Los 6 MP4 de `RECURSOS_ANIMACIONES_MAQUINAS.json`: fuente igual al hash declarado y APK igual a la fuente; sin MP4 extra. |
 | `MEDIA_MACHINE_THUMBS` | Las 6 miniaturas de `assets/images/machines/` idénticas; sin extras. |
+| `ARTIFACT_STABLE` | El APK no cambió durante la auditoría: tras el hash inicial, `apksigner`, `aapt` y la lectura del ZIP se compara la identidad de la ruta (dispositivo, inode/índice de archivo, tamaño, mtime) y la del descriptor abierto; al final se recalcula el SHA-256 por la ruta. Cualquier diferencia falla y el resto del informe no es fiable. |
 | `FONTS_OFL`, `FONTS_OFL_TEXT`, `FONTS_TTF` | `OFL-Inter.txt` y `OFL-BigShoulders.txt` presentes, idénticos y con el texto de la SIL Open Font License; los TTF de `assets/fonts/` idénticos. |
 
 El informe muestra recuentos reales (`zip_entries`, bytes descomprimidos,
@@ -63,8 +64,32 @@ públicos del firmante (DN y SHA-256 del certificado). No muestra rutas locales
 de la fuente, configuraciones, `dart-define` ni contraseñas: la herramienta no
 lee `config/*.json` ni `key.properties`.
 
-El APK se lee dos veces en streaming (hash del archivo y pasada única del ZIP),
-nunca entero en memoria; `aapt` y `apksigner` lo leen por su cuenta.
+El APK se abre una vez y ese descriptor queda abierto hasta el final: de él salen
+el SHA-256 inicial y la pasada única del ZIP, así los medios comprobados son los
+del archivo cuyo hash se informa. Al final se relee la ruta en streaming para el
+SHA-256 de cierre (tres lecturas secuenciales, nunca el APK entero en memoria);
+`aapt` y `apksigner` lo leen por su cuenta.
+
+## Estabilidad del artefacto
+
+Si una compilación reemplaza o reescribe el APK durante la auditoría, la firma,
+los metadatos y los medios podrían pertenecer a versiones distintas. Lo que se
+detecta:
+
+- **Modificación en sitio** (p. ej. añadir `res/added.xml`): cambian tamaño/mtime
+  de la ruta y del descriptor → `ARTIFACT_STABLE` falla en la etapa siguiente.
+- **Modificación en sitio restaurando tamaño y mtime**: la detecta el SHA-256 final.
+- **Reemplazo por otro archivo** (rename/`os.replace`): cambia el inode/índice de
+  la ruta. En Windows, además, el descriptor abierto impide reemplazar o borrar el
+  APK; la herramienta que lo intente falla y la auditoría también.
+
+Límites: no se bloquea la escritura en sitio (no hay API portable en la
+biblioteca estándar). Un proceso con permiso de escritura que modifique el
+contenido y lo restaure exactamente entre dos comprobaciones, o que manipule a
+propósito los metadatos del sistema de archivos, no es detectable por este
+método. La comprobación protege contra cambios accidentales (una compilación en
+curso), no contra un atacante local: audita en una carpeta que nadie esté
+escribiendo y conserva el SHA-256 informado para compararlo con lo que se sube.
 
 ## Límites
 
