@@ -21,9 +21,9 @@ desplegados. Las demostraciones actuales son animaciones 3D, no grabaciones.
 | Membresía y asistencia | Credencial y entradas | Retención estadística y anonimización |
 | Salud declarada, peso, talla y objetivos | Personalización consentida | Base legal y política publicadas |
 | Preferencias, despensa y comidas | Plan y cálculo nutricional | Declaración de datos en tiendas |
-| Series, medidas y fotos de progreso | Seguimiento privado | Despliegue VII y controles reales de Storage |
+| Series, medidas y fotos de progreso | Seguimiento privado | Validación en producción y prueba física; dev verificado |
 | Avatar | Perfil, bucket público según diseño actual | Explicar su visibilidad al dueño/usuario |
-| Avisos y lectura | Comunicaciones del gimnasio | Despliegue VII; no implica push |
+| Avisos y lectura | Comunicaciones del gimnasio | Revisión del dueño; push aún no configurado |
 | Cachés y colas del dispositivo | Uso offline y sincronización | Prueba física de actualización/borrado |
 
 Supabase recibe los datos necesarios para autenticación, base de datos y archivos.
@@ -36,6 +36,7 @@ cámara para QR. La selección de archivos usa el selector del sistema; comproba
 comportamiento/privacidad en dispositivos reales. Revisar el manifiesto fusionado
 del artefacto final, no únicamente el XML fuente.
 
-La eliminación tiene un flujo local implementado; su Edge Function y migraciones
-siguen sin desplegar. No prometer plazos de borrado, dirección de soporte ni URLs
-inexistentes. Faltan capturas reales actuales y la revisión del dueño.
+La eliminación está implementada y verificada con fixtures en desarrollo;
+su activación no constituye un despliegue de producción. No prometer plazos de
+borrado, dirección de soporte ni URLs inexistentes. Faltan capturas reales
+actuales y la revisión del dueño. Ver `ENTREGA_SUPABASE_DEV_2026_11_02.txt`.

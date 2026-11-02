@@ -1,5 +1,14 @@
 # Backend Supabase — Portales Gym
 
+> **Estado vigente (02/11/2026):** se aplicaron exclusivamente las cinco
+> migraciones `20261102000100`–`20261102000500` en desarrollo
+> (`qvfjbrertdkamahnxugt`) y se desplegó `eliminar-cuenta` v1, ACTIVE,
+> con verificación JWT habilitada. Cinco suites pgTAP y pruebas HTTP de
+> Auth/RPC/Storage/eliminación con fixtures desechables pasan. Los datos previos
+> y las 1.200 recetas se conservaron. Ver `ENTREGA_SUPABASE_DEV_2026_11_02.txt`.
+> Los apartados históricos siguientes no son instrucciones para volver a aplicar
+> migraciones, resetear datos o sembrar usuarios en el proyecto remoto.
+
 Esquema, seguridad (RLS) y Storage de la Fase II. Todo está en migraciones
 versionadas; **nunca** se cambian tablas a mano en prod (§12.2).
 

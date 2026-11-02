@@ -1,0 +1,68 @@
+ACTUALIZACIÓN AUTORIZADA DE SUPABASE — DESARROLLO
+Fecha: 02/11/2026
+Autorización del usuario: «ACTUALIZA EN SUPABASE».
+Proyecto: Portales Gym, qvfjbrertdkamahnxugt (desarrollo).
+
+APLICADO
+20261102000100_progress_tracking.sql
+20261102000200_retention_metrics.sql
+20261102000300_notices_publishing.sql
+20261102000400_account_deletion.sql
+20261102000500_canonical_avatar_ownership.sql
+
+Edge Function eliminar-cuenta: ACTIVE, versión 1, verify_jwt=true.
+Despliegue mediante API, sin Docker, sin cambiar SDK ni dependencias.
+No se actualizó ninguna otra función ni se modificó producción.
+El dry-run final confirma base al día, cero migraciones pendientes.
+
+PREPARACIÓN Y PRESERVACIÓN
+- Proyecto enlazado y URL de la app comprobados contra el ref autorizado.
+- Simulación CLI limitada a las cinco migraciones; archivos cotejados por SHA-256.
+- Cero avatares ambiguos y cero duplicados que impidieran los índices nuevos.
+- Captura previa de definiciones/políticas afectadas y huellas de las tablas
+  existentes. No se presenta esa captura como un backup completo de la base.
+- Simulación real de cada suite junto con las migraciones en transacciones
+  revertidas, antes de dejar los cambios aplicados.
+- Tras migrar, datos previos idénticos por recuento y huellas: perfiles,
+  membresías, respuestas/borradores, rutinas, series, planes/semanas, catálogo,
+  medidas, fotos, entradas, IDs de Auth y objetos de Storage.
+
+VALIDACIÓN REAL POSTERIOR
+Cinco suites pgTAP contra PostgreSQL de desarrollo, todas con ROLLBACK:
+progreso, retención, avisos, eliminación y avatares.
+
+Pruebas HTTP con tres cuentas técnicas descartables y dos gimnasios aislados:
+- Hook Auth entrega gimnasio y rol correctos.
+- Crear/consultar una medida; denegar acceso desde otro gimnasio.
+- Dashboard para admin; socio denegado. Reglas aún pendientes del dueño.
+- Publicar aviso, mostrarlo al socio, marcar leído y rechazar otro gimnasio.
+- Subir foto privada y avatar reales de prueba; registro repetido idempotente.
+- URL firmada propia permitida; otro gimnasio y lectura pública denegados.
+- Rechazar rutas de avatar no canónicas.
+- Eliminar-cuenta rechaza anónimo, confirmación incorrecta y personal.
+- Eliminación confirmada solo del socio desechable: retira su perfil/Auth,
+  foto registrada, foto en subcarpeta y avatar. Ya no puede iniciar sesión.
+  Otro gimnasio continúa accesible y el registro operativo queda completado.
+- Limpieza final: cero cuentas/perfiles/gimnasios/archivos de prueba restantes.
+
+Las 1.200 recetas y 7.564 filas de ingredientes conservan sus huellas previas.
+Diego conserva su perfil, membresía, respuestas, planes y rutinas sin cambios.
+No se reseteó ni se eliminó ninguna cuenta real, ni se asignaron roles nuevos.
+Las credenciales administrativas solo se usaron en memoria, sin informes ni Git.
+
+VALIDACIÓN LOCAL Y CAMBIO DE PRUEBA
+Análisis limpio y 371 pruebas Flutter PASS.
+44 migraciones y 22 suites SQL locales PASS, incluida reimportación del catálogo.
+El test de avatares ahora limita su limpieza a la clave exacta de su fixture.
+Su flag storage.allow_delete_query es LOCAL y se revierte: permite probar la
+política DELETE con metadatos desechables bajo la protección del Storage real.
+No se deshabilitó esa protección globalmente; los archivos reales de prueba
+se retiraron mediante la API de Storage, como hace la función desplegada.
+
+USO Y PENDIENTES
+Con el último APK entregado basta cerrar y abrir la app o reintentar la vista.
+No cambió el código Flutter en esta activación: no se necesita otro APK por ella.
+El panel requiere cuenta de personal; no se crearon cuentas permanentes ni se
+cambió el rol de Diego. Las reglas de retención esperan validación del dueño.
+Prueba física, Firebase/push, Sentry, dominio/políticas, tiendas e iOS pendientes.
+La activación de desarrollo no cierra por sí sola las fases VII–IX.

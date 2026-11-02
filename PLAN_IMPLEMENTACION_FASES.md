@@ -287,16 +287,16 @@ Avance 28/10/2026: despensa ampliada a 1.125 alimentos, edición posterior al fo
 **Semana:** S7 · **Objetivo:** cerrar los módulos del socio y las métricas del gimnasio.
 **Depende de:** Fase VI · **Arquitectura:** §4.5, §4.8, §6, §7
 
-- [~] **Progreso**: peso (existente, reutilizado), medidas, historial, gráfico y **fotos privadas** (reducidas en el teléfono, bucket privado, URLs firmadas de 1 h). Código y pruebas locales/PGlite listos; falta desplegar `20261102000100` y probar en teléfono real.
-- [~] **Avisos, eventos y clases** en la app, con detalle y estado de leído (lista guardada para ver sin conexión). Falta despliegue de `20261102000300`.
-- [~] Panel: crear, editar, programar, archivar y elegir audiencia (todos / activos / en riesgo). Falta despliegue.
+- [~] **Progreso**: peso, medidas, historial, gráfico y fotos privadas. Activado en dev y verificado con SQL/HTTP reales (subida, registro idempotente, URL firmada y permisos); falta prueba física.
+- [~] **Avisos, eventos y clases**: backend dev activado; publicación, listado, leído y aislamiento verificados con fixtures reales. Falta comprobación visual en dispositivo.
+- [~] Panel: crear, editar, programar, archivar y elegir audiencia. Backend dev activado y pruebas SQL/HTTP pasan; falta validación con personal del gimnasio.
 - [~] Métricas en SQL **en vivo** (`admin_dashboard`, `member_risk_snapshot`): asistencia, adherencia, llegadas por hora, riesgo y vencimientos. **No** se materializaron ni se programó `pg_cron`: queda para medir con volumen real (Fase VIII / Codex).
-- [~] Panel: **dashboard**, **retención** y **asistencia** en una sola sección. Falta despliegue y datos reales.
+- [~] Panel: **dashboard**, **retención** y **asistencia** en una sola sección. Backend dev activado y roles verificados; falta validación humana con datos operativos.
 - [ ] (tú) Validar con el dueño las reglas de riesgo de abandono. Son configurables y quedan **pendientes de validación**; solo el rol owner puede validarlas desde el panel.
-- [~] **Eliminar cuenta** (Edge Function `eliminar-cuenta` + `20261102000400`): confirmación explícita, borrado/anonimización en servidor, fotos y avatar del Storage, usuario de Auth y cierre de sesión. Probado con dobles y fixtures PGlite; **no** desplegado ni probado contra Supabase real.
+- [~] **Eliminar cuenta**: desplegada `eliminar-cuenta` v1 con JWT verificado. Ciclo HTTP real con socio desechable: Auth/perfil retirados, fotos en subcarpeta y avatar eliminados, otro gimnasio intacto. Falta prueba física del cierre de sesión del cliente.
 
 **Criterios de salida:** el admin publica un aviso y aparece en la app; el dashboard muestra métricas reales; una cuenta de prueba eliminada no puede volver a entrar y sus fotos ya no existen.
-> Estado 2026-11-02 (Claude, rama `feat/fase-vii-claude`): ninguno de los tres criterios está demostrado contra el servidor real porque las migraciones y la función no se desplegaron (sin autorización). Fase VII **no cerrada**. Detalle e instrucciones en `ENTREGA_FASE_VII.md`.
+> Actualización 02/11/2026: el usuario autorizó actualizar Supabase. Cinco migraciones y función activadas solo en dev; cinco suites pgTAP y ciclo HTTP real pasan. Fase VII sigue parcial por prueba física y validación del dueño. Ver `ENTREGA_SUPABASE_DEV_2026_11_02.txt`; `ENTREGA_FASE_VII.md` conserva la entrega local anterior.
 
 ---
 

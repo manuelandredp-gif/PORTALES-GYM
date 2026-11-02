@@ -1,8 +1,9 @@
 # Preparación local de beta — 2 de noviembre de 2026
 
-Estado: **preparación parcial, sin publicación**. Las funciones de fase VII
-requieren cinco migraciones y la Edge Function `eliminar-cuenta` aún no desplegadas.
-El APK de desarrollo no demuestra que esos servicios estén activos.
+Estado: **preparación parcial, sin publicación**. Las cinco migraciones de VII
+y la Edge Function `eliminar-cuenta` se activaron y verificaron en desarrollo
+el 02/11/2026 por autorización expresa. Ver `ENTREGA_SUPABASE_DEV_2026_11_02.txt`.
+La instalación y medición en dispositivo físico siguen pendientes.
 
 ## Comprobación reproducible
 
@@ -58,7 +59,7 @@ Usar cuentas de prueba específicas, nunca borrar una cuenta real para esta prue
    Reproducir las seis demostraciones; dos equipos continúan provisionales.
 5. Texto al 200 %, teclado abierto, permiso de cámara denegado y navegación
    inferior: no deben tapar botones ni explicaciones.
-6. Tras desplegar y verificar VII en desarrollo: medidas, fotos privadas, avisos
+6. Con VII ya activada en desarrollo, comprobar en dispositivo: medidas, fotos privadas, avisos
    y roles admin/coach; denegar acceso entre gimnasios. En fixtures, probar
    cancelación, timeout y salida de pantalla durante eliminación de cuenta.
 7. Medir arranque en frío, fluidez, memoria y batería en un teléfono modesto.
@@ -71,8 +72,9 @@ Usar cuentas de prueba específicas, nunca borrar una cuenta real para esta prue
 - Firma de tienda, identidad definitiva y cuentas Play/Apple no confirmadas.
 - Compilación/firma iOS y prueba física en iPad pendientes; Windows no las prueba.
 - Tamaño de descarga Play <25 MB sin demostrar. Se conservan fotos offline.
-- Preparar respaldo y revisar rutas de avatares antes de aplicar las cinco
-  migraciones. La quinta detiene rutas antiguas ambiguas sin tocar archivos.
+- Para una instalación futura en otro entorno, preparar respaldo y revisar
+  rutas antes de aplicar migraciones. La activación dev ya está verificada;
+  no repetirla ni ejecutar seeds o resets sobre los datos existentes.
 
 ## Fuentes oficiales consultadas el 02/11/2026
 

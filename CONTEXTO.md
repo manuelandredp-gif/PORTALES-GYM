@@ -20,9 +20,9 @@ Parte de una **maqueta web** ya aprobada por la gerencia (`Maqueta MVP del appli
 | Fase | Estado local vigente al 02/11/2026 |
 |---|---|
 | I | Base y estructura del proyecto existentes. |
-| II–VI | Login, cuestionario, entrenamiento offline, nutrición, máquinas y panel implementados en gran parte. El desarrollo remoto conserva el esquema anterior; quedan comprobaciones físicas y equipos provisionales. No declarar cerradas todas las fases. |
-| VII | Código integrado de progreso/fotos privadas, avisos, dashboard/retención y eliminación. Cinco migraciones y Edge Function nuevas SIN desplegar. |
-| VIII | Robustez local verificada y licencias accesibles. Firebase/push, Sentry, dominio/legal y medición física pendientes; el usuario pidió continuar solo local. |
+| II–VI | Login, cuestionario, entrenamiento offline, nutrición, máquinas y panel implementados en gran parte. Desarrollo actualizado al bloque VII; quedan comprobaciones físicas y equipos provisionales. No declarar cerradas todas las fases. |
+| VII | Cinco migraciones y `eliminar-cuenta` activadas en desarrollo por autorización expresa del usuario. Progreso/fotos, avisos, dashboard y eliminación verificados con pgTAP y HTTP reales; falta validación humana de reglas y prueba física. |
+| VIII | Robustez local verificada y licencias accesibles. Firebase/push, Sentry, dominio/legal y medición física pendientes. |
 | IX | Preflight, protección de firma, protocolo beta, borradores y flujos manuales preparados. Sin publicación, firma de tienda ni compilación iOS real. |
 | X | Operación posterior al lanzamiento todavía pendiente. |
 
@@ -33,13 +33,23 @@ Las licencias se consultan sin sesión, sin red y durante la inicialización.
 Dos de los seis equipos fotografiados siguen provisionales; inventario abierto.
 
 **Código del panel:** socios, membresías, máquinas/vínculos/QR e invitaciones;
-además dashboard/retención y avisos de VII, que necesitan el nuevo backend para
-funcionar. No confundir código local o fixtures con servicios activados.
+además dashboard/retención y avisos de VII, ahora activados en el backend de
+desarrollo. El panel exige una cuenta de personal; no se cambiaron roles reales.
 
 **Entrega integrada:** repo principal en `feat/fases-iii-vi`; conservar sus cambios
 locales previos. Ver `ENTREGA_INTEGRACION_LOCAL_2026_11_02.txt`, `BUGS.md` y
-`release/BETA_LOCAL.md`. No hay autorización para desplegar este bloque ni tocar
-cuentas reales. El texto siguiente conserva el historial del desarrollo.
+`release/BETA_LOCAL.md`. El usuario autorizó «ACTUALIZA EN SUPABASE» y se aplicó
+solo en desarrollo. No se modificó producción ni la cuenta de Diego. El texto
+siguiente conserva el historial del desarrollo.
+
+**Activación Supabase dev (02/11/2026):** migraciones `20261102000100` a
+`20261102000500` y Edge `eliminar-cuenta` v1 ACTIVE, `verify_jwt=true`, en
+`qvfjbrertdkamahnxugt`. Cinco suites pgTAP reales con ROLLBACK y pruebas HTTP con
+tres usuarios desechables/dos gimnasios: progreso/fotos privadas, avisos/leído,
+dashboard/roles, aislamiento, confirmación y eliminación completa de Auth/Storage
+(incluida subcarpeta). Fixtures retirados; huellas de datos previos iguales y
+1.200 recetas conservadas. No hay nuevas migraciones pendientes. Ver
+`ENTREGA_SUPABASE_DEV_2026_11_02.txt`. Esto no activa Firebase, dominios ni tiendas.
 
 **Auditoría Android local (Codex + Claude, 02/11):** herramienta portable en
 `scripts/audit_android_artifact.py`, 36 pruebas Python y protección frente a

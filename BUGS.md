@@ -29,9 +29,9 @@ la fase VII, el despliegue remoto ni una beta en dispositivos físicos.
 
 ## Pendientes de comprobación externa
 
-- La rama de Claude VII ya está integrada tras las correcciones R1–R4 y las
-  anteriores. Las cinco migraciones y la función Edge siguen sin desplegar.
-  No ejecutar borrado de cuentas reales ni anunciar esas funciones como activas.
+- VII activada y verificada en Supabase de desarrollo (02/11), tras autorización
+  expresa. Cinco suites pgTAP y ciclo HTTP real con fixtures retirados pasan;
+  no se borraron cuentas reales. Producción y prueba física siguen pendientes.
 - Firebase, push real, Sentry y dominio/legal no están configurados. El usuario
   confirmó que se continúe con el trabajo local; no se simula su funcionamiento.
 - Medir arranque, fluidez y consumo en teléfono físico. Una prueba de widgets

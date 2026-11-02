@@ -1,4 +1,8 @@
 begin;
+-- Disposable metadata only, entirely rolled back. Supabase Storage requires this
+-- transaction flag to exercise DELETE RLS on metadata fixtures. Real objects
+-- must always be removed through the Storage API.
+set local storage.allow_delete_query='true';
 create extension if not exists pgtap;
 select plan(1);
 insert into auth.users(id) values
@@ -52,9 +56,9 @@ insert into storage.objects(bucket_id,name) values('avatars','82000000-0000-0000
 do $$begin
  begin perform public.assert_canonical_avatar_namespace();raise exception 'Preflight aceptó un avatar antiguo';
  exception when object_not_in_prerequisite_state then null;end;
- if not exists(select 1 from storage.objects where name like '%/copy-%') then raise exception 'Preflight borró datos';end if;
+ if not exists(select 1 from storage.objects where bucket_id='avatars' and name='82000000-0000-0000-0000-000000000001/copy-81000000-0000-0000-0000-000000000001.png') then raise exception 'Preflight borró datos';end if;
 end $$;
-delete from storage.objects where name like '%/copy-%';
+delete from storage.objects where bucket_id='avatars' and name='82000000-0000-0000-0000-000000000001/copy-81000000-0000-0000-0000-000000000001.png';
 select public.assert_canonical_avatar_namespace();
 update profiles set deleted_at=now() where id='81000000-0000-0000-0000-000000000001';
 set local role authenticated;
