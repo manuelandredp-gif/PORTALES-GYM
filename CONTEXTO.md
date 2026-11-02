@@ -40,6 +40,13 @@ funcionar. No confundir código local o fixtures con servicios activados.
 locales previos. Ver `ENTREGA_INTEGRACION_LOCAL_2026_11_02.txt`, `BUGS.md` y
 `release/BETA_LOCAL.md`. No hay autorización para desplegar este bloque ni tocar
 cuentas reales. El texto siguiente conserva el historial del desarrollo.
+
+**Auditoría Android local (Codex + Claude, 02/11):** herramienta portable en
+`scripts/audit_android_artifact.py`, 36 pruebas Python y protección frente a
+cambios del APK durante la revisión (R1 solicitado y comprobado por Codex).
+Se ejecutó con SDK real sobre ARM64 y ARM32: ambos dev pasan; producción rechaza
+el certificado de pruebas. No hay publicación ni verificación física. Ver
+`ENTREGA_AUDITORIA_ANDROID.md` y `release/AUDITORIA_ANDROID.md`.
 **Actualización Codex (2026-10-12, tras agotarse la cuota de Claude):** corrección de identidad de cuenta y respuestas fuera de orden en nutrición admin; cierre del cuestionario protegido ante logout; prueba real de navegación QR → login → consentimiento → cuestionario → destino; vínculos máquina–ejercicio desde el panel y acceso QR al ejercicio de la rutina vigente. Coach no puede editar máquinas ni vínculos. Despensa precalculada por receta y reimportación del catálogo verificada con datos alterados y segunda ejecución idempotente.
 
 **Validación local vigente (02/11):** 371 pruebas Flutter y análisis limpio; 44 migraciones y 22 suites SQL en PGlite, más reimportación idempotente del catálogo. Node: 10 pruebas de eliminación y 10 del preflight. Las compilaciones web se verifican por separado; nada de esto equivale a probar el nuevo backend remoto.

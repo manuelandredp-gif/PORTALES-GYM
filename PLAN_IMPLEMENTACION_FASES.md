@@ -450,3 +450,9 @@ Las fases completas siguen abiertas. Ver ENTREGA_INTEGRACION_LOCAL_2026_11_02.tx
 - [x] Textos originales OFL y registro compartido de fuentes, diferido hasta abrir la vista.
 - [x] Cuatro pruebas nuevas: textos completos, inicialización/configuración/red al 200 % y límites de rutas públicas. Batería completa: 371 PASS, análisis limpio.
 - Las políticas publicadas, Firebase/Sentry, backend VII, dispositivos físicos y tiendas siguen pendientes. Esta entrega no sustituye políticas ni cierra la fase VIII.
+
+### Continuación local IX — auditoría Android (02/11/2026)
+- [x] Herramienta portable de firma real, identidad/versión/ABI, CRC/medios/fuentes y estabilidad del artefacto; 36 pruebas Python pasan.
+- [x] Revisión de Codex, corrección R1 de Claude y ejecución contra ARM64/ARM32 reales: dev aprobado y producción rechazada por firma de pruebas.
+- [x] Pruebas añadidas al workflow manual. Sin ejecutar CI en nube, sin publicar ni crear claves.
+- La fase IX sigue abierta: firma de tienda, políticas/dominio, servicios, iOS y dispositivos reales pendientes.

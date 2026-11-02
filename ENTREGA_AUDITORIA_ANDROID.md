@@ -66,7 +66,7 @@ hash que ya no correspondía al archivo final. Corrección (`ArtifactGuard`):
 (el entorno exigía una aprobación no disponible); se ejecutaron por separado sus
 pasos equivalentes (`flutter pub get` implícito, `flutter analyze`, `flutter test`).
 
-## No comprobado
+## Lo que quedó pendiente al entregar Claude
 
 - **No se ejecutó contra un APK real**: no hay APK compilado en el worktree, no se
   compiló (por instrucción) y la sesión no tenía acceso de lectura a
@@ -78,3 +78,25 @@ pasos equivalentes (`flutter pub get` implícito, `flutter analyze`, `flutter te
 - No es certificación de Play/iOS, auditoría de seguridad completa ni prueba física.
   Los certificados de fixture no demuestran ninguna firma real.
 - No se crearon keystores, cuentas, tokens ni claves.
+
+## Aceptación posterior de Codex (02/11/2026)
+
+Codex reprodujo un falso positivo en el primer corte: al reescribir el ZIP
+durante `aapt`, la auditoría aprobaba un archivo con hash distinto del informado.
+Se solicitó R1 a Claude; su corrección quedó revisada e integrada. Las 36 pruebas
+Python pasan en la rama integrada. Flutter conserva sus 371 pruebas aprobadas;
+el bloque de auditoría no modifica Dart, dependencias ni SDK.
+
+Se ejecutó la versión corregida con **aapt y apksigner reales** sobre los dos APK
+de licencias entregados: ARM64 (20263103) y ARM32 (20262103). Ambos dev salen con
+0, firma/identidad/ABI/medios/OFL correctos y `ARTIFACT_STABLE` aprobado.
+La ejecución `production` sobre el mismo ARM64 sale con 1 y rechaza el
+certificado de pruebas real. En esa prueba negativa se suministró un fingerprint
+esperado ficticio; no se creó ni utilizó ninguna clave privada de producción.
+
+Informes en `outputs` de la tarea Codex:
+`auditoria-apk-licencias-arm64.json`, `auditoria-apk-licencias-arm32.json` y
+`auditoria-produccion-rechazo-esperado.json`. Los dos APK conservan sus 2400
+imágenes de recetas, seis MP4, seis miniaturas, dos OFL y seis fuentes TTF.
+Esto verifica archivos locales, no servicios de Supabase ni dispositivos físicos.
+La prueba Python se añadió al workflow manual; ese workflow no se ejecutó en nube.
