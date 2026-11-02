@@ -1,0 +1,52 @@
+# Preparado, NO ejecutado. Inicio manual; sin triggering ni publishing.
+# El dueño debe configurar la integración portales_apple y el grupo privado.
+workflows:
+  ios-candidato:
+    name: Candidato iOS (sin publicación)
+    instance_type: mac_mini_m2
+    max_build_duration: 60
+    integrations:
+      app_store_connect: portales_apple
+    environment:
+      flutter: 3.47.6
+      xcode: 26.0
+      cocoapods: default
+      node: 24
+      groups:
+        - portales_beta
+      ios_signing:
+        distribution_type: app_store
+        bundle_identifier: pe.portalesgym.portalesGym
+    scripts:
+      - name: Configuración privada, sin imprimir valores
+        script: |
+          set -eu
+          python3 - <<'PY'
+          import os, json, base64, pathlib
+          value = json.loads(base64.b64decode(os.environ['PORTALES_CONFIG_BASE64'], validate=True))
+          if not isinstance(value, dict):
+              raise SystemExit('Configuración inválida')
+          path = pathlib.Path('portales_gym/config/beta.json')
+          path.parent.mkdir(parents=True, exist_ok=True)
+          path.write_text(json.dumps(value), encoding='utf-8')
+          path.chmod(0o600)
+          PY
+          : "${PORTALES_BUILD_NUMBER:?Definir número de compilación único}"
+          node scripts/release_preflight.mjs --track beta --platform ios --config portales_gym/config/beta.json --build-number "$PORTALES_BUILD_NUMBER"
+      - name: Calidad
+        script: |
+          set -eu
+          cd portales_gym
+          flutter pub get --enforce-lockfile
+          flutter analyze
+          flutter test
+      - name: Firma y compilación
+        script: |
+          set -eu
+          xcode-project use-profiles
+          cd portales_gym
+          flutter build ipa --release --obfuscate --split-debug-info=build/symbols/ios --build-number="$PORTALES_BUILD_NUMBER" --dart-define-from-file=config/beta.json --export-options-plist=/Users/builder/export_options.plist
+    artifacts:
+      - portales_gym/build/ios/ipa/*.ipa
+      - portales_gym/build/ios/archive/*.xcarchive/dSYMs/*.dSYM
+      - portales_gym/build/symbols/ios/*

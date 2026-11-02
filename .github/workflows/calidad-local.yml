@@ -1,0 +1,36 @@
+name: Calidad (ejecución manual)
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  quality:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - name: Flutter fijado al SDK del proyecto
+        run: |
+          git clone --depth 1 --branch 3.47.6 https://github.com/flutter/flutter.git "$RUNNER_TEMP/flutter"
+          echo "$RUNNER_TEMP/flutter/bin" >> "$GITHUB_PATH"
+      - name: Análisis y pruebas Flutter
+        working-directory: portales_gym
+        run: |
+          flutter pub get --enforce-lockfile
+          flutter analyze
+          flutter test --machine > ../flutter-tests.json
+      - name: Pruebas locales de base de datos y publicación
+        run: |
+          npm ci --prefix scripts
+          node scripts/check_database.mjs
+          node --test scripts/release_preflight_test.mjs
+          node --experimental-strip-types --test supabase/functions/_shared/account_deletion_test.ts
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: resultados-flutter
+          path: flutter-tests.json
+          if-no-files-found: ignore

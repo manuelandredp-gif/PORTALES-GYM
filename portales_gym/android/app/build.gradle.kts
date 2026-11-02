@@ -1,7 +1,36 @@
+import java.util.Base64
+import java.util.Properties
+
 plugins {
     id("com.android.application")
     // The Flutter Gradle Plugin must be applied after the Android and Kotlin Gradle plugins.
     id("dev.flutter.flutter-gradle-plugin")
+}
+
+// Local dev APKs keep the existing test certificate. Production must never
+// silently fall back to it, including when built outside the release workflow.
+val portalesDefines = providers.gradleProperty("dart-defines").orNull
+    ?.split(",")?.filter { it.isNotBlank() }?.map {
+        try { String(Base64.getDecoder().decode(it), Charsets.UTF_8) }
+        catch (_: IllegalArgumentException) { throw GradleException("Invalid dart-defines encoding") }
+    } ?: emptyList()
+val portalesProduction = portalesDefines.any {
+    it.substringBefore("=") == "ENTORNO" && it.substringAfter("=").lowercase() == "prod"
+}
+val portalesRelease = portalesProduction || providers.gradleProperty("portalesRelease").orNull == "true"
+val portalesKeys = Properties()
+if (portalesRelease) {
+    val propertiesFile = rootProject.file("key.properties")
+    if (!propertiesFile.isFile) throw GradleException("Store build requires private android/key.properties; no debug fallback")
+    propertiesFile.inputStream().use { portalesKeys.load(it) }
+    if (listOf("storeFile", "storePassword", "keyAlias", "keyPassword").any { portalesKeys.getProperty(it).isNullOrBlank() }) {
+        throw GradleException("Store signing configuration is incomplete")
+    }
+    val store = file(portalesKeys.getProperty("storeFile"))
+    if (!store.isFile || store.length() == 0L || store.name.equals("debug.keystore", true) ||
+        portalesKeys.getProperty("keyAlias").equals("androiddebugkey", true)) {
+        throw GradleException("Store signing requires an upload keystore, not the debug certificate")
+    }
 }
 
 android {
@@ -29,11 +58,20 @@ android {
         versionName = flutter.versionName
     }
 
+    signingConfigs {
+        if (portalesRelease) {
+            create("portalesUpload") {
+                storeFile = file(portalesKeys.getProperty("storeFile"))
+                storePassword = portalesKeys.getProperty("storePassword")
+                keyAlias = portalesKeys.getProperty("keyAlias")
+                keyPassword = portalesKeys.getProperty("keyPassword")
+            }
+        }
+    }
+
     buildTypes {
         release {
-            // TODO: Add your own signing config for the release build.
-            // Signing with the debug keys for now, so `flutter run --release` works.
-            signingConfig = signingConfigs.getByName("debug")
+            signingConfig = signingConfigs.getByName(if (portalesRelease) "portalesUpload" else "debug")
         }
     }
 }

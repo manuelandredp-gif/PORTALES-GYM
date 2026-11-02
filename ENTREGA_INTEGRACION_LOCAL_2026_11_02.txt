@@ -1,0 +1,53 @@
+PORTALES GYM — INTEGRACIÓN LOCAL VII/VIII Y PREPARACIÓN IX
+Fecha: 02/11/2026
+
+Coordinación
+Claude implementó VII en una rama aislada. Codex revisó los cambios y pidió
+correcciones R1–R4: eliminación paginada de archivos, identidad durante borrado,
+reintento de fotos con resultado incierto y aislamiento por cuenta/gimnasio.
+Claude completó esas correcciones. Codex integró VII con su bloque VIII, añadió
+limpieza tras salir de la pantalla de borrado y una política canónica de avatares.
+Claude inició IX, pero alcanzó su límite de sesión. Codex terminó la revisión
+del preflight y añadió protección de firma, flujos manuales y borradores locales.
+
+Implementación local
+- VII: progreso y fotos privadas, avisos/lecturas, edición/programación en panel,
+  dashboard/retención y flujo de eliminación. Requiere servidor nuevo NO desplegado.
+- VIII: límites de red/login, cachés por cuenta/gimnasio, sincronización al volver
+  a la app, protección de series al cambiar sesión y mensajes/reintento accesibles.
+- IX parcial: preflight sin secretos, bloqueo de firma de producción sin keystore,
+  CI de calidad manual y plantilla iOS Codemagic sin publicación automática.
+  Textos e inventario de privacidad son borradores, no políticas aprobadas.
+
+Evidencia
+Análisis Flutter limpio y 367 pruebas PASS en la integración.
+44 migraciones y 22 suites SQL PASS en PGlite local, sin conectar a Supabase.
+10 pruebas PASS de la lógica pura Node de eliminación; el adaptador Deno todavía
+no pasó deno check (runtime no instalado), ni fue desplegado o probado remotamente.
+10 pruebas PASS del preflight; YAML analizado con el paquete yaml ya disponible.
+El preflight real devuelve bloqueo 1 por configuración, identidad, firma y legal
+pendientes, como corresponde. No se usaron fixtures como evidencia de firma real.
+
+Activación posterior, NO ejecutada
+Revisar respaldo y cuentas de prueba antes de autorizar un plan solo de desarrollo:
+  20261102000100_progress_tracking.sql
+  20261102000200_retention_metrics.sql
+  20261102000300_notices_publishing.sql
+  20261102000400_account_deletion.sql
+  20261102000500_canonical_avatar_ownership.sql
+y Edge Function eliminar-cuenta. La quinta migración detiene rutas de avatar
+antiguas/ambiguas; requiere revisión manual sin borrar archivos automáticamente.
+Tras activación, probar pgTAP/HTTP/RLS/Storage reales y solo fixtures de eliminación.
+No ejecutar el historial completo de migraciones a ciegas ni borrar usuarios reales.
+
+Pendientes que impiden cerrar las fases
+Firebase/push, Sentry y dominio/legal inexistentes; el usuario confirmó trabajo local.
+VII todavía no activo en el servidor, reglas de retención no validadas por el dueño.
+Firma y cuentas de tienda, compilación iOS real, instalación y mediciones físicas,
+capturas actuales, revisión de privacidad y despliegue de producción pendientes.
+Se conservan 1.200 recetas, 2.400 imágenes y seis demostraciones animadas offline.
+Dos equipos siguen provisionales; inventario abierto. No son grabaciones reales.
+La meta histórica de descarga menor de 25 MB no está demostrada.
+
+Ver release/BETA_LOCAL.md, release/FICHA_Y_DATOS_BORRADOR.md, BUGS.md,
+ENTREGA_FASE_VII.md y ENTREGA_FASE_VIII_CODEX.txt para detalle y límites.

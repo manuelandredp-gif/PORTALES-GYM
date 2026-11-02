@@ -1,0 +1,36 @@
+{
+  "schema": 1,
+  "app_name": "Portales Gym",
+  "identity": {
+    "android_application_id": "pe.portalesgym.portales_gym",
+    "ios_bundle_id": "pe.portalesgym.portalesGym",
+    "confirmed_by_owner": false,
+    "note": "Google Play fija el ID de paquete con la primera subida (incluida la prueba interna). ARQUITECTURA §13.2 proponía pe.portalesgym.app; el dueño debe elegir antes de subir nada."
+  },
+  "versions": {
+    "last_play_version_code": null,
+    "last_testflight_build_number": null,
+    "local_test_build_numbers": [20261028, 20261030],
+    "note": "Los APK locales usan firma debug y códigos 2026xxxx (+1000/+2000 por ABI). Registrar aquí cada subida real a Play/TestFlight."
+  },
+  "urls": {
+    "privacy_policy": null,
+    "account_deletion": null,
+    "support": null
+  },
+  "supabase": {
+    "non_production_project_refs": ["qvfjbrertdkamahnxugt"]
+  },
+  "stores": {
+    "play_account_type": null,
+    "play_account_created_after_2023_11_13": null,
+    "play_closed_test_requirement_met": false,
+    "apple_developer_program_active": false,
+    "app_store_connect_api_key_in_codemagic": false,
+    "codemagic_android_keystore_reference": false
+  },
+  "firebase": {
+    "configured": false,
+    "required_for_beta": false
+  }
+}

@@ -430,3 +430,17 @@ Avance 28/10/2026: despensa ampliada a 1.125 alimentos, edición posterior al fo
 - Verificación: script Windows completo con análisis limpio y 310 pruebas; web release de socio y panel compiladas. Auditoría de las 1.200 fotos y sus miniaturas correcta. Detalle en `ENTREGA_FASE_VIII_CODEX.txt` y `BUGS.md`.
 - Firebase y dominio no existen todavía, confirmado por el usuario. Push real, URLs legales publicadas, Sentry, medición física y publicación siguen pendientes. No se cierra la fase VIII.
 - Se inició revisión independiente de la entrega de Claude de la fase VII; sus migraciones y borrado de cuentas no se han desplegado.
+
+### Integración VII/VIII y preparación IX — 02/11/2026
+
+- [~] VII implementada e integrada tras revisión R1–R4, con cinco migraciones y
+  función Edge locales. Progreso/fotos, avisos, dashboard y eliminación necesitan
+  activación y pruebas reales de desarrollo; no se marcan cerrados.
+- [x] Bloque VIII local de aislamiento, límites de autenticación/red, reintentos,
+  caché validada y sincronización al reanudar; 367 pruebas Flutter y análisis limpio.
+- [x] Preparación IX local: preflight (10 pruebas), manifiesto, protección de firma,
+  borradores de ficha/datos, protocolo beta y flujos manuales sin publicación.
+- [ ] Ejecución de esos flujos en nube, firma de tiendas, iOS real y prueba física.
+- [ ] Firebase, Sentry y dominio/legal publicados. Usuario confirmó que no existen.
+
+Las fases completas siguen abiertas. Ver ENTREGA_INTEGRACION_LOCAL_2026_11_02.txt.
