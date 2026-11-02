@@ -113,6 +113,17 @@ class LocalDatabase extends GeneratedDatabase {
     // Las escrituras no sincronizadas se conservan para el mismo usuario.
   });
 
+  /// Cuenta eliminada en el servidor: su caché y su cola ya no pueden
+  /// sincronizarse con nadie, así que se descartan todas sus copias locales.
+  Future<void> forgetAccount(String uid) => transaction(() async {
+    for (final table in ['cache', 'outbox']) {
+      await customStatement(
+        'DELETE FROM $table WHERE scope=? OR substr(scope,1,?)=?',
+        [uid, uid.length + 1, '$uid:'],
+      );
+    }
+  });
+
   /// Un reinicio confirmado por el servidor descarta solo el formulario antiguo.
   Future<void> resetOnboarding(String uid) => transaction(() async {
     await customStatement(
