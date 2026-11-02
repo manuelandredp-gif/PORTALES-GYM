@@ -3,7 +3,10 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:go_router/go_router.dart';
+import 'dart:async';
+
 import 'package:portales_gym/core/errors/failure.dart';
+import 'package:portales_gym/core/errors/result.dart';
 import 'package:portales_gym/data/feature_providers.dart';
 import 'package:portales_gym/data/local/local_database.dart';
 import 'package:portales_gym/data/providers.dart';
@@ -14,11 +17,25 @@ import '../support/fake_auth_repository.dart';
 import '../support/layout_previews.dart';
 import '../support/phase7_fakes.dart';
 
-Future<(FakeAccountDeletionRepository, FakeAuthRepository, LocalDatabase)>
+/// Sesión que la prueba puede pasar de una cuenta a otra (A → B).
+class _SwitchingAuth extends FakeAuthRepository {
+  _SwitchingAuth() : super(sesionInicial: true);
+  String current = 'member-a';
+  int signOuts = 0;
+  @override
+  String? get userId => haySesion ? current : null;
+  @override
+  Future<Result<void>> cerrarSesion() {
+    signOuts++;
+    return super.cerrarSesion();
+  }
+}
+
+Future<(FakeAccountDeletionRepository, _SwitchingAuth, LocalDatabase)>
 _mount(WidgetTester tester, {double textScale = 1, Failure? failure}) async {
   phoneView(tester, textScale: textScale);
   final repo = FakeAccountDeletionRepository()..failure = failure;
-  final auth = FakeAuthRepository(sesionInicial: true);
+  final auth = _SwitchingAuth();
   addTearDown(auth.dispose);
   final db = LocalDatabase(NativeDatabase.memory());
   addTearDown(db.close);
@@ -165,6 +182,50 @@ void main() {
     await tester.runAsync(() async {
       expect(await db.read('member-a', 'notices'), isNotNull);
     });
+  });
+
+  testWidgets('R2: respuesta retenida, cambio A→B y éxito de A: B no se cierra ni se limpia', (
+    tester,
+  ) async {
+    final (repo, auth, db) = await _mount(tester);
+    repo.hold = Completer<void>();
+    await _confirm(tester);
+    await tester.ensureVisible(find.text('Eliminar mi cuenta').last);
+    await tester.tap(find.text('Eliminar mi cuenta').last);
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Eliminar definitivamente'));
+    await tester.pump();
+    expect(repo.expected, ['member-a']);
+    auth.current = 'member-b';
+    repo.hold!.complete();
+    await tester.runAsync(() => Future<void>.delayed(const Duration(milliseconds: 50)));
+    await tester.pumpAndSettle();
+    expect(auth.signOuts, 0);
+    expect(auth.userId, 'member-b');
+    expect(find.text('Pantalla de login'), findsNothing);
+    expect(find.text('Tu cuenta fue eliminada.'), findsNothing);
+    expect(find.textContaining('La sesión actual es de otra cuenta'), findsOneWidget);
+    await tester.runAsync(() async {
+      expect(await db.read('member-a', 'notices'), isNull);
+      expect(await db.read('member-a:gym-a', 'nutrition'), isNull);
+      expect(await db.read('member-b', 'notices'), isNotNull);
+    });
+  });
+
+  testWidgets('R2: si la sesión cambia durante la confirmación no se envía nada', (
+    tester,
+  ) async {
+    final (repo, auth, _) = await _mount(tester);
+    await _confirm(tester);
+    await tester.ensureVisible(find.text('Eliminar mi cuenta').last);
+    await tester.tap(find.text('Eliminar mi cuenta').last);
+    await tester.pumpAndSettle();
+    auth.current = 'member-b';
+    await tester.tap(find.text('Eliminar definitivamente'));
+    await tester.pumpAndSettle();
+    expect(repo.confirmations, isEmpty);
+    expect(auth.signOuts, 0);
+    expect(find.textContaining('La sesión cambió mientras confirmabas'), findsOneWidget);
   });
 
   testWidgets('letra al 200 % sin desbordes', (tester) async {

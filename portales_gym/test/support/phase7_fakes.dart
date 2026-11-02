@@ -1,3 +1,4 @@
+import 'dart:async';
 import 'dart:typed_data';
 
 import 'package:flutter/material.dart';
@@ -169,10 +170,27 @@ class FakeGymMetricsRepository implements GymMetricsRepository {
 class FakeAccountDeletionRepository implements AccountDeletionRepository {
   Failure? failure;
   final confirmations = <String>[];
+  final expected = <String>[];
+
+  /// Si se asigna, la respuesta espera a que la prueba la complete.
+  Completer<void>? hold;
+
   @override
-  Future<Result<int>> deleteMyAccount(String confirmation) async {
+  Future<Result<AccountDeletionReceipt>> deleteMyAccount(
+    String confirmation, {
+    required String expectedMemberId,
+  }) async {
     confirmations.add(confirmation);
-    return failure == null ? const Exito(3) : Fallo(failure!);
+    expected.add(expectedMemberId);
+    await hold?.future;
+    return failure == null
+        ? Exito(
+            AccountDeletionReceipt(
+              memberId: expectedMemberId,
+              photosRemoved: 3,
+            ),
+          )
+        : Fallo(failure!);
   }
 }
 

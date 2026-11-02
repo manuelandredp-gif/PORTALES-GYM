@@ -27,9 +27,13 @@ class _DeleteAccountScreenState extends ConsumerState<DeleteAccountScreen> {
   bool _understood = false, _busy = false;
   String? _error;
 
+  /// Cuenta abierta en esta pantalla; nada se aplica a otra sesión.
+  String? _owner;
+
   @override
   void initState() {
     super.initState();
+    _owner = ref.read(authRepositoryProvider).userId;
     _confirmation.addListener(() => setState(() {}));
   }
 
@@ -44,7 +48,18 @@ class _DeleteAccountScreenState extends ConsumerState<DeleteAccountScreen> {
       _confirmation.text.trim() == accountDeletionConfirmation &&
       !_busy;
 
+
+  bool get _sameSession =>
+      _owner != null && ref.read(authRepositoryProvider).userId == _owner;
+
+  void _sessionChanged() => setState(() {
+    _busy = false;
+    _error =
+        'La sesión cambió mientras confirmabas. No se eliminó ninguna cuenta; vuelve a abrir esta pantalla.';
+  });
+
   Future<void> _delete() async {
+    if (!_sameSession) return _sessionChanged();
     final sure = await showDialog<bool>(
       context: context,
       builder: (context) => AlertDialog(
@@ -69,30 +84,40 @@ class _DeleteAccountScreenState extends ConsumerState<DeleteAccountScreen> {
       ),
     );
     if (sure != true || !mounted) return;
+    if (!_sameSession) return _sessionChanged();
     setState(() {
       _busy = true;
       _error = null;
     });
-    final uid = ref.read(authRepositoryProvider).userId;
     final result = await ref
         .read(accountDeletionRepositoryProvider)
-        .deleteMyAccount(_confirmation.text.trim());
+        .deleteMyAccount(_confirmation.text.trim(), expectedMemberId: _owner!);
     if (!mounted) return;
-    if (!result.esExito) {
+    final receipt = result.valorOnull;
+    if (receipt == null) {
       setState(() {
         _busy = false;
         _error = result.falloOnull!.mensaje;
       });
       return;
     }
-    // La cuenta ya no existe en el servidor: se descarta todo lo local.
-    if (uid != null) {
-      try {
-        await ref.read(localDatabaseProvider).forgetAccount(uid);
-      } catch (_) {
-        // Sin usuario en el servidor, la caché no se vuelve a servir: el
-        // acceso por identidad la invalida y la siguiente sesión es otra.
-      }
+    // Solo la cuenta confirmada por el servidor pierde sus datos locales.
+    try {
+      await ref.read(localDatabaseProvider).forgetAccount(receipt.memberId);
+    } catch (_) {
+      // Sin usuario en el servidor, esa caché no se vuelve a servir: todo
+      // acceso local se filtra por identidad y gimnasio.
+    }
+    if (!mounted) return;
+    if (ref.read(authRepositoryProvider).userId != receipt.memberId) {
+      // La sesión pasó a otra cuenta durante la espera: no se cierra ni se
+      // anuncia como eliminada.
+      setState(() {
+        _busy = false;
+        _error =
+            'La cuenta que pediste eliminar ya no existe. La sesión actual es de otra cuenta y no se modificó.';
+      });
+      return;
     }
     await ref.read(authRepositoryProvider).cerrarSesion();
     if (!mounted) return;
