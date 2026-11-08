@@ -80,6 +80,18 @@ class _ProfileFormState extends ConsumerState<ProfileForm> {
       const SizedBox(height: 16),
       _MembershipCard(member: widget.member),
       ListTile(
+        leading: const Icon(Icons.notifications_outlined),
+        title: const Text('Notificaciones'),
+        trailing: const Icon(Icons.chevron_right),
+        onTap: () => context.push('/notificaciones'),
+      ),
+      ListTile(
+        leading: const Icon(Icons.privacy_tip_outlined),
+        title: const Text('Privacidad y ayuda'),
+        trailing: const Icon(Icons.chevron_right),
+        onTap: () => context.push('/informacion'),
+      ),
+      ListTile(
         leading: const Icon(Icons.kitchen_outlined),
         title: const Text('Mis alimentos disponibles'),
         trailing: const Icon(Icons.chevron_right),

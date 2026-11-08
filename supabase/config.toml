@@ -388,6 +388,10 @@ deno_version = 2
 # [edge_runtime.secrets]
 # secret_key = "env(SECRET_VALUE)"
 
+# Fase VIII: el worker exige además la credencial service_role (ver ENTREGA_NOTIFICACIONES_SERVIDOR.md).
+[functions.enviar-push]
+verify_jwt = true
+
 [analytics]
 enabled = true
 port = 54327

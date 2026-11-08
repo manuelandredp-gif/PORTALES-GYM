@@ -456,3 +456,13 @@ Las fases completas siguen abiertas. Ver ENTREGA_INTEGRACION_LOCAL_2026_11_02.tx
 - [x] Revisión de Codex, corrección R1 de Claude y ejecución contra ARM64/ARM32 reales: dev aprobado y producción rechazada por firma de pruebas.
 - [x] Pruebas añadidas al workflow manual. Sin ejecutar CI en nube, sin publicar ni crear claves.
 - La fase IX sigue abierta: firma de tienda, políticas/dominio, servicios, iOS y dispositivos reales pendientes.
+
+### Continuación VIII y preparación IX — 08/11/2026
+
+- [x] Preferencias de notificaciones, días, horas y horario silencioso; guardado confirmado por servidor y activación explícita del permiso.
+- [x] Cola/worker HTTP v1, controles de acceso y pruebas; migración 20261102000600 y enviar-push desplegadas en desarrollo, sin Firebase activo.
+- [x] Pantalla de privacidad/ayuda accesible sin sesión y eliminación sin exigir consentimiento, cuestionario o membresía vigente.
+- [x] Integración Sentry mínima opcional, diferida y sin contenido personal; Firebase nativo con auto-inicio desactivado.
+- [x] CI incluye pruebas push; preflight impide incluir credenciales exclusivas de servidor en la app.
+- [ ] Firebase/APNs y Sentry reales, políticas definitivas publicadas, pruebas físicas y medición de rendimiento.
+- [ ] Firma/cuentas de tiendas, iOS/TestFlight y beta real. Las fases VIII y IX no están cerradas por estos pendientes externos.

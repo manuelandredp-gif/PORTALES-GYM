@@ -68,6 +68,12 @@
 			<string>UIInterfaceOrientationLandscapeLeft</string>
 			<string>UIInterfaceOrientationLandscapeRight</string>
 		</array>
+		<key>FirebaseMessagingAutoInitEnabled</key>
+		<false/>
+		<key>FirebaseAnalyticsCollectionEnabled</key>
+		<false/>
+		<key>SentryAutoInitialize</key>
+		<false/>
 		<key>UIStatusBarHidden</key>
 		<false/>
 	</dict>

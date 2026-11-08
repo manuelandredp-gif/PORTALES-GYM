@@ -112,6 +112,11 @@ class _WelcomeActions extends StatelessWidget {
         ],
         const SizedBox(height: 12),
         TextButton.icon(
+          onPressed: () => context.push('/informacion'),
+          icon: const Icon(Icons.privacy_tip_outlined, size: 18),
+          label: const Text('Privacidad y ayuda'),
+        ),
+        TextButton.icon(
           onPressed: () => context.push('/licencias'),
           icon: const Icon(Icons.info_outline, size: 18),
           label: const Text('Licencias de la aplicación'),

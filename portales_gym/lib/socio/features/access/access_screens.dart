@@ -66,6 +66,10 @@ class AccessLoadingScreen extends ConsumerWidget {
                               ref.read(authRepositoryProvider).cerrarSesion(),
                           child: const Text('Cerrar sesión'),
                         ),
+                        TextButton(
+                          onPressed: () => context.push('/informacion'),
+                          child: const Text('Privacidad y ayuda'),
+                        ),
                       ] else
                         const Center(child: CircularProgressIndicator()),
                     ],
@@ -143,6 +147,11 @@ class _HealthConsentScreenState extends ConsumerState<HealthConsentScreen> {
           ),
         ),
         if (_error != null) CajaError(mensaje: _error),
+        TextButton.icon(
+          onPressed: () => context.push('/informacion'),
+          icon: const Icon(Icons.privacy_tip_outlined),
+          label: const Text('Privacidad y ayuda'),
+        ),
       ],
     ),
     bottomNavigationBar: SafeArea(
@@ -316,14 +325,12 @@ class MembershipExpiredScreen extends ConsumerWidget {
                 const SizedBox(height: 8),
                 _ExpiredInfoRow(
                   icon: Icons.cloud_done_outlined,
-                  text:
-                      'Tus registros, logros y rutinas se conservan y estarán disponibles al renovar.',
+                  text: 'Tus registros, logros y rutinas se conservan y estarán disponibles al renovar.',
                 ),
                 const SizedBox(height: 8),
                 _ExpiredInfoRow(
                   icon: Icons.badge_outlined,
-                  text:
-                      'Puedes mostrar tu tarjeta de socio en recepción para identificarte.',
+                  text: 'Puedes mostrar tu tarjeta de socio en recepción para identificarte.',
                 ),
               ],
             ),
@@ -366,6 +373,16 @@ class MembershipExpiredScreen extends ConsumerWidget {
           const SizedBox(height: 24),
 
           // -- Member info --
+          TextButton.icon(
+            onPressed: () => context.push('/informacion'),
+            icon: const Icon(Icons.privacy_tip_outlined),
+            label: const Text('Privacidad y ayuda'),
+          ),
+          TextButton.icon(
+            onPressed: () => context.push('/notificaciones'),
+            icon: const Icon(Icons.notifications_outlined),
+            label: const Text('Preferencias de notificaciones'),
+          ),
           if (member != null)
             Padding(
               padding: const EdgeInsets.only(top: 8),
@@ -397,9 +414,7 @@ class _ExpiredInfoRow extends StatelessWidget {
         color: Theme.of(context).colorScheme.onSurfaceVariant,
       ),
       const SizedBox(width: 10),
-      Expanded(
-        child: Text(text, style: Theme.of(context).textTheme.bodySmall),
-      ),
+      Expanded(child: Text(text, style: Theme.of(context).textTheme.bodySmall)),
     ],
   );
 }

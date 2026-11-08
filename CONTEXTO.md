@@ -2,7 +2,7 @@
 
 > **Léeme primero.** Este archivo resume el proyecto y dice dónde está cada cosa, para no tener que leer archivo por archivo.
 > Detalle técnico: [ARQUITECTURA.md](ARQUITECTURA.md) · Plan y estado: [PLAN_IMPLEMENTACION_FASES.md](PLAN_IMPLEMENTACION_FASES.md)
-> Actualizado: 2026-11-02 · Repositorio privado: `github.com/manuelandredp-gif/PORTALES-GYM`
+> Actualizado: 2026-11-08 · Repositorio privado: `github.com/manuelandredp-gif/PORTALES-GYM`
 
 ## 1. De qué trata
 
@@ -22,7 +22,7 @@ Parte de una **maqueta web** ya aprobada por la gerencia (`Maqueta MVP del appli
 | I | Base y estructura del proyecto existentes. |
 | II–VI | Login, cuestionario, entrenamiento offline, nutrición, máquinas y panel implementados en gran parte. Desarrollo actualizado al bloque VII; quedan comprobaciones físicas y equipos provisionales. No declarar cerradas todas las fases. |
 | VII | Cinco migraciones y `eliminar-cuenta` activadas en desarrollo por autorización expresa del usuario. Progreso/fotos, avisos, dashboard y eliminación verificados con pgTAP y HTTP reales; falta validación humana de reglas y prueba física. |
-| VIII | Robustez local verificada y licencias accesibles. Firebase/push, Sentry, dominio/legal y medición física pendientes. |
+| VIII | Preferencias, horario silencioso y backend push implementados y activados en desarrollo; integración Firebase voluntaria y diagnóstico Sentry mínimo preparados. Privacidad accesible y eliminación sin exigir consentimiento/membresía. Faltan proveedores reales, políticas publicadas y prueba física. |
 | IX | Preflight, protección de firma, protocolo beta, borradores y flujos manuales preparados. Sin publicación, firma de tienda ni compilación iOS real. |
 | X | Operación posterior al lanzamiento todavía pendiente. |
 
@@ -250,3 +250,9 @@ La compilación usa scripts/build_android_ligero.ps1 -BuildNumber 20261028 y con
 **Fase VII en rama propia (Claude, 02/11/2026; sin desplegar):** rama `feat/fase-vii-claude` desde `8b41cb5`. Cuatro migraciones nuevas NO aplicadas a dev ni producción: `20261102000100_progress_tracking` (medidas y registro de fotos privadas por RPC, escrituras directas revocadas), `…0200_retention_metrics` (`admin_dashboard`, `member_risk_snapshot`, reglas en `gym_retention_rules` siempre pendientes hasta que el owner valide), `…0300_notices_publishing` (audiencias todos/activos/en_riesgo, borrador/programado/archivado, `list_my_notices`, `mark_notice_read`, `notice_audience_members` para push) y `…0400_account_deletion` (borrado/anonimización solo con service_role). Edge Function `eliminar-cuenta` con lógica pura en `supabase/functions/_shared/account_deletion.ts`. Cliente: `lib/socio/features/progress/` (medidas, fotos), `lib/socio/features/notices/` (`/avisos`, `/avisos/:id`), `lib/socio/features/profile/delete_account_screen.dart` (`/perfil/eliminar`), `lib/admin/features/notices/` y `lib/admin/features/dashboard/` (reemplazan los marcadores «próximamente»). Fotos reducidas con `dart:ui` a PNG (sin dependencias nuevas). Pruebas: 4 suites SQL nuevas en PGlite, 7 pruebas Node de la Edge Function con dobles y pruebas Flutter de modelos, compresor, pantallas, roles y texto al 200 %. Validación real en Supabase pendiente; informe en `ENTREGA_FASE_VII.md`.
 
 **Integración local Codex, 02/11/2026:** VII revisada e integrada con VIII; 367 pruebas Flutter, 44 migraciones/22 suites SQL locales y 10 pruebas de eliminación. Nueva quinta migración exige avatares canónicos y detiene rutas antiguas sin tocarlas. Ningún despliegue. Preflight de publicación y flujos manuales preparados; Firebase/dominio no existen, confirmado por el usuario. Claude alcanzó su límite durante IX; Codex completó la preparación local. Ver ENTREGA_INTEGRACION_LOCAL_2026_11_02.txt y release/BETA_LOCAL.md. No cerrar VII–IX ni anunciar los servicios como activos.
+
+## Continuación VIII/IX — 08/11/2026
+
+Migración 20261102000600 y Edge enviar-push desplegadas solo en desarrollo. Doce comprobaciones pgTAP reales antes/después (ROLLBACK), sin alterar datos existentes. Edge rechaza anónimo; worker autorizado responde 503 sin credenciales FCM y no reclama cola. El catálogo mantiene 1.200 recetas. App: /notificaciones, /informacion y acceso a eliminación aun sin formulario/consentimiento/membresía. Cuatro dependencias autorizadas; SDK Flutter/Dart conservado. Integraciones, configuración futura y pruebas físicas en release/INTEGRACIONES_Y_BETA_2026_11_08.md. No hay publicación en tiendas ni push real recibido.
+
+Validación 08/11: análisis Flutter limpio y 382 pruebas aprobadas; 45 migraciones y 23 suites SQL locales más reimportación idempotente; 19 pruebas Node de push/eliminación, 11 de preflight y 36 del auditor Android. Supabase dev sin migraciones pendientes. No hay dispositivo ADB conectado.

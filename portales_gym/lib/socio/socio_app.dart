@@ -7,6 +7,7 @@ import '../data/providers.dart';
 import '../data/feature_providers.dart';
 import 'features/training/training_providers.dart';
 import 'sync_on_resume.dart';
+import 'features/notifications/push_lifecycle.dart';
 
 class SocioApp extends ConsumerWidget {
   const SocioApp({super.key});
@@ -27,6 +28,8 @@ class SocioApp extends ConsumerWidget {
         title: 'Portales Gym',
         debugShowCheckedModeBanner: false,
         theme: TemaSocio.oscuro,
+        builder: (_, child) =>
+            PushLifecycle(child: child ?? const SizedBox.shrink()),
         routerConfig: ref.watch(socioRouterProvider),
       ),
     );

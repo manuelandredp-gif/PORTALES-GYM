@@ -4,6 +4,10 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'socio/socio_app.dart';
 import 'shared/licenses/font_licenses.dart';
 
+import 'dart:async';
+
+import 'shared/diagnostics/private_diagnostics.dart';
+
 /// ENTRADA DE LA APP DEL SOCIO (Android, iOS; web para probar).
 ///
 /// Ejecutar con la configuración del entorno:
@@ -14,4 +18,9 @@ import 'shared/licenses/font_licenses.dart';
 void main() {
   registerFontLicenses();
   runApp(const ProviderScope(child: SocioApp()));
+  WidgetsBinding.instance.addPostFrameCallback((_) {
+    unawaited(
+      startPrivateDiagnostics(const String.fromEnvironment('SENTRY_DSN')),
+    );
+  });
 }

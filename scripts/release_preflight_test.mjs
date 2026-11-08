@@ -204,3 +204,15 @@ test('tipo de clave desconocido y alias debug con archivo renombrado se bloquean
     rmSync(root, { recursive: true, force: true });
   }
 });
+
+test('server-only credentials never enter a mobile release config or report', () => {
+  const marker = 'PRIVATE-FIXTURE-NEVER-PRINT';
+  const root = fixture({ config: goodConfig({ FCM_SERVICE_ACCOUNT_JSON: marker }) });
+  try {
+    const report = runPreflight({ root, track: 'production', platform: 'android' });
+    assert.ok(ids(report).includes('CFG_SERVER_SECRET'));
+    assert.ok(!JSON.stringify(report).includes(marker));
+  } finally {
+    rmSync(root, { recursive: true, force: true });
+  }
+});

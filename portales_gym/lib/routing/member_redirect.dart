@@ -25,6 +25,7 @@ String? memberRedirect({
 }) {
   if (path == '/' ||
       path == '/licencias' ||
+      path == '/informacion' ||
       path == '/recuperar' ||
       path == '/nueva-clave' ||
       RegExp(r'^/m/[^/]+$').hasMatch(path) ||
@@ -35,9 +36,12 @@ String? memberRedirect({
   }
   if (!connected) return '/';
   if (!signedIn) return path == '/login' ? null : '/login';
+  // Removing an account must never require health consent or paid membership.
+  if (path == '/perfil/eliminar') return null;
   if (member == null) return path == '/cargando' ? null : '/cargando';
   // La identificación no concede acceso; también permite consultar una vigencia vencida.
   if (path == '/tarjeta') return null;
+  if (path == '/notificaciones') return null;
   if (!member.hasAccess(today)) {
     return path == '/membresia-vencida' ? null : '/membresia-vencida';
   }

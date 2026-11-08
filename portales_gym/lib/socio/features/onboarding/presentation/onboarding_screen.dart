@@ -25,6 +25,11 @@ class OnboardingScreen extends ConsumerWidget {
         title: const Text('Portales Gym'),
         actions: [
           IconButton(
+            tooltip: 'Privacidad y ayuda',
+            onPressed: () => context.push('/informacion'),
+            icon: const Icon(Icons.privacy_tip_outlined),
+          ),
+          IconButton(
             tooltip: 'Continuar después',
             onPressed: current?.saving == true ? null : () => context.go('/'),
             icon: const Icon(Icons.close),

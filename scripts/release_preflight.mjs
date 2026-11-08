@@ -144,6 +144,12 @@ function checkConfig(root, configPath, prod, m, add) {
     return;
   }
   const tracked = trackedByGit(root, configPath);
+  const privateFields = Object.keys(cfg).filter((key) =>
+    /(?:SERVICE_ROLE|SERVICE_ACCOUNT|PRIVATE_KEY|AUTH_TOKEN|KEYSTORE_PASSWORD)/i.test(key));
+  if (privateFields.length) {
+    add('CFG_SERVER_SECRET', 'blocker', 'La configuración móvil contiene campos exclusivos del servidor',
+      `Campos: ${privateFields.join(', ')}`, 'Retira las credenciales privadas del JSON móvil; deben permanecer en los secretos del servidor o CI.');
+  }
   if (tracked === true) {
     add('CFG_GIT', 'blocker', `${name} está versionado en Git`, 'Las claves no deben estar en el repositorio.',
       'Quítalo del índice (git rm --cached) y revisa el historial; rota la clave si llegó a un remoto.');

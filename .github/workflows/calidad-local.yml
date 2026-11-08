@@ -28,6 +28,7 @@ jobs:
           node scripts/check_database.mjs
           node --test scripts/release_preflight_test.mjs
           node --experimental-strip-types --test supabase/functions/_shared/account_deletion_test.ts
+          node --experimental-strip-types --test supabase/functions/_shared/push_test.ts
           python -m unittest discover -s scripts -p audit_android_artifact_test.py
       - uses: actions/upload-artifact@v4
         if: always()
