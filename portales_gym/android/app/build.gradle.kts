@@ -1,5 +1,11 @@
 import java.util.Base64
 import java.util.Properties
+import org.gradle.api.DefaultTask
+import org.gradle.api.file.DirectoryProperty
+import org.gradle.api.provider.MapProperty
+import org.gradle.api.tasks.Input
+import org.gradle.api.tasks.OutputDirectory
+import org.gradle.api.tasks.TaskAction
 
 plugins {
     id("com.android.application")
@@ -35,20 +41,25 @@ val portalesOptions = portalesDefines.associate {
 val portalesFirebaseValues = portalesFirebaseNames.mapValues { (_, option) ->
     portalesOptions[option].orEmpty()
 }
-val portalesFirebaseDirectory = layout.buildDirectory.dir("generated/res/portalesFirebase")
-val portalesFirebaseResources = tasks.register("generatePortalesFirebaseClient") {
-    inputs.properties(portalesFirebaseValues)
-    outputs.dir(portalesFirebaseDirectory)
-    doLast {
-        val supplied = portalesFirebaseValues.values.count { it.isNotBlank() }
-        if (supplied != 0 && supplied != portalesFirebaseNames.size) {
+abstract class GeneratePortalesFirebaseClient : DefaultTask() {
+    @get:Input
+    abstract val options: MapProperty<String, String>
+
+    @get:OutputDirectory
+    abstract val outputDirectory: DirectoryProperty
+
+    @TaskAction
+    fun generate() {
+        val values = options.get()
+        val supplied = values.values.count { it.isNotBlank() }
+        if (supplied != 0 && supplied != 4) {
             throw GradleException("Incomplete Firebase Android build configuration")
         }
-        val directory = portalesFirebaseDirectory.get().dir("values").asFile
+        val directory = outputDirectory.get().dir("values").asFile
         directory.mkdirs()
         fun xml(value: String) = value.replace("&", "&amp;").replace("<", "&lt;")
             .replace(">", "&gt;").replace("\"", "&quot;").replace("'", "\\'")
-        val entries = if (supplied == 0) "" else portalesFirebaseValues.entries.joinToString("\n") {
+        val entries = if (supplied == 0) "" else values.entries.joinToString("\n") {
             "    <string name=\"${it.key}\" translatable=\"false\">${xml(it.value)}</string>"
         }
         directory.resolve("firebase_client.xml").writeText(
@@ -56,7 +67,18 @@ val portalesFirebaseResources = tasks.register("generatePortalesFirebaseClient")
         )
     }
 }
-tasks.named("preBuild").configure { dependsOn(portalesFirebaseResources) }
+
+androidComponents {
+    onVariants(selector().all()) { variant ->
+        val generator = tasks.register<GeneratePortalesFirebaseClient>(
+            "generate${variant.name.replaceFirstChar { it.uppercaseChar() }}PortalesFirebaseClient",
+        ) {
+            options.set(portalesFirebaseValues)
+            outputDirectory.set(layout.buildDirectory.dir("generated/res/portalesFirebase/${variant.name}"))
+        }
+        variant.sources.res?.addGeneratedSourceDirectory(generator, GeneratePortalesFirebaseClient::outputDirectory)
+    }
+}
 
 val portalesKeys = Properties()
 if (portalesRelease) {
@@ -77,7 +99,6 @@ android {
     namespace = "pe.portalesgym.portales_gym"
     compileSdk = flutter.compileSdkVersion
     ndkVersion = flutter.ndkVersion
-    sourceSets.getByName("main").res.srcDir(portalesFirebaseDirectory)
 
     compileOptions {
         sourceCompatibility = JavaVersion.VERSION_17
