@@ -27,4 +27,6 @@ PRIVACY_POLICY_URL, TERMS_URL, ACCOUNT_DELETION_URL y SUPPORT_URL: URLs HTTPS pu
 
 Usuario confirmó que no dispone de Firebase, Sentry, dominio/políticas, Google Play Console, Apple Developer o Codemagic. No se compraron servicios, no se creó firma de tienda y no se publicó. El preflight y los flujos manuales existentes permiten revisar los requisitos cuando esos recursos existan. El APK de esta entrega es para desarrollo, firmado con el certificado de prueba existente.
 
-Referencias técnicas consultadas: https://firebase.google.com/docs/cloud-messaging/flutter/get-started y las fuentes instaladas de firebase_messaging 17.0.1/sentry_flutter 10.3.0. Las configuraciones nativas permanecen con auto-inicialización desactivada.
+Referencias técnicas consultadas: https://firebase.google.com/docs/cloud-messaging/flutter/get-started y las fuentes instaladas de firebase_messaging 17.0.1/sentry_flutter 9.0.0. Las configuraciones nativas permanecen con auto-inicialización desactivada.
+
+Compatibilidad Android: Sentry 10.3 exigía minSdk 26 y el ensamblador lo rechazó. Se seleccionó Sentry 9.0.0 (minSdk 21, con paquete Swift disponible), manteniendo minSdk 24 del proyecto y Flutter/Dart existentes. No se forzó overrideLibrary ni se excluyeron teléfonos anteriores a Android 8.
