@@ -1,0 +1,37 @@
+ENTREGA PORTALES GYM — 08/11/2026
+
+Código integrado en el proyecto principal. Código final integrado: 2b02cfe (Sentry 9.30.1; compatibilidad Android y Kotlin).
+
+IMPLEMENTADO
+- Preferencias de notificaciones: categorías, días, hora y horario silencioso del gimnasio.
+- Permiso voluntario y registro de dispositivo serializado; validación de destinatario y rutas permitidas.
+- Pantalla pública Privacidad y ayuda; URLs pendientes claramente identificadas.
+- Acceso a eliminar cuenta sin exigir salud, cuestionario ni membresía vigente.
+- Diagnóstico Sentry opcional y mínimo, diferido y sin contenido personal.
+- Backend de cola, recordatorios, avisos y plan listo con leases, reintentos y permisos.
+- Preflight impide incluir campos de credenciales del servidor en el JSON móvil; CI incluye pruebas push.
+
+SUPABASE DE DESARROLLO
+Proyecto qvfjbrertdkamahnxugt. Aplicada únicamente 20261102000600_notification_delivery.sql y desplegada enviar-push.
+12 comprobaciones pgTAP reales antes/después, con ROLLBACK. Huellas de cuentas y datos anteriores iguales. Sin migraciones pendientes.
+HTTP: petición anónima rechazada; worker autorizado responde 503 sin FCM, sin reclamar envíos. No existe Firebase configurado ni cron activo.
+
+VALIDACIÓN
+Flutter analyze limpio; 382 pruebas Flutter aprobadas.
+45 migraciones y 23 suites SQL locales, más reimportación idempotente. Se conservan 1.200 recetas.
+19 pruebas Node de push/eliminación, 11 de preflight, 36 del auditor Android.
+8 cambios locales preexistentes conservados byte a byte. Sin push Git.
+
+PENDIENTE PARA CERRAR LAS FASES VIII/IX
+Firebase/APNs y Sentry reales, políticas definitivas y dominio, firma/cuentas de Play y Apple/Codemagic, compilación iOS y beta en dispositivos físicos. No hay dispositivo ADB conectado. No se afirma recepción de push, publicación ni mediciones físicas.
+Las instrucciones de activación y aceptación están en release/INTEGRACIONES_Y_BETA_2026_11_08.md.
+El informe beta-pendientes-2026-11-08.json conserva los bloqueos de tienda; no se marcaron recursos inexistentes como disponibles.
+
+Prueba HTTP adicional: una cuenta desechable confirmó valores iniciales, guardado y relectura de preferencias, status available=false y denegación 403 del worker para socios. Fixture Auth/perfil/gimnasio eliminado. Huellas originales verificadas iguales después de la limpieza.
+
+
+
+APK GENERADOS Y AUDITADOS
+ARM64: portales-gym-2026-11-08-arm64.apk (100,1 MiB aprox.).
+ARM32: portales-gym-2026-11-08-arm32.apk (96,1 MiB aprox.).
+Ambos pasan la auditoría real de firma de desarrollo, identidad, arquitectura, contenido multimedia y estabilidad del archivo. Se conservan las 2.400 imágenes de recetas y las seis demostraciones. No instalados en un teléfono físico.

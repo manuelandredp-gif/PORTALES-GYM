@@ -10,7 +10,12 @@
   "versions": {
     "last_play_version_code": null,
     "last_testflight_build_number": null,
-    "local_test_build_numbers": [20261028, 20261030],
+    "local_test_build_numbers": [
+      20261028,
+      20261030,
+      20261103,
+      20261104
+    ],
     "note": "Los APK locales usan firma debug y códigos 2026xxxx (+1000/+2000 por ABI). Registrar aquí cada subida real a Play/TestFlight."
   },
   "urls": {
@@ -19,7 +24,9 @@
     "support": null
   },
   "supabase": {
-    "non_production_project_refs": ["qvfjbrertdkamahnxugt"]
+    "non_production_project_refs": [
+      "qvfjbrertdkamahnxugt"
+    ]
   },
   "stores": {
     "play_account_type": null,
