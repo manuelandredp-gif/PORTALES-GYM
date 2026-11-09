@@ -18,6 +18,46 @@ val portalesProduction = portalesDefines.any {
     it.substringBefore("=") == "ENTORNO" && it.substringAfter("=").lowercase() == "prod"
 }
 val portalesRelease = portalesProduction || providers.gradleProperty("portalesRelease").orNull == "true"
+
+// Firebase also needs native resources when Android starts messaging without
+// a Flutter UI. Derive them from this build's options, so a dev project cannot
+// leak into a later store build through a stale google-services.json file.
+// Direct string resources are supported by Firebase; no extra Gradle plugin.
+val portalesFirebaseNames = mapOf(
+    "google_app_id" to "FIREBASE_ANDROID_APP_ID",
+    "gcm_defaultSenderId" to "FIREBASE_SENDER_ID",
+    "google_api_key" to "FIREBASE_API_KEY",
+    "project_id" to "FIREBASE_PROJECT_ID",
+)
+val portalesOptions = portalesDefines.associate {
+    it.substringBefore("=") to it.substringAfter("=", "")
+}
+val portalesFirebaseValues = portalesFirebaseNames.mapValues { (_, option) ->
+    portalesOptions[option].orEmpty()
+}
+val portalesFirebaseDirectory = layout.buildDirectory.dir("generated/res/portalesFirebase")
+val portalesFirebaseResources = tasks.register("generatePortalesFirebaseClient") {
+    inputs.properties(portalesFirebaseValues)
+    outputs.dir(portalesFirebaseDirectory)
+    doLast {
+        val supplied = portalesFirebaseValues.values.count { it.isNotBlank() }
+        if (supplied != 0 && supplied != portalesFirebaseNames.size) {
+            throw GradleException("Incomplete Firebase Android build configuration")
+        }
+        val directory = portalesFirebaseDirectory.get().dir("values").asFile
+        directory.mkdirs()
+        fun xml(value: String) = value.replace("&", "&amp;").replace("<", "&lt;")
+            .replace(">", "&gt;").replace("\"", "&quot;").replace("'", "\\'")
+        val entries = if (supplied == 0) "" else portalesFirebaseValues.entries.joinToString("\n") {
+            "    <string name=\"${it.key}\" translatable=\"false\">${xml(it.value)}</string>"
+        }
+        directory.resolve("firebase_client.xml").writeText(
+            "<?xml version=\"1.0\" encoding=\"utf-8\"?>\n<resources>\n$entries\n</resources>\n",
+        )
+    }
+}
+tasks.named("preBuild").configure { dependsOn(portalesFirebaseResources) }
+
 val portalesKeys = Properties()
 if (portalesRelease) {
     val propertiesFile = rootProject.file("key.properties")
@@ -37,6 +77,7 @@ android {
     namespace = "pe.portalesgym.portales_gym"
     compileSdk = flutter.compileSdkVersion
     ndkVersion = flutter.ndkVersion
+    sourceSets.getByName("main").res.srcDir(portalesFirebaseDirectory)
 
     compileOptions {
         sourceCompatibility = JavaVersion.VERSION_17

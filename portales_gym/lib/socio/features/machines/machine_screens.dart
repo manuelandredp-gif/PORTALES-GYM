@@ -58,7 +58,7 @@ class _MachineLookupScreenState extends State<MachineLookupScreen> {
               leading: ClipRRect(
                 borderRadius: BorderRadius.circular(10),
                 child: Image.asset(
-                  entry.thumbnail,
+                  entry.photoAsset,
                   width: 70,
                   height: 64,
                   fit: BoxFit.cover,

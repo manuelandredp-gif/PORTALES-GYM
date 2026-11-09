@@ -63,7 +63,7 @@ class Expectations:
 
     recipe_images: int = 2400
     machine_videos: int = 6
-    machine_thumbs: int = 6
+    machine_thumbs: int = 12  # six 3D posters and six real machine photographs
     ofl_files: tuple[str, ...] = ('OFL-Inter.txt', 'OFL-BigShoulders.txt')
 
 

@@ -27,21 +27,22 @@ class MachineGuideScreen extends StatelessWidget {
                   ],
                 ),
                 const SizedBox(height: 12),
-                if (entry.provisional) ...[
+                ...[
                   ClipRRect(
                     borderRadius: BorderRadius.circular(16),
                     child: AspectRatio(
                       aspectRatio: 4 / 3,
                       child: Image.asset(
-                        entry.thumbnail,
-                        fit: BoxFit.cover,
-                        semanticLabel: 'Ilustración del equipo por confirmar',
+                        entry.photoAsset,
+                        fit: BoxFit.contain,
+                        semanticLabel:
+                            'Fotografía de ${entry.name} en Portales Gym',
                       ),
                     ),
                   ),
                   const SizedBox(height: 8),
                   Text(
-                    'Reconstrucción aproximada a partir de tus fotografías.',
+                    'Equipo fotografiado en Portales Gym.',
                     style: Theme.of(context).textTheme.bodySmall,
                   ),
                   const SizedBox(height: 16),

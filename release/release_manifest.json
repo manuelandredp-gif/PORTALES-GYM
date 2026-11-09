@@ -14,7 +14,8 @@
       20261028,
       20261030,
       20261103,
-      20261104
+      20261104,
+      20261109
     ],
     "note": "Los APK locales usan firma debug y códigos 2026xxxx (+1000/+2000 por ABI). Registrar aquí cada subida real a Play/TestFlight."
   },
@@ -38,6 +39,9 @@
   },
   "firebase": {
     "configured": false,
-    "required_for_beta": false
+    "required_for_beta": false,
+    "android_client_configured": true,
+    "delivery_verified": false,
+    "note": "Cliente Android configurado con el archivo del usuario; credencial FCM del servidor y prueba física pendientes."
   }
 }

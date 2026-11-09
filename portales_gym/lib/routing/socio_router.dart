@@ -27,6 +27,7 @@ import '../socio/features/attendance/attendance_screen.dart';
 import '../socio/features/achievements/achievements_screen.dart';
 import '../socio/features/training/training_screens.dart';
 import '../socio/features/training/workout_screen.dart';
+import '../socio/features/training/exercise_detail_screen.dart';
 import '../socio/features/training/history_screen.dart';
 import '../socio/features/notices/notice_detail_screen.dart';
 import '../socio/features/notices/notices_screen.dart';
@@ -185,6 +186,13 @@ final socioRouterProvider = Provider<GoRouter>((ref) {
       GoRoute(
         path: '/rutinas/dia/:id',
         builder: (_, s) => TrainingDayScreen(dayId: s.pathParameters['id']!),
+      ),
+      GoRoute(
+        path: '/rutinas/ejercicio/:dayId',
+        builder: (_, s) => ExerciseDetailScreen(
+          dayId: s.pathParameters['dayId']!,
+          exerciseId: s.uri.queryParameters['eid'] ?? '',
+        ),
       ),
       GoRoute(
         path: '/rutinas/sesion/:id',

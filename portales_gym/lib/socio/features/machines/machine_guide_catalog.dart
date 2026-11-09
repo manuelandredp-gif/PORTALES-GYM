@@ -12,6 +12,7 @@ class MachineGuideEntry {
   final String code, name, zone, summary;
   final List<String> evidence;
   final bool provisional;
+  String get photoAsset => 'assets/images/machines/$code-photo.webp';
   String get thumbnail => 'assets/images/machines/$code.webp';
 }
 

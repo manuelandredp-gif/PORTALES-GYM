@@ -2,7 +2,7 @@
 
 > **Léeme primero.** Este archivo resume el proyecto y dice dónde está cada cosa, para no tener que leer archivo por archivo.
 > Detalle técnico: [ARQUITECTURA.md](ARQUITECTURA.md) · Plan y estado: [PLAN_IMPLEMENTACION_FASES.md](PLAN_IMPLEMENTACION_FASES.md)
-> Actualizado: 2026-11-08 · Repositorio privado: `github.com/manuelandredp-gif/PORTALES-GYM`
+> Actualizado: 2026-11-09 · Repositorio privado: `github.com/manuelandredp-gif/PORTALES-GYM`
 
 ## 1. De qué trata
 
@@ -99,7 +99,7 @@ APP Portales Gym/                      ← repositorio Git (rama main)
 | `lib/main_admin.dart` | Arranque del **panel admin** (Flutter Web): `flutter run -d chrome -t lib/main_admin.dart` |
 | `lib/socio/socio_app.dart` | Tema + pantalla de arranque **provisional**; "Entrar" lleva al login |
 | `lib/socio/features/auth/` | Login real: pantallas (login, recuperar/nueva clave), `auth_controller` |
-| `lib/socio/features/home/` | Inicio rediseñado: saludo por hora, tarjetas de entrenamiento y nutrición (kcal + macros), mini-cards de racha y logros, chips de acceso rápido |
+| `lib/socio/features/home/` | Inicio fotográfico negro/amarillo con ocho accesos reales, menú y avisos sin leer; respeta áreas seguras y letra al 200 % |
 | `lib/socio/member_shell.dart` | Menú inferior: Inicio · Logros · **+** · Entreno · Perfil. El **+** abre Registrar entrada, Mi constancia, Comidas y Mi progreso |
 | `lib/socio/features/achievements/` | 80 logros (dificultad 1..80). El servidor calcula y desbloquea con `refresh_my_achievements`; la app solo lee |
 | `lib/admin/admin_app.dart` | Raíz del panel + "gate" (conexión → sesión → rol decide qué mostrar) |
@@ -258,3 +258,9 @@ Migración 20261102000600 y Edge enviar-push desplegadas solo en desarrollo. Doc
 Validación 08/11: análisis Flutter limpio y 382 pruebas aprobadas; 45 migraciones y 23 suites SQL locales más reimportación idempotente; 19 pruebas Node de push/eliminación, 11 de preflight y 36 del auditor Android. Supabase dev sin migraciones pendientes. No hay dispositivo ADB conectado.
 
 Entrega Android 08/11: APK ARM64 y ARM32 compilados con Sentry 9.30.1, Android mínimo 24 y mismo certificado dev. Códigos 20263104/20262104; auditoría real con 16 comprobaciones aprobadas por APK, sin fallos: firma, identidad, ABI, imágenes/demostraciones y estabilidad. Artefactos en outputs de la tarea, nombres portales-gym-2026-11-08-arm64.apk y -arm32.apk. No probados en teléfono físico.
+
+### Inicio y rutinas — 09/11/2026
+
+Inicio con identidad Portales y ocho tarjetas fotográficas comprimidas (~145 KB en total). Rutinas/día enlazan al detalle de ejercicio con foto real de la máquina, músculos, guía, demostración 3D local y registro de series. Los seis archivos de demostración existentes corresponden a cuatro equipos confirmados: no son grabaciones reales; PORTALES-002/004 siguen provisionales y el inventario abierto. Los nombres ambiguos de ejercicios no reciben fotos/videos supuestos. Antes de añadir una serie se recarga la sesión para conservar aportes de otras vistas; fallos de lectura bloquean escritura y permiten reintentar.
+
+El usuario proporcionó google-services.json de Android; sus opciones se importan únicamente a config/dev.json ignorado mediante scripts/import_firebase_android.py, sin SDK/dependencias nuevos. Coincide el paquete Android. Cliente configurado, sin habilitar recolección automática: siguen pendientes credencial FCM del servidor y recepción en teléfono real; iOS no configurado con este archivo. Ver release/INICIO_Y_RUTINAS_2026_11_09.md.

@@ -18,8 +18,9 @@ abstract interface class PushDeviceService {
   Future<void> dispose();
 }
 
-/// Initialized only after a saved opt-in and server availability. No SDK access
-/// from a constructor, widget build, or an unconfigured installation.
+/// Messaging is accessed only after saved opt-in and server availability.
+/// Android may initialize Firebase Core from native resources at process start;
+/// token auto-init and analytics collection remain disabled in the manifest.
 class FirebasePushDeviceService implements PushDeviceService {
   final _opened = StreamController<Map<String, dynamic>>.broadcast();
   final _foreground = StreamController<Map<String, dynamic>>.broadcast();

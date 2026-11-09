@@ -1,0 +1,137 @@
+ENTREGA — Vistas de rutinas editorial
+2026-11-08 · feat/rutinas-editorial · Claude (Opus 4.6)
+──────────────────────────────────────────────────────
+
+RESUMEN
+  Rediseño de las vistas de rutinas, detalle del día y ejercicio para una
+  experiencia profesional: tarjetas con foto REAL de la máquina, músculos,
+  series/repeticiones, demostración local reproducible y registro funcional
+  de series por ejercicio. Segunda revisión: fotos reales, vinculación
+  robusta con exclusiones, y protección de sesión ante fallos de carga.
+
+ARCHIVOS NUEVOS
+  portales_gym/lib/socio/features/training/exercise_machine_linker.dart
+    Mapeo local de ejercicios a máquinas PORTALES-001..006.
+    - Exclusiones globales: mancuerna, barra, cable, banda, smith, etc.
+      → devuelve null para variantes de peso libre.
+    - Reglas ordenadas: reverse-fly antes de pectoral-fly (más específico
+      primero); "apertura" genérica excluye inversa/posterior/lateral.
+    - Dos assets por máquina: photoAsset (foto real) y renderThumbnail
+      (render 3D, solo para sección de demostración animada).
+    - Devuelve null honesto si no hay correspondencia verificada.
+
+  portales_gym/lib/socio/features/training/exercise_detail_screen.dart
+    Pantalla de ejercicio completa:
+    - Hero con FOTO REAL de máquina (SliverAppBar expandido)
+    - Chips de series, repeticiones, peso y descanso
+    - Músculos principales y secundarios desde datos del servidor o catálogo local
+    - Demostración 3D local (video_player) con render como poster
+    - Guía de uso paso a paso (preparación, postura, movimiento, errores)
+    - Registro de series inline (peso + repeticiones → guardar serie)
+    - Timer de descanso circular tras cada serie
+    - Historial de series del ejercicio actual
+    - Sesión terminada honesta si ya finalizó
+    - Fallo de carga: bloquea escritura, muestra error + Reintentar.
+      No crea sesión vacía que reemplace datos existentes.
+
+  portales_gym/test/socio/exercise_machine_linker_test.dart
+    26 pruebas: 9 positivas (6 ejercicios + null + bench + animación),
+    1 foto vs render, 16 adversariales (apertura inversa vs pectoral,
+    mancuernas, barra, cable, banda, lateral, smith, press militar, polea).
+
+  portales_gym/assets/images/machines/PORTALES-001-photo.webp
+  portales_gym/assets/images/machines/PORTALES-002-photo.webp
+  portales_gym/assets/images/machines/PORTALES-003-photo.webp
+  portales_gym/assets/images/machines/PORTALES-004-photo.webp
+  portales_gym/assets/images/machines/PORTALES-005-photo.webp
+  portales_gym/assets/images/machines/PORTALES-006-photo.webp
+    Fotos reales convertidas desde fotos_maquinas/lote-001/PORTALES-*-1.png.
+    WebP, lado mayor ~1200 px, calidad 82. Originales intactos.
+
+ARCHIVOS MODIFICADOS
+  portales_gym/lib/core/models/training.dart
+    TrainingItem: campos opcionales zone, primaryMuscles, secondaryMuscles
+    parseados del join `exercises` del servidor. Retrocompatible.
+
+  portales_gym/lib/socio/features/training/training_screens.dart
+    - _DayCard y _EditorialExerciseCard: usan photoAsset (foto real) como
+      cabecera de tarjeta, no el render 3D.
+    - Resto sin cambios de comportamiento.
+
+  portales_gym/lib/routing/socio_router.dart
+    Nueva ruta /rutinas/ejercicio/:dayId?eid=... → ExerciseDetailScreen
+
+NO SE EDITÓ (según instrucciones)
+  home_screen.dart, member_shell.dart, design_system/*, pubspec.yaml,
+  CONTEXTO.md, PLAN_IMPLEMENTACION_FASES.md
+
+DISEÑO
+  - Fondo negro/grafito del tema existente (AppColores.fondo)
+  - Amarillo (AppColores.acento / F2D307) como color primario
+  - Fotos reales protagonistas con gradiente oscuro superpuesto
+  - Renders 3D reservados para la sección "Demostración" (video)
+  - Tipografía legible; sin cortes a 320 px ni texto 200 %
+    (showPhoto se desactiva si textScale > 24, fallback sin imagen)
+  - Sin paneles vacíos; contenido denso y funcional
+
+FOTOS Y VIDEOS
+  Fotos reales desde fotos_maquinas/lote-001 → PORTALES-*-photo.webp
+  Renders 3D originales PORTALES-*.webp conservados para demos animadas.
+  Videos en assets/videos/machines/*.mp4 sin cambios. Mapeo verificado:
+    pectoral-fly     → PORTALES-001
+    reverse-fly      → PORTALES-001
+    shoulder-press   → PORTALES-003
+    hip-abduction    → PORTALES-005
+    hip-adduction    → PORTALES-005
+    biceps-curl      → PORTALES-006
+  PORTALES-002 y PORTALES-004 permanecen provisionales; no se asignan a
+  ningún ejercicio. Sus fotos reales existen como asset (futuro uso) pero
+  la tarjeta muestra layout sin foto (icono + número).
+
+CORRECCIONES (REVISIÓN CODEX)
+  1. Vinculación robusta:
+     - Exclusiones globales de peso libre/cable/banda/smith
+     - reverse-fly antes de pectoral-fly (evita "apertura inversa" → pecho)
+     - Exclusiones por regla: "apertura" excluye inversa/posterior/lateral
+     - 16 pruebas adversariales verifican cada caso
+  2. Sesión protegida en exercise_detail_screen:
+     - Fallo de carga → _loadFailed=true, bloquea registro
+     - No crea WorkoutLog vacío si loadWorkout falló
+     - Error + Reintentar visible, limpia error al reintentar
+     - Misma sesión compartida entre ejercicios de un mismo día (dayId)
+  3. Fotos reales en tarjetas; renders solo en demos
+
+AISLAMIENTO
+  - gym_id + RLS del repositorio existente intacto
+  - identidadSesionProvider como gate de sesión (ValueKey recrea widget)
+  - Sin consultas nuevas a Supabase
+  - Todo el mapeo es local (ExerciseMachineLinker es puro Dart)
+
+CARGA / ERROR / REINTENTO / OFFLINE
+  - routineProvider ya maneja loading/error/data y caché local
+  - TrainingErrorState con reintentar se conserva en todas las pantallas
+  - WorkoutLog se persiste en local y sincroniza cada 30 s (workoutSyncProvider)
+  - exercise_detail_screen: carga existente, bloquea si falla, reintento limpio.
+    No crea sesión nueva sobre datos que no se pudieron leer.
+
+LIMITACIONES
+  - El mapeo nombre → máquina es heurístico; si un ejercicio del servidor usa
+    un nombre no reconocido, no enlazará. Se puede ampliar _rules.
+  - Los músculos del catálogo local se usan solo como fallback.
+  - Video y guía de uso solo disponibles para 6 ejercicios en 4 máquinas.
+  - No se modificó workout_screen.dart; ambos flujos coexisten.
+
+PRUEBAS
+  flutter analyze → 0 errores, 0 warnings
+  flutter test test/socio/exercise_machine_linker_test.dart → 26 tests
+  Suite completa (flutter test) → 391 tests pasaron sin regresión (v1).
+  Segunda suite pendiente de confirmar tras cambios de revisión.
+
+PARA CODEX (INTEGRACIÓN)
+  1. Revisar que los archivos nuevos no dupliquen lógica de la rama de Codex
+  2. Los 3 archivos modificados (training.dart, training_screens.dart,
+     socio_router.dart) deben fusionarse con cuidado si Codex editó los mismos
+  3. El nuevo flujo /rutinas/ejercicio/:dayId?eid=... es independiente del
+     /rutinas/sesion/:id existente; ambos pueden coexistir
+  4. ExerciseMachineLink ahora tiene photoAsset y renderThumbnail (antes: thumbnail)
+  5. Los 6 -photo.webp son assets nuevos; ya cubiertos por el glob de pubspec

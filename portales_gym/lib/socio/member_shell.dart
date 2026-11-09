@@ -18,9 +18,12 @@ class MemberShell extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final index = navigation.currentIndex;
     final ownAppBar = index == MemberBranch.logros;
-    final noAppBar = ownAppBar || index == MemberBranch.comidas;
+    final noAppBar =
+        ownAppBar ||
+        index == MemberBranch.comidas ||
+        index == MemberBranch.inicio;
     return GymBackdrop(
-      image: index == MemberBranch.inicio || index == MemberBranch.entreno
+      image: index == MemberBranch.entreno
           ? GymImages.athlete(ref.watch(memberContextProvider).value?.sex)
           : GymImages.background,
       child: Scaffold(

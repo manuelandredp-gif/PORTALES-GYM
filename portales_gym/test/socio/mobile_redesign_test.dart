@@ -325,11 +325,11 @@ void main() {
       await tester.pumpWidget(const SizedBox.shrink());
     },
   );
-  testWidgets('acción de inicio abre rutinas y el botón + abre comidas', (
+  testWidgets('tarjeta de inicio abre rutinas y el botón + abre comidas', (
     tester,
   ) async {
     final router = await _mount(tester, '/inicio');
-    await tester.tap(find.text('Ver mi entrenamiento'));
+    await tester.tap(find.text('Rutinas'));
     await tester.pumpAndSettle();
     expect(router.routeInformationProvider.value.uri.path, '/rutinas');
     await tester.tap(find.byTooltip('Más opciones'));
@@ -344,7 +344,9 @@ void main() {
     tester,
   ) async {
     await _mount(tester, '/inicio', empty: true);
-    expect(find.textContaining('Prepara un plan'), findsOneWidget);
+    expect(find.text('Bienvenido'), findsOneWidget);
+    expect(find.text('Rutinas'), findsOneWidget);
+    expect(find.textContaining('Plan activo'), findsNothing);
     expect(find.textContaining('kcal'), findsNothing);
     await captureLayoutPreview(tester, 'movil-inicio-sin-plan');
     await tester.pumpWidget(const SizedBox.shrink());

@@ -466,3 +466,11 @@ Las fases completas siguen abiertas. Ver ENTREGA_INTEGRACION_LOCAL_2026_11_02.tx
 - [x] CI incluye pruebas push; preflight impide incluir credenciales exclusivas de servidor en la app.
 - [ ] Firebase/APNs y Sentry reales, políticas definitivas publicadas, pruebas físicas y medición de rendimiento.
 - [ ] Firma/cuentas de tiendas, iOS/TestFlight y beta real. Las fases VIII y IX no están cerradas por estos pendientes externos.
+
+### Revisión visual y entrenamiento — 09/11/2026
+- [x] Inicio negro/amarillo Portales con ocho tarjetas, fotografías propias comprimidas, menú y avisos reales.
+- [x] Rutinas y detalle con fotografías reales de equipos, músculos, guía y seis demostraciones 3D locales existentes.
+- [x] Asociación conservadora máquina–ejercicio, protección ante fallos de lectura y conservación de series al volver entre ejercicios.
+- [x] Importación local privada de opciones Firebase Android desde el archivo facilitado; sin dependencia nueva.
+- [ ] Configurar credencial FCM del servidor y probar recepción física. Este JSON no configura iOS ni tiendas.
+- [ ] Confirmar PORTALES-002/004, continuar inventario y revisión de técnica por el entrenador.

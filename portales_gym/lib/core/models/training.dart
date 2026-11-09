@@ -8,10 +8,14 @@ class TrainingItem {
     required this.restSeconds,
     required this.instructions,
     this.weight = 0,
+    this.zone = '',
+    this.primaryMuscles = const [],
+    this.secondaryMuscles = const [],
   });
-  final String id, exerciseId, name, instructions;
+  final String id, exerciseId, name, instructions, zone;
   final int sets, reps, restSeconds;
   final double weight;
+  final List<String> primaryMuscles, secondaryMuscles;
   factory TrainingItem.fromJson(Map<String, dynamic> json) {
     final exercise = json['exercises'] as Map<String, dynamic>;
     return TrainingItem(
@@ -23,7 +27,14 @@ class TrainingItem {
       reps: (json['reps'] as num?)?.toInt() ?? 10,
       restSeconds: (json['rest_seconds'] as num?)?.toInt() ?? 90,
       weight: (json['target_weight_kg'] as num?)?.toDouble() ?? 0,
+      zone: exercise['zone'] ?? '',
+      primaryMuscles: _strings(exercise['primary_muscles']),
+      secondaryMuscles: _strings(exercise['secondary_muscles']),
     );
+  }
+  static List<String> _strings(Object? value) {
+    if (value is List) return value.whereType<String>().toList();
+    return const [];
   }
 }
 

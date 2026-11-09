@@ -107,3 +107,5 @@ escribiendo y conserva el SHA-256 informado para compararlo con lo que se sube.
 ```text
 python -m unittest discover -s scripts -p "audit_android_artifact_test.py" -v
 ```
+
+Actualización 09/11/2026: el grupo de imágenes de máquinas comprende 12 archivos: seis posters 3D existentes y seis fotografías reales nuevas; se comparan por SHA-256 con la fuente. Los ocho fondos fotográficos del inicio se verifican además en la entrega visual.
