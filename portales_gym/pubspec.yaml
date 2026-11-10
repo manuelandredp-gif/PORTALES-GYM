@@ -75,8 +75,14 @@ flutter:
   assets:
     - assets/images/
     - assets/images/recipes/
-    - assets/images/recipes/thumbs/
-    - assets/images/machines/
+    # One original per recipe; list images use a bounded codec decode.
+    # Only the six real machine photos are displayed; 3D posters stay in source.
+    - assets/images/machines/PORTALES-001-photo.webp
+    - assets/images/machines/PORTALES-002-photo.webp
+    - assets/images/machines/PORTALES-003-photo.webp
+    - assets/images/machines/PORTALES-004-photo.webp
+    - assets/images/machines/PORTALES-005-photo.webp
+    - assets/images/machines/PORTALES-006-photo.webp
     - assets/videos/machines/
     # Solo las licencias: las letras ya se incluyen en "fonts" (no repetir la carpeta).
     - assets/fonts/OFL-Inter.txt

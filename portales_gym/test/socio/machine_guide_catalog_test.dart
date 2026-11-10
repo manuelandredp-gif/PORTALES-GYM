@@ -12,7 +12,7 @@ void main() {
   test('Every offline guide picture and demonstration is bundled', () async {
     for (final entry in MachineGuideCatalog.entries) {
       expect(
-        (await rootBundle.load(entry.thumbnail)).lengthInBytes,
+        (await rootBundle.load(entry.photoAsset)).lengthInBytes,
         greaterThan(1000),
       );
     }

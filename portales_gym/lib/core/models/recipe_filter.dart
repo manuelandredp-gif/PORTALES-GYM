@@ -18,7 +18,8 @@ class RecipeFilter {
   final String? category, tag, goal;
   final bool favoritesOnly;
   bool matches(Recipe recipe, Set<String> favorites) =>
-      pantrySearchText(recipe.name).contains(pantrySearchText(search)) &&
+      (search.isEmpty ||
+          pantrySearchText(recipe.name).contains(pantrySearchText(search))) &&
       (maxMinutes == null || recipe.minutes <= maxMinutes!) &&
       recipe.kcal >= minKcal &&
       recipe.kcal <= maxKcal &&

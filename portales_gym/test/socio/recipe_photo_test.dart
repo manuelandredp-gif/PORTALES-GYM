@@ -36,6 +36,10 @@ void main() {
     () async {
       final bundled = (await AssetManifest.loadFromAssetBundle(rootBundle))
           .listAssets();
+      expect(
+        bundled.where((p) => p.startsWith('assets/images/recipes/thumbs/')),
+        isEmpty,
+      );
       expect(recipes.length, 1200);
       final assets = <String>{};
       for (var index = 0; index < recipes.length; index++) {
@@ -66,6 +70,36 @@ void main() {
       );
     },
   );
+
+  for (final height in [180.0, 280.0]) {
+    testWidgets(
+      'Offline recipe source retains the original at height $height',
+      (tester) async {
+        final row = recipes[300];
+        final recipe = Recipe.fromJson(row);
+        final original = RecipePhotoCatalog.asset(recipe.id, recipe.name);
+        await tester.pumpWidget(
+          MaterialApp(
+            home: Scaffold(
+              body: RecipePhoto(recipe: recipe, height: height),
+            ),
+          ),
+        );
+        await tester.pumpAndSettle();
+        final provider =
+            tester.widget<Image>(find.byType(Image)).image as ResizeImage;
+        expect((provider.imageProvider as AssetImage).assetName, original);
+        expect(provider.width, height < 220 ? 360 : 720);
+        await tester.runAsync(
+          () =>
+              precacheImage(provider, tester.element(find.byType(RecipePhoto))),
+        );
+        await tester.pumpAndSettle();
+        expect(tester.takeException(), isNull);
+        await tester.pumpWidget(const SizedBox.shrink());
+      },
+    );
+  }
 
   testWidgets('An unknown dish never borrows another recipe photo', (
     tester,

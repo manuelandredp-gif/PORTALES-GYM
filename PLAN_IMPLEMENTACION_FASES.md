@@ -474,3 +474,11 @@ Las fases completas siguen abiertas. Ver ENTREGA_INTEGRACION_LOCAL_2026_11_02.tx
 - [x] Importación local privada de opciones Firebase Android desde el archivo facilitado; sin dependencia nueva.
 - [ ] Configurar credencial FCM del servidor y probar recepción física. Este JSON no configura iOS ni tiendas.
 - [ ] Confirmar PORTALES-002/004, continuar inventario y revisión de técnica por el entrenador.
+
+### Optimización conservando funciones y calidad — 09/11/2026
+- [x] Medición del APK por grupos y comprobación de duplicados reales.
+- [x] Un original offline por receta, decodificación acotada en listas/detalle y eliminación de miniaturas redundantes del paquete.
+- [x] Excluir posters sin uso y retirar sus propiedades Dart; conservar fotos reales, vídeos y fuentes.
+- [x] Compresión PNG nativa sin pérdida comprobada por píxeles y metadatos.
+- [x] Un filtro/favoritos por pasada y búsqueda vacía sin normalización redundante.
+- [ ] Medición de fluidez, arranque y memoria en un teléfono físico de gama baja.

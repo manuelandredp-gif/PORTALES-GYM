@@ -26,7 +26,7 @@ import audit_android_artifact as audit  # noqa: E402
 
 GOOD_CERT = 'ab' * 32
 APP_ID = 'com.portales.gym'
-EXPECT = audit.Expectations(recipe_images=4, machine_videos=2, machine_thumbs=2)
+EXPECT = audit.Expectations(recipe_images=2, machine_videos=2, machine_thumbs=2)
 OFL_TEXT = b'Copyright 2020 Authors\nThis Font Software is licensed under the SIL Open Font License, Version 1.1.\n'
 
 
@@ -100,7 +100,7 @@ class Fixture:
             self.media[asset] = data
             videos.append({'asset': asset, 'sha256': hashlib.sha256(data).hexdigest()})
         for i in (1, 2):
-            self.media[f'assets/images/machines/PORTALES-00{i}.webp'] = f'maquina {i}'.encode()
+            self.media[f'assets/images/machines/PORTALES-00{i}-photo.webp'] = f'maquina {i}'.encode()
         for name in EXPECT.ofl_files:
             self.media[f'assets/fonts/{name}'] = OFL_TEXT
         self.media['assets/fonts/Inter-Regular.ttf'] = b'ttf inter'
@@ -123,7 +123,8 @@ class Fixture:
                    ('lib/arm64-v8a/libflutter.so', b'motor'), ('lib/arm64-v8a/libapp.so', b'aot'),
                    ('META-INF/MANIFEST.MF', b'Manifest-Version: 1.0\n'),
                    ('res/aB.xml', b'a'), ('res/Ab.xml', b'b')]  # res/ ofuscado: no es colisión auditada
-        entries += [(audit.FLUTTER_ASSETS + asset, data) for asset, data in self.media.items()]
+        entries += [(audit.FLUTTER_ASSETS + asset, data) for asset, data in self.media.items()
+                    if '/recipes/thumbs/' not in asset]
         return entries
 
     def write_apk(self, entries=None, compression=zipfile.ZIP_DEFLATED) -> None:
@@ -178,7 +179,7 @@ class AuditTest(unittest.TestCase):
         code, data, _ = self.run_json(self.fx.args(), runner)
         self.assertEqual(code, 0, json.dumps(data['checks'], indent=1))
         self.assertTrue(data['passed'])
-        self.assertEqual(data['counts']['media_recipes'], 4)
+        self.assertEqual(data['counts']['media_recipes'], 2)
         self.assertEqual(data['counts']['media_videos'], 2)
         self.assertEqual(data['counts']['media_machine_thumbs'], 2)
         self.assertEqual(data['artifact']['signer_cert_sha256'], GOOD_CERT)
@@ -371,7 +372,7 @@ class AuditTest(unittest.TestCase):
         self.assert_fails(data, 'ZIP_CRC')
 
     def test_duplicate_and_ambiguous_names_are_rejected(self):
-        asset = audit.FLUTTER_ASSETS + 'assets/images/machines/PORTALES-001.webp'
+        asset = audit.FLUTTER_ASSETS + 'assets/images/machines/PORTALES-001-photo.webp'
         cases = {
             'duplicada': [(asset, b'otro contenido')],
             'mayúsculas': [(asset.upper().replace('ASSETS/FLUTTER_ASSETS', 'assets/flutter_assets'), b'x')],
@@ -399,9 +400,9 @@ class AuditTest(unittest.TestCase):
         return [e for e in self.fx.entries if e[0] != audit.FLUTTER_ASSETS + asset]
 
     def test_missing_altered_or_extra_media_fail(self):
-        recipe = 'assets/images/recipes/thumbs/receta-1.webp'
+        recipe = 'assets/images/recipes/receta-1.webp'
         video = 'assets/videos/machines/pectoral-fly.mp4'
-        thumb = 'assets/images/machines/PORTALES-002.webp'
+        thumb = 'assets/images/machines/PORTALES-002-photo.webp'
         cases = {
             'MEDIA_RECIPES': self._without(recipe),
             'MEDIA_VIDEOS': self._without(video) + [(audit.FLUTTER_ASSETS + video, b'alterado')],
@@ -430,7 +431,7 @@ class AuditTest(unittest.TestCase):
         self.assert_fails(self.run_json(self.fx.args())[1], 'MEDIA_VIDEOS')
 
     def test_source_count_mismatch_fails(self):
-        expect = audit.Expectations(recipe_images=2400, machine_videos=6, machine_thumbs=6)
+        expect = audit.Expectations(recipe_images=1200, machine_videos=6, machine_thumbs=6)
         out, err = io.StringIO(), io.StringIO()
         code = audit.main(self.fx.args('--json'), FakeRunner(), expect, {}, out, err)
         data = json.loads(out.getvalue())
@@ -537,6 +538,12 @@ class AuditTest(unittest.TestCase):
     def test_unsafe_asset_path_in_source_manifest_fails(self):
         records = [{'asset': '../../fuera.webp'}, {'asset': 'assets/images/recipes/receta-1.webp'}]
         (self.fx.root / audit.RECIPES_MANIFEST).write_text(json.dumps(records), encoding='utf-8')
+        self.assert_fails(self.run_json(self.fx.args())[1], 'MEDIA_RECIPES')
+
+    def test_source_thumbnail_must_not_leak_into_apk(self):
+        asset = 'assets/images/recipes/thumbs/receta-1.webp'
+        self.assertTrue((self.fx.app / asset).is_file())
+        self.fx.write_apk(self.fx.entries + [(audit.FLUTTER_ASSETS + asset, self.fx.media[asset])])
         self.assert_fails(self.run_json(self.fx.args())[1], 'MEDIA_RECIPES')
 
 

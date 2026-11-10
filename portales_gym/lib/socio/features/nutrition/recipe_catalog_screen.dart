@@ -187,24 +187,21 @@ class _RecipeCatalogScreenState extends ConsumerState<RecipeCatalogScreen> {
                     ),
                   ),
                   data: (recipes) {
+                    final favorites =
+                        ref.watch(recipeFavoritesProvider).value ??
+                        const <String>{};
+                    final filter = RecipeFilter(
+                      search: _search,
+                      maxMinutes: _minutes,
+                      maxKcal: _maxKcal,
+                      category: _category,
+                      tag: _tag,
+                      favoritesOnly: _favoritesOnly,
+                    );
                     final filtered = diversifyRecipes(
-                      recipes
-                          .where(
-                            (r) =>
-                                RecipeFilter(
-                                  search: _search,
-                                  maxMinutes: _minutes,
-                                  maxKcal: _maxKcal,
-                                  category: _category,
-                                  tag: _tag,
-                                  favoritesOnly: _favoritesOnly,
-                                ).matches(
-                                  r,
-                                  ref.watch(recipeFavoritesProvider).value ??
-                                      {},
-                                ),
-                          )
-                          .toList(),
+                      recipes.where(
+                        (recipe) => filter.matches(recipe, favorites),
+                      ),
                     );
                     if (filtered.isEmpty) {
                       return const SliverToBoxAdapter(

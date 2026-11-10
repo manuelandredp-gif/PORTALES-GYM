@@ -12,17 +12,16 @@ class RecipePhoto extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final original = RecipePhotoCatalog.asset(recipe.id, recipe.name);
-    final asset = height < 220
-        ? original?.replaceFirst('recipes/', 'recipes/thumbs/')
-        : original;
+    // Keep a single original offline. The codec decodes it at the display size;
+    // list rows and full views share the source without a second lossy image.
+    final asset = RecipePhotoCatalog.asset(recipe.id, recipe.name);
     final uri = Uri.tryParse(
       (height < 220
               ? recipe.thumbnailUrl ?? recipe.imageUrl
               : recipe.imageUrl) ??
           '',
     );
-    final reviewedOriginal = original?.endsWith('-own.webp') == true;
+    final reviewedOriginal = asset?.endsWith('-own.webp') == true;
     final remote =
         !reviewedOriginal &&
         uri != null &&

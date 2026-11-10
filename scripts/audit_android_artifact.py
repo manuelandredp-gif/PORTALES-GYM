@@ -61,9 +61,9 @@ CASE_SENSITIVE_SCOPES = (FLUTTER_ASSETS, 'lib/', 'META-INF/', 'AndroidManifest.x
 class Expectations:
     """Recuentos esperados del catálogo offline; los tests usan valores pequeños."""
 
-    recipe_images: int = 2400
+    recipe_images: int = 1200  # full originals, also decoded at thumbnail size
     machine_videos: int = 6
-    machine_thumbs: int = 12  # six 3D posters and six real machine photographs
+    machine_thumbs: int = 6  # only the six real machine photographs are bundled
     ofl_files: tuple[str, ...] = ('OFL-Inter.txt', 'OFL-BigShoulders.txt')
 
 
@@ -500,7 +500,7 @@ def recipe_assets(root: Path) -> list[str]:
         if not isinstance(record, dict) or not isinstance(record.get('asset'), str):
             raise SourceError(f'{RECIPES_MANIFEST}: registro sin asset')
         asset = record['asset']
-        assets += [asset, record.get('thumbnail', asset.replace('recipes/', 'recipes/thumbs/'))]
+        assets.append(asset)
     return assets
 
 
@@ -580,7 +580,7 @@ def check_media(root: Path, hashes: dict[str, str], expect: Expectations, report
         compare_group('MEDIA_VIDEOS', 'Vídeos MP4 de máquinas', [a for a, _ in videos], expect.machine_videos,
                       VIDEOS_PREFIX, root, hashes, report, declared=dict(videos))
     try:
-        thumbs = _dir_assets(root, MACHINE_THUMBS_DIR, '*')
+        thumbs = _dir_assets(root, MACHINE_THUMBS_DIR, '*-photo.webp')
     except SourceError as error:
         report.add('MEDIA_MACHINE_THUMBS', 'fail', 'Miniaturas de máquinas: fuente inconsistente', str(error))
     else:

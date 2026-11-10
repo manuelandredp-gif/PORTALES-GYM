@@ -94,13 +94,12 @@ void main() {
 
     // ── Photo vs render distinction ──
 
-    test('photoAsset and renderThumbnail are distinct paths', () {
+    test('linked machine uses its real photograph', () {
       final link = ExerciseMachineLinker.link(
         _item('Aperturas de pecho en máquina'),
       );
       expect(link, isNotNull);
       expect(link!.photoAsset, contains('-photo.webp'));
-      expect(link.renderThumbnail, isNot(contains('-photo')));
     });
 
     // ── ADVERSARIAL: ambiguous / free-weight variants → null ──

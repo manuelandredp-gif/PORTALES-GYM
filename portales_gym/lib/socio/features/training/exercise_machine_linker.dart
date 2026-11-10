@@ -6,13 +6,12 @@ class ExerciseMachineLink {
   const ExerciseMachineLink({
     required this.machineCode,
     required this.machineName,
-    required this.renderThumbnail,
     required this.photoAsset,
     this.exerciseSlug,
     this.animation,
     this.provisional = false,
   });
-  final String machineCode, machineName, renderThumbnail;
+  final String machineCode, machineName;
   final String photoAsset;
   final String? exerciseSlug;
   final MachineAnimation? animation;
@@ -138,7 +137,6 @@ abstract final class ExerciseMachineLinker {
       return ExerciseMachineLink(
         machineCode: code,
         machineName: catalog.name,
-        renderThumbnail: catalog.thumbnail,
         photoAsset: 'assets/images/machines/$code-photo.webp',
         exerciseSlug: slug,
         animation: animation,
