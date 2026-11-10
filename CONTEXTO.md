@@ -17,6 +17,8 @@ Parte de una **maqueta web** ya aprobada por la gerencia (`Maqueta MVP del appli
 
 ## 2. Estado actual
 
+10/11, segunda mejora: recetario con índice de nombres/familias por catálogo, búsqueda con espera de 200 ms, borrado inmediato, contador y limpieza de filtros. `training/rest_countdown.dart` aísla los ticks y respeta duración, rutas ocultas y segundo plano. `data/services/foreground_queue_retry.dart` comparte reintentos sin solapamiento para formulario y sesiones, pausados en segundo plano. Registrar/terminar sesión relee el último borrador y bloquea escritura tras fallo de carga; no sustituye series guardadas en otro ejercicio. Ver `release/FLUIDEZ_2026_11_10.md`.
+
 10/11: progreso con gráfica/meta de peso, estadísticas exactas de sesiones completadas separadas de asistencias y accesos a medidas/fotos privadas; semana de entrenamiento con siete casillas, ilustraciones anatómicas ligeras y horario real del formulario. Distribución sugerida solo cuando falta un horario válido, ajustada al número real de días. No se renombran ni regeneran rutinas guardadas. Nuevos módulos: `core/models/training_week.dart`, `weight_trend.dart`, `workout_summary.dart`; `socio/member_plan_preferences.dart`, `socio/widgets/`, `features/progress/progress_overview_providers.dart`, `weight_overview_panel.dart` y `training/weekly_training_screen.dart`. La meta se guarda por el flujo existente de borrador, conservando las demás respuestas; no cambia automáticamente la dieta. No se requieren migraciones nuevas.
 
 | Fase | Estado local vigente al 02/11/2026 |

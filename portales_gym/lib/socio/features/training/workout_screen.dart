@@ -1,3 +1,5 @@
+import 'rest_countdown.dart';
+
 import 'dart:async';
 
 import 'package:flutter/material.dart';
@@ -43,10 +45,10 @@ class _WorkoutContent extends ConsumerStatefulWidget {
 
 class _WorkoutScreenState extends ConsumerState<_WorkoutContent> {
   WorkoutLog? _workout;
-  bool _busy = false, _loading = true;
+  bool _busy = false, _loading = true, _loadFailed = false;
   String? _error;
   DateTime? _restUntil;
-  Timer? _ticker;
+  int _restSeconds = 0;
   final _weight = TextEditingController(text: '0'),
       _reps = TextEditingController(text: '10');
   String? _exercise;
@@ -61,39 +63,34 @@ class _WorkoutScreenState extends ConsumerState<_WorkoutContent> {
   void initState() {
     super.initState();
     unawaited(_load());
-    _ticker = Timer.periodic(const Duration(seconds: 1), (_) {
-      if (mounted && _restUntil != null) {
-        setState(() {
-          if (!_restUntil!.isAfter(ref.read(clockProvider).now())) {
-            _restUntil = null;
-          }
-        });
-      }
-    });
   }
 
   @override
   void dispose() {
-    _ticker?.cancel();
     _weight.dispose();
     _reps.dispose();
     super.dispose();
   }
 
   Future<void> _load() async {
+    setState(() {
+      _loading = true;
+      _error = null;
+    });
     final result = await ref
         .read(trainingRepositoryProvider)
         .loadWorkout(widget.dayId);
     if (!mounted) return;
     setState(() {
       _loading = false;
-      _workout = result.valorOnull;
+      _loadFailed = !result.esExito;
+      if (result.esExito) _workout = result.valorOnull;
       _error = result.falloOnull?.mensaje;
     });
   }
 
-  Future<void> _save(WorkoutLog next) async {
-    if (_busy) return;
+  Future<void> _save(WorkoutLog next, {bool alreadyBusy = false}) async {
+    if (_busy && !alreadyBusy) return;
     setState(() => _busy = true);
     final repository = ref.read(trainingRepositoryProvider);
     final member = ref.read(memberContextProvider).value;
@@ -102,7 +99,10 @@ class _WorkoutScreenState extends ConsumerState<_WorkoutContent> {
     setState(() {
       _busy = false;
       _error = result.falloOnull?.mensaje;
-      if (result.esExito) _workout = next;
+      if (result.esExito) {
+        _workout = next;
+        if (next.finishedAt != null || next.sets.isEmpty) _restUntil = null;
+      }
     });
     if (result.esExito && next.finishedAt != null) {
       // saveWorkout persists locally first. Read server totals after its existing
@@ -122,7 +122,7 @@ class _WorkoutScreenState extends ConsumerState<_WorkoutContent> {
   }
 
   Future<void> _record(TrainingDay day) async {
-    if (_busy) return;
+    if (_busy || _loading || _loadFailed) return;
     final weight = double.tryParse(_weight.text.replaceAll(',', '.'));
     final reps = int.tryParse(_reps.text);
     if (weight == null ||
@@ -138,16 +138,38 @@ class _WorkoutScreenState extends ConsumerState<_WorkoutContent> {
       return;
     }
     final exercise = _selected(day);
+    setState(() => _busy = true);
+    final loaded = await ref
+        .read(trainingRepositoryProvider)
+        .loadWorkout(widget.dayId);
+    if (!mounted) return;
+    if (!loaded.esExito) {
+      setState(() {
+        _busy = false;
+        _loadFailed = true;
+        _error = loaded.falloOnull?.mensaje;
+      });
+      return;
+    }
     final now = ref.read(clockProvider).now();
     final current =
-        _workout ??
+        loaded.valorOnull ??
         WorkoutLog(id: const Uuid().v4(), dayId: day.id, startedAt: now);
+    if (current.finishedAt != null) {
+      setState(() {
+        _workout = current;
+        _busy = false;
+        _restUntil = null;
+      });
+      return;
+    }
     final number =
         current.sets.where((s) => s['exercise_id'] == exercise).length + 1;
     if (number > 100) {
-      setState(
-        () => _error = 'Ya registraste el máximo de series por ejercicio.',
-      );
+      setState(() {
+        _busy = false;
+        _error = 'Ya registraste el máximo de series por ejercicio.';
+      });
       return;
     }
     final next = current.add({
@@ -158,11 +180,46 @@ class _WorkoutScreenState extends ConsumerState<_WorkoutContent> {
       'reps': reps,
       'done_at': now.toUtc().toIso8601String(),
     });
-    await _save(next);
+    await _save(next, alreadyBusy: true);
     if (mounted && _workout == next) {
       final item = day.items.firstWhere((x) => x.exerciseId == exercise);
-      setState(() => _restUntil = now.add(Duration(seconds: item.restSeconds)));
+      setState(() {
+        _restSeconds = item.restSeconds;
+        _restUntil = now.add(Duration(seconds: item.restSeconds));
+      });
     }
+  }
+
+  Future<void> _finish() async {
+    if (_busy || _loadFailed) return;
+    setState(() => _busy = true);
+    final loaded = await ref
+        .read(trainingRepositoryProvider)
+        .loadWorkout(widget.dayId);
+    if (!mounted) return;
+    if (!loaded.esExito || loaded.valorOnull == null) {
+      setState(() {
+        _busy = false;
+        _loadFailed = true;
+        _error =
+            loaded.falloOnull?.mensaje ??
+            'No se pudo recuperar tu sesión. Reintenta antes de terminar.';
+      });
+      return;
+    }
+    final current = loaded.valorOnull!;
+    if (current.finishedAt != null) {
+      setState(() {
+        _workout = current;
+        _busy = false;
+        _restUntil = null;
+      });
+      return;
+    }
+    await _save(
+      current.finish(ref.read(clockProvider).now()),
+      alreadyBusy: true,
+    );
   }
 
   @override
@@ -171,6 +228,26 @@ class _WorkoutScreenState extends ConsumerState<_WorkoutContent> {
     ref.watch(workoutSyncProvider);
     if (_loading) {
       return const Scaffold(body: Center(child: CircularProgressIndicator()));
+    }
+    if (_loadFailed) {
+      return Scaffold(
+        appBar: AppBar(title: const Text('Registrar entrenamiento')),
+        body: Center(
+          child: Padding(
+            padding: const EdgeInsets.all(24),
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                const Icon(Icons.cloud_off_outlined, size: 36),
+                const SizedBox(height: 16),
+                Text(_error ?? 'No se pudo cargar tu sesión.'),
+                const SizedBox(height: 16),
+                FilledButton(onPressed: _load, child: const Text('Reintentar')),
+              ],
+            ),
+          ),
+        ),
+      );
     }
     return Scaffold(
       appBar: AppBar(title: const Text('Registrar entrenamiento')),
@@ -192,12 +269,7 @@ class _WorkoutScreenState extends ConsumerState<_WorkoutContent> {
                 );
               }
               final finished = _workout?.finishedAt != null;
-              final remaining =
-                  (_restUntil
-                              ?.difference(ref.watch(clockProvider).now())
-                              .inSeconds ??
-                          0)
-                      .clamp(0, 600);
+
               final setCount = _workout?.sets.length ?? 0;
 
               return MobilePage(
@@ -272,50 +344,11 @@ class _WorkoutScreenState extends ConsumerState<_WorkoutContent> {
                     ),
                   ),
 
-                  // -- Rest timer --
-                  if (remaining > 0) ...[
-                    const SizedBox(height: 8),
-                    MobileFeaturePanel(
-                      child: Row(
-                        children: [
-                          SizedBox(
-                            width: 48,
-                            height: 48,
-                            child: Stack(
-                              alignment: Alignment.center,
-                              children: [
-                                SizedBox(
-                                  width: 44,
-                                  height: 44,
-                                  child: CircularProgressIndicator(
-                                    value: remaining / 120,
-                                    strokeWidth: 4,
-                                    backgroundColor: theme
-                                        .colorScheme
-                                        .surfaceContainerHighest,
-                                    color: const Color(0xFF007AFF),
-                                  ),
-                                ),
-                                Icon(
-                                  Icons.timer,
-                                  size: 20,
-                                  color: const Color(0xFF007AFF),
-                                ),
-                              ],
-                            ),
-                          ),
-                          const SizedBox(width: 14),
-                          Text(
-                            'Descanso: $remaining s',
-                            style: theme.textTheme.titleSmall?.copyWith(
-                              color: const Color(0xFF007AFF),
-                            ),
-                          ),
-                        ],
-                      ),
+                  if (_restUntil != null && !finished)
+                    RestCountdown(
+                      until: _restUntil!,
+                      durationSeconds: _restSeconds,
                     ),
-                    const SizedBox(height: 12),
-                  ],
 
                   if (finished) ...[
                     const SizedBox(height: 12),
@@ -424,13 +457,7 @@ class _WorkoutScreenState extends ConsumerState<_WorkoutContent> {
                       SizedBox(
                         width: double.infinity,
                         child: OutlinedButton.icon(
-                          onPressed: _busy
-                              ? null
-                              : () => _save(
-                                  _workout!.finish(
-                                    ref.read(clockProvider).now(),
-                                  ),
-                                ),
+                          onPressed: _busy ? null : _finish,
                           icon: const Icon(Icons.check),
                           label: const Text('Terminar sesión'),
                         ),

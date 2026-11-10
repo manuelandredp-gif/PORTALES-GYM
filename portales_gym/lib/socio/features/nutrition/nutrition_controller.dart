@@ -1,6 +1,7 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../core/models/nutrition.dart';
+import '../../../core/domain/services/recipe_search_index.dart';
 import '../../../core/repositories/nutrition_repository.dart';
 import '../../../data/feature_providers.dart';
 import '../../../data/providers.dart';
@@ -89,6 +90,9 @@ final recipeCatalogProvider = FutureProvider<List<Recipe>>((ref) async {
   if (result.falloOnull != null) throw result.falloOnull!;
   return result.valorOnull!;
 }, retry: (_, _) => null);
+final recipeSearchIndexProvider = Provider<AsyncValue<RecipeSearchIndex>>(
+  (ref) => ref.watch(recipeCatalogProvider).whenData(RecipeSearchIndex.new),
+);
 final recipeRecommendationsProvider = FutureProvider.autoDispose
     .family<List<Recipe>, String>((ref, type) async {
       ref.watch(sesionProvider);

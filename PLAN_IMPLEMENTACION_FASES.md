@@ -490,3 +490,10 @@ Las fases completas siguen abiertas. Ver ENTREGA_INTEGRACION_LOCAL_2026_11_02.tx
 - [x] Registrar peso, medidas y fotos privadas con los flujos existentes; accesos a calendario, logros, récords e historial.
 - [x] Meta persistida con controles de usuario/gimnasio y respuestas conservadas; cifras offline identificadas, errores recuperables y texto al 200 %.
 - [ ] Comprobar estas vistas e instalación en teléfono físico con datos reales del gimnasio.
+
+### Fluidez y protección de sesiones — 10/11/2026
+- [x] Índice de búsqueda reutilizable por catálogo, conserva filtros y orden diverso; búsqueda de 200 ms con borrado inmediato, contador y limpieza de filtros.
+- [x] Descanso aislado: el tick no reconstruye fotos, vídeo, campos ni series. Anillo según duración real, pausa en rutas ocultas/segundo plano y recuperación por fecha límite.
+- [x] Reintentos compartidos del formulario y entrenamiento solo en primer plano, sin solapamiento y con liberación de temporizadores/observadores.
+- [x] Fallo al cargar sesión bloquea escrituras; registrar/terminar relee la versión actual y conserva series y fecha de cierre de otras pantallas.
+- [ ] Medir FPS, arranque y memoria en un teléfono físico de gama baja; el benchmark local no sustituye esa medición.

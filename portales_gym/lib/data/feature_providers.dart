@@ -17,6 +17,7 @@ import 'repositories/supabase_achievement_repository.dart';
 import 'repositories/supabase_admin_nutrition_repository.dart';
 import 'repositories/supabase_member_repository.dart';
 import 'repositories/machine_repository.dart';
+import 'services/foreground_queue_retry.dart';
 
 final achievementRepositoryProvider = Provider<AchievementRepository>(
   (_) => SupabaseAchievementRepository(Supabase.instance.client),
@@ -47,12 +48,8 @@ final memberRepositoryProvider = Provider<MemberRepository>(
 final memberSyncProvider = Provider.autoDispose<void>((ref) {
   if (ref.watch(identidadSesionProvider).value == null) return;
   final repo = ref.watch(memberRepositoryProvider);
-  unawaited(repo.synchronize());
-  final timer = Timer.periodic(
-    const Duration(seconds: 30),
-    (_) => unawaited(repo.synchronize()),
-  );
-  ref.onDispose(timer.cancel);
+  final retry = ForegroundQueueRetry(repo.synchronize);
+  ref.onDispose(retry.dispose);
 });
 
 final memberContextProvider = FutureProvider<MemberContext>((ref) async {

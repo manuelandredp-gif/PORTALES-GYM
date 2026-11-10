@@ -3,7 +3,9 @@ import '../../../core/domain/services/nutrition_calculator.dart';
 import 'nutrition_extras.dart';
 import 'favorite_button.dart';
 import '../../../core/models/recipe_filter.dart';
-import '../../../core/domain/services/recipe_discovery.dart';
+
+import 'dart:async';
+
 import 'recipe_photo.dart';
 import 'meal_extras_editor.dart';
 
@@ -31,6 +33,39 @@ class _RecipeCatalogScreenState extends ConsumerState<RecipeCatalogScreen> {
   double _maxKcal = double.infinity;
   String? _category, _tag;
   bool _favoritesOnly = false;
+  final _searchField = TextEditingController();
+  Timer? _searchDebounce;
+  void _searchChanged(String value) {
+    _searchDebounce?.cancel();
+    _searchDebounce = Timer(const Duration(milliseconds: 200), () {
+      if (mounted) setState(() => _search = value);
+    });
+  }
+
+  void _submitSearch(String value) {
+    _searchDebounce?.cancel();
+    setState(() => _search = value);
+  }
+
+  void _resetFilters() {
+    _searchDebounce?.cancel();
+    _searchField.clear();
+    setState(() {
+      _search = '';
+      _minutes = null;
+      _maxKcal = double.infinity;
+      _category = _tag = null;
+      _favoritesOnly = false;
+    });
+  }
+
+  @override
+  void dispose() {
+    _searchDebounce?.cancel();
+    _searchField.dispose();
+    super.dispose();
+  }
+
   @override
   Widget build(BuildContext context) => Scaffold(
     appBar: AppBar(title: const Text('Recetario')),
@@ -57,12 +92,26 @@ class _RecipeCatalogScreenState extends ConsumerState<RecipeCatalogScreen> {
                         ),
                       ),
                     TextField(
-                      decoration: const InputDecoration(
+                      controller: _searchField,
+                      decoration: InputDecoration(
                         labelText: 'Buscar receta',
-                        prefixIcon: Icon(Icons.search),
+                        prefixIcon: const Icon(Icons.search),
+                        suffixIcon: ValueListenableBuilder<TextEditingValue>(
+                          valueListenable: _searchField,
+                          builder: (_, value, _) => value.text.isEmpty
+                              ? const SizedBox.shrink()
+                              : IconButton(
+                                  tooltip: 'Borrar búsqueda',
+                                  icon: const Icon(Icons.close),
+                                  onPressed: () {
+                                    _searchField.clear();
+                                    _submitSearch('');
+                                  },
+                                ),
+                        ),
                       ),
-                      onChanged: (value) =>
-                          setState(() => _search = value.toLowerCase()),
+                      onChanged: _searchChanged,
+                      onSubmitted: _submitSearch,
                     ),
                     Wrap(
                       spacing: 8,
@@ -169,13 +218,24 @@ class _RecipeCatalogScreenState extends ConsumerState<RecipeCatalogScreen> {
                         ),
                       ],
                     ),
+                    Align(
+                      alignment: AlignmentDirectional.centerEnd,
+                      child: TextButton.icon(
+                        onPressed: _resetFilters,
+                        icon: const Icon(
+                          Icons.filter_alt_off_outlined,
+                          size: 18,
+                        ),
+                        label: const Text('Limpiar filtros'),
+                      ),
+                    ),
                     const SizedBox(height: 16),
                   ],
                 ),
               ),
             ),
             ref
-                .watch(recipeCatalogProvider)
+                .watch(recipeSearchIndexProvider)
                 .when(
                   loading: () => const SliverToBoxAdapter(
                     child: Center(child: CircularProgressIndicator()),
@@ -186,7 +246,7 @@ class _RecipeCatalogScreenState extends ConsumerState<RecipeCatalogScreen> {
                       child: const Text('Reintentar carga del catálogo'),
                     ),
                   ),
-                  data: (recipes) {
+                  data: (index) {
                     final favorites =
                         ref.watch(recipeFavoritesProvider).value ??
                         const <String>{};
@@ -198,11 +258,7 @@ class _RecipeCatalogScreenState extends ConsumerState<RecipeCatalogScreen> {
                       tag: _tag,
                       favoritesOnly: _favoritesOnly,
                     );
-                    final filtered = diversifyRecipes(
-                      recipes.where(
-                        (recipe) => filter.matches(recipe, favorites),
-                      ),
-                    );
+                    final filtered = index.search(filter, favorites);
                     if (filtered.isEmpty) {
                       return const SliverToBoxAdapter(
                         child: Center(
@@ -213,9 +269,22 @@ class _RecipeCatalogScreenState extends ConsumerState<RecipeCatalogScreen> {
                     return SliverPadding(
                       padding: const EdgeInsets.fromLTRB(18, 0, 18, 24),
                       sliver: SliverList.builder(
-                        itemCount: filtered.length,
+                        itemCount: filtered.length + 1,
                         itemBuilder: (context, index) {
-                          final recipe = filtered[index];
+                          if (index == 0) {
+                            return Padding(
+                              padding: const EdgeInsets.only(bottom: 14),
+                              child: Semantics(
+                                liveRegion: true,
+                                child: Text(
+                                  filtered.length == 1
+                                      ? '1 receta encontrada'
+                                      : '${filtered.length} recetas encontradas',
+                                ),
+                              ),
+                            );
+                          }
+                          final recipe = filtered[index - 1];
                           return RecipePhotoCard(
                             key: ValueKey(recipe.id),
                             recipe: recipe,

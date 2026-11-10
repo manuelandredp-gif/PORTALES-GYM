@@ -1,3 +1,5 @@
+import 'rest_countdown.dart';
+
 import 'dart:async';
 
 import 'package:flutter/material.dart';
@@ -56,7 +58,7 @@ class _ExerciseDetailContentState
   bool _busy = false, _loading = true, _loadFailed = false;
   String? _error;
   DateTime? _restUntil;
-  Timer? _ticker;
+  int _restSeconds = 0;
   final _weight = TextEditingController(text: '0');
   final _reps = TextEditingController(text: '10');
 
@@ -64,20 +66,10 @@ class _ExerciseDetailContentState
   void initState() {
     super.initState();
     unawaited(_load());
-    _ticker = Timer.periodic(const Duration(seconds: 1), (_) {
-      if (mounted && _restUntil != null) {
-        setState(() {
-          if (!_restUntil!.isAfter(ref.read(clockProvider).now())) {
-            _restUntil = null;
-          }
-        });
-      }
-    });
   }
 
   @override
   void dispose() {
-    _ticker?.cancel();
     _weight.dispose();
     _reps.dispose();
     super.dispose();
@@ -179,7 +171,10 @@ class _ExerciseDetailContentState
     });
     await _save(next);
     if (mounted && _workout == next) {
-      setState(() => _restUntil = now.add(Duration(seconds: item.restSeconds)));
+      setState(() {
+        _restSeconds = item.restSeconds;
+        _restUntil = now.add(Duration(seconds: item.restSeconds));
+      });
     }
   }
 
@@ -240,13 +235,6 @@ class _ExerciseDetailContentState
                   .where((s) => s['exercise_id'] == widget.exerciseId)
                   .toList();
               final finished = _workout?.finishedAt != null;
-
-              final remaining =
-                  (_restUntil
-                              ?.difference(ref.watch(clockProvider).now())
-                              .inSeconds ??
-                          0)
-                      .clamp(0, 600);
 
               return CustomScrollView(
                 slivers: [
@@ -430,11 +418,11 @@ class _ExerciseDetailContentState
                           const SizedBox(height: 8),
                         ],
 
-                        // Rest timer
-                        if (remaining > 0) ...[
-                          _RestTimer(remaining: remaining),
-                          const SizedBox(height: 12),
-                        ],
+                        if (_restUntil != null && !finished)
+                          RestCountdown(
+                            until: _restUntil!,
+                            durationSeconds: _restSeconds,
+                          ),
 
                         // Set logging
                         if (_loadFailed) ...[
@@ -664,48 +652,6 @@ class _GuideSection extends StatelessWidget {
             content,
             style: theme.textTheme.bodySmall?.copyWith(
               color: theme.colorScheme.onSurfaceVariant,
-            ),
-          ),
-        ],
-      ),
-    );
-  }
-}
-
-class _RestTimer extends StatelessWidget {
-  const _RestTimer({required this.remaining});
-  final int remaining;
-  @override
-  Widget build(BuildContext context) {
-    final theme = Theme.of(context);
-    return MobileFeaturePanel(
-      child: Row(
-        children: [
-          SizedBox(
-            width: 48,
-            height: 48,
-            child: Stack(
-              alignment: Alignment.center,
-              children: [
-                SizedBox(
-                  width: 44,
-                  height: 44,
-                  child: CircularProgressIndicator(
-                    value: remaining / 120,
-                    strokeWidth: 4,
-                    backgroundColor: theme.colorScheme.surfaceContainerHighest,
-                    color: const Color(0xFF007AFF),
-                  ),
-                ),
-                const Icon(Icons.timer, size: 20, color: Color(0xFF007AFF)),
-              ],
-            ),
-          ),
-          const SizedBox(width: 14),
-          Text(
-            'Descanso: $remaining s',
-            style: theme.textTheme.titleSmall?.copyWith(
-              color: const Color(0xFF007AFF),
             ),
           ),
         ],

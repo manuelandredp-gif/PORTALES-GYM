@@ -1,5 +1,3 @@
-import 'dart:async';
-
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 
@@ -9,6 +7,7 @@ import '../../../core/repositories/training_repository.dart';
 import '../../../data/feature_providers.dart';
 import '../../../data/providers.dart';
 import '../../../data/repositories/supabase_training_repository.dart';
+import '../../../data/services/foreground_queue_retry.dart';
 
 final trainingRepositoryProvider = Provider<TrainingRepository>((ref) {
   final member = ref.watch(memberContextProvider).asData?.value;
@@ -52,10 +51,6 @@ final recordsProvider = FutureProvider.autoDispose<List<Map<String, dynamic>>>((
 final workoutSyncProvider = Provider.autoDispose<void>((ref) {
   if (ref.watch(identidadSesionProvider).value == null) return;
   final repo = ref.watch(trainingRepositoryProvider);
-  unawaited(repo.synchronize());
-  final timer = Timer.periodic(
-    const Duration(seconds: 30),
-    (_) => unawaited(repo.synchronize()),
-  );
-  ref.onDispose(timer.cancel);
+  final retry = ForegroundQueueRetry(repo.synchronize);
+  ref.onDispose(retry.dispose);
 });
