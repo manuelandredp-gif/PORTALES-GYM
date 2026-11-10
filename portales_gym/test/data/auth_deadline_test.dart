@@ -62,11 +62,13 @@ void main() {
     'deadline also covers response body and signals transport abortion',
     () async {
       final body = StreamController<List<int>>();
-      var aborted = false;
+      final aborted = Completer<void>();
       final inner = _Client((request) async {
         expect(request, isA<http.Abortable>());
         unawaited(
-          (request as http.Abortable).abortTrigger!.then((_) => aborted = true),
+          (request as http.Abortable).abortTrigger!.then(
+            (_) => aborted.complete(),
+          ),
         );
         return http.StreamedResponse(body.stream, 200, request: request);
       });
@@ -75,12 +77,13 @@ void main() {
         timeout: const Duration(milliseconds: 30),
       );
       addTearDown(transport.close);
-      expect(
+      await expectLater(
         transport.get(Uri.parse('https://example.test/auth/v1/user')),
         throwsA(isA<TimeoutException>()),
       );
-      await Future<void>.delayed(const Duration(milliseconds: 60));
-      expect(aborted, isTrue);
+      // Observe the actual abort event; elapsed wall time is not a signal that
+      // the request's continuation has run under a busy concurrent test suite.
+      await aborted.future.timeout(const Duration(seconds: 1));
       body.add(utf8.encode('{}'));
       await body.close();
     },
