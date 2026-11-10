@@ -12,6 +12,7 @@ import '../../../../data/feature_providers.dart';
 import '../../../../data/providers.dart';
 import '../../training/training_providers.dart';
 import '../../nutrition/nutrition_controller.dart';
+import '../../../member_plan_preferences.dart';
 
 class OnboardingState {
   const OnboardingState({
@@ -167,6 +168,7 @@ class OnboardingController extends AsyncNotifier<OnboardingState> {
       ref.invalidate(nutritionControllerProvider);
       ref.invalidate(recipeRecommendationsProvider);
       ref.invalidate(weightHistoryProvider);
+      ref.invalidate(memberPlanPreferencesProvider);
     }
     state = AsyncData(
       OnboardingState(

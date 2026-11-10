@@ -2,7 +2,7 @@
 
 > **Léeme primero.** Este archivo resume el proyecto y dice dónde está cada cosa, para no tener que leer archivo por archivo.
 > Detalle técnico: [ARQUITECTURA.md](ARQUITECTURA.md) · Plan y estado: [PLAN_IMPLEMENTACION_FASES.md](PLAN_IMPLEMENTACION_FASES.md)
-> Actualizado: 2026-11-09 · Repositorio privado: `github.com/manuelandredp-gif/PORTALES-GYM`
+> Actualizado: 2026-11-10 · Repositorio privado: `github.com/manuelandredp-gif/PORTALES-GYM`
 
 ## 1. De qué trata
 
@@ -16,6 +16,8 @@ Parte de una **maqueta web** ya aprobada por la gerencia (`Maqueta MVP del appli
 **Stack:** Flutter (Dart) para la app y el panel · Supabase (login, base de datos, archivos, funciones) · API de Claude para la IA (solo desde el servidor) · Codemagic para compilar iOS sin Mac · Firebase para notificaciones.
 
 ## 2. Estado actual
+
+10/11: progreso con gráfica/meta de peso, estadísticas exactas de sesiones completadas separadas de asistencias y accesos a medidas/fotos privadas; semana de entrenamiento con siete casillas, ilustraciones anatómicas ligeras y horario real del formulario. Distribución sugerida solo cuando falta un horario válido, ajustada al número real de días. No se renombran ni regeneran rutinas guardadas. Nuevos módulos: `core/models/training_week.dart`, `weight_trend.dart`, `workout_summary.dart`; `socio/member_plan_preferences.dart`, `socio/widgets/`, `features/progress/progress_overview_providers.dart`, `weight_overview_panel.dart` y `training/weekly_training_screen.dart`. La meta se guarda por el flujo existente de borrador, conservando las demás respuestas; no cambia automáticamente la dieta. No se requieren migraciones nuevas.
 
 | Fase | Estado local vigente al 02/11/2026 |
 |---|---|

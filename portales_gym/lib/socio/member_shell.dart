@@ -4,6 +4,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../data/feature_providers.dart';
 import '../design_system/design_system.dart';
+import 'widgets/member_toolbar.dart';
 
 /// Orden de las ramas del shell en `socio_router.dart`.
 abstract final class MemberBranch {
@@ -28,23 +29,7 @@ class MemberShell extends ConsumerWidget {
           : GymImages.background,
       child: Scaffold(
         backgroundColor: Colors.transparent,
-        appBar: noAppBar
-            ? null
-            : AppBar(
-                toolbarHeight: 48,
-                backgroundColor: Colors.transparent,
-                title: Text(
-                  ref.watch(memberContextProvider).value?.gymName ??
-                      'Tu gimnasio',
-                ),
-                actions: [
-                  IconButton(
-                    tooltip: 'Escanear una máquina',
-                    onPressed: () => context.push('/escanear'),
-                    icon: const Icon(Icons.qr_code_scanner),
-                  ),
-                ],
-              ),
+        appBar: noAppBar ? null : const MemberToolbar(),
         body: SafeArea(
           top: noAppBar && !ownAppBar,
           bottom: false,

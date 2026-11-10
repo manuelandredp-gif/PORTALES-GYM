@@ -14,6 +14,7 @@ import 'training_providers.dart';
 import 'training_screens.dart';
 import 'training_tools.dart';
 import 'training_error_state.dart';
+import '../progress/progress_overview_providers.dart';
 
 class WorkoutScreen extends ConsumerWidget {
   const WorkoutScreen({super.key, required this.dayId, this.exerciseId});
@@ -94,13 +95,30 @@ class _WorkoutScreenState extends ConsumerState<_WorkoutContent> {
   Future<void> _save(WorkoutLog next) async {
     if (_busy) return;
     setState(() => _busy = true);
-    final result = await ref.read(trainingRepositoryProvider).saveWorkout(next);
+    final repository = ref.read(trainingRepositoryProvider);
+    final member = ref.read(memberContextProvider).value;
+    final result = await repository.saveWorkout(next);
     if (!mounted) return;
     setState(() {
       _busy = false;
       _error = result.falloOnull?.mensaje;
       if (result.esExito) _workout = next;
     });
+    if (result.esExito && next.finishedAt != null) {
+      // saveWorkout persists locally first. Read server totals after its existing
+      // synchronization attempt, without delaying local confirmation.
+      unawaited(
+        repository.synchronize().then((_) {
+          if (!mounted ||
+              ref.read(memberContextProvider).value?.id != member?.id ||
+              ref.read(memberContextProvider).value?.gymId != member?.gymId) {
+            return;
+          }
+          ref.invalidate(workoutSummaryProvider);
+          ref.invalidate(workoutHistoryProvider);
+        }),
+      );
+    }
   }
 
   Future<void> _record(TrainingDay day) async {

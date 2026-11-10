@@ -482,3 +482,11 @@ Las fases completas siguen abiertas. Ver ENTREGA_INTEGRACION_LOCAL_2026_11_02.tx
 - [x] Compresión PNG nativa sin pérdida comprobada por píxeles y metadatos.
 - [x] Un filtro/favoritos por pasada y búsqueda vacía sin normalización redundante.
 - [ ] Medición de fluidez, arranque y memoria en un teléfono físico de gama baja.
+
+### Progreso y distribución semanal — 10/11/2026
+- [x] Semana de siete días con imágenes anatómicas, colores de entrenamiento/recuperación y acceso al día real; respeta frecuencia y horario del socio.
+- [x] Mantener IDs/ejercicios de las rutinas existentes, mostrar horario sugerido cuando falte y acceder a revisión del formulario desde Editar plan.
+- [x] Progreso con racha real, total/mes de sesiones terminadas mediante HEAD exacto y fechas del gimnasio, gráfica/peso/meta y cálculo de avance para ganar o perder peso.
+- [x] Registrar peso, medidas y fotos privadas con los flujos existentes; accesos a calendario, logros, récords e historial.
+- [x] Meta persistida con controles de usuario/gimnasio y respuestas conservadas; cifras offline identificadas, errores recuperables y texto al 200 %.
+- [ ] Comprobar estas vistas e instalación en teléfono físico con datos reales del gimnasio.
