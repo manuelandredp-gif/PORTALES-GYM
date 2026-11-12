@@ -21,7 +21,14 @@ abstract final class NutritionCalculator {
     'Ligero',
     'Moderado',
     'Muy activo',
-    'Extremo',
+    'Actividad muy elevada',
+  ];
+  static const activityDescriptions = [
+    'Pasas casi todo el día sentado y te desplazas poco.',
+    'Día mayormente sentado, con caminatas y movimiento ligero.',
+    'Caminas y te mueves con frecuencia, además de entrenar.',
+    'Trabajo físico o mucho movimiento durante gran parte del día.',
+    'Trabajo físico exigente y entrenamiento de gran volumen.',
   ];
   static const goals = {
     'grasa': 'Bajar grasa',
@@ -30,14 +37,6 @@ abstract final class NutritionCalculator {
     'tonificar': 'Tonificar',
     'rendimiento': 'Rendimiento',
     'salud': 'Bienestar',
-  };
-
-  /// A suggestion only: overall activity remains an explicit user choice.
-  static double suggestedActivity(int days) => switch (days) {
-    <= 2 => 1.375,
-    <= 4 => 1.55,
-    <= 6 => 1.725,
-    _ => 1.9,
   };
 
   /// Null means invalid inputs or insufficient macro budget; never NaN/negative.

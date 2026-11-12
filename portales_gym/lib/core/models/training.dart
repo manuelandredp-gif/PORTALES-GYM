@@ -9,10 +9,11 @@ class TrainingItem {
     required this.instructions,
     this.weight = 0,
     this.zone = '',
+    this.sourceId = '',
     this.primaryMuscles = const [],
     this.secondaryMuscles = const [],
   });
-  final String id, exerciseId, name, instructions, zone;
+  final String id, exerciseId, name, instructions, zone, sourceId;
   final int sets, reps, restSeconds;
   final double weight;
   final List<String> primaryMuscles, secondaryMuscles;
@@ -28,6 +29,7 @@ class TrainingItem {
       restSeconds: (json['rest_seconds'] as num?)?.toInt() ?? 90,
       weight: (json['target_weight_kg'] as num?)?.toDouble() ?? 0,
       zone: exercise['zone'] ?? '',
+      sourceId: exercise['source_id'] ?? '',
       primaryMuscles: _strings(exercise['primary_muscles']),
       secondaryMuscles: _strings(exercise['secondary_muscles']),
     );

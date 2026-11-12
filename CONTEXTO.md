@@ -2,7 +2,7 @@
 
 > **Léeme primero.** Este archivo resume el proyecto y dice dónde está cada cosa, para no tener que leer archivo por archivo.
 > Detalle técnico: [ARQUITECTURA.md](ARQUITECTURA.md) · Plan y estado: [PLAN_IMPLEMENTACION_FASES.md](PLAN_IMPLEMENTACION_FASES.md)
-> Actualizado: 2026-11-10 · Repositorio privado: `github.com/manuelandredp-gif/PORTALES-GYM`
+> Actualizado: 2026-11-12 · Repositorio privado: `github.com/manuelandredp-gif/PORTALES-GYM`
 
 ## 1. De qué trata
 
@@ -16,6 +16,8 @@ Parte de una **maqueta web** ya aprobada por la gerencia (`Maqueta MVP del appli
 **Stack:** Flutter (Dart) para la app y el panel · Supabase (login, base de datos, archivos, funciones) · API de Claude para la IA (solo desde el servidor) · Codemagic para compilar iOS sin Mac · Firebase para notificaciones.
 
 ## 2. Estado actual
+
+12/11: revisión de base con fuentes ACSM/OMS/ISSN/NIDDK/INS. Actividad diaria explícita, sin inferirla de días de gimnasio; nuevos modelos `core/models/training_plan_review.dart` y `nutrition_plan_review.dart` y paneles de explicación por zona/calendario y platos frente a metas. La API de rutina incluye zonas/músculos; respaldo introductorio con reparto adaptado, recuperación y protección de planes del entrenador. La generación IA valida equipo operativo, cobertura y volumen también al aplicar el resultado; las plantillas no consumen cuota del proveedor. Se mantiene la aritmética nutricional v2 con guardia si el límite de energía contradice el déficit. Ver `release/BASE_ENTRENAMIENTO_NUTRICION_2026_11_12.md`, con límites clínicos y pendientes explícitos. No confundir respaldo de peso corporal con un programa completo de máquinas.
 
 10/11, segunda mejora: recetario con índice de nombres/familias por catálogo, búsqueda con espera de 200 ms, borrado inmediato, contador y limpieza de filtros. `training/rest_countdown.dart` aísla los ticks y respeta duración, rutas ocultas y segundo plano. `data/services/foreground_queue_retry.dart` comparte reintentos sin solapamiento para formulario y sesiones, pausados en segundo plano. Registrar/terminar sesión relee el último borrador y bloquea escritura tras fallo de carga; no sustituye series guardadas en otro ejercicio. Ver `release/FLUIDEZ_2026_11_10.md`.
 

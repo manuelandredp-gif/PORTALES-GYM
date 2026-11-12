@@ -11,6 +11,7 @@ import '../../member_plan_preferences.dart';
 import '../../widgets/member_feature_widgets.dart';
 import 'training_error_state.dart';
 import 'training_providers.dart';
+import 'training_plan_review_panel.dart';
 
 class RoutinesScreen extends ConsumerStatefulWidget {
   const RoutinesScreen({super.key});
@@ -88,6 +89,10 @@ class _RoutinesScreenState extends ConsumerState<RoutinesScreen> {
                         crossAxisAlignment: CrossAxisAlignment.stretch,
                         children: [
                           TrainingPlanSummary(
+                            routine: routine,
+                            preferences: preferences.value,
+                          ),
+                          TrainingPlanReviewPanel(
                             routine: routine,
                             preferences: preferences.value,
                           ),

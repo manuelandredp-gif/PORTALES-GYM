@@ -19,6 +19,7 @@ import 'package:go_router/go_router.dart';
 import '../../../core/models/nutrition.dart';
 import '../../../data/feature_providers.dart';
 import 'nutrition_controller.dart';
+import 'nutrition_plan_review_panel.dart';
 import '../../../design_system/design_system.dart';
 
 class NutritionScreen extends ConsumerStatefulWidget {
@@ -168,6 +169,7 @@ class _NutritionScreenState extends ConsumerState<NutritionScreen> {
                 ),
               if (plan != null) ...[
                 NutritionTotals(plan: plan),
+                NutritionPlanReviewPanel(plan: plan),
                 const SizedBox(height: 20),
                 Wrap(
                   alignment: WrapAlignment.spaceBetween,

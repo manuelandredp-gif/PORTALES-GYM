@@ -57,7 +57,7 @@ class OnboardingDraft {
       const ['principiante', 'intermedio', 'avanzado'].contains(text('level'))
           ? null
           : 'Selecciona tu experiencia.',
-    5 => scheduleError,
+    5 => scheduleError ?? activityError,
     6 =>
       list('focus_zones').isNotEmpty &&
               list('focus_zones').every(
@@ -134,6 +134,7 @@ class OnboardingDraft {
 
   NutritionEstimate? get estimate {
     if (_bodyError() != null ||
+        activityError != null ||
         answers['professional_review'] == true ||
         text('allergies').trim().isNotEmpty) {
       return null;
@@ -148,16 +149,16 @@ class OnboardingDraft {
     );
   }
 
-  String? get activityWarning {
-    final days = number('days_per_week');
-    final activity = number('activity_factor');
-    if (days == null ||
-        activity == null ||
-        activity == NutritionCalculator.suggestedActivity(days.toInt())) {
-      return null;
-    }
-    return 'Tus días sugieren otro nivel. Considera también tu trabajo y actividad diaria; puedes conservar tu elección.';
-  }
+  /// Legacy drafts keep their values. New/reviewed drafts require a choice
+  /// based on the whole day rather than an inferred gym frequency.
+  String? get activityError =>
+      answers['activity_choice_required'] == true &&
+          (answers['activity_manual'] != true ||
+              !NutritionCalculator.activityFactors.contains(
+                number('activity_factor'),
+              ))
+      ? 'Elige tu actividad de todo el día para estimar tu energía.'
+      : null;
 
   String? fieldError(String key) => switch (key) {
     'weight_kg' =>

@@ -13,6 +13,9 @@ class TrainingWeekSlot {
       return weekday == 7 ? TrainingFocus.rest : TrainingFocus.mobility;
     }
     final name = day!.name.toLowerCase();
+    if (name.contains('movilidad') || name.contains('recuperación')) {
+      return TrainingFocus.mobility;
+    }
     if (name.contains('empuje')) return TrainingFocus.push;
     if (name.contains('tirón') || name.contains('tiron')) {
       return TrainingFocus.pull;

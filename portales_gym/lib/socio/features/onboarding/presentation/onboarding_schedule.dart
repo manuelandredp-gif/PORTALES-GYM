@@ -2,7 +2,6 @@ import 'package:flutter/material.dart';
 
 import '../../../../core/models/onboarding_draft.dart';
 import '../../../../core/domain/services/nutrition_calculator.dart';
-import 'onboarding_choices.dart';
 
 class TrainingScheduleFields extends StatelessWidget {
   const TrainingScheduleFields({
@@ -91,29 +90,31 @@ class TrainingScheduleFields extends StatelessWidget {
         style: Theme.of(context).textTheme.titleLarge,
       ),
       const Text(
-        'Incluye el movimiento fuera del gimnasio. El calendario solo sugiere un nivel.',
+        'Considera trabajo, desplazamientos, caminatas y entrenamiento. Ir más días al gimnasio no determina por sí solo este nivel.',
       ),
-      if (draft.number('days_per_week') != null)
-        TextButton(
-          onPressed: () => onChange(
-            'activity_factor',
-            NutritionCalculator.suggestedActivity(
-              draft.number('days_per_week')!.toInt(),
+      for (var i = 0; i < NutritionCalculator.activityFactors.length; i++)
+        Card(
+          child: ListTile(
+            leading: Icon(
+              draft.number('activity_factor') ==
+                          NutritionCalculator.activityFactors[i] &&
+                      draft.answers['activity_manual'] == true
+                  ? Icons.check_circle
+                  : Icons.radio_button_unchecked,
+            ),
+            title: Text(NutritionCalculator.activityLabels[i]),
+            subtitle: Text(NutritionCalculator.activityDescriptions[i]),
+            selected:
+                draft.number('activity_factor') ==
+                    NutritionCalculator.activityFactors[i] &&
+                draft.answers['activity_manual'] == true,
+            onTap: () => onChange(
+              'activity_factor',
+              NutritionCalculator.activityFactors[i],
             ),
           ),
-          child: const Text('Usar nivel sugerido'),
         ),
-      Choices(
-        field: 'activity_factor',
-        values: {
-          for (var i = 0; i < 5; i++)
-            '${NutritionCalculator.activityFactors[i]}':
-                NutritionCalculator.activityLabels[i],
-        },
-        draft: draft,
-        onChange: onChange,
-      ),
-      if (draft.activityWarning != null) Text(draft.activityWarning!),
+      if (draft.activityError != null) Text(draft.activityError!),
       const SizedBox(height: 16),
       CaloriePreview(draft: draft),
     ],
@@ -151,8 +152,17 @@ class CaloriePreview extends StatelessWidget {
             ),
             if (estimate.floorApplied)
               const Text(
-                'Se aplicó el mínimo configurado: 1500 kcal para mujeres / 1800 para hombres. Revisa esta estimación con tu nutricionista.',
+                'Se aplicó el límite de la app: 1500 kcal para mujeres / 1800 para hombres. No es un mínimo médico universal. Revisa la estimación con tu nutricionista.',
               ),
+            if (draft.text('goal') == 'grasa' &&
+                estimate.kcal >= estimate.expenditure)
+              const Text(
+                'Esta estimación no deja un déficit respecto a tu gasto calculado. No permite anticipar pérdida de grasa; solicita revisión profesional.',
+              ),
+            const SizedBox(height: 8),
+            const Text(
+              'La fórmula orienta el punto de partida. Ajusta con un profesional según tu evolución; no predice una pérdida de peso exacta.',
+            ),
           ],
         ),
       ),

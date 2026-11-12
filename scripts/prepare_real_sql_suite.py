@@ -54,16 +54,23 @@ def statements(sql):
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument('--output', required=True)
+    parser.add_argument('--suite', action='append', default=[],
+                        help='Exact test filename; repeat to select specific suites.')
     args = parser.parse_args()
     result = []
     files = sorted((ROOT/'supabase/tests').glob('*.sql'))
+    if args.suite:
+        missing = set(args.suite) - {file.name for file in files}
+        if missing:
+            parser.error('Unknown suites: ' + ', '.join(sorted(missing)))
+        files = [file for file in files if file.name in args.suite]
     for file in files:
         captured = 0
         for stmt in statements(file.read_text(encoding='utf-8')):
             clean = re.sub(r'\A(?:\s+|--[^\n]*(?:\n|$)|/\*.*?\*/)*', '', stmt, flags=re.S).strip()
             if clean.lower() == 'begin;':
                 result += [stmt, 'create temporary table strict_tap_output(line text) on commit drop;',
-                           'grant insert,select on strict_tap_output to authenticated;']
+                           'grant insert,select on strict_tap_output to authenticated,anon,service_role,supabase_auth_admin;']
             elif re.match(r'select\s+(?:plan\(|pass\(|is\(|throws_ok\(|lives_ok\(|\*\s+from\s+finish\()', clean, re.I):
                 result.append('insert into pg_temp.strict_tap_output '+clean)
                 captured += 1

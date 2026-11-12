@@ -128,7 +128,7 @@ class OnboardingFields extends StatelessWidget {
         SwitchListTile(
           title: const Text('Necesito revisión profesional'),
           subtitle: const Text(
-            'Embarazo, condición médica o indicación de un profesional.',
+            'Embarazo, lactancia, condición médica o indicación de un profesional.',
           ),
           value: draft.answers['professional_review'] == true,
           onChanged: (value) => onChange('professional_review', value),

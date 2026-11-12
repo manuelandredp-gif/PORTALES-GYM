@@ -497,3 +497,14 @@ Las fases completas siguen abiertas. Ver ENTREGA_INTEGRACION_LOCAL_2026_11_02.tx
 - [x] Reintentos compartidos del formulario y entrenamiento solo en primer plano, sin solapamiento y con liberación de temporizadores/observadores.
 - [x] Fallo al cargar sesión bloquea escrituras; registrar/terminar relee la versión actual y conserva series y fecha de cierre de otras pantallas.
 - [ ] Medir FPS, arranque y memoria en un teléfono físico de gama baja; el benchmark local no sustituye esa medición.
+
+### Base de entrenamiento y alimentación — 12/11/2026
+- [x] Contrastar reglas vigentes con fuentes primarias; documentar evidencia, políticas del producto y límites del modelo.
+- [x] Actividad de todo el día confirmada explícitamente, independiente de la frecuencia del gimnasio y sin reiniciar respuestas.
+- [x] Respaldo introductorio con reparto adaptado, recuperación y conservación del plan del entrenador; sin cargas inventadas.
+- [x] Enviar zonas/músculos del catálogo; revisar frecuencia, series previstas y recuperación sobre el calendario real o identificarlo como sugerido.
+- [x] Excluir movilidad del recuento de fuerza y mostrar carencias del catálogo sin certificar cobertura muscular completa.
+- [x] Comparar nutrientes previstos con metas, porciones y extras; guardia nutricional cuando el límite impide un déficit estimado.
+- [x] Guardias IA de inventario operativo, cobertura, volumen y conservación del plan del entrenador; excluir plantillas de su cuota.
+- [ ] Revisión profesional de rutinas completas por patrones/objetivos, cargas/progresión individuales y menús más allá de macronutrientes.
+- [ ] Completar inventario operativo y revisar técnica de las demostraciones; prueba física en teléfono. Esta revisión no cierra esos pendientes.

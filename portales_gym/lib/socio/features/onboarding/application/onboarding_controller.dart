@@ -1,6 +1,5 @@
 import '../../nutrition/nutrition_extras.dart';
 import '../../../../core/repositories/nutrition_extras_repository.dart';
-import '../../../../core/domain/services/nutrition_calculator.dart';
 
 import 'dart:async';
 
@@ -64,10 +63,16 @@ class OnboardingController extends AsyncNotifier<OnboardingState> {
           );
         }
       }
-      draft = draft.change('review_mode', true).change('workflow_version', 2);
+      draft = draft
+          .change('review_mode', true)
+          .change('workflow_version', 2)
+          .change('activity_choice_required', true);
       if (draft.step == 13) draft = draft.atStep(1);
     } else if (draft.answers.isEmpty) {
-      draft = draft.change('workflow_version', 2).change('pantry_strict', true);
+      draft = draft
+          .change('workflow_version', 2)
+          .change('pantry_strict', true)
+          .change('activity_choice_required', true);
     }
     return OnboardingState(draft: draft);
   }
@@ -76,14 +81,6 @@ class OnboardingController extends AsyncNotifier<OnboardingState> {
     final current = state.value;
     if (current == null || current.saving) return;
     var draft = current.draft.change(key, value);
-    if (key == 'days_per_week' &&
-        draft.answers['activity_manual'] != true &&
-        draft.number(key) != null) {
-      draft = draft.change(
-        'activity_factor',
-        NutritionCalculator.suggestedActivity(draft.number(key)!.toInt()),
-      );
-    }
     if (key == 'activity_factor') draft = draft.change('activity_manual', true);
     if (key == 'days_per_week' || key == 'training_schedule') {
       draft = draft.change('workflow_version', 2);
