@@ -62,6 +62,7 @@ Future<void> _mount(
   FakeProgressRepository repo, {
   double textScale = 1,
   Future<Uint8List?> Function()? picker,
+  Future<Uint8List?> Function()? camera,
 }) async {
   phoneView(tester, textScale: textScale);
   await tester.pumpWidget(
@@ -73,6 +74,7 @@ Future<void> _mount(
         progressPhotoPickerProvider.overrideWithValue(
           picker ?? () async => Uint8List.fromList([1, 2, 3]),
         ),
+        if (camera != null) progressCameraPickerProvider.overrideWithValue(camera),
         identidadSesionProvider.overrideWith((_) => Stream.value('member-a')),
         memberContextProvider.overrideWith((_) async => _member),
         clockProvider.overrideWithValue(
@@ -178,6 +180,22 @@ void main() {
     await tester.tap(find.widgetWithText(FilledButton, 'Borrar'));
     await tester.pumpAndSettle();
     expect(repo.deletedPhotos.single.id, 'p1');
+  });
+
+  testWidgets('tomar foto con la cámara guarda; si falla, avisa del permiso', (
+    tester,
+  ) async {
+    final repo = FakeProgressRepository(initial: _history);
+    await _mount(tester, repo, camera: () async => Uint8List.fromList([9]));
+    await _tap(tester, find.text('Tomar foto'));
+    expect(repo.added.single, [9]);
+    expect(find.text('Foto guardada de forma privada.'), findsOneWidget);
+
+    final failing = FakeProgressRepository(initial: _history);
+    await _mount(tester, failing, camera: () async => throw Exception('sin permiso'));
+    await _tap(tester, find.text('Tomar foto'));
+    expect(failing.added, isEmpty);
+    expect(find.textContaining('No se pudo abrir la cámara'), findsOneWidget);
   });
 
   testWidgets('límite de fotos, cancelación y errores del servidor', (

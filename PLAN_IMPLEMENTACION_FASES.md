@@ -547,7 +547,7 @@ P2 — calidad
 - [ ] Pruebas `integration_test` del flujo QR → login → consentimiento → cuestionario.
 - [ ] Unificar ID de paquete Android/iOS antes de registrarlos en tiendas.
 P3 — producto
-- [ ] Foto de progreso con cámara (hoy solo galería).
+- [x] Foto de progreso con cámara (botón «Tomar foto» con `image_picker`, dependencia autorizada el 15/11; falta probar permisos en teléfono real).
 - [ ] Cerrar inventario de máquinas y filtrar catálogo IA por equipos aprobados.
 - [ ] Medir arranque/fluidez en gama baja real.
 - [x] Bloquear o soportar orientación horizontal también en Android.

@@ -2,6 +2,7 @@ import 'dart:typed_data';
 
 import 'package:file_picker/file_picker.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:image_picker/image_picker.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 
 import '../../../core/errors/failure.dart';
@@ -51,6 +52,19 @@ final photoCompressorProvider = Provider<PhotoCompressor>(
 final progressPhotoPickerProvider = Provider<Future<Uint8List?> Function()>(
   (_) => () async {
     final file = await FilePicker.pickFile(type: FileType.image);
+    return file?.readAsBytes();
+  },
+);
+
+/// Abre la cámara y devuelve los bytes de la foto, o `null` si se cancela.
+/// Sin permiso o sin cámara lanza una excepción que la vista traduce a texto.
+final progressCameraPickerProvider = Provider<Future<Uint8List?> Function()>(
+  (_) => () async {
+    final file = await ImagePicker().pickImage(
+      source: ImageSource.camera,
+      maxWidth: 2048,
+      maxHeight: 2048,
+    );
     return file?.readAsBytes();
   },
 );

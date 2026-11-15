@@ -20,14 +20,16 @@ class _ProgressPhotosPanelState extends ConsumerState<ProgressPhotosPanel> {
   bool _busy = false;
   String? _error, _message;
 
-  Future<void> _add() async {
+  Future<void> _add({bool camera = false}) async {
     setState(() {
       _busy = true;
       _error = _message = null;
     });
     final String? problem;
     try {
-      final picked = await ref.read(progressPhotoPickerProvider)();
+      final picked = await ref.read(
+        camera ? progressCameraPickerProvider : progressPhotoPickerProvider,
+      )();
       if (picked == null) {
         if (mounted) setState(() => _busy = false);
         return;
@@ -48,7 +50,9 @@ class _ProgressPhotosPanelState extends ConsumerState<ProgressPhotosPanel> {
       if (mounted) {
         setState(() {
           _busy = false;
-          _error = 'No se pudo abrir la galería.';
+          _error = camera
+              ? 'No se pudo abrir la cámara. Revisa el permiso en Ajustes.'
+              : 'No se pudo abrir la galería.';
         });
       }
       return;
@@ -192,9 +196,15 @@ class _ProgressPhotosPanelState extends ConsumerState<ProgressPhotosPanel> {
             if (_message != null) ...[const SizedBox(height: 8), Text(_message!)],
             const SizedBox(height: 12),
             OutlinedButton.icon(
+              onPressed: canAdd ? () => _add(camera: true) : null,
+              icon: const Icon(Icons.photo_camera_outlined),
+              label: Text(_busy ? 'Procesando…' : 'Tomar foto'),
+            ),
+            const SizedBox(height: 8),
+            OutlinedButton.icon(
               onPressed: canAdd ? _add : null,
               icon: const Icon(Icons.add_photo_alternate_outlined),
-              label: Text(_busy ? 'Procesando…' : 'Agregar foto de la galería'),
+              label: const Text('Agregar foto de la galería'),
             ),
           ],
         ),

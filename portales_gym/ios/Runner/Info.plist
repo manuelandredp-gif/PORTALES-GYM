@@ -27,7 +27,7 @@
 		<key>LSRequiresIPhoneOS</key>
 		<true/>
 		<key>NSCameraUsageDescription</key>
-		<string>La cámara permite leer el QR de las máquinas y registrar tu asistencia en el gimnasio.</string>
+		<string>La cámara permite leer el QR de las máquinas, registrar tu asistencia y tomar tus fotos de progreso, que se guardan de forma privada.</string>
 		<key>UIApplicationSceneManifest</key>
 		<dict>
 			<key>UIApplicationSupportsMultipleScenes</key>
