@@ -50,8 +50,9 @@ abstract final class ProgressiveOverloadService {
     // (Infinity rompía el redondeo a 0.5) y negativos (un peso < 0 no tiene
     // sentido). Cualquiera de esos casos se trata como 0.
     final validKg = (currentKg.isFinite && currentKg > 0) ? currentKg : 0.0;
-    final completedSets =
-        sets.where((s) => s.done && s.rpe != null && s.rpe!.isNotEmpty).toList();
+    final completedSets = sets
+        .where((s) => s.done && s.rpe != null && s.rpe!.isNotEmpty)
+        .toList();
 
     if (completedSets.isEmpty) {
       final paso = validKg * 0.04;
@@ -90,7 +91,8 @@ abstract final class ProgressiveOverloadService {
     final crudo = validKg * 0.025;
     final next = _aMedioKilo(validKg + (crudo < 2.5 ? 2.5 : crudo));
     return ProgresionResultado(
-      recommendationText: 'Buen ritmo constante. Próximo objetivo: ${_num(next)} kg.',
+      recommendationText:
+          'Buen ritmo constante. Próximo objetivo: ${_num(next)} kg.',
       nextWeightKg: next,
       action: ProgresionAccion.aumentar,
     );

@@ -44,5 +44,9 @@ app.*.map.json
 /android/app/profile
 /android/app/release
 
+# Firebase credentials (do not commit)
+**/google-services.json
+**/GoogleService-Info.plist
+
 # Widget Preview related
 .widget_preview/

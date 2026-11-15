@@ -1,0 +1,33 @@
+{
+  "encoder": "cwebp 1.6.0",
+  "options": [
+    "-lossless",
+    "-exact",
+    "-m",
+    "6",
+    "-q",
+    "100",
+    "-mt"
+  ],
+  "reference": "https://developers.google.com/speed/webp/docs/cwebp",
+  "atlases": [
+    {
+      "atlas": 1,
+      "width": 1374,
+      "height": 1145,
+      "original_bytes": 2123147,
+      "optimized_bytes": 1478980,
+      "rgba_sha256": "24fc8a7e8584d139ee962754b447a1df9df38b1f3afea72468cbefdf4f3bf3f1",
+      "exact_rgba": true
+    },
+    {
+      "atlas": 2,
+      "width": 1536,
+      "height": 1024,
+      "original_bytes": 2690520,
+      "optimized_bytes": 1887278,
+      "rgba_sha256": "a7a23bea40d292485609dbe762c6f23b0f583b444a2ec482d8074eda8dcf0dfd",
+      "exact_rgba": true
+    }
+  ]
+}

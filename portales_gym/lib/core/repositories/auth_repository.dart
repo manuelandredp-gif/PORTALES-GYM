@@ -6,6 +6,7 @@ import '../errors/result.dart';
 abstract interface class AuthRepository {
   /// Identidad estable para descartar datos de una cuenta anterior.
   String? get userId;
+
   /// Correo del socio con sesión activa, o `null` si no hay sesión.
   String? get correoActual;
 

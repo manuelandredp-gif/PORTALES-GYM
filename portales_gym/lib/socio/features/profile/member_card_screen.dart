@@ -269,7 +269,8 @@ class MemberCardQr extends StatelessWidget {
       : Column(
           children: [
             Semantics(
-              label: 'QR de identificación de ${data.member.name} en ${data.member.gymName}',
+              label:
+                  'QR de identificación de ${data.member.name} en ${data.member.gymName}',
               image: true,
               child: ExcludeSemantics(
                 child: DecoratedBox(

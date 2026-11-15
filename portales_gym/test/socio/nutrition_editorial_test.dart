@@ -47,6 +47,12 @@ void main() {
       expect(ingredientArt('Pescado bonito fresco (músculo claro)'), 5);
       expect(ingredientArt('Almendras'), 21);
       expect(ingredientArt('Ingrediente desconocido'), isNull);
+      expect(ingredientArt('papaya, papas amarillas'), 11);
+      expect(ingredientArt('Superarroz y arroz blanco'), 8);
+      expect(ingredientArt('Superarroz'), isNull);
+      expect(ingredientArt('Arrozzz'), isNull);
+      expect(ingredientArt('Ajoss'), isNull);
+      expect(ingredientArt('Ajoss y ajo'), 42);
     },
   );
   test(

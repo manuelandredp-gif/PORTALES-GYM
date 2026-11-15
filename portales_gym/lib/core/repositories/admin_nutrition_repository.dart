@@ -30,16 +30,16 @@ class RecetaGimnasio {
   final bool habilitada;
 
   RecetaGimnasio copiarCon({bool? habilitada}) => RecetaGimnasio(
-        id: id,
-        nombre: nombre,
-        tiposComida: tiposComida,
-        kcal: kcal,
-        proteinaG: proteinaG,
-        carbohidratosG: carbohidratosG,
-        grasaG: grasaG,
-        nutrientesCompletos: nutrientesCompletos,
-        habilitada: habilitada ?? this.habilitada,
-      );
+    id: id,
+    nombre: nombre,
+    tiposComida: tiposComida,
+    kcal: kcal,
+    proteinaG: proteinaG,
+    carbohidratosG: carbohidratosG,
+    grasaG: grasaG,
+    nutrientesCompletos: nutrientesCompletos,
+    habilitada: habilitada ?? this.habilitada,
+  );
 }
 
 /// Una política nutricional global (versionada) que el gimnasio puede elegir.
@@ -79,7 +79,10 @@ abstract interface class AdminNutritionRepository {
   Future<Result<NutricionAdminDatos>> cargar();
 
   /// Habilita o deshabilita una receta para este gimnasio (owner/admin).
-  Future<Result<void>> habilitarReceta(String recetaId, {required bool habilitada});
+  Future<Result<void>> habilitarReceta(
+    String recetaId, {
+    required bool habilitada,
+  });
 
   /// Fija la política nutricional vigente del gimnasio (owner/admin).
   Future<Result<void>> fijarPolitica(String politicaId);

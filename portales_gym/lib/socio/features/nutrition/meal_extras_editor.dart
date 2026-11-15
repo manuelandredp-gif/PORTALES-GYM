@@ -224,13 +224,39 @@ class _ExtraFoodPicker extends StatefulWidget {
 }
 
 class _ExtraFoodPickerState extends State<_ExtraFoodPicker> {
+  late List<({ExtraFood food, String name})> _entries;
+  late List<ExtraFood> _foods;
   String _query = '';
   @override
+  void initState() {
+    super.initState();
+    _indexFoods();
+  }
+
+  @override
+  void didUpdateWidget(covariant _ExtraFoodPicker oldWidget) {
+    super.didUpdateWidget(oldWidget);
+    if (!identical(oldWidget.foods, widget.foods)) _indexFoods();
+  }
+
+  void _indexFoods() {
+    _entries = [
+      for (final food in widget.foods)
+        (food: food, name: pantrySearchText(food.name)),
+    ];
+    _filterFoods(_query);
+  }
+
+  void _filterFoods(String value) {
+    _query = pantrySearchText(value);
+    _foods = [
+      for (final row in _entries)
+        if (row.name.contains(_query)) row.food,
+    ];
+  }
+
+  @override
   Widget build(BuildContext context) {
-    final query = pantrySearchText(_query);
-    final foods = widget.foods
-        .where((f) => pantrySearchText(f.name).contains(query))
-        .toList();
     final inset = MediaQuery.viewInsetsOf(context).bottom;
     final available = MediaQuery.sizeOf(context).height - inset;
     return Padding(
@@ -259,14 +285,14 @@ class _ExtraFoodPickerState extends State<_ExtraFoodPicker> {
                 ),
                 textInputAction: TextInputAction.search,
                 onSubmitted: (_) => FocusScope.of(context).unfocus(),
-                onChanged: (value) => setState(() => _query = value),
+                onChanged: (value) => setState(() => _filterFoods(value)),
               ),
               const SizedBox(height: 12),
               Expanded(
                 child: ListView.builder(
-                  itemCount: foods.length,
+                  itemCount: _foods.length,
                   itemBuilder: (context, index) {
-                    final food = foods[index];
+                    final food = _foods[index];
                     return ListTile(
                       title: Text(food.name),
                       subtitle: Text(

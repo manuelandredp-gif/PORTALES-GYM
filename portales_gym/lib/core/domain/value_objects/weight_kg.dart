@@ -11,7 +11,9 @@ class WeightKg {
   factory WeightKg(num value) {
     final n = value.toDouble();
     if (n.isNaN) {
-      throw ArgumentError('El peso debe ser un número válido. Recibido: $value');
+      throw ArgumentError(
+        'El peso debe ser un número válido. Recibido: $value',
+      );
     }
     if (n < minKg || n > maxKg) {
       throw ArgumentError(

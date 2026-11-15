@@ -93,15 +93,17 @@ abstract final class BarbellPlateCalculator {
         final color = plate >= 20
             ? '#F2D307'
             : plate >= 10
-                ? '#38E1FF'
-                : '#8a8a90';
+            ? '#38E1FF'
+            : '#8a8a90';
         final altura = (38 + plate * 2.6).round();
-        platesPerSide.add(GrupoDiscos(
-          plate: plate,
-          count: count,
-          color: color,
-          stack: List<int>.filled(count, altura),
-        ));
+        platesPerSide.add(
+          GrupoDiscos(
+            plate: plate,
+            count: count,
+            color: color,
+            stack: List<int>.filled(count, altura),
+          ),
+        );
       }
     }
 

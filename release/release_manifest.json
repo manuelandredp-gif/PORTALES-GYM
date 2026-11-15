@@ -19,7 +19,8 @@
       20261110,
       20261111,
       20261112,
-      20261114
+      20261114,
+      20261115
     ],
     "note": "Los APK locales usan firma debug y códigos 2026xxxx (+1000/+2000 por ABI). Registrar aquí cada subida real a Play/TestFlight."
   },

@@ -1,0 +1,25 @@
+{
+  "environment": "Windows Dart AOT, not a phone/frame benchmark",
+  "samples": 9,
+  "statistic": "median microseconds after 3 warmups",
+  "ingredient_names_equal": 8689,
+  "pantry_searches_equal": 192,
+  "ingredients": {
+    "before_us": 1251039,
+    "after_us": 122554,
+    "speedup": 10.208063384304062
+  },
+  "pantry": {
+    "before_us": 118415,
+    "after_us": 17843,
+    "speedup": 6.636496104915093,
+    "index_build_us": 4594
+  },
+  "checksum": 3580176,
+  "baseline_commit": "41f84d9",
+  "dart": "3.13.5",
+  "foods": 1125,
+  "recipe_ingredient_rows": 7564,
+  "baseline_food_art_sha256": "2c065829a67b4eefb89c384e6b41ad6815c9519ec7bf15fbd1da4ae32adb2950",
+  "baseline_pantry_sha256": "645743dc0f341c2b603aa6d422c7418a9d07f1b05783d35287a1bed2f4a1ee69"
+}

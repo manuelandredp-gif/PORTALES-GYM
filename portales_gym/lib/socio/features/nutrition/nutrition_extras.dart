@@ -42,10 +42,10 @@ final mealExtrasProvider = FutureProvider.autoDispose
       if (repo == null) return [];
       return _value(await repo.mealExtras(start));
     }, retry: (_, _) => null);
-final pantryFoodIndexProvider = Provider<AsyncValue<List<PantryFood>>>(
+final pantryFoodIndexProvider = Provider<AsyncValue<PantrySearchIndex>>(
   (ref) => ref
       .watch(pantryFoodsProvider)
-      .whenData((rows) => List.unmodifiable(rows.map(PantryFood.fromJson))),
+      .whenData((rows) => PantrySearchIndex(rows.map(PantryFood.fromJson))),
 );
 final pantrySearchProvider = Provider.autoDispose
     .family<
@@ -55,12 +55,8 @@ final pantrySearchProvider = Provider.autoDispose
       (ref, filter) => ref
           .watch(pantryFoodIndexProvider)
           .whenData(
-            (foods) => PantrySearchResult(
-              foods,
-              filter.query,
-              filter.group,
-              filter.selected,
-            ),
+            (index) =>
+                index.search(filter.query, filter.group, filter.selected),
           ),
     );
 final weightHistoryProvider = FutureProvider<List<Map<String, dynamic>>>((

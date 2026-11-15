@@ -14,15 +14,15 @@ sealed class Result<T> {
 
   /// El valor si fue éxito; `null` si fue fallo.
   T? get valorOnull => switch (this) {
-        Exito<T>(:final valor) => valor,
-        Fallo<T>() => null,
-      };
+    Exito<T>(:final valor) => valor,
+    Fallo<T>() => null,
+  };
 
   /// El fallo si lo hubo; `null` si fue éxito.
   Failure? get falloOnull => switch (this) {
-        Exito<T>() => null,
-        Fallo<T>(:final failure) => failure,
-      };
+    Exito<T>() => null,
+    Fallo<T>(:final failure) => failure,
+  };
 }
 
 class Exito<T> extends Result<T> {

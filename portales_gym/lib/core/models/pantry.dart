@@ -43,24 +43,39 @@ class PantrySearchResult {
     String query,
     String group,
     String? selected,
-  ) {
-    final ids = selected?.split(',').toSet();
-    final terms = pantrySearchText(query).split(RegExp(r'\s+'));
-    return PantrySearchResult._(
-      List.unmodifiable(all.map((f) => f.group).toSet()),
-      all.length,
-      List.unmodifiable(
-        all.where(
-          (food) =>
-              (group.isEmpty || food.group == group) &&
-              (ids == null || ids.contains(food.id)) &&
-              terms.every((term) => pantrySearchText(food.name).contains(term)),
-        ),
-      ),
-    );
-  }
+  ) => PantrySearchIndex(all).search(query, group, selected);
   const PantrySearchResult._(this.groups, this.total, this.foods);
   final List<String> groups;
   final List<PantryFood> foods;
   final int total;
+}
+
+/// Immutable catalog snapshot: normalize names once, not once per search term.
+class PantrySearchIndex {
+  PantrySearchIndex(Iterable<PantryFood> foods)
+    : _entries = List.unmodifiable(
+        foods.map((food) => (food: food, name: pantrySearchText(food.name))),
+      ) {
+    groups = List.unmodifiable(_entries.map((row) => row.food.group).toSet());
+  }
+
+  static final _spaces = RegExp(r'\s+');
+  final List<({PantryFood food, String name})> _entries;
+  late final List<String> groups;
+
+  PantrySearchResult search(String query, String group, String? selected) {
+    final ids = selected?.split(',').toSet();
+    final terms = pantrySearchText(query).split(_spaces);
+    return PantrySearchResult._(
+      groups,
+      _entries.length,
+      List.unmodifiable([
+        for (final row in _entries)
+          if ((group.isEmpty || row.food.group == group) &&
+              (ids == null || ids.contains(row.food.id)) &&
+              terms.every(row.name.contains))
+            row.food,
+      ]),
+    );
+  }
 }
