@@ -1,14 +1,16 @@
 # Optimización conservando funciones y calidad — 15/11/2026
 
 Base: `41f84d9` y los APK del 14/11. Trabajo iniciado la noche del 14/11;
-compilación final del 15/11, contador base `20261115`, firma de pruebas existente.
+compilación final del 15/11, contador base `20261116`, firma de pruebas existente.
+La compilación preliminar usó `20261115`; la revisión final incorpora también el
+ajuste concurrente de plataforma y verifica `android:allowBackup="false"`.
 
 ## Resultado
 
 | Instalador | Antes (bytes) | Después (bytes) | Ahorro |
 |---|---:|---:|---:|
-| ARM64 | 96.431.991 | 94.984.589 | 1.447.402 bytes |
-| ARM32 | 92.170.735 | 90.723.333 | 1.447.402 bytes |
+| ARM64 | 96.431.991 | 94.984.633 | 1.447.358 bytes |
+| ARM32 | 92.170.735 | 90.723.381 | 1.447.354 bytes |
 
 ARM64 queda en 90,58 MiB y ARM32 en 86,52 MiB. El tamaño del instalador no
 representa necesariamente el espacio total utilizado al instalarlo.
@@ -65,10 +67,12 @@ verificación repetible: `python scripts/audit_nutrition_atlases.py`.
 
 No se añaden dependencias ni se cambia el SDK. No se alteran recetas, calorías,
 cuentas, planes ni backend. Se conservan los nueve archivos locales anteriores.
-Otros cambios concurrentes de CI/iOS/validación y el ajuste de AndroidManifest
-posterior a esta compilación se dejan fuera de este commit y de su validación;
-no se sobrescriben ni se presentan como parte de esta optimización.
+Se preservaron los cambios concurrentes de CI/iOS/validación. Una segunda
+compilación incorpora el AndroidManifest definitivo, cuyo ajuste llegó durante
+el primer build. Se verifican sus 2.736 archivos de fuente/recursos contra la
+instantánea `3748007` y el respaldo desactivado dentro del APK. No se atribuye a
+esta tarea una validación de iOS o del backend por esos cambios concurrentes.
 
 Los APK auditados y sus SHA-256 se registran en
-`outputs/portales-gym-2026-11-15-optimizada-entrega.json` del workspace de entrega.
+`outputs/portales-gym-2026-11-15-optimizada-r2-entrega.json` del workspace de entrega.
 La prueba de instalación y rendimiento en teléfono físico continúa pendiente.
