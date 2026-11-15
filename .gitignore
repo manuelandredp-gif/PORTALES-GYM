@@ -47,3 +47,6 @@ __pycache__/
 # Capturas de pantalla y reportes generados (PDF, PNG)
 capturas/
 reportes/
+
+# Borradores de trabajo (no versionar)
+work/

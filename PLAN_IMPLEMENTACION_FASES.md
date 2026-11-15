@@ -517,3 +517,38 @@ Las fases completas siguen abiertas. Ver ENTREGA_INTEGRACION_LOCAL_2026_11_02.tx
 - [x] Favoritos existentes y copia de receta con cantidades de la porción indicada; catálogo perezoso adaptable y filtros conservados.
 - [x] Verificación visual a 390 px, 320 px/texto 200 % y 1080 px; análisis limpio y 469 pruebas Flutter completas.
 - [ ] Prueba de instalación y navegación del nuevo diseño en teléfono físico.
+
+### Segunda optimización — 15/11/2026
+
+- [x] Medir APK por grupos y comprimir ambos atlas sin pérdida de resolución ni RGBA; conservar PNG fuera del paquete.
+- [x] Eliminar regex repetidas de ilustraciones, normalizar despensa una vez por catálogo y reutilizar búsqueda de extras entre reconstrucciones.
+- [x] Diferir lista de compras hasta su apertura, conservando cantidades, selección y estados de pesado.
+- [x] Comparar resultados con la versión anterior: 8.689 nombres y 192 búsquedas; medir ambas implementaciones en Dart AOT sobre Windows.
+- [x] Análisis limpio, 471 pruebas, cinco capturas y auditoría nativa de ARM64/ARM32; todas las fotos/vídeos anteriores conservados.
+- [ ] Medir memoria, arranque y fotogramas en modo profile sobre celular físico.
+
+### Plan de mejoras — auditoría Android/iOS y seguridad (15/11/2026)
+P0 — desbloquear el lanzamiento
+- [ ] Primera compilación iOS en Codemagic (sin Podfile versionado; confirmar iOS mínimo del escáner QR). Requiere cuentas Apple Developer y Codemagic.
+- [ ] Firebase iOS: `GoogleService-Info.plist`, llave APNs y credencial FCM del servidor; sin esto no hay push real.
+- [ ] Prueba física Android + iPhone: QR, cámara, vídeos, push, modo avión, reanudación.
+- [ ] Firma de producción: keystore de subida Android y `aps-environment=production`.
+P1 — seguridad y robustez
+- [ ] Restringir CORS de las Edge Functions a los dominios del panel/app (hoy `*`).
+- [ ] pgTAP contra Supabase real en el CI (hoy solo PGlite).
+- [ ] Revisión a fondo de `alta-socio` / `reserve_member_invitation` (permisos del actor, reservas huérfanas).
+- [ ] Rate limit en `alta-socio` y `machine_by_qr`.
+- [ ] Actualizar las 40 dependencias atrasadas por tandas (requiere autorización expresa).
+- [ ] Sentry con DSN real en producción.
+P2 — calidad
+- [ ] Decidir qué versionar de `work/`, `art_sources/` y atlas; commit de lo pendiente.
+- [ ] Mover el historial de entregas de `CONTEXTO.md` a `docs/historial/`.
+- [ ] Evaluar descarga bajo demanda de fotos de recetas (APK ~96 MiB por ABI).
+- [ ] Pruebas `integration_test` del flujo QR → login → consentimiento → cuestionario.
+- [ ] Unificar ID de paquete Android/iOS antes de registrarlos en tiendas.
+P3 — producto
+- [ ] Foto de progreso con cámara (hoy solo galería).
+- [ ] Cerrar inventario de máquinas y filtrar catálogo IA por equipos aprobados.
+- [ ] Medir arranque/fluidez en gama baja real.
+- [ ] Bloquear o soportar orientación horizontal también en Android.
+Hecho en esta auditoría: [x] entitlements de push y `remote-notification` en iOS; [x] iPhone solo vertical; [x] `allowBackup=false` en Android; [x] prueba de validación de rutinas en el CI.
