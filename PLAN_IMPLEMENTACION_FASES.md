@@ -534,15 +534,15 @@ P0 — desbloquear el lanzamiento
 - [ ] Prueba física Android + iPhone: QR, cámara, vídeos, push, modo avión, reanudación.
 - [ ] Firma de producción: keystore de subida Android y `aps-environment=production`.
 P1 — seguridad y robustez
-- [ ] Restringir CORS de las Edge Functions a los dominios del panel/app (hoy `*`).
+- [x] Restringir CORS de las Edge Functions a los dominios del panel/app (hoy `*`). Hecho: variable `ALLOWED_ORIGIN`; falta definirla con el dominio real al desplegar.
 - [ ] pgTAP contra Supabase real en el CI (hoy solo PGlite).
-- [ ] Revisión a fondo de `alta-socio` / `reserve_member_invitation` (permisos del actor, reservas huérfanas).
+- [x] Revisión a fondo de `alta-socio` / `reserve_member_invitation` (permisos del actor, reservas huérfanas). Revisado: sin fallo de autorización; queda abierta la reserva `reserved` sin caducidad si la Edge cae antes de llamar a Auth.
 - [ ] Rate limit en `alta-socio` y `machine_by_qr`.
 - [ ] Actualizar las 40 dependencias atrasadas por tandas (requiere autorización expresa).
 - [ ] Sentry con DSN real en producción.
 P2 — calidad
-- [ ] Decidir qué versionar de `work/`, `art_sources/` y atlas; commit de lo pendiente.
-- [ ] Mover el historial de entregas de `CONTEXTO.md` a `docs/historial/`.
+- [x] Decidir qué versionar de `work/`, `art_sources/` y atlas; commit de lo pendiente.
+- [x] Mover el historial de entregas de `CONTEXTO.md` a `docs/historial/`.
 - [ ] Evaluar descarga bajo demanda de fotos de recetas (APK ~96 MiB por ABI).
 - [ ] Pruebas `integration_test` del flujo QR → login → consentimiento → cuestionario.
 - [ ] Unificar ID de paquete Android/iOS antes de registrarlos en tiendas.
@@ -550,5 +550,5 @@ P3 — producto
 - [ ] Foto de progreso con cámara (hoy solo galería).
 - [ ] Cerrar inventario de máquinas y filtrar catálogo IA por equipos aprobados.
 - [ ] Medir arranque/fluidez en gama baja real.
-- [ ] Bloquear o soportar orientación horizontal también en Android.
+- [x] Bloquear o soportar orientación horizontal también en Android.
 Hecho en esta auditoría: [x] entitlements de push y `remote-notification` en iOS; [x] iPhone solo vertical; [x] `allowBackup=false` en Android; [x] prueba de validación de rutinas en el CI.
