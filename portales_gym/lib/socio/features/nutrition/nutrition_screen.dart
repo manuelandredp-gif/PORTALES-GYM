@@ -1,8 +1,12 @@
 import 'meal_completion.dart';
 import 'shopping_list.dart';
 import 'recipe_photo.dart';
-import 'recipe_photo_credits.dart';
-import 'recipe_ingredient_row.dart';
+import 'recipe_preparation.dart';
+import 'nutrition_design.dart';
+import 'recipe_actions.dart';
+import 'recipe_presentation.dart';
+import 'favorite_button.dart';
+export 'recipe_preparation.dart' show RecipePreparation, RecipeTitle;
 import 'meal_extras_editor.dart';
 import 'nutrition_extras.dart';
 import '../../../core/models/meal_extra.dart';
@@ -49,208 +53,212 @@ class _NutritionScreenState extends ConsumerState<NutritionScreen> {
   }
 
   @override
-  Widget build(BuildContext context) => ref
-      .watch(nutritionControllerProvider)
-      .when(
-        loading: () => const Center(child: CircularProgressIndicator()),
-        error: (error, _) => MobilePage(
-          children: [
-            const SizedBox(height: 24),
-            const MobileHeading(
-              title: 'Tu alimentación',
-              description: 'Consulta tu plan y las recetas de tu gimnasio.',
-            ),
-            MobileFeaturePanel(
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.stretch,
-                children: [
-                  CajaError(
-                    mensaje: error is Failure
-                        ? error.mensaje
-                        : 'No pudimos cargar tus comidas.',
-                  ),
-                  const SizedBox(height: 16),
-                  FilledButton(
-                    onPressed: () =>
-                        ref.invalidate(nutritionControllerProvider),
-                    child: const Text('Reintentar'),
-                  ),
-                  TextButton(
-                    onPressed: () => context.push('/recetas'),
-                    child: const Text('Explorar recetas'),
-                  ),
-                ],
-              ),
-            ),
-          ],
-        ),
-        data: (state) {
-          final selectedDate = _date;
-          final start = nutritionDateKey(nutritionWeekStart(selectedDate));
-          final additions = state.plan == null
-              ? null
-              : ref.watch(mealExtrasProvider(start));
-          if (additions?.isLoading == true) {
-            return const Center(child: CircularProgressIndicator());
-          }
-          if (additions?.hasError == true) {
-            return _ExtrasLoadError(
-              onRetry: () => ref.invalidate(mealExtrasProvider(start)),
-            );
-          }
-          final plan = state.plan == null
-              ? null
-              : personalPlanForDate(
-                  state.plan!,
-                  selectedDate,
-                  additions?.value ?? [],
-                );
-          final day = state.plan?.day(selectedDate.weekday);
-          return MobilePage(
-            children: [
-              Row(
-                children: [
-                  Expanded(
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        Text(
-                          ref.watch(memberContextProvider).value?.gymName ??
-                              'Portales Gym',
-                          style: Theme.of(context).textTheme.labelSmall,
-                        ),
-                        Text(
-                          'Tu alimentación',
-                          style: Theme.of(context).textTheme.titleLarge,
-                        ),
-                      ],
-                    ),
-                  ),
-                  Icon(
-                    Icons.auto_awesome,
-                    color: Theme.of(context).colorScheme.primary,
-                    size: 20,
-                  ),
-                  IconButton(
-                    onPressed: _chooseDate,
-                    tooltip: 'Elegir día del plan',
-                    icon: const Icon(Icons.calendar_month_outlined),
-                  ),
-                  IconButton(
-                    onPressed: () => context.push('/despensa'),
-                    tooltip: 'Mis alimentos disponibles',
-                    icon: const Icon(Icons.kitchen_outlined),
-                  ),
-                ],
-              ),
-              Text(
-                '${state.plan?.week.isNotEmpty == true ? 'Plan semanal' : 'Vista del plan vigente'} · ${selectedDate.day}/${selectedDate.month}/${selectedDate.year}',
-                style: Theme.of(context).textTheme.bodySmall,
-              ),
-              const SizedBox(height: 12),
-              _PlanWeek(
-                selected: selectedDate,
-                week: state.plan?.week ?? [],
-                onChanged: (date) => setState(() => _selectedDate = date),
-              ),
-              const SizedBox(height: 12),
-              if (day != null)
-                Text(
-                  day['training'] == true
-                      ? 'Entrenamiento · ${day['slot']}'
-                      : 'Descanso · menos carbohidratos',
+  Widget build(BuildContext context) => NutritionTheme(
+    child: Builder(
+      builder: (context) => ref
+          .watch(nutritionControllerProvider)
+          .when(
+            loading: () => const Center(child: CircularProgressIndicator()),
+            error: (error, _) => NutritionPage(
+              children: [
+                const SizedBox(height: 24),
+                const MobileHeading(
+                  title: 'Tu alimentación',
+                  description: 'Consulta tu plan y las recetas de tu gimnasio.',
                 ),
-              if (state.message != null) Text(state.message!),
-              if (plan == null)
-                const MobileEmptyState(
-                  icon: Icons.restaurant_menu,
-                  title: 'Comer bien, a tu medida',
-                  detail: 'Prepara tu plan con recetas compatibles con tus preferencias y alergias.',
-                ),
-              if (plan != null) ...[
-                NutritionTotals(plan: plan),
-                NutritionPlanReviewPanel(plan: plan),
-                const SizedBox(height: 20),
-                Wrap(
-                  alignment: WrapAlignment.spaceBetween,
-                  crossAxisAlignment: WrapCrossAlignment.center,
-                  spacing: 18,
-                  children: [
-                    Text(
-                      'Tus comidas',
-                      style: Theme.of(context).textTheme.titleLarge,
-                    ),
-                    TextButton(
-                      onPressed: () => context.push('/recetas'),
-                      child: const Text('Ver todas →'),
-                    ),
-                  ],
-                ),
-                const SizedBox(height: 16),
-                for (final meal in plan.meals)
-                  Column(
+                MobileFeaturePanel(
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.stretch,
                     children: [
-                      MealCompletion(
-                        meal: meal,
-                        date: nutritionDateKey(selectedDate),
+                      CajaError(
+                        mensaje: error is Failure
+                            ? error.mensaje
+                            : 'No pudimos cargar tus comidas.',
                       ),
-                      RecipePhotoCard(
-                        recipe: meal.recipe,
-                        detail:
-                            '${meal.kcal.toStringAsFixed(2)} kcal · ${meal.recipe.minutes} min · Ver receta',
-                        caption:
-                            day?['training'] == true && meal.type == 'snack'
-                            ? 'Recuperación después de entrenar · ${day?['slot']}'
-                            : '${_mealName(meal.type)} · Foto ilustrativa',
-                        onTap: () => context.push(
-                          '/nutricion/comida/${meal.id}?date=${nutritionDateKey(selectedDate)}',
-                        ),
+                      const SizedBox(height: 16),
+                      FilledButton(
+                        onPressed: () =>
+                            ref.invalidate(nutritionControllerProvider),
+                        child: const Text('Reintentar'),
+                      ),
+                      TextButton(
+                        onPressed: () => context.push('/recetas'),
+                        child: const Text('Explorar recetas'),
                       ),
                     ],
                   ),
-                ShoppingList(plan: plan),
+                ),
               ],
-              const SizedBox(height: 16),
-              if (plan != null)
-                ExpansionTile(
-                  title: const Text('Objetivos diarios estimados'),
-                  children: [
-                    Text(
-                      '${plan.targetKcal.toStringAsFixed(0)} kcal · P ${plan.targetProtein.toStringAsFixed(0)} g · C ${plan.targetCarbs.toStringAsFixed(0)} g · G ${plan.targetFat.toStringAsFixed(0)} g',
-                    ),
-                  ],
-                ),
-              FilledButton.icon(
-                onPressed: state.busy
-                    ? null
-                    : () => unawaited(
-                        ref
-                            .read(nutritionControllerProvider.notifier)
-                            .generate(),
+            ),
+            data: (state) {
+              final selectedDate = _date;
+              final start = nutritionDateKey(nutritionWeekStart(selectedDate));
+              final additions = state.plan == null
+                  ? null
+                  : ref.watch(mealExtrasProvider(start));
+              if (additions?.isLoading == true) {
+                return const Center(child: CircularProgressIndicator());
+              }
+              if (additions?.hasError == true) {
+                return _ExtrasLoadError(
+                  onRetry: () => ref.invalidate(mealExtrasProvider(start)),
+                );
+              }
+              final plan = state.plan == null
+                  ? null
+                  : personalPlanForDate(
+                      state.plan!,
+                      selectedDate,
+                      additions?.value ?? [],
+                    );
+              final day = state.plan?.day(selectedDate.weekday);
+              return NutritionPage(
+                children: [
+                  Row(
+                    children: [
+                      Expanded(
+                        child: Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            Text(
+                              ref.watch(memberContextProvider).value?.gymName ??
+                                  'Portales Gym',
+                              style: Theme.of(context).textTheme.labelSmall,
+                            ),
+                            Text(
+                              'Tu alimentación',
+                              style: Theme.of(context).textTheme.titleLarge,
+                            ),
+                          ],
+                        ),
                       ),
-                icon: const Icon(Icons.restaurant_menu),
-                label: Text(
-                  state.busy
-                      ? 'Preparando…'
-                      : plan == null
-                      ? 'Preparar mi plan'
-                      : 'Actualizar mi plan',
-                ),
-              ),
-              const SizedBox(height: 16),
-              Text(
-                'Revisa el plan con tu nutricionista.',
-                style: Theme.of(context).textTheme.bodySmall,
-              ),
-              const SizedBox(height: 16),
-              OutlinedButton(
-                onPressed: () => context.push('/recetas'),
-                child: const Text('Explorar recetas y preparación'),
-              ),
-            ],
-          );
-        },
-      );
+                      Icon(
+                        Icons.auto_awesome,
+                        color: Theme.of(context).colorScheme.primary,
+                        size: 20,
+                      ),
+                      IconButton(
+                        onPressed: _chooseDate,
+                        tooltip: 'Elegir día del plan',
+                        icon: const Icon(Icons.calendar_month_outlined),
+                      ),
+                      IconButton(
+                        onPressed: () => context.push('/despensa'),
+                        tooltip: 'Mis alimentos disponibles',
+                        icon: const Icon(Icons.kitchen_outlined),
+                      ),
+                    ],
+                  ),
+                  Text(
+                    '${state.plan?.week.isNotEmpty == true ? 'Plan semanal' : 'Vista del plan vigente'} · ${selectedDate.day}/${selectedDate.month}/${selectedDate.year}',
+                    style: Theme.of(context).textTheme.bodySmall,
+                  ),
+                  const SizedBox(height: 12),
+                  _PlanWeek(
+                    selected: selectedDate,
+                    week: state.plan?.week ?? [],
+                    onChanged: (date) => setState(() => _selectedDate = date),
+                  ),
+                  const SizedBox(height: 12),
+                  if (day != null)
+                    Text(
+                      day['training'] == true
+                          ? 'Entrenamiento · ${day['slot']}'
+                          : 'Descanso · menos carbohidratos',
+                    ),
+                  if (state.message != null) Text(state.message!),
+                  if (plan == null)
+                    const MobileEmptyState(
+                      icon: Icons.restaurant_menu,
+                      title: 'Comer bien, a tu medida',
+                      detail: 'Prepara tu plan con recetas compatibles con tus preferencias y alergias.',
+                    ),
+                  if (plan != null) ...[
+                    NutritionTotals(plan: plan),
+                    NutritionPlanReviewPanel(plan: plan),
+                    const SizedBox(height: 20),
+                    Wrap(
+                      alignment: WrapAlignment.spaceBetween,
+                      crossAxisAlignment: WrapCrossAlignment.center,
+                      spacing: 18,
+                      children: [
+                        Text(
+                          'Tus comidas',
+                          style: Theme.of(context).textTheme.titleLarge,
+                        ),
+                        TextButton(
+                          onPressed: () => context.push('/recetas'),
+                          child: const Text('Ver todas →'),
+                        ),
+                      ],
+                    ),
+                    const SizedBox(height: 16),
+                    for (final meal in plan.meals)
+                      Column(
+                        children: [
+                          MealCompletion(
+                            meal: meal,
+                            date: nutritionDateKey(selectedDate),
+                          ),
+                          RecipePhotoCard(
+                            recipe: meal.recipe,
+                            detail:
+                                '${meal.kcal.toStringAsFixed(2)} kcal · ${meal.recipe.minutes} min · Ver receta',
+                            caption:
+                                day?['training'] == true && meal.type == 'snack'
+                                ? 'Recuperación después de entrenar · ${day?['slot']}'
+                                : '${_mealName(meal.type)} · Foto ilustrativa',
+                            onTap: () => context.push(
+                              '/nutricion/comida/${meal.id}?date=${nutritionDateKey(selectedDate)}',
+                            ),
+                          ),
+                        ],
+                      ),
+                    ShoppingList(plan: plan),
+                  ],
+                  const SizedBox(height: 16),
+                  if (plan != null)
+                    ExpansionTile(
+                      title: const Text('Objetivos diarios estimados'),
+                      children: [
+                        Text(
+                          '${plan.targetKcal.toStringAsFixed(0)} kcal · P ${plan.targetProtein.toStringAsFixed(0)} g · C ${plan.targetCarbs.toStringAsFixed(0)} g · G ${plan.targetFat.toStringAsFixed(0)} g',
+                        ),
+                      ],
+                    ),
+                  FilledButton.icon(
+                    onPressed: state.busy
+                        ? null
+                        : () => unawaited(
+                            ref
+                                .read(nutritionControllerProvider.notifier)
+                                .generate(),
+                          ),
+                    icon: const Icon(Icons.restaurant_menu),
+                    label: Text(
+                      state.busy
+                          ? 'Preparando…'
+                          : plan == null
+                          ? 'Preparar mi plan'
+                          : 'Actualizar mi plan',
+                    ),
+                  ),
+                  const SizedBox(height: 16),
+                  Text(
+                    'Revisa el plan con tu nutricionista.',
+                    style: Theme.of(context).textTheme.bodySmall,
+                  ),
+                  const SizedBox(height: 16),
+                  OutlinedButton(
+                    onPressed: () => context.push('/recetas'),
+                    child: const Text('Explorar recetas y preparación'),
+                  ),
+                ],
+              );
+            },
+          ),
+    ),
+  );
 }
 
 /// El calendario consulta la misma plantilla diaria vigente; no muestra registros de consumo ni planes históricos.
@@ -342,7 +350,7 @@ class NutritionTotals extends StatelessWidget {
   final NutritionPlan plan;
   @override
   Widget build(BuildContext context) =>
-      MobileFeaturePanel(calm: true, child: _NutritionNumbers(plan: plan));
+      NutritionPanel(child: _NutritionNumbers(plan: plan));
 }
 
 class _NutritionNumbers extends StatelessWidget {
@@ -522,138 +530,157 @@ class MealDetailScreen extends ConsumerWidget {
               'America/Lima',
         );
     final start = nutritionDateKey(nutritionWeekStart(selectedDate));
-    return Scaffold(
-      appBar: AppBar(title: const Text('Tu comida')),
-      body: ref
-          .watch(nutritionControllerProvider)
-          .when(
-            loading: () => const Center(child: CircularProgressIndicator()),
-            error: (_, _) =>
-                const Center(child: Text('No se pudo cargar la comida.')),
-            data: (value) {
-              final additions = ref.watch(mealExtrasProvider(start));
-              if (additions.isLoading) {
-                return const Center(child: CircularProgressIndicator());
-              }
-              if (additions.hasError) {
-                return _ExtrasLoadError(
-                  onRetry: () => ref.invalidate(mealExtrasProvider(start)),
-                );
-              }
-              final plan = value.plan == null
-                  ? null
-                  : personalPlanForDate(
-                      value.plan!,
-                      selectedDate,
-                      additions.value ?? [],
+    return NutritionTheme(
+      child: Builder(
+        builder: (context) => Scaffold(
+          appBar: AppBar(title: const Text('Tu comida')),
+          body: ref
+              .watch(nutritionControllerProvider)
+              .when(
+                loading: () => const Center(child: CircularProgressIndicator()),
+                error: (_, _) =>
+                    const Center(child: Text('No se pudo cargar la comida.')),
+                data: (value) {
+                  final additions = ref.watch(mealExtrasProvider(start));
+                  if (additions.isLoading) {
+                    return const Center(child: CircularProgressIndicator());
+                  }
+                  if (additions.hasError) {
+                    return _ExtrasLoadError(
+                      onRetry: () => ref.invalidate(mealExtrasProvider(start)),
                     );
-              final meals =
-                  plan?.meals.where((meal) => meal.id == mealId).toList() ?? [];
-              if (meals.isEmpty) {
-                return const Center(
-                  child: Text('Esta comida ya no pertenece al plan activo.'),
-                );
-              }
-              final meal = meals.first;
-              return MobilePage(
-                children: [
-                  RecipeTitle(name: meal.recipe.name),
-                  Text(
-                    '${meal.kcal.toStringAsFixed(2)} kcal · P ${meal.protein.toStringAsFixed(1)} g · C ${meal.carbs.toStringAsFixed(1)} g · G ${meal.fat.toStringAsFixed(1)} g',
-                  ),
-                  const SizedBox(height: 20),
-                  ExpansionTile(
-                    title: const Text('Ingredientes extra'),
-                    subtitle: Text(
-                      '${meal.extras.length} añadidos · ${nutritionDateKey(selectedDate)}',
-                    ),
-                    leading: const Icon(Icons.add_circle_outline),
-                    children: [
-                      MealExtrasEditor(
-                        key: ValueKey(
-                          '${plan!.id}:$mealId:${nutritionDateKey(selectedDate)}',
-                        ),
-                        meal: meal,
-                        otherMealsKcal: plan.actualKcal - meal.kcal,
-                        targetKcal: plan.targetKcal,
-                        onReload: () {
-                          ref.invalidate(nutritionControllerProvider);
-                          ref.invalidate(mealExtrasProvider(start));
-                        },
-                        onSave: (extras) async {
-                          final uid = ref.read(identidadSesionProvider).value;
-                          final repo = ref.read(
-                            nutritionExtrasRepositoryProvider,
-                          );
-                          if (uid == null || repo == null) {
-                            return const Fallo(SesionNecesaria());
-                          }
-                          final result = await repo.saveMealExtras(
-                            planId: plan.id,
-                            date: nutritionDateKey(selectedDate),
-                            mealId: mealId,
-                            recipeId: meal.recipe.id,
-                            extras: extras,
-                          );
-                          if (!context.mounted) {
-                            return const Fallo(SesionNecesaria());
-                          }
-                          if (ref.read(identidadSesionProvider).value != uid) {
-                            return const Fallo(SesionNecesaria());
-                          }
-                          if (result.esExito) {
-                            ref.invalidate(mealExtrasProvider(start));
-                          }
-                          return result;
-                        },
+                  }
+                  final plan = value.plan == null
+                      ? null
+                      : personalPlanForDate(
+                          value.plan!,
+                          selectedDate,
+                          additions.value ?? [],
+                        );
+                  final meals =
+                      plan?.meals.where((meal) => meal.id == mealId).toList() ??
+                      [];
+                  if (meals.isEmpty) {
+                    return const Center(
+                      child: Text(
+                        'Esta comida ya no pertenece al plan activo.',
                       ),
-                    ],
-                  ),
-                  RecipePreparation(
-                    recipe: meal.recipe,
-                    multiplier: meal.multiplier,
-                  ),
-                  const SizedBox(height: 20),
-                  if (value.message != null) Text(value.message!),
-                  Text(
-                    'Sustituir por una receta compatible',
-                    style: Theme.of(context).textTheme.titleLarge,
-                  ),
-                  ref
-                      .watch(recipeRecommendationsProvider(meal.type))
-                      .when(
-                        loading: () => const LinearProgressIndicator(),
-                        error: (_, _) => const Text(
-                          'No se pudieron cargar las alternativas.',
-                        ),
-                        data: (recipes) => Column(
+                    );
+                  }
+                  final meal = meals.first;
+                  return NutritionPage(
+                    children: [
+                      Row(
+                        mainAxisAlignment: MainAxisAlignment.end,
+                        children: [
+                          FavoriteButton(recipeId: meal.recipe.id),
+                          RecipeShareButton(
+                            data: RecipePresentation(
+                              meal.recipe,
+                              multiplier: meal.multiplier,
+                              meal: meal,
+                            ),
+                          ),
+                        ],
+                      ),
+                      RecipePreparation(
+                        recipe: meal.recipe,
+                        multiplier: meal.multiplier,
+                        meal: meal,
+                        customization: ExpansionTile(
+                          title: const Text('Ingredientes extra'),
+                          subtitle: Text(
+                            '${meal.extras.length} añadidos · ${nutritionDateKey(selectedDate)}',
+                          ),
+                          leading: const Icon(Icons.add_circle_outline),
                           children: [
-                            for (final recipe in recipes.where(
-                              (r) => r.id != meal.recipe.id,
-                            ))
-                              RecipePhotoCard(
-                                recipe: recipe,
-                                detail:
-                                    '${recipe.kcalForPortion(1).toStringAsFixed(2)} kcal por porción base',
-                                caption: 'Sustituir por esta receta · Foto ilustrativa',
-                                onTap: value.busy
-                                    ? null
-                                    : () => unawaited(
-                                        ref
-                                            .read(
-                                              nutritionControllerProvider
-                                                  .notifier,
-                                            )
-                                            .substitute(mealId, recipe.id),
-                                      ),
+                            MealExtrasEditor(
+                              key: ValueKey(
+                                '${plan!.id}:$mealId:${nutritionDateKey(selectedDate)}',
                               ),
+                              meal: meal,
+                              otherMealsKcal: plan.actualKcal - meal.kcal,
+                              targetKcal: plan.targetKcal,
+                              onReload: () {
+                                ref.invalidate(nutritionControllerProvider);
+                                ref.invalidate(mealExtrasProvider(start));
+                              },
+                              onSave: (extras) async {
+                                final uid = ref
+                                    .read(identidadSesionProvider)
+                                    .value;
+                                final repo = ref.read(
+                                  nutritionExtrasRepositoryProvider,
+                                );
+                                if (uid == null || repo == null) {
+                                  return const Fallo(SesionNecesaria());
+                                }
+                                final result = await repo.saveMealExtras(
+                                  planId: plan.id,
+                                  date: nutritionDateKey(selectedDate),
+                                  mealId: mealId,
+                                  recipeId: meal.recipe.id,
+                                  extras: extras,
+                                );
+                                if (!context.mounted) {
+                                  return const Fallo(SesionNecesaria());
+                                }
+                                if (ref.read(identidadSesionProvider).value !=
+                                    uid) {
+                                  return const Fallo(SesionNecesaria());
+                                }
+                                if (result.esExito) {
+                                  ref.invalidate(mealExtrasProvider(start));
+                                }
+                                return result;
+                              },
+                            ),
                           ],
                         ),
                       ),
-                ],
-              );
-            },
-          ),
+                      const SizedBox(height: 20),
+                      if (value.message != null) Text(value.message!),
+                      Text(
+                        'Sustituir por una receta compatible',
+                        style: Theme.of(context).textTheme.titleLarge,
+                      ),
+                      ref
+                          .watch(recipeRecommendationsProvider(meal.type))
+                          .when(
+                            loading: () => const LinearProgressIndicator(),
+                            error: (_, _) => const Text(
+                              'No se pudieron cargar las alternativas.',
+                            ),
+                            data: (recipes) => Column(
+                              children: [
+                                for (final recipe in recipes.where(
+                                  (r) => r.id != meal.recipe.id,
+                                ))
+                                  RecipePhotoCard(
+                                    recipe: recipe,
+                                    detail:
+                                        '${recipe.kcalForPortion(1).toStringAsFixed(2)} kcal por porción base',
+                                    caption: 'Sustituir por esta receta · Foto ilustrativa',
+                                    onTap: value.busy
+                                        ? null
+                                        : () => unawaited(
+                                            ref
+                                                .read(
+                                                  nutritionControllerProvider
+                                                      .notifier,
+                                                )
+                                                .substitute(mealId, recipe.id),
+                                          ),
+                                  ),
+                              ],
+                            ),
+                          ),
+                    ],
+                  );
+                },
+              ),
+        ),
+      ),
     );
   }
 }
@@ -662,73 +689,13 @@ class _ExtrasLoadError extends StatelessWidget {
   const _ExtrasLoadError({required this.onRetry});
   final VoidCallback onRetry;
   @override
-  Widget build(BuildContext context) => MobilePage(
+  Widget build(BuildContext context) => NutritionPage(
     children: [
       const MobileHeading(
         title: 'Tus ingredientes extra',
         description: 'No pudimos comprobar los añadidos de esta semana.',
       ),
       FilledButton(onPressed: onRetry, child: const Text('Reintentar')),
-    ],
-  );
-}
-
-class RecipePreparation extends StatelessWidget {
-  const RecipePreparation({
-    super.key,
-    required this.recipe,
-    this.multiplier = 1,
-  });
-  final Recipe recipe;
-  final double multiplier;
-  @override
-  Widget build(BuildContext context) => Column(
-    crossAxisAlignment: CrossAxisAlignment.start,
-    children: [
-      ClipRRect(
-        borderRadius: BorderRadius.circular(24),
-        child: RecipePhoto(recipe: recipe, height: 220),
-      ),
-      const SizedBox(height: 8),
-      RecipePhotoNotice(recipe: recipe),
-      const SizedBox(height: 24),
-      Text('Ingredientes', style: Theme.of(context).textTheme.titleLarge),
-      for (final ingredient in recipe.ingredients)
-        RecipeIngredientRow(ingredient: ingredient, multiplier: multiplier),
-      if (recipe.ingredients.isNotEmpty) ...[
-        const Divider(),
-        Text(
-          'Receta base en esta porción: ${recipe.kcalForPortion(multiplier).toStringAsFixed(2)} kcal',
-          style: Theme.of(context).textTheme.titleMedium,
-        ),
-        const Text('Suma de los ingredientes mostrados · Fuente: tablas INS'),
-      ],
-      const SizedBox(height: 16),
-      Text('Cómo preparar', style: Theme.of(context).textTheme.titleLarge),
-      for (var i = 0; i < recipe.instructions.length; i++)
-        Card(
-          child: Padding(
-            padding: const EdgeInsets.all(18),
-            child: Row(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                CircleAvatar(
-                  backgroundColor: Theme.of(context).colorScheme.primary,
-                  foregroundColor: Theme.of(context).colorScheme.onPrimary,
-                  child: Text('${i + 1}'),
-                ),
-                const SizedBox(width: 16),
-                Expanded(child: Text(recipe.instructions[i])),
-              ],
-            ),
-          ),
-        ),
-      const SizedBox(height: 16),
-      const Text(
-        'Pesa según el estado indicado: crudo y cocido no son intercambiables. Las kcal son estimaciones; registra el aceite, las salsas y otros ingredientes que añadas.',
-      ),
-      for (final source in recipe.ingredients.map((i) => i.source).toSet())
-        SelectableText(source, style: Theme.of(context).textTheme.bodySmall),
     ],
   );
 }
@@ -740,29 +707,3 @@ String _mealName(String type) => switch (type) {
   'snack' => 'Entre comidas',
   _ => type,
 };
-
-class RecipeTitle extends StatelessWidget {
-  const RecipeTitle({super.key, required this.name});
-  final String name;
-  @override
-  Widget build(BuildContext context) {
-    final split = name.toLowerCase().lastIndexOf('y verduras');
-    if (split < 0) {
-      return Text(name, style: Theme.of(context).textTheme.headlineMedium);
-    }
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.start,
-      children: [
-        Text(
-          name.substring(0, split).trim(),
-          style: Theme.of(context).textTheme.headlineMedium,
-        ),
-        Text(
-          name.substring(split),
-          style: Theme.of(context).textTheme.headlineMedium
-              ?.copyWith(color: Theme.of(context).colorScheme.primary),
-        ),
-      ],
-    );
-  }
-}

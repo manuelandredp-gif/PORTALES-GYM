@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import '../../../core/models/nutrition.dart';
 import 'recipe_photo_catalog.dart';
 import 'recipe_photo_credits.dart';
+import 'nutrition_design.dart';
 
 /// Explicit recipe binding; reviewed generated originals replace shared sources.
 class RecipePhoto extends StatelessWidget {
@@ -114,6 +115,13 @@ class RecipePhotoCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => Card(
+    margin: const EdgeInsets.only(bottom: 18),
+    shape: RoundedRectangleBorder(
+      borderRadius: BorderRadius.circular(22),
+      side: BorderSide(
+        color: Theme.of(context).colorScheme.outline.withValues(alpha: .5),
+      ),
+    ),
     clipBehavior: Clip.antiAlias,
     child: InkWell(
       onTap: onTap,
@@ -122,7 +130,16 @@ class RecipePhotoCard extends StatelessWidget {
         children: [
           Stack(
             children: [
-              RecipePhoto(recipe: recipe),
+              RecipePhoto(recipe: recipe, height: 210),
+              const PositionedDirectional(
+                bottom: 12,
+                start: 12,
+                child: NutritionBadge(
+                  label: 'Receta Fitness',
+                  icon: Icons.restaurant,
+                  filled: true,
+                ),
+              ),
               if (trailingAction != null)
                 PositionedDirectional(
                   top: 10,
@@ -151,12 +168,14 @@ class RecipePhotoCard extends StatelessWidget {
                                 'Foto ilustrativa',
                                 'Foto de referencia',
                               ),
-                        style: Theme.of(context).textTheme.bodySmall,
+                        style: Theme.of(context).textTheme.bodySmall
+                            ?.copyWith(fontSize: 11),
                       ),
                       const SizedBox(height: 6),
                       Text(
                         recipe.name,
-                        style: Theme.of(context).textTheme.titleMedium,
+                        style: Theme.of(context).textTheme.titleMedium
+                            ?.copyWith(fontWeight: FontWeight.w800),
                       ),
                       const SizedBox(height: 8),
                       Text(
@@ -167,9 +186,14 @@ class RecipePhotoCard extends StatelessWidget {
                   ),
                 ),
                 const SizedBox(width: 12),
-                Icon(
-                  Icons.arrow_forward,
-                  color: Theme.of(context).colorScheme.primary,
+                CircleAvatar(
+                  radius: 17,
+                  backgroundColor: Theme.of(context).colorScheme.primary,
+                  child: Icon(
+                    Icons.arrow_forward,
+                    size: 19,
+                    color: Theme.of(context).colorScheme.onPrimary,
+                  ),
                 ),
               ],
             ),

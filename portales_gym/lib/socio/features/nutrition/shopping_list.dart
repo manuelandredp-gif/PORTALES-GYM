@@ -3,6 +3,7 @@ import '../../../core/models/shopping_ingredient.dart';
 import 'package:flutter/material.dart';
 
 import '../../../core/models/nutrition.dart';
+import 'food_art.dart';
 
 class ShoppingList extends StatelessWidget {
   const ShoppingList({super.key, required this.plan});
@@ -27,6 +28,7 @@ class ShoppingList extends StatelessWidget {
           ),
         for (final ingredient in ingredients)
           ListTile(
+            leading: FoodArt(tile: ingredientArt(ingredient.name), size: 40),
             title: Text(ingredient.name),
             subtitle: Text(
               '${ingredient.grams.toStringAsFixed(2)} g · ${ingredient.state}',

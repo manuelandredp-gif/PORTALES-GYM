@@ -508,3 +508,12 @@ Las fases completas siguen abiertas. Ver ENTREGA_INTEGRACION_LOCAL_2026_11_02.tx
 - [x] Guardias IA de inventario operativo, cobertura, volumen y conservación del plan del entrenador; excluir plantillas de su cuota.
 - [ ] Revisión profesional de rutinas completas por patrones/objetivos, cargas/progresión individuales y menús más allá de macronutrientes.
 - [ ] Completar inventario operativo y revisar técnica de las demostraciones; prueba física en teléfono. Esta revisión no cierra esos pendientes.
+
+### Vistas de comidas según referencia — 14/11/2026
+- [x] Paleta negra y amarilla compartida por plan, recetario, preparación, detalle de comidas y despensa; tarjetas y compras coherentes.
+- [x] Una preparación reutilizable para todas las recetas, con foto propia, dificultad, tiempo, porción, energía/macros, etiquetas y metas existentes.
+- [x] Ingredientes ilustrados y consulta de composición por 100 g sin perder estados de pesado, gramos, fuentes ni extras personales.
+- [x] Pasos numerados e ilustrados, distribución por ancho/texto y enlace funcional a tablas INS.
+- [x] Favoritos existentes y copia de receta con cantidades de la porción indicada; catálogo perezoso adaptable y filtros conservados.
+- [x] Verificación visual a 390 px, 320 px/texto 200 % y 1080 px; análisis limpio y 469 pruebas Flutter completas.
+- [ ] Prueba de instalación y navegación del nuevo diseño en teléfono físico.

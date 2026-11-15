@@ -12,6 +12,7 @@ import 'dart:convert';
 import 'dart:io';
 
 import 'package:flutter/material.dart';
+import 'package:portales_gym/socio/features/nutrition/recipe_hero.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:portales_gym/core/models/nutrition.dart';
 import 'package:portales_gym/socio/features/nutrition/recipe_photo.dart';
@@ -277,15 +278,25 @@ void main() {
       await tester.tap(card);
       await tester.pumpAndSettle();
       expect(find.byType(RecipeDetailScreen), findsOneWidget);
+      final heroPhoto = find.descendant(
+        of: find.byType(RecipeHero),
+        matching: find.byType(RecipePhoto),
+      );
       await tester.scrollUntilVisible(
-        find.byType(RecipePhoto),
+        heroPhoto,
         200,
         scrollable: find.byType(Scrollable).first,
       );
       await tester.pumpAndSettle();
       expect(
-        tester.widget<RecipePhoto>(find.byType(RecipePhoto)).recipe.id,
+        tester.widget<RecipePhoto>(heroPhoto).recipe.id,
         searchedRecipe.id,
+      );
+      expect(
+        tester
+            .widgetList<RecipePhoto>(find.byType(RecipePhoto))
+            .every((photo) => photo.recipe.id == searchedRecipe.id),
+        isTrue,
       );
       expect(tester.takeException(), isNull);
     });

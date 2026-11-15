@@ -2,7 +2,7 @@
 
 > **Léeme primero.** Este archivo resume el proyecto y dice dónde está cada cosa, para no tener que leer archivo por archivo.
 > Detalle técnico: [ARQUITECTURA.md](ARQUITECTURA.md) · Plan y estado: [PLAN_IMPLEMENTACION_FASES.md](PLAN_IMPLEMENTACION_FASES.md)
-> Actualizado: 2026-11-12 · Repositorio privado: `github.com/manuelandredp-gif/PORTALES-GYM`
+> Actualizado: 2026-11-14 · Repositorio privado: `github.com/manuelandredp-gif/PORTALES-GYM`
 
 ## 1. De qué trata
 
@@ -16,6 +16,8 @@ Parte de una **maqueta web** ya aprobada por la gerencia (`Maqueta MVP del appli
 **Stack:** Flutter (Dart) para la app y el panel · Supabase (login, base de datos, archivos, funciones) · API de Claude para la IA (solo desde el servidor) · Codemagic para compilar iOS sin Mac · Firebase para notificaciones.
 
 ## 2. Estado actual
+
+14/11: comidas con paleta negra/amarilla propia (`nutrition_design.dart`), preparación compartida para recetario y porciones reales del plan (`recipe_preparation.dart`, `recipe_hero.dart`, `recipe_sections.dart`, `recipe_steps.dart`, `recipe_notes.dart`). Foto propia protagonista, nutrientes calculados, ingredientes ilustrados, metas del catálogo y pasos numerados adaptables. `recipe_presentation.dart` mantiene cifras/gramos/extras al copiar; `recipe_actions.dart` permite copiar y abrir tablas INS mediante servicios existentes. Dos atlas PNG generados locales comparten 48 ilustraciones de alimentos y seis recursos de preparación; grupos desconocidos conservan icono neutro. Recetario perezoso con dos columnas en pantalla ancha y despensa/lista de compras con el mismo lenguaje visual. No se modifican las 1.200 recetas, sus fotos ni backend. Ver `release/COMIDAS_2026_11_14.md`.
 
 12/11: revisión de base con fuentes ACSM/OMS/ISSN/NIDDK/INS. Actividad diaria explícita, sin inferirla de días de gimnasio; nuevos modelos `core/models/training_plan_review.dart` y `nutrition_plan_review.dart` y paneles de explicación por zona/calendario y platos frente a metas. La API de rutina incluye zonas/músculos; respaldo introductorio con reparto adaptado, recuperación y protección de planes del entrenador. La generación IA valida equipo operativo, cobertura y volumen también al aplicar el resultado; las plantillas no consumen cuota del proveedor. Se mantiene la aritmética nutricional v2 con guardia si el límite de energía contradice el déficit. Ver `release/BASE_ENTRENAMIENTO_NUTRICION_2026_11_12.md`, con límites clínicos y pendientes explícitos. No confundir respaldo de peso corporal con un programa completo de máquinas.
 
