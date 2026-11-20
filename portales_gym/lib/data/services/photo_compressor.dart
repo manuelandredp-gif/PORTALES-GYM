@@ -1,15 +1,15 @@
 import 'dart:math' as math;
-import 'dart:typed_data';
-import 'dart:ui' as ui;
+
+import 'package:flutter/foundation.dart';
+import 'package:image/image.dart' as image;
 
 import '../../core/errors/failure.dart';
 import '../../core/errors/result.dart';
 
-/// Reduce una foto de progreso antes de subirla con el motor de imágenes de
-/// Flutter (sin paquetes nuevos): lado mayor de 1280 px como máximo y PNG
-/// re-codificado, que descarta los metadatos EXIF (incluida la ubicación).
-/// Si el PNG supera el límite, prueba lados menores. JPEG/WebP con pérdida
-/// requeriría añadir una dependencia; queda como decisión pendiente.
+/// Reduce una foto de progreso a WebP antes de subirla: lado mayor de 1280 px,
+/// pérdida controlada y sin
+/// metadatos EXIF (incluida la ubicación). La recodificación se hace fuera del
+/// isolate de interfaz para no congelar la pantalla al elegir una foto grande.
 class PhotoCompressor {
   const PhotoCompressor({
     this.maxBytes = 1900000,
@@ -21,13 +21,11 @@ class PhotoCompressor {
 
   Future<Result<Uint8List>> compress(Uint8List input) async {
     if (input.isEmpty || input.length > maxInputBytes) {
-      return const Fallo(
-        DatosInvalidos('Elige una foto de hasta 25 MB.'),
-      );
+      return const Fallo(DatosInvalidos('Elige una foto de hasta 25 MB.'));
     }
     try {
       for (final side in sides) {
-        final bytes = await _encode(input, side);
+        final bytes = await compute(_encodeWebP, (input: input, side: side));
         if (bytes.length <= maxBytes) return Exito(bytes);
       }
       return const Fallo(
@@ -37,32 +35,25 @@ class PhotoCompressor {
       return const Fallo(DatosInvalidos('El archivo no es una imagen válida.'));
     }
   }
+}
 
-  Future<Uint8List> _encode(Uint8List input, int side) async {
-    final buffer = await ui.ImmutableBuffer.fromUint8List(input);
-    final codec = await ui.instantiateImageCodecWithSize(
-      buffer,
-      getTargetSize: (width, height) {
-        final scale = math.min(1.0, side / math.max(width, height));
-        return ui.TargetImageSize(
-          width: math.max(1, (width * scale).round()),
-          height: math.max(1, (height * scale).round()),
+/// Entrada de [compute]: debe permanecer de nivel superior para poder enviarse
+/// a un isolate. El decodificador devuelve nulo para archivos no válidos.
+Uint8List _encodeWebP(({Uint8List input, int side}) request) {
+  final decoded = image.decodeImage(request.input);
+  if (decoded == null) throw const FormatException('Imagen vacía');
+  // Gira según EXIF antes de descartarlo; una foto pequeña no se agranda.
+  final upright = image.bakeOrientation(decoded);
+  final resized = math.max(upright.width, upright.height) <= request.side
+      ? upright
+      : image.copyResize(
+          upright,
+          maintainAspect: true,
+          width: upright.width >= upright.height ? request.side : null,
+          height: upright.height > upright.width ? request.side : null,
+          interpolation: image.Interpolation.average,
         );
-      },
-    );
-    try {
-      final frame = await codec.getNextFrame();
-      try {
-        final data = await frame.image.toByteData(
-          format: ui.ImageByteFormat.png,
-        );
-        if (data == null) throw const FormatException('Imagen vacía');
-        return data.buffer.asUint8List(data.offsetInBytes, data.lengthInBytes);
-      } finally {
-        frame.image.dispose();
-      }
-    } finally {
-      codec.dispose();
-    }
-  }
+  // El encoder WebP escribe el EXIF heredado (GPS incluido) si no se vacía.
+  resized.exif = image.ExifData();
+  return image.encodeWebP(resized, lossless: false, quality: 82, method: 4);
 }

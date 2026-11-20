@@ -69,6 +69,68 @@ void main() {
     await db.close();
   });
 
+  test('genera por RPC personalizada sin invocar proveedor externo', () async {
+    final calls = <String>[];
+    handle = (request) async {
+      calls.add(request.url.path);
+      expect(
+        (jsonDecode(request.body) as Map<String, dynamic>)['p_member'],
+        'member-a',
+      );
+      return _response('routine-personalized');
+    };
+    final repository = SupabaseTrainingRepository(client, db, gymId: 'gym-a');
+    expect((await repository.generateRoutine()).esExito, isTrue);
+    expect(calls, ['/rest/v1/rpc/generate_personalized_routine']);
+  });
+
+  test(
+    'un rechazo clínico o de equipo no se salta usando la plantilla antigua',
+    () async {
+      final calls = <String>[];
+      handle = (request) async {
+        calls.add(request.url.path);
+        return _response({
+          'code': '22023',
+          'message': 'Revisión del entrenador requerida',
+          'details': null,
+          'hint': null,
+        }, status: 400);
+      };
+      final repository = SupabaseTrainingRepository(client, db, gymId: 'gym-a');
+      expect(
+        (await repository.generateRoutine()).falloOnull?.mensaje,
+        'Revisión del entrenador requerida',
+      );
+      expect(calls, hasLength(1));
+    },
+  );
+
+  test(
+    'servidor anterior conserva compatibilidad solo si falta la RPC nueva',
+    () async {
+      final calls = <String>[];
+      handle = (request) async {
+        calls.add(request.url.path);
+        if (request.url.path.endsWith('generate_personalized_routine')) {
+          return _response({
+            'code': 'PGRST202',
+            'message': 'function missing',
+            'details': null,
+            'hint': null,
+          }, status: 404);
+        }
+        return _response({'routine_id': 'legacy'});
+      };
+      final repository = SupabaseTrainingRepository(client, db, gymId: 'gym-a');
+      expect((await repository.generateRoutine()).esExito, isTrue);
+      expect(calls, [
+        '/rest/v1/rpc/generate_personalized_routine',
+        '/functions/v1/generar-rutina',
+      ]);
+    },
+  );
+
   test('same account cannot reuse another gym routine while offline', () async {
     handle = (_) async => _response({..._routine, 'gym_id': 'gym-a'});
     final a = SupabaseTrainingRepository(client, db, gymId: 'gym-a');

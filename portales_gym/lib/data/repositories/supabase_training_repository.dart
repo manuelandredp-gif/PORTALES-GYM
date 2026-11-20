@@ -118,6 +118,15 @@ class SupabaseTrainingRepository implements TrainingRepository {
     if (uid.isEmpty) return const Fallo(SesionNecesaria());
     try {
       try {
+        await client
+            .rpc('generate_personalized_routine', params: {'p_member': uid})
+            .timeout(const Duration(seconds: 20));
+        return _uid == uid ? Result.ok() : const Fallo(SesionNecesaria());
+      } on PostgrestException catch (error) {
+        // Older servers retain their existing flow until the new RPC is deployed.
+        if (error.code != 'PGRST202' && error.code != '42883') rethrow;
+      }
+      try {
         await client.functions
             .invoke('generar-rutina')
             .timeout(const Duration(seconds: 40));
@@ -270,8 +279,45 @@ class SupabaseTrainingRepository implements TrainingRepository {
   }
 
   @override
-  Future<Result<List<Map<String, dynamic>>>> history() =>
-      _list('workout_sessions', 'history');
+  Future<Result<List<Map<String, dynamic>>>> history() async {
+    final uid = _uid;
+    if (uid.isEmpty) return const Fallo(SesionNecesaria());
+    try {
+      // This RPC deliberately returns only the signed-in member's sessions and
+      // sets. It contains no progress photos or onboarding/health data.
+      final value = await client
+          .rpc('my_training_history')
+          .timeout(requestTimeout);
+      if (_uid != uid) return const Fallo(SesionNecesaria());
+      final rows = (value as List)
+          .map((row) => Map<String, dynamic>.from(row as Map))
+          .toList(growable: false);
+      await _cache(uid, 'history', {'rows': rows});
+      return Exito(rows);
+    } on PostgrestException catch (error) {
+      // Existing installations can keep their read-only session list until
+      // the Fase 5 migration has been applied; no data is exposed by fallback.
+      if (error.code == 'PGRST202' || error.code == '42883') {
+        return _list('workout_sessions', 'history');
+      }
+      return Fallo(_remoteFailure(error));
+    } on TimeoutException {
+      return _offline(
+        uid,
+        'history',
+        (row) => (row['rows'] as List).cast<Map<String, dynamic>>(),
+      );
+    } on http.ClientException {
+      return _offline(
+        uid,
+        'history',
+        (row) => (row['rows'] as List).cast<Map<String, dynamic>>(),
+      );
+    } catch (_) {
+      return const Fallo(FallaDesconocida());
+    }
+  }
+
   @override
   Future<Result<List<Map<String, dynamic>>>> records() =>
       _list('personal_records', 'records');

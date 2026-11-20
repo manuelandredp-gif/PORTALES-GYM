@@ -30,7 +30,8 @@ class SupabaseProgressRepository implements ProgressRepository {
   final Duration timeout;
 
   static const _bucket = 'progress-photos';
-  static const _fallback = 'Tu progreso no está disponible. Inténtalo de nuevo.';
+  static const _fallback =
+      'Tu progreso no está disponible. Inténtalo de nuevo.';
   static const _pendingKey = 'progress_pending_photos';
 
   /// Rechazos con los que el servidor demuestra que no registró nada.
@@ -126,7 +127,7 @@ class SupabaseProgressRepository implements ProgressRepository {
   ) async {
     final scope = _scope();
     if (scope == null) return const Fallo(SesionNecesaria());
-    final path = '${scope.gymId}/${scope.memberId}/${const Uuid().v4()}.png';
+    final path = '${scope.gymId}/${scope.memberId}/${const Uuid().v4()}.webp';
     final day = isoDay(takenOn);
     // Se anota antes de subir: una subida o registro sin respuesta se
     // reconcilia después con la misma ruta, sin duplicar ni perder el archivo.
@@ -141,13 +142,15 @@ class SupabaseProgressRepository implements ProgressRepository {
           .uploadBinary(
             path,
             bytes,
-            fileOptions: const FileOptions(contentType: 'image/png'),
+            fileOptions: const FileOptions(contentType: 'image/webp'),
           )
           .timeout(const Duration(seconds: 60));
     } on StorageException {
       await _dropPending(scope, path);
       return const Fallo(
-        DatosInvalidos('No se pudo subir la foto. Revisa que pese menos de 2 MB.'),
+        DatosInvalidos(
+          'No se pudo subir la foto. Revisa que pese menos de 2 MB.',
+        ),
       );
     } on Error {
       rethrow;
@@ -244,12 +247,18 @@ class SupabaseProgressRepository implements ProgressRepository {
           .rpc(name, params: {'p_member': scope.memberId, ...params})
           .timeout(timeout);
       if (!_still(scope)) {
-        return (result: const Fallo<ProgressSnapshot>(SesionNecesaria()), rejected: false);
+        return (
+          result: const Fallo<ProgressSnapshot>(SesionNecesaria()),
+          rejected: false,
+        );
       }
       final json = Map<String, dynamic>.from(raw as Map);
       if (json['gym_id'] != scope.gymId) {
         // El servidor ya ubica al socio en otro gimnasio: el contexto caducó.
-        return (result: const Fallo<ProgressSnapshot>(SesionNecesaria()), rejected: false);
+        return (
+          result: const Fallo<ProgressSnapshot>(SesionNecesaria()),
+          rejected: false,
+        );
       }
       final snapshot = ProgressSnapshot.fromJson(json);
       try {
@@ -264,14 +273,23 @@ class SupabaseProgressRepository implements ProgressRepository {
         rejected: _definitive.contains(error.code),
       );
     } on FormatException {
-      return (result: const Fallo<ProgressSnapshot>(DatosInvalidos(_fallback)), rejected: false);
+      return (
+        result: const Fallo<ProgressSnapshot>(DatosInvalidos(_fallback)),
+        rejected: false,
+      );
     } on TypeError {
-      return (result: const Fallo<ProgressSnapshot>(DatosInvalidos(_fallback)), rejected: false);
+      return (
+        result: const Fallo<ProgressSnapshot>(DatosInvalidos(_fallback)),
+        rejected: false,
+      );
     } on Error {
       rethrow;
     } catch (_) {
       // Timeout o red: el servidor pudo haber aplicado el cambio.
-      return (result: const Fallo<ProgressSnapshot>(SinConexion()), rejected: false);
+      return (
+        result: const Fallo<ProgressSnapshot>(SinConexion()),
+        rejected: false,
+      );
     }
   }
 

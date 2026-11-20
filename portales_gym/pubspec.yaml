@@ -52,6 +52,8 @@ dependencies:
   sentry_flutter: 9.30.1
   url_launcher: ^6.3.3
   image_picker: ^1.2.4
+  # Fotos de progreso: WebP local antes de enviarlas al bucket privado.
+  image: ^4.10.2
 
 dev_dependencies:
   flutter_test:

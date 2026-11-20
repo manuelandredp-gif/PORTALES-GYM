@@ -3,6 +3,7 @@ import 'dart:ui' as ui;
 
 import 'package:flutter/painting.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:image/image.dart' as img;
 import 'package:portales_gym/core/errors/failure.dart';
 import 'package:portales_gym/data/services/photo_compressor.dart';
 
@@ -14,7 +15,8 @@ Future<Uint8List> _png(int width, int height) async {
     for (var y = 0; y < height; y += 16) {
       canvas.drawRect(
         Rect.fromLTWH(x.toDouble(), y.toDouble(), 16, 16),
-        Paint()..color = Color(0xFF000000 | ((x * 7919 + y * 104729) & 0xFFFFFF)),
+        Paint()
+          ..color = Color(0xFF000000 | ((x * 7919 + y * 104729) & 0xFFFFFF)),
       );
     }
   }
@@ -42,6 +44,8 @@ void main() {
       final result = await const PhotoCompressor().compress(input);
       final bytes = result.valorOnull!;
       expect(bytes.length, lessThanOrEqualTo(1900000));
+      expect(String.fromCharCodes(bytes.sublist(0, 4)), 'RIFF');
+      expect(String.fromCharCodes(bytes.sublist(8, 12)), 'WEBP');
       final (w, h) = await _size(bytes);
       expect(w, lessThanOrEqualTo(1280));
       expect((w / h - 4 / 3).abs(), lessThan(0.01));
@@ -59,6 +63,23 @@ void main() {
       ).compress(input);
       final (w, _) = await _size(result.valorOnull!);
       expect(w, 200);
+    });
+  });
+
+  testWidgets('descarta EXIF, aplica la orientación y no agranda', (
+    tester,
+  ) async {
+    await tester.runAsync(() async {
+      final photo = img.Image(width: 400, height: 300);
+      photo.exif.imageIfd
+        ..make = 'TelefonoConGPS'
+        ..orientation = 6; // girada 90°: debe quedar vertical.
+      final jpeg = img.encodeJpg(photo);
+      expect(img.decodeJpg(jpeg)!.exif.isEmpty, isFalse);
+      final bytes = (await const PhotoCompressor().compress(jpeg)).valorOnull!;
+      expect(img.decodeWebP(bytes)!.exif.isEmpty, isTrue);
+      expect(String.fromCharCodes(bytes).contains('TelefonoConGPS'), isFalse);
+      expect(await _size(bytes), (300, 400));
     });
   });
 
