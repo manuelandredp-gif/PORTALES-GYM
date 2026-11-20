@@ -1,6 +1,7 @@
 begin;
 create extension if not exists pgtap;
-select plan(9);
+select plan(10);
+select has_column('public','workout_sets','rpe','cada serie puede conservar el esfuerzo percibido');
 select is((select array_agg(basic_training_split('ppl',5,d) order by d) from generate_series(1,5) d),
   array['Empuje','Tirón','Pierna','Torso','Pierna'],'cinco días PPL incluye dos exposiciones de piernas y torso');
 select is(basic_training_split('ppl',3,1),'Cuerpo completo','tres días no separan cada zona a una sola sesión');

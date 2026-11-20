@@ -24,6 +24,22 @@ for(const file of migrations){
   try{await db.exec(await readFile(root+'/supabase/migrations/'+file,'utf8')); console.log('OK '+file);}
   catch(e){console.error('FAILED '+file,e.message);process.exit(1);}
 }
+// Focused backend checks still apply every migration, without reimporting the
+// nutrition catalog or claiming to have run its unrelated suites.
+const testFileIndex = process.argv.indexOf('--test-file');
+if (testFileIndex >= 0) {
+  const file = process.argv[testFileIndex+1];
+  const known = await readdir(root+'/supabase/tests');
+  if (!file?.endsWith('.sql') || !known.includes(file)) throw new Error('Unknown SQL test file');
+  await db.exec(await readFile(root+'/scripts/pg_assertions.sql','utf8'));
+  try {
+    const sql = (await readFile(root+'/supabase/tests/'+file,'utf8')).replace(/create extension if not exists pgtap;/gi,'');
+    await db.exec(sql); console.log('PASS focused '+file);
+  } catch (e) {
+    console.error('TEST FAILED '+file,e.message,e.code,e.where); await db.close(); process.exit(1);
+  }
+  await db.close(); process.exit(0);
+}
 const seed = await readFile(root+'/supabase/seed/nutrition/catalog.sql','utf8');
 const deltaIndex = process.argv.indexOf('--catalog-delta');
 if (deltaIndex >= 0) {

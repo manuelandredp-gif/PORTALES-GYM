@@ -1,0 +1,504 @@
+[
+  {
+    "source_id": "pg-training-v1:bench-press",
+    "name": "Press de banca con barra",
+    "name_en": "Bench Press (Barbell)",
+    "zone": "pecho",
+    "equipment": "barra",
+    "primary": [
+      "Pectoral mayor, deltoides anterior y tríceps."
+    ],
+    "instructions": "Apoya los pies y estabiliza las escápulas; ajusta los seguros.\nBaja la barra al pecho con control y empuja conservando los apoyos.\nEvita rebotar la barra; pide ayuda cuando la necesites.",
+    "metadata": {
+      "pattern": "push",
+      "skill": 3,
+      "unit": "reps",
+      "library_id": "bench-press",
+      "reference": "https://www.strengthlog.com/bench-press/"
+    }
+  },
+  {
+    "source_id": "pg-training-v1:machine-chest-press",
+    "name": "Press de pecho",
+    "name_en": "Chest Press (Machine)",
+    "zone": "pecho",
+    "equipment": "maquina",
+    "primary": [
+      "Pectoral mayor, deltoides anterior y tríceps."
+    ],
+    "instructions": "Ajusta el asiento con las empuñaduras a la altura del pecho.\nEmpuja hacia delante y regresa despacio con la espalda apoyada.\nNo despegues el tronco. No es la máquina de aperturas de pecho.",
+    "metadata": {
+      "pattern": "push",
+      "skill": 1,
+      "unit": "reps",
+      "library_id": "machine-chest-press",
+      "reference": "https://www.strengthlog.com/machine-chest-press/"
+    }
+  },
+  {
+    "source_id": "pg-training-v1:incline-bench-press",
+    "name": "Press inclinado con barra",
+    "name_en": "Incline Bench Press (Barbell)",
+    "zone": "pecho",
+    "equipment": "barra",
+    "primary": [
+      "Pectoral mayor, énfasis clavicular; deltoides anterior y tríceps."
+    ],
+    "instructions": "Fija banco, soportes y seguros; mantén los pies estables.\nDesciende hacia la parte alta del pecho y empuja con control.\nEvita rebotar la barra o perder la posición de los hombros.",
+    "metadata": {
+      "pattern": "push",
+      "skill": 3,
+      "unit": "reps",
+      "library_id": "incline-bench-press",
+      "reference": "https://www.strengthlog.com/incline-bench-press/"
+    }
+  },
+  {
+    "source_id": "pg-training-v1:push-up",
+    "name": "Flexiones de brazos",
+    "name_en": "Push Up",
+    "zone": "pecho",
+    "equipment": "peso_corporal",
+    "primary": [
+      "Pectoral mayor, deltoides anterior y tríceps; abdomen estabilizador."
+    ],
+    "instructions": "Sitúa las manos algo más abiertas que los hombros y alinea el cuerpo.\nAcerca el pecho al suelo flexionando los codos y empuja manteniendo la alineación.\nNo dejes caer la cadera. Eleva el apoyo de las manos si necesitas facilitarlo.",
+    "metadata": {
+      "pattern": "push",
+      "skill": 2,
+      "unit": "reps",
+      "library_id": "push-up",
+      "reference": "https://www.strengthlog.com/push-up/"
+    }
+  },
+  {
+    "source_id": "pg-training-v1:lat-pulldown-with-pronated-grip",
+    "name": "Jalón al pecho",
+    "name_en": "Lat Pulldown (Cable)",
+    "zone": "espalda",
+    "equipment": "cable",
+    "primary": [
+      "Dorsal ancho; bíceps, deltoides posterior y antebrazo."
+    ],
+    "instructions": "Fija los muslos bajo el apoyo y sujeta la barra con el tronco estable.\nLleva los codos hacia abajo para acercar la barra al pecho; vuelve despacio.\nNo tires detrás de la nuca ni te impulses balanceando el cuerpo.",
+    "metadata": {
+      "pattern": "pull_vertical",
+      "skill": 1,
+      "unit": "reps",
+      "library_id": "lat-pulldown-with-pronated-grip",
+      "reference": "https://www.strengthlog.com/lat-pulldown-with-pronated-grip/"
+    }
+  },
+  {
+    "source_id": "pg-training-v1:assisted-pull-up",
+    "name": "Dominadas asistidas",
+    "name_en": "Pull Up (Assisted)",
+    "zone": "espalda",
+    "equipment": "maquina",
+    "primary": [
+      "Dorsal ancho; bíceps, deltoides posterior y antebrazo."
+    ],
+    "instructions": "Ajusta la asistencia y sube al apoyo siguiendo las indicaciones del equipo.\nEleva el cuerpo tirando de los codos hacia abajo y desciende controladamente.\nNo te balancees. Más contrapeso suele facilitar el ejercicio; controla la entrada y salida.",
+    "metadata": {
+      "pattern": "pull_vertical",
+      "skill": 2,
+      "unit": "reps",
+      "library_id": "assisted-pull-up",
+      "reference": "https://www.strengthlog.com/assisted-pull-up/"
+    }
+  },
+  {
+    "source_id": "pg-training-v1:cable-close-grip-seated-row",
+    "name": "Remo sentado con cable",
+    "name_en": "Seated Cable Row - Bar Grip",
+    "zone": "espalda",
+    "equipment": "cable",
+    "primary": [
+      "Dorsal ancho, trapecio y deltoides posterior; bíceps y antebrazo."
+    ],
+    "instructions": "Apoya los pies, flexiona ligeramente las rodillas y estabiliza el tronco.\nAcerca la barra al abdomen llevando los codos atrás y regresa despacio.\nNo des tirones con la zona lumbar. La referencia muestra agarre estrecho; confirma tu barra.",
+    "metadata": {
+      "pattern": "pull_horizontal",
+      "skill": 1,
+      "unit": "reps",
+      "library_id": "cable-close-grip-seated-row",
+      "reference": "https://www.strengthlog.com/cable-close-grip-seated-row/"
+    }
+  },
+  {
+    "source_id": "pg-training-v1:dumbbell-row",
+    "name": "Remo inclinado",
+    "name_en": "Bent Over Row (Dumbbell)",
+    "zone": "espalda",
+    "equipment": "mancuerna",
+    "primary": [
+      "Dorsal ancho, trapecio y deltoides posterior; bíceps y antebrazo."
+    ],
+    "instructions": "Inclina el tronco desde la cadera y estabiliza la espalda; puedes apoyar una mano en un banco.\nLleva la mancuerna hacia la cadera y desciende sin girar el cuerpo.\nEvita lanzar la carga con el tronco. La referencia muestra la variante unilateral con apoyo.",
+    "metadata": {
+      "pattern": "pull_horizontal",
+      "skill": 1,
+      "unit": "reps",
+      "library_id": "dumbbell-row",
+      "reference": "https://www.strengthlog.com/dumbbell-row/"
+    }
+  },
+  {
+    "source_id": "pg-training-v1:machine-shoulder-press",
+    "name": "Press de hombros sentado",
+    "name_en": "Seated Shoulder Press (Machine)",
+    "zone": "hombros",
+    "equipment": "maquina",
+    "primary": [
+      "Deltoides anterior; tríceps y deltoides lateral."
+    ],
+    "instructions": "Ajusta asiento y carga; empuñaduras cerca de los hombros y espalda apoyada.\nEmpuja hacia arriba y regresa con control, sin bloquear bruscamente los codos.\nNo arquees la espalda ni eleves el cuerpo del asiento para levantar más peso.",
+    "metadata": {
+      "pattern": "shoulder",
+      "skill": 1,
+      "unit": "reps",
+      "library_id": "machine-shoulder-press",
+      "reference": "https://www.strengthlog.com/machine-shoulder-press/"
+    }
+  },
+  {
+    "source_id": "pg-training-v1:dumbbell-lateral-raise",
+    "name": "Elevación lateral",
+    "name_en": "Lateral Raise (Dumbbell)",
+    "zone": "hombros",
+    "equipment": "mancuerna",
+    "primary": [
+      "Deltoides lateral; participa el deltoides anterior."
+    ],
+    "instructions": "Sujeta las mancuernas a los lados con los codos ligeramente flexionados.\nEleva lateralmente hasta una altura cómoda cercana a los hombros y baja despacio.\nEvita balancearte o encoger los hombros para mover la carga.",
+    "metadata": {
+      "pattern": "shoulder_accessory",
+      "skill": 1,
+      "unit": "reps",
+      "library_id": "dumbbell-lateral-raise",
+      "reference": "https://www.strengthlog.com/dumbbell-lateral-raise/"
+    }
+  },
+  {
+    "source_id": "pg-training-v1:dumbbell-shoulder-press",
+    "name": "Press por encima de la cabeza",
+    "name_en": "Overhead Press (Dumbbell)",
+    "zone": "hombros",
+    "equipment": "mancuerna",
+    "primary": [
+      "Deltoides anterior; tríceps y deltoides lateral."
+    ],
+    "instructions": "Coloca las mancuernas a la altura de los hombros con pies y abdomen estables.\nEmpuja por encima de la cabeza y vuelve controlando las mancuernas.\nNo compenses arqueando la zona lumbar ni choques las mancuernas.",
+    "metadata": {
+      "pattern": "shoulder",
+      "skill": 2,
+      "unit": "reps",
+      "library_id": "dumbbell-shoulder-press",
+      "reference": "https://www.strengthlog.com/dumbbell-shoulder-press/"
+    }
+  },
+  {
+    "source_id": "pg-training-v1:leg-press",
+    "name": "Prensa de piernas",
+    "name_en": "Leg Press (Machine)",
+    "zone": "piernas",
+    "equipment": "maquina",
+    "primary": [
+      "Cuádriceps, glúteos y aductores; participación de isquiotibiales."
+    ],
+    "instructions": "Ajusta asiento y seguros con el entrenador; apoya espalda y pies completos.\nFlexiona las rodillas hasta donde mantengas la pelvis apoyada y empuja con control.\nNo despegues la pelvis ni bloquees las rodillas bruscamente. No equivale a una Hack.",
+    "metadata": {
+      "pattern": "knee",
+      "skill": 1,
+      "unit": "reps",
+      "library_id": "leg-press",
+      "reference": "https://www.strengthlog.com/leg-press/"
+    }
+  },
+  {
+    "source_id": "pg-training-v1:squat",
+    "name": "Sentadilla con barra",
+    "name_en": "Squat (Barbell)",
+    "zone": "piernas",
+    "equipment": "barra",
+    "primary": [
+      "Cuádriceps, glúteos y aductores; tronco estabilizador."
+    ],
+    "instructions": "Ajusta soportes y seguros; coloca la barra sobre la espalda alta y estabiliza el abdomen.\nDesciende flexionando cadera y rodillas con pies apoyados; sube con control.\nEvita perder el apoyo del pie o buscar una profundidad que no puedas controlar.",
+    "metadata": {
+      "pattern": "knee",
+      "skill": 3,
+      "unit": "reps",
+      "library_id": "squat",
+      "reference": "https://www.strengthlog.com/squat/"
+    }
+  },
+  {
+    "source_id": "pg-training-v1:goblet-squat",
+    "name": "Sentadilla goblet",
+    "name_en": "Goblet Squat",
+    "zone": "piernas",
+    "equipment": "mancuerna",
+    "primary": [
+      "Cuádriceps, glúteos y aductores; tronco estabilizador."
+    ],
+    "instructions": "Sostén una mancuerna junto al pecho con los pies en una posición estable.\nDesciende entre las piernas y sube conservando el apoyo completo del pie.\nNo alejes el peso del pecho ni fuerces la profundidad. La referencia utiliza pesa rusa.",
+    "metadata": {
+      "pattern": "knee",
+      "skill": 1,
+      "unit": "reps",
+      "library_id": "goblet-squat",
+      "reference": "https://www.strengthlog.com/goblet-squat/"
+    }
+  },
+  {
+    "source_id": "pg-training-v1:leg-extension",
+    "name": "Extensión de piernas",
+    "name_en": "Leg Extension (Machine)",
+    "zone": "piernas",
+    "equipment": "maquina",
+    "primary": [
+      "Cuádriceps."
+    ],
+    "instructions": "Alinea las rodillas con el eje de giro y ajusta el rodillo sobre la parte baja de las piernas.\nExtiende las rodillas con control y vuelve lentamente.\nEvita levantar la cadera o golpear el final del recorrido.",
+    "metadata": {
+      "pattern": "knee_accessory",
+      "skill": 1,
+      "unit": "reps",
+      "library_id": "leg-extension",
+      "reference": "https://www.strengthlog.com/leg-extension/"
+    }
+  },
+  {
+    "source_id": "pg-training-v1:seated-leg-curl",
+    "name": "Curl femoral sentado",
+    "name_en": "Seated Leg Curl (Machine)",
+    "zone": "piernas",
+    "equipment": "maquina",
+    "primary": [
+      "Isquiotibiales."
+    ],
+    "instructions": "Alinea rodillas y eje de giro; ajusta el apoyo de muslos y el rodillo inferior.\nFlexiona las rodillas para llevar el rodillo hacia abajo y regresa lentamente.\nNo muevas la cadera ni sueltes la carga de golpe.",
+    "metadata": {
+      "pattern": "hinge_accessory",
+      "skill": 1,
+      "unit": "reps",
+      "library_id": "seated-leg-curl",
+      "reference": "https://www.strengthlog.com/seated-leg-curl/"
+    }
+  },
+  {
+    "source_id": "pg-training-v1:romanian-deadlift",
+    "name": "Peso muerto rumano",
+    "name_en": "Romanian Deadlift (Barbell)",
+    "zone": "piernas",
+    "equipment": "barra",
+    "primary": [
+      "Isquiotibiales, glúteos y extensores de espalda; aductores y agarre colaboran."
+    ],
+    "instructions": "Sujeta la barra de pie con rodillas ligeramente flexionadas y abdomen estable.\nLleva la cadera atrás con la barra cerca; vuelve extendiendo la cadera.\nNo redondees la espalda ni fuerces llegar al suelo; detente antes de perder la posición.",
+    "metadata": {
+      "pattern": "hinge",
+      "skill": 3,
+      "unit": "reps",
+      "library_id": "romanian-deadlift",
+      "reference": "https://www.strengthlog.com/romanian-deadlift/"
+    }
+  },
+  {
+    "source_id": "pg-training-v1:hip-thrust",
+    "name": "Hip thrust",
+    "name_en": "Hip Thrust (Barbell)",
+    "zone": "piernas",
+    "equipment": "barra",
+    "primary": [
+      "Glúteos; colaboran aductores y cuádriceps."
+    ],
+    "instructions": "Apoya la espalda alta en un banco estable y protege la cadera del contacto de la barra.\nEleva la cadera hasta alinear tronco y muslos; baja despacio.\nNo termines arqueando la zona lumbar ni uses un banco que pueda desplazarse.",
+    "metadata": {
+      "pattern": "hinge",
+      "skill": 2,
+      "unit": "reps",
+      "library_id": "hip-thrust",
+      "reference": "https://www.strengthlog.com/hip-thrust/"
+    }
+  },
+  {
+    "source_id": "pg-training-v1:calf-raise-in-leg-press",
+    "name": "Elevación de talones en prensa",
+    "name_en": "Calf Press (Machine)",
+    "zone": "piernas",
+    "equipment": "maquina",
+    "primary": [
+      "Gemelos y sóleo."
+    ],
+    "instructions": "Confirma que la prensa permite esta variante; apoya los antepiés firmemente y conserva los seguros.\nMueve los tobillos para elevar y bajar los talones manteniendo las rodillas estables.\nNo rebotes ni apoyes solo las puntas de los dedos; evita plataformas resbaladizas.",
+    "metadata": {
+      "pattern": "calf",
+      "skill": 2,
+      "unit": "reps",
+      "library_id": "calf-raise-in-leg-press",
+      "reference": "https://www.strengthlog.com/calf-raise-in-leg-press/"
+    }
+  },
+  {
+    "source_id": "pg-training-v1:standing-calf-raise",
+    "name": "Elevación de talones de pie",
+    "name_en": "Standing Calf Raise (Machine)",
+    "zone": "piernas",
+    "equipment": "maquina",
+    "primary": [
+      "Gemelos y sóleo."
+    ],
+    "instructions": "Ajusta los apoyos de hombros y coloca firmemente los antepiés sobre la plataforma.\nSube y baja los talones mediante los tobillos con el cuerpo estable.\nEvita rebotar con las rodillas o perder contacto con el apoyo.",
+    "metadata": {
+      "pattern": "calf",
+      "skill": 1,
+      "unit": "reps",
+      "library_id": "standing-calf-raise",
+      "reference": "https://www.strengthlog.com/standing-calf-raise/"
+    }
+  },
+  {
+    "source_id": "pg-training-v1:dumbbell-curl",
+    "name": "Curl de bíceps",
+    "name_en": "Bicep Curl (Dumbbell)",
+    "zone": "brazos",
+    "equipment": "mancuerna",
+    "primary": [
+      "Bíceps; colaboran músculos del antebrazo."
+    ],
+    "instructions": "Sujeta las mancuernas con palmas hacia delante y brazos junto al cuerpo.\nFlexiona los codos y desciende las mancuernas con control.\nNo lances el peso con la cadera ni lleves los codos hacia atrás.",
+    "metadata": {
+      "pattern": "curl",
+      "skill": 1,
+      "unit": "reps",
+      "library_id": "dumbbell-curl",
+      "reference": "https://www.strengthlog.com/dumbbell-curl/"
+    }
+  },
+  {
+    "source_id": "pg-training-v1:hammer-curl",
+    "name": "Curl martillo",
+    "name_en": "Hammer Curl (Dumbbell)",
+    "zone": "brazos",
+    "equipment": "mancuerna",
+    "primary": [
+      "Flexores del codo: bíceps, braquial y braquiorradial."
+    ],
+    "instructions": "Sujeta las mancuernas a los lados con las palmas mirándose.\nFlexiona los codos conservando el agarre neutro y baja con control.\nNo balancees el cuerpo ni dobles las muñecas para completar la repetición.",
+    "metadata": {
+      "pattern": "curl",
+      "skill": 1,
+      "unit": "reps",
+      "library_id": "hammer-curl",
+      "reference": "https://www.strengthlog.com/hammer-curl/"
+    }
+  },
+  {
+    "source_id": "pg-training-v1:tricep-pushdown-with-rope",
+    "name": "Extensión de tríceps con cuerda",
+    "name_en": "Triceps Rope Pushdown",
+    "zone": "brazos",
+    "equipment": "cable",
+    "primary": [
+      "Tríceps."
+    ],
+    "instructions": "Fija la cuerda a la polea alta y coloca los codos cerca del cuerpo.\nExtiende los codos para bajar la cuerda y permite un retorno controlado.\nEvita impulsar con el tronco o mover los hombros en cada repetición.",
+    "metadata": {
+      "pattern": "triceps",
+      "skill": 1,
+      "unit": "reps",
+      "library_id": "tricep-pushdown-with-rope",
+      "reference": "https://www.strengthlog.com/tricep-pushdown-with-rope/"
+    }
+  },
+  {
+    "source_id": "pg-training-v1:cable-crunch",
+    "name": "Crunch en polea",
+    "name_en": "Cable Crunch",
+    "zone": "core",
+    "equipment": "cable",
+    "primary": [
+      "Recto abdominal; colaboran oblicuos."
+    ],
+    "instructions": "Arrodíllate frente a la polea alta y sostén la cuerda a los lados de la cabeza.\nAcerca las costillas a la pelvis contrayendo el abdomen y vuelve con control.\nNo tires solo con los brazos ni conviertas el ejercicio en un balanceo de cadera.",
+    "metadata": {
+      "pattern": "core",
+      "skill": 1,
+      "unit": "reps",
+      "library_id": "cable-crunch",
+      "reference": "https://www.strengthlog.com/cable-crunch/"
+    }
+  },
+  {
+    "source_id": "pg-training-v1:plank",
+    "name": "Plancha",
+    "name_en": "Plank",
+    "zone": "core",
+    "equipment": "peso_corporal",
+    "primary": [
+      "Recto abdominal y oblicuos; tronco estabilizador."
+    ],
+    "instructions": "Apoya antebrazos y pies con los codos bajo los hombros.\nMantén cabeza, tronco y piernas alineados mientras respiras; usa el tiempo indicado por el entrenador.\nEvita hundir la zona lumbar o aguantar la respiración. Se mide por tiempo, no por repeticiones.",
+    "metadata": {
+      "pattern": "core",
+      "skill": 1,
+      "unit": "seconds",
+      "library_id": "plank",
+      "reference": "https://www.strengthlog.com/plank/"
+    }
+  },
+  {
+    "source_id": "pg-training-v1:hanging-leg-raise",
+    "name": "Elevación de piernas colgado",
+    "name_en": "Hanging Leg Raise",
+    "zone": "core",
+    "equipment": "barra",
+    "primary": [
+      "Abdominales y flexores de cadera; colaboran oblicuos."
+    ],
+    "instructions": "Sujeta una barra estable que permita colgarte con los pies libres.\nEleva las piernas sin impulso y baja despacio; flexionar las rodillas facilita la variante.\nNo te balancees para subir ni continúes si pierdes el agarre.",
+    "metadata": {
+      "pattern": "core",
+      "skill": 3,
+      "unit": "reps",
+      "library_id": "hanging-leg-raise",
+      "reference": "https://www.strengthlog.com/hanging-leg-raise/"
+    }
+  },
+  {
+    "source_id": "pg-training-v1:dumbbell-floor-press",
+    "name": "Press de pecho con mancuernas en el suelo",
+    "name_en": null,
+    "zone": "pecho",
+    "equipment": "mancuerna",
+    "primary": [
+      "Pectoral mayor, deltoides anterior y tríceps."
+    ],
+    "instructions": "Túmbate sobre una colchoneta firme, con rodillas flexionadas. Empuja las mancuernas desde el pecho. Baja con control hasta apoyar suavemente los brazos, sin golpear los codos. Ajusta la carga con el entrenador.",
+    "metadata": {
+      "pattern": "push",
+      "skill": 1,
+      "unit": "reps",
+      "reference": "https://www.strengthlog.com/dumbbell-floor-press/"
+    }
+  },
+  {
+    "source_id": "pg-training-v1:dumbbell-romanian-deadlift",
+    "name": "Peso muerto rumano con mancuernas",
+    "name_en": null,
+    "zone": "piernas",
+    "equipment": "mancuerna",
+    "primary": [
+      "Isquiotibiales y glúteos; tronco estabilizador."
+    ],
+    "instructions": "De pie con las mancuernas cerca de las piernas, flexiona ligeramente las rodillas. Lleva la cadera atrás sin redondear la espalda. Vuelve extendiendo la cadera, sin forzar llegar al suelo.",
+    "metadata": {
+      "pattern": "hinge",
+      "skill": 2,
+      "unit": "reps",
+      "reference": "https://www.strengthlog.com/dumbbell-romanian-deadlift/"
+    }
+  }
+]

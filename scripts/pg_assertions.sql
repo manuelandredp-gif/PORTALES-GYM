@@ -9,6 +9,14 @@ create function public.pass(description text) returns text language plpgsql as $
 create function public."is"(actual anyelement,expected anyelement,description text) returns text language plpgsql as $$begin
  if actual is distinct from expected then raise exception 'ASSERT %: esperado %, obtenido %',description,expected,actual;end if;
  return public.pass(description);end $$;
+create function public.has_column(schema_name text,relation_name text,attribute_name text,description text) returns text
+language plpgsql as $$begin
+ if not exists(select 1 from information_schema.columns c where c.table_schema=schema_name
+   and c.table_name=relation_name and c.column_name=attribute_name) then
+   raise exception 'ASSERT %: falta columna %.%.%',description,schema_name,relation_name,attribute_name;
+ end if;
+ return public.pass(description);
+end $$;
 create function public.throws_ok(statement text,expected_code text,expected_message text,description text) returns text
 language plpgsql as $$begin
  begin execute statement;
