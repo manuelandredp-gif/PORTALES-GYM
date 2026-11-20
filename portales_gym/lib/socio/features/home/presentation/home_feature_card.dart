@@ -3,6 +3,7 @@ import 'package:go_router/go_router.dart';
 
 class HomeDestination {
   const HomeDestination(
+    this.id,
     this.title,
     this.description,
     this.icon,
@@ -10,7 +11,7 @@ class HomeDestination {
     this.route, {
     this.branch = false,
   });
-  final String title, description, image, route;
+  final String id, title, description, image, route;
   final IconData icon;
   final bool branch;
   void open(BuildContext context) {
@@ -24,6 +25,7 @@ class HomeDestination {
 
 const homeDestinations = [
   HomeDestination(
+    'routines',
     'Rutinas',
     'Ejercicios, demostraciones y registro de series',
     Icons.fitness_center,
@@ -32,6 +34,7 @@ const homeDestinations = [
     branch: true,
   ),
   HomeDestination(
+    'nutrition',
     'Comidas',
     'Plan diario, recetas y alimentos disponibles',
     Icons.restaurant_outlined,
@@ -40,6 +43,7 @@ const homeDestinations = [
     branch: true,
   ),
   HomeDestination(
+    'progress',
     'Progreso',
     'Peso, medidas, fotos e historial',
     Icons.bar_chart_rounded,
@@ -48,6 +52,7 @@ const homeDestinations = [
     branch: true,
   ),
   HomeDestination(
+    'attendance',
     'Mi constancia',
     'Asistencias, calendario y racha',
     Icons.calendar_month_outlined,
@@ -55,6 +60,7 @@ const homeDestinations = [
     '/asistencia',
   ),
   HomeDestination(
+    'card',
     'Mi tarjeta',
     'Tu QR y vigencia de membresía',
     Icons.qr_code_rounded,
@@ -62,6 +68,7 @@ const homeDestinations = [
     '/tarjeta',
   ),
   HomeDestination(
+    'achievements',
     'Logros',
     'Tus metas, medallas y reconocimientos',
     Icons.emoji_events_outlined,
@@ -70,6 +77,7 @@ const homeDestinations = [
     branch: true,
   ),
   HomeDestination(
+    'notices',
     'Avisos',
     'Novedades y comunicados del gimnasio',
     Icons.campaign_outlined,
@@ -77,6 +85,7 @@ const homeDestinations = [
     '/avisos',
   ),
   HomeDestination(
+    'profile',
     'Perfil',
     'Tus datos, preferencias y privacidad',
     Icons.person_outline,

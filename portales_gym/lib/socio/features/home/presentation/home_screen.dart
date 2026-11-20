@@ -6,6 +6,7 @@ import '../../../../data/feature_providers.dart';
 import '../../notices/notices_controller.dart';
 import '../../training/training_providers.dart';
 import 'home_feature_card.dart';
+import 'home_dashboard_preferences.dart';
 
 class HomeScreen extends ConsumerWidget {
   const HomeScreen({super.key});
@@ -14,13 +15,18 @@ class HomeScreen extends ConsumerWidget {
     ref.watch(workoutSyncProvider);
     final member = ref.watch(memberContextProvider).value;
     final unread = ref.watch(myNoticesProvider).value?.unread ?? 0;
+    final order = ref.watch(homeDashboardOrderProvider).value ?? const [];
+    final destinations = orderedHomeDestinations(order);
     final firstName = member?.name.trim().split(' ').first;
     return ColoredBox(
       color: const Color(0xFF080B0D),
       child: ListView(
         padding: const EdgeInsets.fromLTRB(18, 6, 18, 24),
         children: [
-          _HomeBrand(unread: unread),
+          _HomeBrand(
+            unread: unread,
+            onCustomize: () => context.push('/inicio/personalizar'),
+          ),
           const SizedBox(height: 20),
           Stack(
             children: [
@@ -93,7 +99,7 @@ class HomeScreen extends ConsumerWidget {
             ],
           ),
           const SizedBox(height: 18),
-          for (final destination in homeDestinations) ...[
+          for (final destination in destinations) ...[
             HomeFeatureCard(destination: destination),
             const SizedBox(height: 12),
           ],
@@ -104,8 +110,9 @@ class HomeScreen extends ConsumerWidget {
 }
 
 class _HomeBrand extends StatelessWidget {
-  const _HomeBrand({required this.unread});
+  const _HomeBrand({required this.unread, required this.onCustomize});
   final int unread;
+  final VoidCallback onCustomize;
   @override
   Widget build(BuildContext context) => Row(
     children: [
@@ -144,6 +151,11 @@ class _HomeBrand extends StatelessWidget {
         ),
       ),
       const SizedBox(width: 8),
+      IconButton(
+        tooltip: 'Personalizar inicio',
+        onPressed: onCustomize,
+        icon: const Icon(Icons.tune, color: Colors.white),
+      ),
       IconButton(
         tooltip: unread > 0 ? 'Avisos: $unread sin leer' : 'Avisos',
         onPressed: () => context.push('/avisos'),

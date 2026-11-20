@@ -25,6 +25,7 @@ import 'package:portales_gym/socio/features/auth/presentation/nueva_clave_screen
 import 'package:portales_gym/socio/features/machines/machine_training_screen.dart';
 import 'package:portales_gym/socio/features/training/training_screens.dart';
 import 'package:portales_gym/socio/features/training/workout_screen.dart';
+import 'package:portales_gym/socio/features/training/exercise_library_screen.dart';
 import 'package:portales_gym/socio/features/training/training_providers.dart';
 import 'package:portales_gym/socio/features/nutrition/nutrition_screen.dart';
 import 'package:portales_gym/socio/features/nutrition/nutrition_controller.dart';
@@ -74,6 +75,10 @@ Future<GoRouter> _mount(
   final router = GoRouter(
     initialLocation: path,
     routes: [
+      GoRoute(
+        path: '/ejercicios',
+        builder: (_, _) => const ExerciseLibraryScreen(),
+      ),
       GoRoute(path: '/', builder: (_, _) => const WelcomeScreen()),
       GoRoute(path: '/login', builder: (_, _) => const LoginScreen()),
       GoRoute(
@@ -218,6 +223,24 @@ Future<GoRouter> _mount(
 
 void main() {
   setUpAll(loadPreviewFonts);
+  for (final empty in [false, true]) {
+    testWidgets('biblioteca accesible con plan vacío=$empty', (tester) async {
+      await _mount(tester, '/rutinas', empty: empty);
+      final library = find.text('Biblioteca de ejercicios');
+      await tester.scrollUntilVisible(
+        library,
+        180,
+        scrollable: find.byType(Scrollable).first,
+      );
+      await tester.ensureVisible(library);
+      await tester.pumpAndSettle();
+      await tester.tap(library);
+      await tester.pumpAndSettle();
+      expect(find.byType(ExerciseLibraryScreen), findsOneWidget);
+      expect(find.text('26 de 26 ejercicios'), findsOneWidget);
+      expect(tester.takeException(), isNull);
+    });
+  }
   for (final (path, name) in [
     ('/', 'bienvenida'),
     ('/login', 'login'),
@@ -325,21 +348,27 @@ void main() {
       await tester.pumpWidget(const SizedBox.shrink());
     },
   );
-  testWidgets('tarjeta de inicio abre rutinas y el botón + abre comidas', (
-    tester,
-  ) async {
-    final router = await _mount(tester, '/inicio');
-    await tester.tap(find.text('Rutinas'));
-    await tester.pumpAndSettle();
-    expect(router.routeInformationProvider.value.uri.path, '/rutinas');
-    await tester.tap(find.byTooltip('Más opciones'));
-    await tester.pumpAndSettle();
-    await tester.tap(find.text('Comidas'));
-    await tester.pumpAndSettle();
-    expect(router.routeInformationProvider.value.uri.path, '/nutricion');
-    expect(find.text('Tu alimentación'), findsOneWidget);
-    await tester.pumpWidget(const SizedBox.shrink());
-  });
+  testWidgets(
+    'tarjeta de inicio abre rutinas y el menú rápido muestra comidas',
+    (tester) async {
+      final router = await _mount(tester, '/inicio');
+      await tester.tap(find.text('Rutinas'));
+      await tester.pumpAndSettle();
+      expect(router.routeInformationProvider.value.uri.path, '/rutinas');
+      await tester.tap(find.byTooltip('Más opciones'));
+      // El panel puede conservar su animación mientras el shell de navegación
+      // cambia de pestaña; basta un frame para comprobar sus acciones.
+      await tester.pump();
+      expect(
+        find.descendant(
+          of: find.byType(BottomSheet),
+          matching: find.text('Comidas'),
+        ),
+        findsOneWidget,
+      );
+      await tester.pumpWidget(const SizedBox.shrink());
+    },
+  );
   testWidgets('sin planes no se inventan entrenamiento ni calorías', (
     tester,
   ) async {

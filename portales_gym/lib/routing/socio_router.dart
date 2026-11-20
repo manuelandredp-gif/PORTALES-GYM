@@ -15,6 +15,7 @@ import '../socio/features/auth/presentation/login_screen.dart';
 import '../socio/features/auth/presentation/recuperar_clave_screen.dart';
 import '../socio/features/auth/presentation/nueva_clave_screen.dart';
 import '../socio/features/home/presentation/home_screen.dart';
+import '../socio/features/home/presentation/home_dashboard_preferences_screen.dart';
 import '../socio/features/machines/machine_screens.dart';
 import '../socio/features/machines/machine_guide_screen.dart';
 import '../socio/features/machines/machine_training_screen.dart';
@@ -28,7 +29,10 @@ import '../socio/features/achievements/achievements_screen.dart';
 import '../socio/features/training/training_screens.dart';
 import '../socio/features/training/workout_screen.dart';
 import '../socio/features/training/exercise_detail_screen.dart';
+import '../socio/features/training/exercise_library_screen.dart';
+import '../socio/features/training/exercise_reference_screen.dart';
 import '../socio/features/training/history_screen.dart';
+import '../socio/features/training/training_calendar_screen.dart';
 import '../socio/features/notices/notice_detail_screen.dart';
 import '../socio/features/notices/notices_screen.dart';
 import '../socio/features/profile/delete_account_screen.dart';
@@ -149,6 +153,10 @@ final socioRouterProvider = Provider<GoRouter>((ref) {
       ),
       GoRoute(path: '/onboarding', builder: (_, _) => const OnboardingScreen()),
       GoRoute(
+        path: '/inicio/personalizar',
+        builder: (_, _) => const HomeDashboardPreferencesScreen(),
+      ),
+      GoRoute(
         path: '/maquinas',
         builder: (_, _) => const MachineLookupScreen(),
       ),
@@ -184,6 +192,15 @@ final socioRouterProvider = Provider<GoRouter>((ref) {
         ),
       ),
       GoRoute(
+        path: '/ejercicios',
+        builder: (_, _) => const ExerciseLibraryScreen(),
+      ),
+      GoRoute(
+        path: '/ejercicios/:id',
+        builder: (_, s) =>
+            ExerciseReferenceScreen(exerciseId: s.pathParameters['id']!),
+      ),
+      GoRoute(
         path: '/rutinas/dia/:id',
         builder: (_, s) => TrainingDayScreen(dayId: s.pathParameters['id']!),
       ),
@@ -200,6 +217,10 @@ final socioRouterProvider = Provider<GoRouter>((ref) {
           dayId: s.pathParameters['id']!,
           exerciseId: s.uri.queryParameters['ejercicio'],
         ),
+      ),
+      GoRoute(
+        path: '/rutinas/calendario',
+        builder: (_, _) => const TrainingCalendarScreen(),
       ),
       GoRoute(path: '/records', builder: (_, _) => const RecordsScreen()),
       GoRoute(path: '/asistencia', builder: (_, _) => const AttendanceScreen()),
