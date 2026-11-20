@@ -6,25 +6,15 @@ import '../../../design_system/design_system.dart';
 
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
-import 'package:mobile_scanner/mobile_scanner.dart';
 
 import 'machine_animation.dart';
 import 'machine_guide_catalog.dart';
 export 'machine_animation.dart' show MachineVideo;
+export 'qr_destination.dart' show qrLocation;
+export 'qr_scanner_screen.dart' show QrScannerScreen;
+import 'qr_destination.dart';
 
 import '../../../data/feature_providers.dart';
-
-/// Solo acepta los dos formatos definidos por el producto; no abre URLs arbitrarias.
-String? qrLocation(String raw) {
-  final value = raw.trim();
-  if (RegExp(r'^[A-Za-z0-9_-]{3,80}$').hasMatch(value)) return '/m/$value';
-  final uri = Uri.tryParse(value);
-  if (uri == null) return null;
-  final path = uri.path;
-  return RegExp(r'^/(m|entrada)/[A-Za-z0-9_-]{2,80}$').hasMatch(path)
-      ? path
-      : null;
-}
 
 class MachineLookupScreen extends StatefulWidget {
   const MachineLookupScreen({super.key});
@@ -105,63 +95,6 @@ class _MachineLookupScreenState extends State<MachineLookupScreen> {
           child: const Text('Escanear con cámara'),
         ),
       ],
-    ),
-  );
-}
-
-class QrScannerScreen extends StatefulWidget {
-  const QrScannerScreen({super.key});
-  @override
-  State<QrScannerScreen> createState() => _QrScannerScreenState();
-}
-
-class _QrScannerScreenState extends State<QrScannerScreen> {
-  bool _accepted = false;
-  String? _error;
-  @override
-  Widget build(BuildContext context) => Scaffold(
-    appBar: AppBar(title: const Text('Escanear QR')),
-    body: SafeArea(
-      top: false,
-      child: Column(
-        children: [
-          const Padding(
-            padding: EdgeInsets.all(16),
-            child: Text(
-              'Usamos la cámara únicamente para leer el QR de la máquina o entrada.',
-            ),
-          ),
-          Expanded(
-            child: MobileScanner(
-              onDetect: (capture) {
-                if (_accepted) return;
-                final raw = capture.barcodes.firstOrNull?.rawValue;
-                final path = raw == null ? null : qrLocation(raw);
-                if (path == null) {
-                  setState(
-                    () => _error =
-                        'Este QR no corresponde a una máquina o entrada.',
-                  );
-                  return;
-                }
-                _accepted = true;
-                context.pushReplacement(path);
-              },
-              errorBuilder: (context, error) => const Center(
-                child: Text(
-                  'No se pudo abrir la cámara. Revisa el permiso o introduce el código manualmente.',
-                ),
-              ),
-            ),
-          ),
-          if (_error != null)
-            Padding(padding: const EdgeInsets.all(16), child: Text(_error!)),
-          TextButton(
-            onPressed: () => context.pushReplacement('/maquinas'),
-            child: const Text('Introducir código manualmente'),
-          ),
-        ],
-      ),
     ),
   );
 }
