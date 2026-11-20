@@ -2,7 +2,9 @@
 
 > App del socio (Android + iOS) + panel admin (web) · Flutter + Supabase · desarrollo en Windows, iOS vía Codemagic.
 > Referencias: [CONTEXTO.md](CONTEXTO.md) (punto de entrada) · [ARQUITECTURA.md](ARQUITECTURA.md) (qué se construye).
-> Última actualización: **2026-10-28**.
+> Última actualización: **2026-11-15**. Este documento conserva el detalle
+> histórico de cada fase. Para el estado operativo vigente y las evidencias más
+> recientes, prevalecen `CONTEXTO.md` y los informes de `release/`.
 
 ## Ejecución del diagnóstico nuevo — 26/10/2026
 
@@ -20,19 +22,19 @@ Avance 28/10/2026: despensa ampliada a 1.125 alimentos, edición posterior al fo
 - **(tú)** lo hace el desarrollador · **(juntos)** en sesión con Claude
 - `Sx` = semana del plan de 9 semanas · `§N` = sección de ARQUITECTURA.md
 
-## Tablero general
+## Tablero general vigente
 
 | Fase | Nombre | Semanas | Estado |
 |---|---|---|---|
 | **I** | Planificación, entorno y base del proyecto | S1 | ✅ **Completada** (2026-10-08 → 10-09) |
-| II | Cuentas, backend y seguridad | S1–S2 | ⏳ Siguiente |
-| III | Catálogos reales y panel admin base | S3 | ⏳ En curso (panel: socios, **nutrición por gimnasio**, máquinas, invitaciones; catálogo INS global + 50 recetas. Falta: validación dev, catálogo de máquinas aprobado, fotos) |
-| IV | App del socio: navegación, inicio, cuestionario y perfil | S4 | Pendiente |
-| V | IA de rutinas y nutrición + entrenamiento | S5 | ⏳ En curso (dominio del MVP portado a Dart con 24 pruebas; IA/Edge Functions pendientes de credenciales) |
-| VI | QR de máquinas, asistencia y nutrición detallada | S6 | Pendiente |
-| VII | Progreso, avisos, retención y eliminación de cuenta | S7 | ⏳ En curso (rama `feat/fase-vii-claude`: código, migraciones y pruebas locales; sin desplegar ni validar en servidor real) |
-| VIII | Notificaciones, legal, robustez y optimización | S8 | Pendiente |
-| IX | Beta y publicación (Google Play → App Store) | S9 (+S10 colchón) | Pendiente |
+| II | Cuentas, backend y seguridad | S1–S2 | ✅ Implementada y activada en desarrollo; producción y comprobación física pendientes. |
+| III | Catálogos reales y panel admin base | S3 | ⏳ Panel y catálogo nutricional implementados; inventario de máquinas sigue abierto (dos equipos provisionales). |
+| IV | App del socio: navegación, inicio, cuestionario y perfil | S4 | ✅ Implementada; pendiente validación humana integral. |
+| V | IA de rutinas y nutrición + entrenamiento | S5 | ⏳ Entrenamiento y respaldos implementados; proveedor IA real requiere credenciales de servidor. |
+| VI | QR de máquinas, asistencia y nutrición detallada | S6 | ⏳ Implementada en código; faltan inventario definitivo y comprobación física. |
+| VII | Progreso, avisos, retención y eliminación de cuenta | S7 | ✅ Activada y verificada en Supabase de desarrollo; falta prueba física y producción. |
+| VIII | Notificaciones, legal, robustez y optimización | S8 | ⏳ Código y backend de desarrollo preparados; faltan Firebase/push real, dominio, políticas y prueba física. |
+| IX | Beta y publicación (Google Play → App Store) | S9 (+S10 colchón) | ⏳ Preflight, auditoría y APK Android preparados; sin firma de tienda, beta externa ni compilación iOS. |
 | X | Operación y mejora continua (post-lanzamiento) | Continuo | Pendiente |
 
 ## Reglas que aplican a todas las fases
@@ -260,7 +262,7 @@ Avance 28/10/2026: despensa ampliada a 1.125 alimentos, edición posterior al fo
 - [ ] Flujo asíncrono: `ai_generations` + Realtime + pantalla "Generando tu plan".
 - [x] Pantallas **Rutinas** (cards por día con icono y color por grupo muscular, racha motivacional), **Día** (ejercicios numerados con chips de sets/reps/descanso, tip de calentamiento), **Sesión** (header de estado, timer circular de descanso, registro peso+reps lado a lado, series registradas con número) y **Récords** (cards con medalla, nombre de ejercicio). Rediseño completo (2026-10-21).
 - [ ] Plan de **nutrición** (comidas del día, kcal y macros).
-- [ ] Base local (Drift) y cola de sincronización: registrar series sin internet.
+- [x] Base local (Drift) y cola de sincronización: registrar series sin internet; cubierta por pruebas de base en memoria y repositorios.
 
 **Criterios de salida:** al terminar el cuestionario se crea una rutina real (o la plantilla si la IA falla); el socio registra series sin internet y se sincronizan al volver la conexión; todas las pruebas de los cálculos portados pasan.
 
@@ -270,7 +272,7 @@ Avance 28/10/2026: despensa ampliada a 1.125 alimentos, edición posterior al fo
 **Semana:** S6 · **Objetivo:** escanear máquinas, ver su video y marcar asistencia.
 **Depende de:** Fases III y V · **Arquitectura:** §10
 
-- [ ] Escáner QR (permiso de cámara con su texto de justificación).
+- [x] Escáner QR (permiso de cámara con su texto de justificación); prueba aislada cubre permiso, cámara, linterna, suspensión y alternativa manual.
 - [~] Ficha de máquina con video y acceso a ejercicios de la rutina vigente por QR. Vínculos máquina–ejercicio editables por owner/admin, con control SQL de gimnasio/estado. Videos reales y comprobación de cámara/streaming en teléfono pendientes.
 - [ ] Consulta de máquina **sin sesión** (visitante) + invitación a registrarse.
 - [ ] **Check-in** con el QR de la entrada (1 cada 3 horas) y check-in manual desde el panel.
@@ -304,8 +306,8 @@ Avance 28/10/2026: despensa ampliada a 1.125 alimentos, edición posterior al fo
 **Semana:** S8 · **Objetivo:** app estable, con push y lista legalmente.
 **Depende de:** Fase VII · **Arquitectura:** §9, §11, §16
 
-- [ ] (tú) Proyecto Firebase; `google-services.json` (fuera de Git).
-- [ ] Push en Android: tokens, preferencias, horario silencioso; Edge Function `enviar-push` (FCM HTTP v1).
+- [x] Proyecto Firebase; `google-services.json` existe localmente y permanece fuera de Git.
+- [x] Push en Android: tokens, preferencias, horario silencioso; Edge Function `enviar-push` (FCM HTTP v1) con pruebas locales del worker.
 - [ ] Push al publicar un aviso; recordatorios y "plan listo".
 - [ ] (tú) Política de privacidad y términos publicados en el dominio; enlazados en la app (pantallas legal y licencias).
 - [ ] Inscripción del banco de datos ante la ANPDP (a nombre del gimnasio) — §11.2.
@@ -552,3 +554,48 @@ P3 — producto
 - [ ] Medir arranque/fluidez en gama baja real.
 - [x] Bloquear o soportar orientación horizontal también en Android.
 Hecho en esta auditoría: [x] entitlements de push y `remote-notification` en iOS; [x] iPhone solo vertical; [x] `allowBackup=false` en Android; [x] prueba de validación de rutinas en el CI.
+
+
+### Continuación funcional y escáner QR — 17/11/2026
+
+- [x] Encuadre QR, enfoque, linterna y cambio de cámara disponibles según hardware; alternativa manual accesible.
+- [x] Lectura solo de QR, selección de destino válido entre varios códigos y protección frente a aperturas duplicadas.
+- [x] Cámara serializada y liberada al ocultarse/cerrarse; permiso denegado con recuperación explícita, sin solicitudes repetidas.
+- [x] Análisis limpio, 492 pruebas Flutter; flujo QR de login/formulario conservado y texto al 200 %.
+- [x] Adaptador local SQL `has_column` con prueba negativa y paso en CI manual; 49 migraciones y 25 suites PGlite pasan.
+- [x] APK ARM64 y ARM32 del 17/11 compilados y auditados; 1.242 recursos anteriores idénticos y firma compatible con las entregas locales.
+- [ ] Comprobación física de QR, cámara y reanudación; pgTAP real y activación remota de la migración de esfuerzo siguen pendientes.
+
+
+### Biblioteca y registro unificado — 18/11/2026
+
+- [x] Biblioteca permanente desde Entreno, con y sin rutina; 26 entradas exactas del MVP y variantes de gemelos separadas.
+- [x] Búsqueda por nombres/músculos/equipo, filtros por zona y fichas locales con técnica y fuentes verificadas.
+- [x] Vincular únicamente la demostración compatible del press de hombros en máquina; conservar como pendientes las variantes sin vídeo verificado.
+- [x] Compartir validación/payload de series y selector de esfuerzo entre ficha y sesión, conservando borradores, bloqueos y límites.
+- [x] Análisis sin incidencias, 506 pruebas completas y revisión visual de biblioteca/fichas a 320 px y texto al 200 %.
+- [ ] Persistencia remota del esfuerzo: activar migración existente en un entorno autorizado y comprobar datos reales.
+- [ ] APK actualizado y validación física de este bloque; las entregas del 17/11 conservan su contenido original.
+
+
+### Propuesta según estado físico y equipo — 18/11/2026
+
+- [x] Integrar referencias de pesas, martillo/curls, jalones, remos y abdomen con las seis máquinas fotografiadas, sin adivinar los dos tipos provisionales.
+- [x] Estado actual y tiempo por sesión en el formulario, separados de la experiencia; compatibilidad conservadora con respuestas antiguas.
+- [x] Ajustar dosis y complejidad por objetivo, nivel, retorno/inicio y tiempo; nunca inventar kilos por peso corporal.
+- [x] Equipo operativo, disponibilidad de mancuernas/poleas confirmada por el usuario, firma de cambios y reimportación que respeta mantenimiento y datos del personal.
+- [x] Generación determinista sin proveedor externo, aislamiento entre socios/gimnasios, idempotencia y conservación transaccional de la propuesta anterior.
+- [x] Explicación y notas en la app, actualización explícita y acceso a la ficha compatible; preservar planes del entrenador y revisión ante limitaciones.
+- [x] Análisis limpio, 514 pruebas Flutter, 51 migraciones/26 suites PGlite, 45 perfiles de dosis y frecuencias 1–7 verificados localmente.
+- [x] Activadas las tres migraciones del plan en el proyecto vinculado de producción, con autorización expresa; nueve aserciones pgTAP reales y comprobación HTTP de autorización.
+- [x] Habilitadas 001/003/005/006 tras confirmación expresa del usuario; 002/004 permanecen pendientes de identificación. Preservadas cuentas, respuestas, rutinas y recetas existentes.
+- [x] APK actualizado ARM64/ARM32 del 18/11 compilado y auditado; fuentes y recursos verificados, firma compatible.
+- [ ] Validación en celular físico y revisión operativa por entrenador.
+
+
+### Entrega APK — 18/11/2026
+
+- [x] Compilación de prueba con contador 20261118; ARM64 y ARM32 separados, sin sobrescribir entregas anteriores.
+- [x] Auditoría nativa, firma, versión, binario nuevo y conservación exacta de los recursos existentes.
+- [x] Guía breve de instalación y recorrido de pruebas en `release/PRUEBA_APK_2026_11_18.md`.
+- [ ] Prueba del usuario en un teléfono físico.

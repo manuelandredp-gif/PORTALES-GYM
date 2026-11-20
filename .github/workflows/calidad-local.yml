@@ -25,6 +25,7 @@ jobs:
       - name: Pruebas locales de base de datos y publicación
         run: |
           npm ci --prefix scripts
+          node --test scripts/pg_assertions_test.mjs
           node scripts/check_database.mjs
           node --test scripts/release_preflight_test.mjs
           node --experimental-strip-types --test supabase/functions/_shared/account_deletion_test.ts
