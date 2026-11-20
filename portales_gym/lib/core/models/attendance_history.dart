@@ -146,6 +146,12 @@ class AttendanceViewState {
   late final int weekVisits, lastWeekVisits;
   int get nextGoal => nextStreakGoal(streak);
   bool get isRecordStreak => streak > 0 && streak == best;
+  double get nextGoalProgress => nextGoal == 0 ? 0 : streak / nextGoal;
+  String get nextGoalMessage => streak >= 7
+      ? '¡Una semana conseguida! Próximo reconocimiento: $nextGoal días seguidos.'
+      : streak == 0
+      ? 'Tu primer reconocimiento llega al completar 3 días seguidos.'
+      : 'Te faltan ${nextGoal - streak} ${nextGoal - streak == 1 ? 'día' : 'días'} para tu próximo reconocimiento.';
   String get monthLabel => '${attendanceMonths[month.month - 1]} ${month.year}';
   bool get canPrevious => month.isAfter(history.firstDay);
   bool get canNext =>

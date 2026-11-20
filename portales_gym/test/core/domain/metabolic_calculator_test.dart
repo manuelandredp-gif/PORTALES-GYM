@@ -118,5 +118,35 @@ void main() {
         }
       },
     );
+
+    test('rechaza sexo no reconocido y edad fraccionaria', () {
+      expect(
+        () => MetabolicCalculator.calculateBMR(
+          peso: 70,
+          talla: 170,
+          edad: 29.5,
+          sexo: 'M',
+        ),
+        throwsArgumentError,
+      );
+      expect(
+        () => MetabolicCalculator.calculateBMR(
+          peso: 70,
+          talla: 170,
+          edad: 29,
+          sexo: 'otro',
+        ),
+        throwsArgumentError,
+      );
+      expect(
+        () => MetabolicCalculator.calculatePlan(
+          peso: 70,
+          talla: 170,
+          edad: 29,
+          sexo: 'otro',
+        ),
+        throwsArgumentError,
+      );
+    });
   });
 }

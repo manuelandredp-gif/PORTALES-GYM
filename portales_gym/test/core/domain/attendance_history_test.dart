@@ -47,6 +47,21 @@ void main() {
     );
     expect(december.monthLabel, 'diciembre 2023');
   });
+  test('la motivación reconoce una semana y marca el siguiente hito', () {
+    final history = AttendanceHistory(
+      days: [
+        for (var offset = 0; offset < 7; offset++)
+          today.subtract(Duration(days: offset)),
+      ],
+      today: today,
+    );
+    final state = AttendanceViewState(history: history);
+    expect(state.streak, 7);
+    expect(state.nextGoal, 14);
+    expect(state.nextGoalMessage, contains('Una semana conseguida'));
+    expect(state.nextGoalMessage, contains('14 días'));
+    expect(state.nextGoalProgress, .5);
+  });
   test('500 historiales contra un oráculo de secuencias de días', () {
     final random = Random(428);
     for (var fixture = 0; fixture < 500; fixture++) {

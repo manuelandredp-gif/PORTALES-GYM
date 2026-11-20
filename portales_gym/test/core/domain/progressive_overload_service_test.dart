@@ -51,5 +51,25 @@ void main() {
         expect(res.nextWeightKg.isFinite, isTrue);
       }
     });
+
+    test('un esfuerzo desconocido nunca recomienda aumentar carga', () {
+      final res = ProgressiveOverloadService.evaluateProgression(
+        currentKg: 60,
+        sets: const [SerieRegistrada(done: true, rpe: 'desconocido')],
+      );
+      expect(res.action, ProgresionAccion.ninguna);
+      expect(res.nextWeightKg, 60);
+      expect(res.recommendationText, contains('Registra el esfuerzo'));
+    });
+
+    test('una serie antigua sin esfuerzo tampoco recomienda aumentar', () {
+      final res = ProgressiveOverloadService.evaluateProgression(
+        currentKg: 60,
+        sets: const [SerieRegistrada(done: true)],
+      );
+      expect(res.action, ProgresionAccion.ninguna);
+      expect(res.nextWeightKg, 60);
+      expect(res.recommendationText, contains('Registra el esfuerzo'));
+    });
   });
 }

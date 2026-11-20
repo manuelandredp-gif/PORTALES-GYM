@@ -68,6 +68,12 @@ abstract final class MetabolicCalculator {
     if (!a.isFinite || a <= 0) {
       throw ArgumentError('La edad debe ser un número positivo');
     }
+    if (a != a.roundToDouble()) {
+      throw ArgumentError('La edad debe ser un número entero');
+    }
+    if (sexo != 'M' && sexo != 'F') {
+      throw ArgumentError('El sexo debe ser M o F');
+    }
 
     final sexOffset = sexo == 'M' ? 5 : -161;
     final bmr = 10 * w + 6.25 * h - 5 * a + sexOffset;

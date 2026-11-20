@@ -7,6 +7,24 @@ class OnboardingDraft {
   final int step;
   final Map<String, Object?> answers;
 
+  static const trainingStatuses = {
+    'starting': 'Estoy empezando o llevo tiempo sin entrenar',
+    'returning': 'Estoy retomando después de una pausa',
+    'consistent': 'Entreno fuerza de forma constante',
+  };
+
+  String? get trainingReadinessError {
+    if (text('training_status').isNotEmpty &&
+        !trainingStatuses.containsKey(text('training_status'))) {
+      return 'Selecciona tu estado de entrenamiento actual.';
+    }
+    if (text('session_minutes').isNotEmpty &&
+        !const ['30', '45', '60', '75'].contains(text('session_minutes'))) {
+      return 'Selecciona el tiempo disponible por sesión.';
+    }
+    return null;
+  }
+
   static const steps = [
     'Bienvenida',
     'Objetivo',
@@ -55,7 +73,7 @@ class OnboardingDraft {
           : 'Selecciona cómo deseas entrenar.',
     4 =>
       const ['principiante', 'intermedio', 'avanzado'].contains(text('level'))
-          ? null
+          ? trainingReadinessError
           : 'Selecciona tu experiencia.',
     5 => scheduleError ?? activityError,
     6 =>

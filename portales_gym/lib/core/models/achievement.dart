@@ -96,7 +96,8 @@ class AchievementProgress {
   final DateTime? unlockedAt;
 
   bool get unlocked => unlockedAt != null;
-  double get progress =>
-      current >= achievement.threshold ? 1.0 : current / achievement.threshold;
-  String get progressLabel => '$current / ${achievement.threshold}';
+  int get safeThreshold => achievement.threshold < 1 ? 1 : achievement.threshold;
+  int get safeCurrent => current.clamp(0, safeThreshold).toInt();
+  double get progress => safeCurrent / safeThreshold;
+  String get progressLabel => '$safeCurrent / $safeThreshold';
 }

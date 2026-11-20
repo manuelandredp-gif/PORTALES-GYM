@@ -10,10 +10,15 @@ class TrainingItem {
     this.weight = 0,
     this.zone = '',
     this.sourceId = '',
+    this.equipment = '',
+    this.pattern = '',
+    this.libraryId = '',
+    this.notes = '',
     this.primaryMuscles = const [],
     this.secondaryMuscles = const [],
   });
   final String id, exerciseId, name, instructions, zone, sourceId;
+  final String equipment, pattern, libraryId, notes;
   final int sets, reps, restSeconds;
   final double weight;
   final List<String> primaryMuscles, secondaryMuscles;
@@ -30,6 +35,13 @@ class TrainingItem {
       weight: (json['target_weight_kg'] as num?)?.toDouble() ?? 0,
       zone: exercise['zone'] ?? '',
       sourceId: exercise['source_id'] ?? '',
+      equipment: exercise['equipment'] as String? ?? '',
+      pattern: _metadataString(exercise['training_metadata'], 'pattern'),
+      libraryId: exercise['training_metadata'] is Map
+          ? (exercise['training_metadata'] as Map)['library_id'] as String? ??
+                ''
+          : '',
+      notes: json['notes'] as String? ?? '',
       primaryMuscles: _strings(exercise['primary_muscles']),
       secondaryMuscles: _strings(exercise['secondary_muscles']),
     );
@@ -38,6 +50,9 @@ class TrainingItem {
     if (value is List) return value.whereType<String>().toList();
     return const [];
   }
+
+  static String _metadataString(Object? metadata, String key) =>
+      metadata is Map && metadata[key] is String ? metadata[key] as String : '';
 }
 
 class TrainingDay {
@@ -67,14 +82,22 @@ class TrainingRoutine {
     required this.title,
     required this.source,
     required this.days,
+    this.prescriptionSummary = '',
+    this.equipmentChanged = false,
   });
   final String id, title, source;
+  final String prescriptionSummary;
+  final bool equipmentChanged;
   final List<TrainingDay> days;
   factory TrainingRoutine.fromJson(Map<String, dynamic> json) =>
       TrainingRoutine(
         id: json['id'],
         title: json['title'],
         source: json['source'],
+        equipmentChanged: json['equipment_changed'] == true,
+        prescriptionSummary: json['prescription_context'] is Map
+            ? (json['prescription_context'] as Map)['summary'] as String? ?? ''
+            : '',
         days:
             (json['routine_days'] as List)
                 .cast<Map<String, dynamic>>()
@@ -90,6 +113,9 @@ class WorkoutLog {
     required this.dayId,
     required this.startedAt,
     this.finishedAt,
+    this.sessionEffort,
+    this.notes = '',
+    this.adjustmentReason = '',
     List<Map<String, Object?>> sets = const [],
   }) : sets = List.unmodifiable(
          sets.map((s) => Map<String, Object?>.unmodifiable(s)),
@@ -97,19 +123,44 @@ class WorkoutLog {
   final String id, dayId;
   final DateTime startedAt;
   final DateTime? finishedAt;
+
+  /// Optional reflection on the whole session. It is not a clinical metric.
+  final String? sessionEffort;
+  final String notes;
+  final String adjustmentReason;
   final List<Map<String, Object?>> sets;
   WorkoutLog add(Map<String, Object?> set) => WorkoutLog(
     id: id,
     dayId: dayId,
     startedAt: startedAt,
     finishedAt: finishedAt,
+    sessionEffort: sessionEffort,
+    notes: notes,
+    adjustmentReason: adjustmentReason,
     sets: [...sets, set],
+  );
+  WorkoutLog withReflection({
+    String? sessionEffort,
+    String? notes,
+    String? adjustmentReason,
+  }) => WorkoutLog(
+    id: id,
+    dayId: dayId,
+    startedAt: startedAt,
+    finishedAt: finishedAt,
+    sessionEffort: sessionEffort ?? this.sessionEffort,
+    notes: notes ?? this.notes,
+    adjustmentReason: adjustmentReason ?? this.adjustmentReason,
+    sets: sets,
   );
   WorkoutLog finish(DateTime at) => WorkoutLog(
     id: id,
     dayId: dayId,
     startedAt: startedAt,
     finishedAt: at,
+    sessionEffort: sessionEffort,
+    notes: notes,
+    adjustmentReason: adjustmentReason,
     sets: sets,
   );
   Map<String, Object?> toJson() => {
@@ -117,6 +168,9 @@ class WorkoutLog {
     'routine_day_id': dayId,
     'started_at': startedAt.toUtc().toIso8601String(),
     'finished_at': finishedAt?.toUtc().toIso8601String(),
+    'session_effort': sessionEffort,
+    'notes': notes,
+    'adjustment_reason': adjustmentReason,
     'sets': sets,
   };
   factory WorkoutLog.fromJson(Map<String, dynamic> json) => WorkoutLog(
@@ -124,6 +178,9 @@ class WorkoutLog {
     dayId: json['routine_day_id'],
     startedAt: DateTime.parse(json['started_at']),
     finishedAt: DateTime.tryParse(json['finished_at'] ?? ''),
+    sessionEffort: json['session_effort'] as String?,
+    notes: json['notes'] as String? ?? '',
+    adjustmentReason: json['adjustment_reason'] as String? ?? '',
     sets: (json['sets'] as List)
         .map((s) => Map<String, Object?>.from(s as Map))
         .toList(),

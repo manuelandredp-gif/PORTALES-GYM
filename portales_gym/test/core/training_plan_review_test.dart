@@ -2,20 +2,28 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:portales_gym/core/models/onboarding_draft.dart';
 import 'package:portales_gym/core/models/training.dart';
 import 'package:portales_gym/core/models/training_plan_review.dart';
+import 'package:portales_gym/core/models/training_pattern.dart';
 import 'package:portales_gym/core/models/training_week.dart';
 
-TrainingItem item(String id, String zone, {String source = '', int sets = 3}) =>
-    TrainingItem(
-      id: id,
-      exerciseId: id,
-      name: id,
-      sets: sets,
-      reps: 10,
-      restSeconds: 90,
-      instructions: '',
-      zone: zone,
-      sourceId: source,
-    );
+TrainingItem item(
+  String id,
+  String zone, {
+  String source = '',
+  String pattern = '',
+  int sets = 3,
+  int restSeconds = 90,
+}) => TrainingItem(
+  id: id,
+  exerciseId: id,
+  name: id,
+  sets: sets,
+  reps: 10,
+  instructions: '',
+  zone: zone,
+  sourceId: source,
+  pattern: pattern,
+  restSeconds: restSeconds,
+);
 TrainingDay day(String id, List<TrainingItem> items, int index) =>
     TrainingDay(id: id, name: id, index: index, items: items);
 TrainingPlanReview review(
@@ -48,6 +56,29 @@ void main() {
         slot.recovery,
         isFalse,
       ); // A light session, not an empty rest slot.
+    },
+  );
+  test(
+    'classifies direct work, conservative overlap, recovery and duration',
+    () {
+      final result = review(
+        [
+          day('a', [
+            item('1', 'pecho', pattern: 'push', sets: 2),
+            item('2', 'espalda', pattern: 'pull_horizontal', sets: 3),
+            item('3', 'piernas', pattern: 'knee', sets: 2),
+          ], 1),
+          day('b', [item('4', 'piernas', pattern: 'hinge', sets: 2)], 2),
+        ],
+        {'1': 'manana', '2': 'tarde'},
+      );
+
+      expect(result.setsByPattern[TrainingPattern.push], 2);
+      expect(result.indirectSetsByZone, {'hombros': 5, 'brazos': 5});
+      expect(result.missingFoundationalPatterns, isEmpty);
+      expect(result.consecutiveRecoveryLoads, {'lower'});
+      expect(result.estimatedMinutesByDay['a'], 21);
+      expect(result.estimatedMinutesByDay['b'], 11);
     },
   );
   test('counts a zone once per session and sums all its prescribed sets', () {

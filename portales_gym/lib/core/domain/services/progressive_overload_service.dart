@@ -35,6 +35,7 @@ class ProgresionResultado {
 /// Portado de `src/domain/services/progressiveoverloadservice.js`, conservando
 /// los pasos (mín. 2.5 kg) y el redondeo a múltiplos de 0.5 kg.
 abstract final class ProgressiveOverloadService {
+  static const effortOptions = {'Fácil', 'Justo', 'Al límite'};
   static double _aMedioKilo(double kg) => (kg * 2).round() / 2;
 
   /// Formatea un peso como lo hace el MVP (JS): sin `.0` cuando es entero.
@@ -50,9 +51,7 @@ abstract final class ProgressiveOverloadService {
     // (Infinity rompía el redondeo a 0.5) y negativos (un peso < 0 no tiene
     // sentido). Cualquiera de esos casos se trata como 0.
     final validKg = (currentKg.isFinite && currentKg > 0) ? currentKg : 0.0;
-    final completedSets = sets
-        .where((s) => s.done && s.rpe != null && s.rpe!.isNotEmpty)
-        .toList();
+    final completedSets = sets.where((s) => s.done).toList();
 
     if (completedSets.isEmpty) {
       final paso = validKg * 0.04;
@@ -60,6 +59,18 @@ abstract final class ProgressiveOverloadService {
       return ProgresionResultado(
         recommendationText: '',
         nextWeightKg: suggested,
+        action: ProgresionAccion.ninguna,
+      );
+    }
+
+    // Una serie antigua o dañada sin un esfuerzo reconocible no es evidencia
+    // suficiente para subir la carga. Es más seguro pedir que se registre de
+    // nuevo que asumir que fue fácil.
+    if (completedSets.any((s) => !effortOptions.contains(s.rpe))) {
+      return ProgresionResultado(
+        recommendationText:
+            'Registra el esfuerzo de cada serie antes de cambiar la carga.',
+        nextWeightKg: validKg,
         action: ProgresionAccion.ninguna,
       );
     }
