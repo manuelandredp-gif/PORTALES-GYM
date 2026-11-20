@@ -1,3 +1,4 @@
+import 'training_readiness_fields.dart';
 import 'onboarding_answer_fields.dart';
 export 'onboarding_answer_fields.dart';
 import 'pantry_fields.dart';
@@ -91,16 +92,7 @@ class OnboardingFields extends StatelessWidget {
       draft: draft,
       onChange: onChange,
     ),
-    4 => Choices(
-      field: 'level',
-      values: const {
-        'principiante': 'Principiante',
-        'intermedio': 'Intermedio',
-        'avanzado': 'Avanzado',
-      },
-      draft: draft,
-      onChange: onChange,
-    ),
+    4 => TrainingReadinessFields(draft: draft, onChange: onChange),
     5 => TrainingScheduleFields(draft: draft, onChange: onChange),
     6 => Choices(
       field: 'focus_zones',

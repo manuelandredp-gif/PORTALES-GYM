@@ -98,6 +98,12 @@ class DraftSummary extends StatelessWidget {
       ),
       Text('Edad: ${draft.text('age')} · Días: ${draft.text('days_per_week')}'),
       Text('Experiencia: ${draft.text('level')}'),
+      if (draft.text('training_status').isNotEmpty)
+        Text(
+          'Estado actual: ${OnboardingDraft.trainingStatuses[draft.text('training_status')] ?? 'Por revisar'}',
+        ),
+      if (draft.text('session_minutes').isNotEmpty)
+        Text('Tiempo por sesión: ${draft.text('session_minutes')} minutos'),
       Text('Alimentación: ${draft.text('diet_mode')}'),
       Text(
         'Alergias: ${draft.list('allergens').join(', ')} ${draft.text('allergies')}',
