@@ -79,6 +79,14 @@ class AttendanceStreakPanel extends StatelessWidget {
                   ),
                   const SizedBox(height: 8),
                   Text(data.message, style: theme.textTheme.bodyMedium),
+                  const SizedBox(height: 8),
+                  Text(
+                    data.nextGoalMessage,
+                    style: theme.textTheme.bodySmall?.copyWith(
+                      color: theme.colorScheme.onSurfaceVariant,
+                      fontWeight: FontWeight.w600,
+                    ),
+                  ),
                 ],
               ),
             ),
@@ -108,7 +116,7 @@ class StreakFlame extends StatelessWidget {
           fit: StackFit.expand,
           children: [
             CircularProgressIndicator(
-              value: streak / goal,
+              value: (streak / goal).clamp(0, 1).toDouble(),
               strokeWidth: 6,
               strokeCap: StrokeCap.round,
               color: _flameDeep,
