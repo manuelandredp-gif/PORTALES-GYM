@@ -20,6 +20,7 @@ supabase/functions/.env
 # --- Archivos pesados que no van al repositorio ---
 deploy-*.zip
 fotos_maquinas/
+outputs/
 
 # --- Dart / Flutter (raíz del workspace) ---
 .dart_tool/
@@ -27,6 +28,7 @@ build/
 .flutter-plugins
 .flutter-plugins-dependencies
 pubspec_overrides.yaml
+portales_gym/.flutter_tool_state
 
 # --- Supabase local ---
 supabase/.branches/
