@@ -59,6 +59,8 @@ class _RoutinesScreenState extends ConsumerState<RoutinesScreen> {
                 style: TextStyle(color: Theme.of(context).colorScheme.error),
               ),
             ),
+          const _ExerciseLibraryAccess(),
+          const SizedBox(height: 14),
           ref
               .watch(routineProvider)
               .when(
@@ -76,6 +78,7 @@ class _RoutinesScreenState extends ConsumerState<RoutinesScreen> {
                             title: 'Tu plan empieza aquí',
                             detail: 'Prepara una base de entrenamiento que tu entrenador pueda adaptar.',
                           ),
+                          const SizedBox(height: 12),
                           FilledButton.icon(
                             onPressed: _busy ? null : _generate,
                             icon: const Icon(Icons.auto_awesome),
@@ -96,6 +99,28 @@ class _RoutinesScreenState extends ConsumerState<RoutinesScreen> {
                             routine: routine,
                             preferences: preferences.value,
                           ),
+                          if (routine.prescriptionSummary.isNotEmpty)
+                            Padding(
+                              padding: const EdgeInsets.only(top: 12),
+                              child: Text(routine.prescriptionSummary),
+                            ),
+                          if (routine.equipmentChanged)
+                            const Padding(
+                              padding: EdgeInsets.symmetric(vertical: 12),
+                              child: Text(
+                                'El equipo disponible cambió. Actualiza tu propuesta o consulta al entrenador antes de usar equipos fuera de servicio.',
+                              ),
+                            ),
+                          if (routine.source != 'coach')
+                            OutlinedButton.icon(
+                              onPressed: _busy ? null : _generate,
+                              icon: const Icon(Icons.refresh),
+                              label: Text(
+                                _busy
+                                    ? 'Preparando…'
+                                    : 'Actualizar propuesta con mis datos',
+                              ),
+                            ),
                           const SizedBox(height: 18),
                           Row(
                             children: [
@@ -140,6 +165,13 @@ class _RoutinesScreenState extends ConsumerState<RoutinesScreen> {
                                 'Reintentar carga de tu horario',
                               ),
                             ),
+                          const SizedBox(height: 10),
+                          OutlinedButton.icon(
+                            onPressed: () =>
+                                context.push('/rutinas/calendario'),
+                            icon: const Icon(Icons.event_note_outlined),
+                            label: const Text('Ver calendario y reprogramar'),
+                          ),
                         ],
                       ),
               ),
@@ -163,6 +195,23 @@ class _RoutinesScreenState extends ConsumerState<RoutinesScreen> {
       ),
     );
   }
+}
+
+class _ExerciseLibraryAccess extends StatelessWidget {
+  const _ExerciseLibraryAccess();
+
+  @override
+  Widget build(BuildContext context) => Card(
+    margin: EdgeInsets.zero,
+    child: ListTile(
+      contentPadding: const EdgeInsets.all(16),
+      leading: const Icon(Icons.menu_book_outlined, color: memberGold),
+      title: const Text('Biblioteca de ejercicios'),
+      subtitle: const Text('26 guías · músculos, equipo y técnica'),
+      trailing: const Icon(Icons.chevron_right),
+      onTap: () => context.push('/ejercicios'),
+    ),
+  );
 }
 
 class TrainingPlanSummary extends StatelessWidget {

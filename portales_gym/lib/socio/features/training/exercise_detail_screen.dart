@@ -1,4 +1,6 @@
 import 'rest_countdown.dart';
+import 'workout_effort_field.dart';
+import '../../../core/domain/services/workout_set_entry.dart';
 
 import 'dart:async';
 
@@ -16,6 +18,9 @@ import 'exercise_machine_linker.dart';
 import 'training_providers.dart';
 import 'training_screens.dart';
 import 'training_error_state.dart';
+import 'mvp_example_catalog.dart';
+
+import 'package:go_router/go_router.dart';
 
 class ExerciseDetailScreen extends ConsumerWidget {
   const ExerciseDetailScreen({
@@ -61,6 +66,8 @@ class _ExerciseDetailContentState
   int _restSeconds = 0;
   final _weight = TextEditingController(text: '0');
   final _reps = TextEditingController(text: '10');
+  String _rpe = 'Justo';
+  bool _isWarmup = false;
 
   @override
   void initState() {
@@ -109,20 +116,16 @@ class _ExerciseDetailContentState
 
   Future<void> _record(TrainingItem item) async {
     if (_busy || _loading || _loadFailed) return;
-    final weight = double.tryParse(_weight.text.replaceAll(',', '.'));
-    final reps = int.tryParse(_reps.text);
-    if (weight == null ||
-        !weight.isFinite ||
-        weight < 0 ||
-        weight > 1000 ||
-        reps == null ||
-        reps < 1 ||
-        reps > 100) {
-      setState(
-        () => _error = 'Revisa el peso (0–1000 kg) y repeticiones (1–100).',
-      );
+    final parsed = WorkoutSetEntry.parse(
+      weightText: _weight.text,
+      repsText: _reps.text,
+      effort: _rpe,
+    );
+    if (!parsed.esExito) {
+      setState(() => _error = parsed.falloOnull!.mensaje);
       return;
     }
+    final entry = parsed.valorOnull!;
     // Re-read before every append: another exercise screen can have saved
     // sets while this route was underneath it in the navigation stack.
     setState(() => _busy = true);
@@ -149,26 +152,21 @@ class _ExerciseDetailContentState
       });
       return;
     }
-    final number =
-        current.sets
-            .where((s) => s['exercise_id'] == widget.exerciseId)
-            .length +
-        1;
-    if (number > 100) {
+    final appended = entry.append(
+      workout: current,
+      exerciseId: widget.exerciseId,
+      setId: const Uuid().v4(),
+      at: now,
+      isWorkSet: !_isWarmup,
+    );
+    if (!appended.esExito) {
       setState(() {
-        _error = 'Ya registraste el máximo de series por ejercicio.';
         _busy = false;
+        _error = appended.falloOnull!.mensaje;
       });
       return;
     }
-    final next = current.add({
-      'id': const Uuid().v4(),
-      'exercise_id': widget.exerciseId,
-      'set_number': number,
-      'weight_kg': weight,
-      'reps': reps,
-      'done_at': now.toUtc().toIso8601String(),
-    });
+    final next = appended.valorOnull!;
     await _save(next);
     if (mounted && _workout == next) {
       setState(() {
@@ -303,6 +301,13 @@ class _ExerciseDetailContentState
                                 label:
                                     '${item.weight.toStringAsFixed(item.weight == item.weight.roundToDouble() ? 0 : 1)} kg',
                               ),
+                            if (item.weight == 0 &&
+                                item.equipment.isNotEmpty &&
+                                item.equipment != 'peso_corporal')
+                              const _DetailChip(
+                                icon: Icons.tune,
+                                label: 'Carga por ajustar',
+                              ),
                           ],
                         ),
                         const SizedBox(height: 12),
@@ -358,6 +363,19 @@ class _ExerciseDetailContentState
                             ),
                           ),
                         const SizedBox(height: 16),
+                        if (item.notes.isNotEmpty) ...[
+                          MobileFeaturePanel(child: Text(item.notes)),
+                          const SizedBox(height: 12),
+                        ],
+                        if (MvpExampleCatalog.byId(item.libraryId) != null) ...[
+                          OutlinedButton.icon(
+                            onPressed: () =>
+                                context.push('/ejercicios/${item.libraryId}'),
+                            icon: const Icon(Icons.menu_book_outlined),
+                            label: const Text('Ver guía del ejercicio'),
+                          ),
+                          const SizedBox(height: 12),
+                        ],
 
                         // Video demonstration
                         if (link?.videoAsset != null) ...[
@@ -499,6 +517,25 @@ class _ExerciseDetailContentState
                                 ),
                               ),
                             ],
+                          ),
+                          const SizedBox(height: 14),
+                          WorkoutEffortField(
+                            key: const ValueKey('exercise-set-effort'),
+                            value: _rpe,
+                            onChanged: _busy
+                                ? null
+                                : (value) => setState(() => _rpe = value),
+                          ),
+                          SwitchListTile.adaptive(
+                            contentPadding: EdgeInsets.zero,
+                            value: _isWarmup,
+                            onChanged: _busy
+                                ? null
+                                : (value) => setState(() => _isWarmup = value),
+                            title: const Text('Serie de aproximación'),
+                            subtitle: const Text(
+                              'No cuenta como serie efectiva ni cambia recomendaciones.',
+                            ),
                           ),
                           const SizedBox(height: 14),
                           SizedBox(
@@ -685,7 +722,7 @@ class _SetRow extends StatelessWidget {
             const SizedBox(width: 12),
             Expanded(
               child: Text(
-                '${set['weight_kg']} kg · ${set['reps']} rep',
+                '${set['set_kind'] == 'warmup' ? 'Aproximación · ' : ''}${set['weight_kg']} kg · ${set['reps']} rep · ${set['rpe'] ?? 'Esfuerzo sin registrar'}',
                 style: theme.textTheme.bodyMedium,
               ),
             ),

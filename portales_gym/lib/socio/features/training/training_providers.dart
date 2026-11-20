@@ -2,6 +2,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 
 import '../../../core/models/training.dart';
+import '../../../core/domain/services/training_schedule.dart';
 import '../../../core/errors/failure.dart';
 import '../../../core/repositories/training_repository.dart';
 import '../../../data/feature_providers.dart';
@@ -29,6 +30,26 @@ final routineProvider = FutureProvider.autoDispose<TrainingRoutine?>((
   if (result.falloOnull != null) throw result.falloOnull!;
   return result.valorOnull;
 }, retry: (_, _) => null);
+
+final trainingCalendarProvider =
+    FutureProvider.autoDispose<List<PlannedTrainingSession>>((ref) async {
+      final member = await ref.watch(memberContextProvider.future);
+      final rows = await Supabase.instance.client
+          .from('training_calendar_entries')
+          .select(
+            'id,routine_day_id,scheduled_for,original_scheduled_for,state',
+          )
+          .eq('member_id', member.id)
+          .eq('gym_id', member.gymId)
+          .order('scheduled_for');
+      return (rows as List)
+          .map(
+            (row) => PlannedTrainingSession.fromJson(
+              Map<String, dynamic>.from(row as Map),
+            ),
+          )
+          .toList(growable: false);
+    }, retry: (_, _) => null);
 final workoutHistoryProvider =
     FutureProvider.autoDispose<List<Map<String, dynamic>>>((ref) async {
       final uid = await ref.watch(identidadSesionProvider.future);

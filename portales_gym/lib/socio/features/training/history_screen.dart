@@ -368,6 +368,8 @@ class WorkoutHistoryList extends ConsumerWidget {
               )
             : Column(
                 children: [
+                  _WorkoutHistorySummary(rows: rows),
+                  const SizedBox(height: 12),
                   for (final row in rows)
                     ListTile(
                       leading: const Icon(
@@ -376,7 +378,7 @@ class WorkoutHistoryList extends ConsumerWidget {
                       ),
                       title: Text(_date(row['started_at'])),
                       subtitle: Text(
-                        row['finished_at'] == null ? 'En curso' : 'Completada',
+                        row['finished_at'] == null ? 'En curso' : _detail(row),
                       ),
                     ),
                 ],
@@ -387,5 +389,63 @@ class WorkoutHistoryList extends ConsumerWidget {
     return date == null
         ? 'Fecha no disponible'
         : DateFormat('dd/MM/yyyy HH:mm').format(date.toLocal());
+  }
+
+  static String _detail(Map<String, dynamic> row) {
+    final sets = row['sets'];
+    if (sets is! List) return 'Completada';
+    final effective = sets
+        .whereType<Map>()
+        .where((set) => set['set_kind'] != 'warmup')
+        .length;
+    return effective == 0
+        ? 'Completada · sin series efectivas registradas'
+        : 'Completada · $effective series efectivas';
+  }
+}
+
+class _WorkoutHistorySummary extends StatelessWidget {
+  const _WorkoutHistorySummary({required this.rows});
+  final List<Map<String, dynamic>> rows;
+
+  @override
+  Widget build(BuildContext context) {
+    var completed = 0, workSets = 0;
+    var volume = 0.0;
+    for (final row in rows) {
+      if (row['finished_at'] == null) continue;
+      completed++;
+      final sets = row['sets'];
+      if (sets is! List) continue;
+      for (final raw in sets.whereType<Map>()) {
+        if (raw['set_kind'] == 'warmup') continue;
+        final reps = (raw['reps'] as num?)?.toDouble() ?? 0;
+        final kg = (raw['weight_kg'] as num?)?.toDouble() ?? 0;
+        workSets++;
+        volume += reps * kg;
+      }
+    }
+    return MobileFeaturePanel(
+      calm: true,
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Text(
+            'Resumen del periodo',
+            style: Theme.of(context).textTheme.titleSmall,
+          ),
+          const SizedBox(height: 4),
+          Text('$completed sesiones completadas · $workSets series efectivas'),
+          Text(
+            '${volume.toStringAsFixed(0)} kg de volumen registrado',
+            style: Theme.of(context).textTheme.bodySmall,
+          ),
+          const SizedBox(height: 6),
+          const Text(
+            'Es un registro de entrenamiento, no una métrica clínica ni una promesa de resultados.',
+          ),
+        ],
+      ),
+    );
   }
 }

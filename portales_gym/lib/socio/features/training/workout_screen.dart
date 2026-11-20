@@ -1,4 +1,6 @@
 import 'rest_countdown.dart';
+import 'workout_effort_field.dart';
+import '../../../core/domain/services/workout_set_entry.dart';
 
 import 'dart:async';
 
@@ -10,6 +12,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:uuid/uuid.dart';
 
 import '../../../core/models/training.dart';
+import '../../../core/domain/services/progressive_overload_service.dart';
 import '../../../data/feature_providers.dart';
 import '../../../data/providers.dart';
 import 'training_providers.dart';
@@ -47,11 +50,18 @@ class _WorkoutScreenState extends ConsumerState<_WorkoutContent> {
   WorkoutLog? _workout;
   bool _busy = false, _loading = true, _loadFailed = false;
   String? _error;
+  String? _progressionMessage;
+  List<String> _sessionRecommendations = const [];
   DateTime? _restUntil;
   int _restSeconds = 0;
   final _weight = TextEditingController(text: '0'),
       _reps = TextEditingController(text: '10');
+  final _sessionNotes = TextEditingController();
+  final _adjustmentReason = TextEditingController();
   String? _exercise;
+  String _rpe = 'Justo';
+  String _sessionEffort = 'Justo';
+  bool _isWarmup = false;
   String _selected(TrainingDay day) {
     final requested = _exercise ?? widget.exerciseId;
     return day.items.any((i) => i.exerciseId == requested)
@@ -69,6 +79,8 @@ class _WorkoutScreenState extends ConsumerState<_WorkoutContent> {
   void dispose() {
     _weight.dispose();
     _reps.dispose();
+    _sessionNotes.dispose();
+    _adjustmentReason.dispose();
     super.dispose();
   }
 
@@ -123,20 +135,16 @@ class _WorkoutScreenState extends ConsumerState<_WorkoutContent> {
 
   Future<void> _record(TrainingDay day) async {
     if (_busy || _loading || _loadFailed) return;
-    final weight = double.tryParse(_weight.text.replaceAll(',', '.'));
-    final reps = int.tryParse(_reps.text);
-    if (weight == null ||
-        !weight.isFinite ||
-        weight < 0 ||
-        weight > 1000 ||
-        reps == null ||
-        reps < 1 ||
-        reps > 100) {
-      setState(
-        () => _error = 'Revisa el peso (0–1000 kg) y repeticiones (1–100).',
-      );
+    final parsed = WorkoutSetEntry.parse(
+      weightText: _weight.text,
+      repsText: _reps.text,
+      effort: _rpe,
+    );
+    if (!parsed.esExito) {
+      setState(() => _error = parsed.falloOnull!.mensaje);
       return;
     }
+    final entry = parsed.valorOnull!;
     final exercise = _selected(day);
     setState(() => _busy = true);
     final loaded = await ref
@@ -163,34 +171,81 @@ class _WorkoutScreenState extends ConsumerState<_WorkoutContent> {
       });
       return;
     }
-    final number =
-        current.sets.where((s) => s['exercise_id'] == exercise).length + 1;
-    if (number > 100) {
+    final appended = entry.append(
+      workout: current,
+      exerciseId: exercise,
+      setId: const Uuid().v4(),
+      at: now,
+      isWorkSet: !_isWarmup,
+    );
+    if (!appended.esExito) {
       setState(() {
         _busy = false;
-        _error = 'Ya registraste el máximo de series por ejercicio.';
+        _error = appended.falloOnull!.mensaje;
       });
       return;
     }
-    final next = current.add({
-      'id': const Uuid().v4(),
-      'exercise_id': exercise,
-      'set_number': number,
-      'weight_kg': weight,
-      'reps': reps,
-      'done_at': now.toUtc().toIso8601String(),
-    });
+    final next = appended.valorOnull!;
     await _save(next, alreadyBusy: true);
     if (mounted && _workout == next) {
       final item = day.items.firstWhere((x) => x.exerciseId == exercise);
+      final completed = next.sets
+          .where(
+            (set) =>
+                set['exercise_id'] == exercise && set['set_kind'] != 'warmup',
+          )
+          .map(
+            (set) => SerieRegistrada(
+              done: true,
+              rpe: set['rpe'] is String ? set['rpe'] as String : null,
+            ),
+          )
+          .toList();
       setState(() {
         _restSeconds = item.restSeconds;
         _restUntil = now.add(Duration(seconds: item.restSeconds));
+        _progressionMessage =
+            !_isWarmup && entry.weight > 0 && completed.length >= item.sets
+            ? ProgressiveOverloadService.evaluateProgression(
+                currentKg: entry.weight,
+                sets: completed,
+              ).recommendationText
+            : null;
       });
     }
   }
 
-  Future<void> _finish() async {
+  List<String> _recommendations(TrainingDay day, WorkoutLog workout) {
+    final messages = <String>[];
+    for (final item in day.items) {
+      final sets = workout.sets
+          .where(
+            (set) =>
+                set['exercise_id'] == item.exerciseId &&
+                set['set_kind'] != 'warmup',
+          )
+          .toList();
+      if (sets.length < item.sets) continue;
+      final currentKg = double.tryParse(sets.last['weight_kg'].toString()) ?? 0;
+      if (currentKg <= 0) continue;
+      final result = ProgressiveOverloadService.evaluateProgression(
+        currentKg: currentKg,
+        sets: [
+          for (final set in sets)
+            SerieRegistrada(
+              done: true,
+              rpe: set['rpe'] is String ? set['rpe'] as String : null,
+            ),
+        ],
+      );
+      if (result.recommendationText.isNotEmpty) {
+        messages.add('${item.name}: ${result.recommendationText}');
+      }
+    }
+    return List.unmodifiable(messages);
+  }
+
+  Future<void> _finish(TrainingDay day) async {
     if (_busy || _loadFailed) return;
     setState(() => _busy = true);
     final loaded = await ref
@@ -216,9 +271,29 @@ class _WorkoutScreenState extends ConsumerState<_WorkoutContent> {
       });
       return;
     }
+    final finished = current
+        .withReflection(
+          sessionEffort: _sessionEffort,
+          notes: _sessionNotes.text.trim(),
+          adjustmentReason: _adjustmentReason.text.trim(),
+        )
+        .finish(ref.read(clockProvider).now());
+    final recommendations = _recommendations(day, finished);
+    await _save(finished, alreadyBusy: true);
+    if (mounted && _workout?.finishedAt != null) {
+      setState(() => _sessionRecommendations = recommendations);
+    }
+  }
+
+  Future<void> _start(TrainingDay day) async {
+    if (_busy) return;
+    setState(() => _sessionRecommendations = const []);
     await _save(
-      current.finish(ref.read(clockProvider).now()),
-      alreadyBusy: true,
+      WorkoutLog(
+        id: const Uuid().v4(),
+        dayId: day.id,
+        startedAt: ref.read(clockProvider).now(),
+      ),
     );
   }
 
@@ -330,6 +405,20 @@ class _WorkoutScreenState extends ConsumerState<_WorkoutContent> {
                         ),
                       ),
                     ),
+                  if (_progressionMessage != null) ...[
+                    const SizedBox(height: 12),
+                    MobileFeaturePanel(
+                      calm: true,
+                      child: Row(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          const Icon(Icons.trending_up_outlined),
+                          const SizedBox(width: 12),
+                          Expanded(child: Text(_progressionMessage!)),
+                        ],
+                      ),
+                    ),
+                  ],
 
                   const SizedBox(height: 12),
                   Align(
@@ -351,19 +440,38 @@ class _WorkoutScreenState extends ConsumerState<_WorkoutContent> {
                     ),
 
                   if (finished) ...[
+                    if (_sessionRecommendations.isNotEmpty) ...[
+                      const SizedBox(height: 12),
+                      MobileFeaturePanel(
+                        calm: true,
+                        child: Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            Row(
+                              children: [
+                                const Icon(Icons.insights_outlined),
+                                const SizedBox(width: 10),
+                                Text(
+                                  'Para tu próxima sesión',
+                                  style: theme.textTheme.titleSmall,
+                                ),
+                              ],
+                            ),
+                            const SizedBox(height: 8),
+                            for (final message in _sessionRecommendations)
+                              Padding(
+                                padding: const EdgeInsets.only(bottom: 6),
+                                child: Text(message),
+                              ),
+                          ],
+                        ),
+                      ),
+                    ],
                     const SizedBox(height: 12),
                     SizedBox(
                       width: double.infinity,
                       child: FilledButton.icon(
-                        onPressed: _busy
-                            ? null
-                            : () => _save(
-                                WorkoutLog(
-                                  id: const Uuid().v4(),
-                                  dayId: day.id,
-                                  startedAt: ref.read(clockProvider).now(),
-                                ),
-                              ),
+                        onPressed: _busy ? null : () => _start(day),
                         icon: const Icon(Icons.replay),
                         label: const Text('Comenzar otra sesión'),
                       ),
@@ -433,6 +541,27 @@ class _WorkoutScreenState extends ConsumerState<_WorkoutContent> {
                                 ),
                               ],
                             ),
+                            const SizedBox(height: 14),
+                            WorkoutEffortField(
+                              key: const ValueKey('workout-set-effort'),
+                              value: _rpe,
+                              onChanged: _busy
+                                  ? null
+                                  : (value) => setState(() => _rpe = value),
+                            ),
+                            const SizedBox(height: 6),
+                            SwitchListTile.adaptive(
+                              contentPadding: EdgeInsets.zero,
+                              value: _isWarmup,
+                              onChanged: _busy
+                                  ? null
+                                  : (value) =>
+                                        setState(() => _isWarmup = value),
+                              title: const Text('Serie de aproximación'),
+                              subtitle: const Text(
+                                'Se guarda, pero no cuenta como trabajo efectivo ni cambia tus recomendaciones.',
+                              ),
+                            ),
                             const SizedBox(height: 18),
                             FilledButton.icon(
                               onPressed: _busy ? null : () => _record(day),
@@ -454,12 +583,56 @@ class _WorkoutScreenState extends ConsumerState<_WorkoutContent> {
                     ),
                     const SizedBox(height: 16),
                     if (_workout != null)
-                      SizedBox(
-                        width: double.infinity,
-                        child: OutlinedButton.icon(
-                          onPressed: _busy ? null : _finish,
-                          icon: const Icon(Icons.check),
-                          label: const Text('Terminar sesión'),
+                      Card(
+                        child: Padding(
+                          padding: const EdgeInsets.all(16),
+                          child: Column(
+                            crossAxisAlignment: CrossAxisAlignment.stretch,
+                            children: [
+                              Text(
+                                'Cierre de sesión',
+                                style: theme.textTheme.titleSmall,
+                              ),
+                              const Text(
+                                'Opcional. Registra cómo te fue; no modifica tu plan ni prescribe una carga.',
+                              ),
+                              const SizedBox(height: 12),
+                              OutlinedButton.icon(
+                                onPressed: _busy ? null : () => _finish(day),
+                                icon: const Icon(Icons.check),
+                                label: const Text('Terminar sesión'),
+                              ),
+                              const SizedBox(height: 8),
+                              WorkoutEffortField(
+                                key: const ValueKey('workout-session-effort'),
+                                value: _sessionEffort,
+                                onChanged: _busy
+                                    ? null
+                                    : (value) => setState(
+                                        () => _sessionEffort = value,
+                                      ),
+                              ),
+                              const SizedBox(height: 12),
+                              TextField(
+                                controller: _adjustmentReason,
+                                maxLength: 500,
+                                maxLines: 2,
+                                enabled: !_busy,
+                                decoration: const InputDecoration(
+                                  labelText: 'Motivo de ajuste (opcional)',
+                                ),
+                              ),
+                              TextField(
+                                controller: _sessionNotes,
+                                maxLength: 1000,
+                                maxLines: 3,
+                                enabled: !_busy,
+                                decoration: const InputDecoration(
+                                  labelText: 'Notas de sesión (opcional)',
+                                ),
+                              ),
+                            ],
+                          ),
                         ),
                       ),
                   ],
@@ -496,7 +669,7 @@ class _WorkoutScreenState extends ConsumerState<_WorkoutContent> {
                                 'Ejercicio',
                           ),
                           subtitle: Text(
-                            '${s['weight_kg']} kg · ${s['reps']} rep',
+                            '${s['set_kind'] == 'warmup' ? 'Aproximación · ' : ''}${s['weight_kg']} kg · ${s['reps']} rep · ${s['rpe'] ?? 'Esfuerzo no registrado'}',
                           ),
                         ),
                       ),

@@ -300,6 +300,13 @@ class _EditorialExerciseCard extends StatelessWidget {
                           label:
                               '${item.weight.toStringAsFixed(item.weight == item.weight.roundToDouble() ? 0 : 1)} kg',
                         ),
+                      if (item.weight == 0 &&
+                          item.equipment.isNotEmpty &&
+                          item.equipment != 'peso_corporal')
+                        const _InfoChip(
+                          icon: Icons.tune,
+                          label: 'Carga por ajustar',
+                        ),
                     ],
                   ),
                   if (muscles.isNotEmpty) ...[

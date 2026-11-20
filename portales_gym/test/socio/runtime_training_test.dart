@@ -327,4 +327,45 @@ void main() {
       expect(tester.takeException(), isNull);
     },
   );
+
+  testWidgets('guarda el esfuerzo elegido con la serie', (tester) async {
+    tester.view.physicalSize = const Size(360, 1200);
+    tester.view.devicePixelRatio = 1;
+    addTearDown(tester.view.reset);
+    final repo = _Repository();
+    await tester.pumpWidget(
+      ProviderScope(
+        overrides: [
+          identidadSesionProvider.overrideWith((_) => Stream.value('a')),
+          trainingRepositoryProvider.overrideWithValue(repo),
+          routineProvider.overrideWith((_) async => previewRoutine),
+          workoutSyncProvider.overrideWith((_) {}),
+        ],
+        child: MaterialApp(
+          theme: TemaSocio.oscuro,
+          home: const WorkoutScreen(dayId: 'day-preview'),
+        ),
+      ),
+    );
+    await tester.pumpAndSettle();
+    final effort = find.widgetWithText(
+      DropdownButtonFormField<String>,
+      'Justo',
+    );
+    await tester.scrollUntilVisible(
+      effort,
+      180,
+      scrollable: find.byType(Scrollable).first,
+    );
+    await tester.tap(effort);
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Fácil').last);
+    await tester.pumpAndSettle();
+    final save = find.widgetWithText(FilledButton, 'Guardar serie');
+    await tester.ensureVisible(save);
+    await tester.tap(save);
+    await tester.pumpAndSettle();
+    expect(repo.workout!.sets.single['rpe'], 'Fácil');
+    await tester.pumpWidget(const SizedBox.shrink());
+  });
 }

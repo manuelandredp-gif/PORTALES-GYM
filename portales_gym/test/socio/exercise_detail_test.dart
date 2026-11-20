@@ -10,6 +10,8 @@ import 'package:portales_gym/core/models/training.dart';
 import 'package:portales_gym/data/providers.dart';
 import 'package:portales_gym/design_system/design_system.dart';
 import 'package:portales_gym/socio/features/training/exercise_detail_screen.dart';
+import 'package:portales_gym/socio/features/training/workout_screen.dart';
+import 'package:portales_gym/socio/features/training/exercise_reference_screen.dart';
 import 'package:portales_gym/socio/features/training/training_providers.dart';
 
 import '../support/layout_previews.dart';
@@ -63,6 +65,15 @@ Future<GoRouter> _mount(
   final router = GoRouter(
     initialLocation: '/a',
     routes: [
+      GoRoute(
+        path: '/ejercicios/:id',
+        builder: (_, state) =>
+            ExerciseReferenceScreen(exerciseId: state.pathParameters['id']!),
+      ),
+      GoRoute(
+        path: '/sesion',
+        builder: (_, _) => const WorkoutScreen(dayId: 'day'),
+      ),
       for (final id in ['a', 'b'])
         GoRoute(
           path: '/$id',
@@ -118,6 +129,99 @@ Future<void> _saveSet(WidgetTester tester) async {
 
 void main() {
   setUpAll(loadPreviewFonts);
+  testWidgets(
+    'propuesta remota muestra carga pendiente y abre la ficha compatible',
+    (tester) async {
+      await _mount(
+        tester,
+        _Repository(),
+        items: const [
+          TrainingItem(
+            id: 'a',
+            exerciseId: 'a',
+            name: 'Curl martillo',
+            sets: 2,
+            reps: 12,
+            restSeconds: 90,
+            instructions: 'Movimiento controlado.',
+            equipment: 'mancuerna',
+            libraryId: 'hammer-curl',
+            notes: 'Vuelta progresiva. Ajusta la carga con el entrenador.',
+          ),
+        ],
+      );
+      expect(find.text('Carga por ajustar'), findsOneWidget);
+      final link = find.text('Ver guía del ejercicio');
+      await tester.scrollUntilVisible(
+        link,
+        200,
+        scrollable: find.byType(Scrollable).first,
+      );
+      await tester.ensureVisible(link);
+      await tester.pumpAndSettle();
+      expect(
+        find.text('Vuelta progresiva. Ajusta la carga con el entrenador.'),
+        findsOneWidget,
+      );
+      await tester.tap(link);
+      await tester.pumpAndSettle();
+      expect(
+        tester
+            .widget<ExerciseReferenceScreen>(
+              find.byType(ExerciseReferenceScreen),
+            )
+            .exerciseId,
+        'hammer-curl',
+      );
+      expect(tester.takeException(), isNull);
+      await tester.pumpWidget(const SizedBox.shrink());
+    },
+  );
+  testWidgets(
+    'detalle y sesión comparten series y guardan el esfuerzo elegido',
+    (tester) async {
+      final repository = _Repository();
+      final router = await _mount(tester, repository);
+      Future<void> effort(String value) async {
+        final field = find.byKey(const ValueKey('workout-set-effort'));
+        await tester.scrollUntilVisible(
+          field,
+          220,
+          scrollable: find.ancestor(
+            of: field,
+            matching: find.byType(Scrollable),
+          ),
+        );
+        await tester.ensureVisible(field);
+        await tester.pumpAndSettle();
+        await tester.tap(field);
+        await tester.pumpAndSettle();
+        await tester.tap(
+          find.descendant(
+            of: find.byType(DropdownMenuItem<String>),
+            matching: find.text(value),
+          ),
+        );
+        await tester.pumpAndSettle();
+      }
+
+      await effort('Al límite');
+      await _saveSet(tester);
+      final id = repository.workout!.id;
+      unawaited(router.push<void>('/sesion'));
+      await tester.pumpAndSettle();
+      await effort('Fácil');
+      await _saveSet(tester);
+      expect(repository.workout!.id, id);
+      expect(repository.workout!.sets.map((s) => s['set_number']), [1, 2]);
+      expect(repository.workout!.sets.map((s) => s['rpe']), [
+        'Al límite',
+        'Fácil',
+      ]);
+      expect(tester.takeException(), isNull);
+      await tester.pumpWidget(const SizedBox.shrink());
+    },
+  );
   testWidgets(
     'load failure blocks writes; retry restores the existing session',
     (tester) async {
