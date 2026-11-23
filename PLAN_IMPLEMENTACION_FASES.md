@@ -541,7 +541,7 @@ P1 — seguridad y robustez
 - [x] Restringir CORS de las Edge Functions a los dominios del panel/app (hoy `*`). Hecho: variable `ALLOWED_ORIGIN`; falta definirla con el dominio real al desplegar.
 - [ ] pgTAP contra Supabase real en el CI (hoy solo PGlite).
 - [x] Revisión a fondo de `alta-socio` / `reserve_member_invitation` (permisos del actor, reservas huérfanas). Revisado: sin fallo de autorización; queda abierta la reserva `reserved` sin caducidad si la Edge cae antes de llamar a Auth.
-- [ ] Rate limit en `alta-socio` y `machine_by_qr`.
+- [x] Rate limit en `alta-socio` y `machine_by_qr`.
 - [ ] Actualizar las 40 dependencias atrasadas por tandas (requiere autorización expresa).
 - [ ] Sentry con DSN real en producción.
 P2 — calidad
