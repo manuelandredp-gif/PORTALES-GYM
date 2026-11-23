@@ -146,6 +146,17 @@ def main():
           for i in r['ingredients'])/Decimal(str(r['servings']))) for key in ['kcal_per_100g','protein_per_100g','carbs_per_100g','fat_per_100g']}
       r['nutrition_basis']='Por porción base; suma INS por ingrediente, no por 100 g de receta'
       r['nutrition_per_serving']={k.removesuffix('_per_100g'):v for k,v in totals.items()}
+      # Marca reproducible para cenas ligeras: exige preparación de plato
+      # ligero y baja densidad energética; una verdura abundante sola no basta
+      # para convertir un plato de fondo en cena ligera.
+      total_grams=sum(Decimal(str(i['grams'])) for i in r['ingredients'])
+      text=' '.join(r['instructions']).casefold()
+      light_preparation=any(word in text for word in
+        ('sopa','crema','tortilla','ensalada','rollito'))
+      if ('cena' in r['meal_types'] and total_grams > 0 and
+          Decimal(str(r['nutrition_per_serving']['kcal'])) / total_grams <= Decimal('1.45') and
+          light_preparation):
+        r['tags']=sorted(set(r['tags']) | {'cena_ligera'})
       r['difficulty']='Fácil' if r['minutes']<=20 else 'Media'
       r['recommended_goals']=['grasa','musculo','mantener','salud','tonificar','rendimiento']
       for i in r['ingredients']:

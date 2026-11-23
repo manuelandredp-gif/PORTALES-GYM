@@ -601,3 +601,13 @@ Hecho en esta auditoría: [x] entitlements de push y `remote-notification` en iO
 - [x] Auditoría nativa, firma, versión, binario nuevo y conservación exacta de los recursos existentes.
 - [x] Guía breve de instalación y recorrido de pruebas en `release/PRUEBA_APK_2026_11_18.md`.
 - [ ] Prueba del usuario en un teléfono físico.
+
+### Variedad de comidas — 23/11/2026
+
+- [x] Hechos de proteína/carbohidrato principal por familia de alimento INS (vista materializada que se refresca antes de armar la semana) y selector semanal v3 (`20261123200000`, `20261123200001`).
+- [x] Catálogo reproducible de cenas ligeras: 203 recetas marcadas `cena_ligera` desde `scripts/build_nutrition_seed.py`; auditoría del catálogo en verde.
+- [x] Reglas: receta sin repetir en la semana; carbohidrato base distinto en el día y máx. 4 por semana; proteína máx. 2 por día y 6 por semana; almuerzo y cena con proteína distinta; base de desayuno y de snack máx. 2 por semana. Si el catálogo no alcanza, se relaja en orden y se registra en `variety_relaxed`.
+- [x] Prueba `weekly_variety_test.sql` (6 perfiles, oráculo independiente; falla con la clasificación por código) y `scripts/bench_weekly_nutrition.mjs`.
+- [x] Benchmark en PGlite contra main, misma corrida: quinua 12→4, pollo 10→6 (omnívoro 3 días), 7/7 cenas ligeras, más proteínas distintas; armado de la semana más rápido en los 5 perfiles (p. ej. 17,7→7,7 s).
+- [ ] Error medio de macros: 4 de 5 perfiles dentro del +10 % frente a main; alergia maní+leche queda en 15,6 % frente a 12,7 % (catálogo muy restringido). Validar con nutricionista.
+- [ ] Ejecutar `scripts/verificar.ps1` y aplicar las migraciones en Supabase.
