@@ -182,22 +182,8 @@ class OnboardingFields extends StatelessWidget {
       ],
     ),
     11 => DraftSummary(draft: draft),
-    _ => Column(
-      children: [
-        const Text(
-          'Guardaremos tus respuestas y prepararemos tu plan con el catálogo disponible. Si necesitas revisión profesional, tu plan quedará pendiente de esa revisión.',
-        ),
-        CheckboxListTile(
-          value: draft.answers['ai_consent'] == true,
-          onChanged: (value) => onChange('ai_consent', value == true),
-          title: const Text(
-            'Usar IA externa para organizar mi rutina (opcional)',
-          ),
-          subtitle: const Text(
-            'Permito enviar objetivo, experiencia, días y zonas de entrenamiento al proveedor de IA. No se envían mi nombre, correo, medidas ni limitaciones. Puedo usar las plantillas sin aceptar.',
-          ),
-        ),
-      ],
+    _ => const Text(
+      'Guardaremos tus respuestas y prepararemos tu plan con el catálogo disponible. Si necesitas revisión profesional, tu plan quedará pendiente de esa revisión.',
     ),
   };
 }

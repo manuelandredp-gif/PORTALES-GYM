@@ -10,12 +10,14 @@
 
 La solicitud actual usa las fases **1–2 del diagnóstico nuevo**, no las fases I–II del cronograma histórico de abajo. Ese tablero conserva contexto histórico y no representa por sí solo el estado desplegado actual.
 
-- **Fase 1, consolidación backend y seguridad en desarrollo:** backfill pendiente aplicado tras simulación, controles vigentes restaurados, tres Edge Functions desplegadas, 17 suites SQL reales y regresión de las 1.200 recetas verificadas. Quedan fuera de esta validación correo de invitación entregado y proveedor IA de pago; no se declara producción lista.
+- **Fase 1, consolidación backend y seguridad en desarrollo:** backfill pendiente aplicado tras simulación, controles vigentes restaurados, tres Edge Functions desplegadas, 17 suites SQL reales y regresión de las 1.200 recetas verificadas. Queda fuera de esta validación el correo de invitación entregado (la IA se descartó, ver decisión 23/11); no se declara producción lista.
 - **Fase 2, catálogo real de máquinas:** en curso. Lote 001 contiene seis equipos con dos fotos cada uno; cuatro tipos confirmados y dos provisionales. Se incorporaron músculos, fuentes, demostraciones locales, evidencia administrativa y estado por_verificar. Ningún equipo se declara operativo por una foto. Inventario abierto hasta confirmación del usuario y aprobación física; no cerrar esta fase todavía.
 
 Detalle técnico actualizado en CONTEXTO.md; datos estructurados en supabase/seed/datos/inventario_maquinas_lote_001.json. El trabajo continúa independientemente; no coordinar con Claude. Sin push ni producción.
 
 Avance 28/10/2026: despensa ampliada a 1.125 alimentos, edición posterior al formulario y selección semanal con variedad. El alcance incluye AMBAS opciones: ingredientes disponibles en casa e ingredientes extra por comida/fecha, con calorías y macros recalculados. Tres migraciones nuevas únicamente en desarrollo y 17 suites SQL reales pasan; la suite Flutter final pasa 280 pruebas y el análisis queda limpio. Las 1.200 composiciones y sus 7.564 filas de ingredientes pasan la auditoría de calorías. Las 1.200 fotos propias están revisadas e integradas; cero referencias compartidas activas. Se archivaron y retiraron 42 archivos antiguos sin uso. Las imágenes disponen de WebP de detalle y miniatura con presupuestos de 45/12 KB. Seis demostraciones MP4 esquemáticas locales cubren cuatro tipos confirmados; los dos equipos provisionales y el inventario siguen abiertos. La entrega Android final incorpora ambas opciones y todas las fotos: ARM64 95,86 MiB y ARM32 92,01 MiB, firmas y contenido verificados. Falta la comprobación en teléfono físico. No cerrar la fase 2 por estos avances nutricionales.
+
+**Decisión 23/11/2026: sin IA.** Rutinas, calorías y planes salen solo de fórmulas y plantillas de la base; no hay proveedor de IA ni clave que configurar.
 
 ## Leyenda
 - `[x]` hecho · `[ ]` pendiente · `[~]` en curso o parcial
@@ -30,7 +32,7 @@ Avance 28/10/2026: despensa ampliada a 1.125 alimentos, edición posterior al fo
 | II | Cuentas, backend y seguridad | S1–S2 | ✅ Implementada y activada en desarrollo; producción y comprobación física pendientes. |
 | III | Catálogos reales y panel admin base | S3 | ⏳ Panel y catálogo nutricional implementados; inventario de máquinas sigue abierto (dos equipos provisionales). |
 | IV | App del socio: navegación, inicio, cuestionario y perfil | S4 | ✅ Implementada; pendiente validación humana integral. |
-| V | IA de rutinas y nutrición + entrenamiento | S5 | ⏳ Entrenamiento y respaldos implementados; proveedor IA real requiere credenciales de servidor. |
+| V | IA de rutinas y nutrición + entrenamiento | S5 | ⏳ Entrenamiento por fórmulas y plantillas implementado; IA descartada (23/11). |
 | VI | QR de máquinas, asistencia y nutrición detallada | S6 | ⏳ Implementada en código; faltan inventario definitivo y comprobación física. |
 | VII | Progreso, avisos, retención y eliminación de cuenta | S7 | ✅ Activada y verificada en Supabase de desarrollo; falta prueba física y producción. |
 | VIII | Notificaciones, legal, robustez y optimización | S8 | ⏳ Código y backend de desarrollo preparados; faltan Firebase/push real, dominio, políticas y prueba física. |
@@ -256,10 +258,10 @@ Avance 28/10/2026: despensa ampliada a 1.125 alimentos, edición posterior al fo
 **Semana:** S5 · **Objetivo:** la IA genera rutina y dieta reales, y el socio registra sus series.
 **Depende de:** Fase IV · **Arquitectura:** §5, §8, §16.6
 
-- [ ] (tú) Cuenta y clave de la API de Claude, guardada como secreto en Supabase. **BLOQUEADO** (sin esta clave no se puede probar la generación real).
+- [x] ~~(tú) Cuenta y clave de la API de Claude~~ — **DESCARTADO** (23/11/2026: sin IA).
 - [x] Portar a Dart los cálculos del MVP con sus pruebas: `MetabolicCalculator`, `Macros`, `WeightKg`, `MemberCode`, `HydrationService`, `ProgressiveOverloadService`, `BarbellPlateCalculator` → `lib/core/domain/` con **24 pruebas portadas** de los tests JS (fórmulas, constantes y redondeos conservados). En verde.
-- [ ] Edge Functions `generar-rutina` y `generar-nutricion`: prompts, JSON con esquema, validación contra el catálogo, respaldo con las plantillas del MVP, *prompt caching*, topes de uso. **Pendiente** (depende de la clave de IA y de acceso dev para desplegar/probar).
-- [ ] Flujo asíncrono: `ai_generations` + Realtime + pantalla "Generando tu plan".
+- [x] `generar-rutina` usa solo el motor determinista (`generate_personalized_routine`, con `generate_basic_routine` de respaldo); la rama de IA y su validación se retiraron (23/11/2026).
+- [x] ~~Flujo asíncrono de IA~~ — **DESCARTADO** (23/11/2026: sin IA; `ai_generations` queda solo como registro de plantillas).
 - [x] Pantallas **Rutinas** (cards por día con icono y color por grupo muscular, racha motivacional), **Día** (ejercicios numerados con chips de sets/reps/descanso, tip de calentamiento), **Sesión** (header de estado, timer circular de descanso, registro peso+reps lado a lado, series registradas con número) y **Récords** (cards con medalla, nombre de ejercicio). Rediseño completo (2026-10-21).
 - [ ] Plan de **nutrición** (comidas del día, kcal y macros).
 - [x] Base local (Drift) y cola de sincronización: registrar series sin internet; cubierta por pruebas de base en memoria y repositorios.

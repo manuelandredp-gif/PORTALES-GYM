@@ -8,12 +8,12 @@
 
 App para **Portales Gym** (Tacna, Perú; ~412 socios), preparada para venderse a **varios gimnasios**:
 
-- **App del socio** (Android + iOS): login, cuestionario inicial, **rutina y dieta generadas por IA**, registro de series, escaneo **QR de máquinas** con video, progreso (peso, medidas, fotos), avisos y clases.
+- **App del socio** (Android + iOS): login, cuestionario inicial, **rutina y dieta calculadas por fórmulas y plantillas (sin IA, decisión 23/11/2026)**, registro de series, escaneo **QR de máquinas** con video, progreso (peso, medidas, fotos), avisos y clases.
 - **Panel admin** (web): socios y membresías, máquinas e impresión de QR, avisos con notificaciones, asistencia, retención y métricas.
 
 Parte de una **maqueta web** ya aprobada por la gerencia (`Maqueta MVP del applicativo/`), que se está reconstruyendo como app real.
 
-**Stack:** Flutter (Dart) para la app y el panel · Supabase (login, base de datos, archivos, funciones) · API de Claude para la IA (solo desde el servidor) · Codemagic para compilar iOS sin Mac · Firebase para notificaciones.
+**Stack:** Flutter (Dart) para la app y el panel · Supabase (login, base de datos, archivos, funciones) · Codemagic para compilar iOS sin Mac · Firebase para notificaciones.
 
 ## 2. Estado actual
 
@@ -87,7 +87,7 @@ el certificado de pruebas. No hay publicación ni verificación física. Ver
 
 > **Alcance ampliado (traspaso Codex 2026-10-12):** cuestionario de 14 pasos con Drift/outbox/reanudación, navegación privada + QR, rutinas/series offline, nutrición/sustituciones, escáner/video/asistencia, panel de máquinas/QR/invitaciones/membresías, **administración nutricional por gimnasio**, catálogo global INS (1125 alimentos + 50 recetas), Edge Functions con respaldo. **No** probado contra API pagada ni Supabase real; fases III–VI **no** cerradas (faltan validaciones humanas e insumos).
 
-**Dominio portado (Fase V):** cálculos del MVP en Dart puro (`lib/core/domain/`): `WeightKg`, `Macros`, `MemberCode`, `MetabolicCalculator`, `HydrationService`, `ProgressiveOverloadService`, `BarbellPlateCalculator`, con sus 24 pruebas. UI de entrenamiento completa (rutinas, día, sesión, récords); IA pendiente de credenciales.
+**Dominio portado (Fase V):** cálculos del MVP en Dart puro (`lib/core/domain/`): `WeightKg`, `Macros`, `MemberCode`, `MetabolicCalculator`, `HydrationService`, `ProgressiveOverloadService`, `BarbellPlateCalculator`, con sus 24 pruebas. UI de entrenamiento completa (rutinas, día, sesión, récords); Sin IA: rutinas y nutrición solo por fórmulas y plantillas (23/11/2026).
 
 ## 3. Qué se hizo (resumen)
 
@@ -199,7 +199,7 @@ Carpetas que todavía no existen y se crearán por fase (`core/`, `admin/`, `fea
 2. Un paquete se agrega **en la fase en que se usa**, no antes.
 3. `main()` no espera nada antes de mostrar la app.
 4. Cada pantalla nueva pasa la auditoría de accesibilidad (`test/socio/accesibilidad_test.dart`).
-5. La clave de la IA vive solo en el servidor (Edge Functions), nunca en la app.
+5. Sin IA externa (23/11/2026): ningún dato del socio sale a un proveedor de IA.
 
 ## 6. Pendientes importantes (insumos externos)
 - **Activar el hook del token** en el Dashboard de Supabase (dev ya creado: `qvfjbrertdkamahnxugt`, Ohio). Sin él, las consultas con RLS por `gym_id` salen vacías. Producción se creará en São Paulo (§11.2).

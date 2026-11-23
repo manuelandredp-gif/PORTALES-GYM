@@ -1363,7 +1363,7 @@ El reglamento vigente es el **D.S. N.° 016-2024-JUS** **[verificar fecha de vig
 - **Qué hacer:**
   1. Pantalla de consentimiento antes del cuestionario, con casilla **no marcada** por defecto: "Autorizo a [razón social del gym] a tratar mis datos de salud (peso, medidas, fotos, lesiones) para generar mi rutina y plan de alimentación." Guardar fecha en `profiles.consent_health_at`.
   2. Casilla separada y opcional para mensajes promocionales.
-  3. **Política de privacidad** en la web y dentro de la app: quién es el responsable (el gym, con RUC y dirección), qué datos, para qué, quién los procesa (Supabase, Anthropic, Google/Firebase), en qué países están los servidores, cuánto tiempo se guardan, cómo ejercer derechos ARCO (acceso, rectificación, cancelación, oposición) y un correo de contacto.
+  3. **Política de privacidad** en la web y dentro de la app: quién es el responsable (el gym, con RUC y dirección), qué datos, para qué, quién los procesa (Supabase, Google/Firebase; sin proveedor de IA desde el 23/11/2026), en qué países están los servidores, cuánto tiempo se guardan, cómo ejercer derechos ARCO (acceso, rectificación, cancelación, oposición) y un correo de contacto.
   4. **Inscribir el banco de datos** de socios en el Registro Nacional de Protección de Datos Personales (ANPDP) a nombre del gimnasio **[verificar procedimiento]**.
   5. **Flujo transfronterizo:** los servidores de Supabase estarán fuera del Perú (región São Paulo recomendada, la más cercana); debe informarse en la política.
   6. **Menores de edad:** si hay socios de 14–17 años, se necesita consentimiento del padre/madre para datos sensibles; recomendación v1: la app solo para **mayores de 18** y menores con alta hecha por recepción con autorización firmada.

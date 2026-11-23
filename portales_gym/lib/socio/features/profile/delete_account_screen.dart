@@ -162,8 +162,7 @@ class _DeleteAccountScreenState extends ConsumerState<DeleteAccountScreen> {
                 ),
                 const SizedBox(height: 6),
                 const Text(
-                  '• Las entradas al gimnasio, como estadística anónima.\n'
-                  '• El costo de las generaciones con IA, sin su contenido.',
+                  '• Las entradas al gimnasio, como estadística anónima.',
                 ),
               ],
             ),
