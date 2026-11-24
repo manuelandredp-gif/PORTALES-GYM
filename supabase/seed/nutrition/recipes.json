@@ -108346,5 +108346,985 @@
       "tonificar",
       "rendimiento"
     ]
+  },
+  {
+    "slug": "batido-completo-de-platano-avena-y-mani",
+    "name": "Batido completo de plátano, avena y maní",
+    "meal_types": [
+      "almuerzo",
+      "cena"
+    ],
+    "servings": 1,
+    "minutes": 5,
+    "ingredients": [
+      {
+        "source_code": "ISO-WHEY-90",
+        "grams": 35,
+        "name": "Proteína aislada de suero de leche ISO WHEY 90",
+        "preparation_state": "Crudo; pesar solo la parte comestible antes de cocinar",
+        "kcal_per_100g": 370.0,
+        "kcal": 129.5
+      },
+      {
+        "source_code": "A7",
+        "grams": 55,
+        "name": "Avena, hojuela cruda",
+        "preparation_state": "Crudo; pesar solo la parte comestible antes de cocinar",
+        "kcal_per_100g": 333.0,
+        "kcal": 183.15
+      },
+      {
+        "source_code": "C71",
+        "grams": 120,
+        "name": "Plátano de seda",
+        "preparation_state": "Crudo; pesar solo la parte comestible antes de cocinar",
+        "kcal_per_100g": 74.0,
+        "kcal": 88.8
+      },
+      {
+        "source_code": "D16",
+        "grams": 20,
+        "name": "Maní tostado, sin piel",
+        "preparation_state": "Listo para consumir; pesar la cantidad indicada",
+        "kcal_per_100g": 590.0,
+        "kcal": 118.0
+      },
+      {
+        "source_code": "G21",
+        "grams": 300,
+        "name": "Leche fresca de vaca, descremada***",
+        "preparation_state": "Crudo; pesar solo la parte comestible antes de cocinar",
+        "kcal_per_100g": 30.0,
+        "kcal": 90.0
+      }
+    ],
+    "instructions": [
+      "Vierte la leche descremada en la licuadora.",
+      "Añade todos los ingredientes medidos; incorpora la proteína aislada al final para evitar que se adhiera al vaso.",
+      "Licúa 30–45 segundos hasta que quede homogéneo. No cueles y toma al momento."
+    ],
+    "tags": [
+      "requiere_suplemento",
+      "batido_reemplazo",
+      "opt_in_manual"
+    ],
+    "id": "a55579d1-04cb-5190-80cc-af7ae908a98d",
+    "nutrition_basis": "Por porción base; suma INS por ingrediente, no por 100 g de receta",
+    "nutrition_per_serving": {
+      "kcal": 609.45,
+      "protein": 50.035,
+      "carbs": 85.635,
+      "fat": 13.18
+    },
+    "difficulty": "Fácil",
+    "recommended_goals": [
+      "grasa",
+      "musculo",
+      "mantener",
+      "salud",
+      "tonificar",
+      "rendimiento"
+    ]
+  },
+  {
+    "slug": "batido-completo-de-fresa-avena-y-chia",
+    "name": "Batido completo de fresa, avena y chía",
+    "meal_types": [
+      "almuerzo",
+      "cena"
+    ],
+    "servings": 1,
+    "minutes": 5,
+    "ingredients": [
+      {
+        "source_code": "ISO-WHEY-90",
+        "grams": 35,
+        "name": "Proteína aislada de suero de leche ISO WHEY 90",
+        "preparation_state": "Crudo; pesar solo la parte comestible antes de cocinar",
+        "kcal_per_100g": 370.0,
+        "kcal": 129.5
+      },
+      {
+        "source_code": "A7",
+        "grams": 60,
+        "name": "Avena, hojuela cruda",
+        "preparation_state": "Crudo; pesar solo la parte comestible antes de cocinar",
+        "kcal_per_100g": 333.0,
+        "kcal": 199.8
+      },
+      {
+        "source_code": "C18",
+        "grams": 150,
+        "name": "Fresa",
+        "preparation_state": "Crudo; pesar solo la parte comestible antes de cocinar",
+        "kcal_per_100g": 34.0,
+        "kcal": 51.0
+      },
+      {
+        "source_code": "D24",
+        "grams": 20,
+        "name": "Chía, semilla de",
+        "preparation_state": "Crudo; pesar solo la parte comestible antes de cocinar",
+        "kcal_per_100g": 362.0,
+        "kcal": 72.4
+      },
+      {
+        "source_code": "G21",
+        "grams": 300,
+        "name": "Leche fresca de vaca, descremada***",
+        "preparation_state": "Crudo; pesar solo la parte comestible antes de cocinar",
+        "kcal_per_100g": 30.0,
+        "kcal": 90.0
+      }
+    ],
+    "instructions": [
+      "Vierte la leche descremada en la licuadora.",
+      "Añade todos los ingredientes medidos; incorpora la proteína aislada al final para evitar que se adhiera al vaso.",
+      "Licúa 30–45 segundos hasta que quede homogéneo. No cueles y toma al momento."
+    ],
+    "tags": [
+      "requiere_suplemento",
+      "batido_reemplazo",
+      "opt_in_manual"
+    ],
+    "id": "be14a2e1-f0fa-5645-91b1-9fccc68efee9",
+    "nutrition_basis": "Por porción base; suma INS por ingrediente, no por 100 g de receta",
+    "nutrition_per_serving": {
+      "kcal": 542.7,
+      "protein": 48.51,
+      "carbs": 81.075,
+      "fat": 10.52
+    },
+    "difficulty": "Fácil",
+    "recommended_goals": [
+      "grasa",
+      "musculo",
+      "mantener",
+      "salud",
+      "tonificar",
+      "rendimiento"
+    ]
+  },
+  {
+    "slug": "batido-completo-de-mango-avena-y-almendras",
+    "name": "Batido completo de mango, avena y almendras",
+    "meal_types": [
+      "almuerzo",
+      "cena"
+    ],
+    "servings": 1,
+    "minutes": 5,
+    "ingredients": [
+      {
+        "source_code": "ISO-WHEY-90",
+        "grams": 35,
+        "name": "Proteína aislada de suero de leche ISO WHEY 90",
+        "preparation_state": "Crudo; pesar solo la parte comestible antes de cocinar",
+        "kcal_per_100g": 370.0,
+        "kcal": 129.5
+      },
+      {
+        "source_code": "A7",
+        "grams": 55,
+        "name": "Avena, hojuela cruda",
+        "preparation_state": "Crudo; pesar solo la parte comestible antes de cocinar",
+        "kcal_per_100g": 333.0,
+        "kcal": 183.15
+      },
+      {
+        "source_code": "C41",
+        "grams": 150,
+        "name": "Mango",
+        "preparation_state": "Crudo; pesar solo la parte comestible antes de cocinar",
+        "kcal_per_100g": 54.0,
+        "kcal": 81.0
+      },
+      {
+        "source_code": "D10",
+        "grams": 20,
+        "name": "Almendra",
+        "preparation_state": "Listo para consumir; pesar la cantidad indicada",
+        "kcal_per_100g": 554.0,
+        "kcal": 110.8
+      },
+      {
+        "source_code": "G21",
+        "grams": 300,
+        "name": "Leche fresca de vaca, descremada***",
+        "preparation_state": "Crudo; pesar solo la parte comestible antes de cocinar",
+        "kcal_per_100g": 30.0,
+        "kcal": 90.0
+      }
+    ],
+    "instructions": [
+      "Vierte la leche descremada en la licuadora.",
+      "Añade todos los ingredientes medidos; incorpora la proteína aislada al final para evitar que se adhiera al vaso.",
+      "Licúa 30–45 segundos hasta que quede homogéneo. No cueles y toma al momento."
+    ],
+    "tags": [
+      "requiere_suplemento",
+      "batido_reemplazo",
+      "opt_in_manual"
+    ],
+    "id": "c069dac2-9516-5593-bcd1-f9493d31219a",
+    "nutrition_basis": "Por porción base; suma INS por ingrediente, no por 100 g de receta",
+    "nutrition_per_serving": {
+      "kcal": 594.45,
+      "protein": 47.295,
+      "carbs": 84.565,
+      "fat": 13.74
+    },
+    "difficulty": "Fácil",
+    "recommended_goals": [
+      "grasa",
+      "musculo",
+      "mantener",
+      "salud",
+      "tonificar",
+      "rendimiento"
+    ]
+  },
+  {
+    "slug": "batido-completo-de-papaya-avena-y-linaza",
+    "name": "Batido completo de papaya, avena y linaza",
+    "meal_types": [
+      "almuerzo",
+      "cena"
+    ],
+    "servings": 1,
+    "minutes": 5,
+    "ingredients": [
+      {
+        "source_code": "ISO-WHEY-90",
+        "grams": 35,
+        "name": "Proteína aislada de suero de leche ISO WHEY 90",
+        "preparation_state": "Crudo; pesar solo la parte comestible antes de cocinar",
+        "kcal_per_100g": 370.0,
+        "kcal": 129.5
+      },
+      {
+        "source_code": "A7",
+        "grams": 60,
+        "name": "Avena, hojuela cruda",
+        "preparation_state": "Crudo; pesar solo la parte comestible antes de cocinar",
+        "kcal_per_100g": 333.0,
+        "kcal": 199.8
+      },
+      {
+        "source_code": "C59",
+        "grams": 200,
+        "name": "Papaya",
+        "preparation_state": "Crudo; pesar solo la parte comestible antes de cocinar",
+        "kcal_per_100g": 25.0,
+        "kcal": 50.0
+      },
+      {
+        "source_code": "D25",
+        "grams": 20,
+        "name": "Linaza, semilla de",
+        "preparation_state": "Crudo; pesar solo la parte comestible antes de cocinar",
+        "kcal_per_100g": 420.0,
+        "kcal": 84.0
+      },
+      {
+        "source_code": "G21",
+        "grams": 300,
+        "name": "Leche fresca de vaca, descremada***",
+        "preparation_state": "Crudo; pesar solo la parte comestible antes de cocinar",
+        "kcal_per_100g": 30.0,
+        "kcal": 90.0
+      }
+    ],
+    "instructions": [
+      "Vierte la leche descremada en la licuadora.",
+      "Añade todos los ingredientes medidos; incorpora la proteína aislada al final para evitar que se adhiera al vaso.",
+      "Licúa 30–45 segundos hasta que quede homogéneo. No cueles y toma al momento."
+    ],
+    "tags": [
+      "requiere_suplemento",
+      "batido_reemplazo",
+      "opt_in_manual"
+    ],
+    "id": "8a43fb56-58f3-54ed-910a-6451e2450598",
+    "nutrition_basis": "Por porción base; suma INS por ingrediente, no por 100 g de receta",
+    "nutrition_per_serving": {
+      "kcal": 553.3,
+      "protein": 47.84,
+      "carbs": 82.805,
+      "fat": 11.52
+    },
+    "difficulty": "Fácil",
+    "recommended_goals": [
+      "grasa",
+      "musculo",
+      "mantener",
+      "salud",
+      "tonificar",
+      "rendimiento"
+    ]
+  },
+  {
+    "slug": "batido-completo-de-manzana-canela-avena-y-nueces",
+    "name": "Batido completo de manzana, canela, avena y nueces",
+    "meal_types": [
+      "almuerzo",
+      "cena"
+    ],
+    "servings": 1,
+    "minutes": 5,
+    "ingredients": [
+      {
+        "source_code": "ISO-WHEY-90",
+        "grams": 35,
+        "name": "Proteína aislada de suero de leche ISO WHEY 90",
+        "preparation_state": "Crudo; pesar solo la parte comestible antes de cocinar",
+        "kcal_per_100g": 370.0,
+        "kcal": 129.5
+      },
+      {
+        "source_code": "A7",
+        "grams": 55,
+        "name": "Avena, hojuela cruda",
+        "preparation_state": "Crudo; pesar solo la parte comestible antes de cocinar",
+        "kcal_per_100g": 333.0,
+        "kcal": 183.15
+      },
+      {
+        "source_code": "C42",
+        "grams": 150,
+        "name": "Manzana nacional",
+        "preparation_state": "Crudo; pesar solo la parte comestible antes de cocinar",
+        "kcal_per_100g": 50.0,
+        "kcal": 75.0
+      },
+      {
+        "source_code": "D22",
+        "grams": 18,
+        "name": "Nuez",
+        "preparation_state": "Listo para consumir; pesar la cantidad indicada",
+        "kcal_per_100g": 654.0,
+        "kcal": 117.72
+      },
+      {
+        "source_code": "L20",
+        "grams": 2,
+        "name": "Canela, molida*",
+        "preparation_state": "Crudo; pesar solo la parte comestible antes de cocinar",
+        "kcal_per_100g": 261.0,
+        "kcal": 5.22
+      },
+      {
+        "source_code": "G21",
+        "grams": 300,
+        "name": "Leche fresca de vaca, descremada***",
+        "preparation_state": "Crudo; pesar solo la parte comestible antes de cocinar",
+        "kcal_per_100g": 30.0,
+        "kcal": 90.0
+      }
+    ],
+    "instructions": [
+      "Vierte la leche descremada en la licuadora.",
+      "Añade todos los ingredientes medidos; incorpora la proteína aislada al final para evitar que se adhiera al vaso.",
+      "Licúa 30–45 segundos hasta que quede homogéneo. No cueles y toma al momento."
+    ],
+    "tags": [
+      "requiere_suplemento",
+      "batido_reemplazo",
+      "opt_in_manual"
+    ],
+    "id": "da8acf7a-d188-50db-94a3-dbd4623aabb8",
+    "nutrition_basis": "Por porción base; suma INS por ingrediente, no por 100 g de receta",
+    "nutrition_per_serving": {
+      "kcal": 600.59,
+      "protein": 46.007,
+      "carbs": 82.443,
+      "fat": 15.272
+    },
+    "difficulty": "Fácil",
+    "recommended_goals": [
+      "grasa",
+      "musculo",
+      "mantener",
+      "salud",
+      "tonificar",
+      "rendimiento"
+    ]
+  },
+  {
+    "slug": "batido-completo-de-durazno-avena-y-almendras",
+    "name": "Batido completo de durazno, avena y almendras",
+    "meal_types": [
+      "almuerzo",
+      "cena"
+    ],
+    "servings": 1,
+    "minutes": 5,
+    "ingredients": [
+      {
+        "source_code": "ISO-WHEY-90",
+        "grams": 35,
+        "name": "Proteína aislada de suero de leche ISO WHEY 90",
+        "preparation_state": "Crudo; pesar solo la parte comestible antes de cocinar",
+        "kcal_per_100g": 370.0,
+        "kcal": 129.5
+      },
+      {
+        "source_code": "A7",
+        "grams": 60,
+        "name": "Avena, hojuela cruda",
+        "preparation_state": "Crudo; pesar solo la parte comestible antes de cocinar",
+        "kcal_per_100g": 333.0,
+        "kcal": 199.8
+      },
+      {
+        "source_code": "C7",
+        "grams": 150,
+        "name": "Durazno-Melocotón",
+        "preparation_state": "Crudo; pesar solo la parte comestible antes de cocinar",
+        "kcal_per_100g": 43.0,
+        "kcal": 64.5
+      },
+      {
+        "source_code": "D10",
+        "grams": 20,
+        "name": "Almendra",
+        "preparation_state": "Listo para consumir; pesar la cantidad indicada",
+        "kcal_per_100g": 554.0,
+        "kcal": 110.8
+      },
+      {
+        "source_code": "G21",
+        "grams": 300,
+        "name": "Leche fresca de vaca, descremada***",
+        "preparation_state": "Crudo; pesar solo la parte comestible antes de cocinar",
+        "kcal_per_100g": 30.0,
+        "kcal": 90.0
+      }
+    ],
+    "instructions": [
+      "Vierte la leche descremada en la licuadora.",
+      "Añade todos los ingredientes medidos; incorpora la proteína aislada al final para evitar que se adhiera al vaso.",
+      "Licúa 30–45 segundos hasta que quede homogéneo. No cueles y toma al momento."
+    ],
+    "tags": [
+      "requiere_suplemento",
+      "batido_reemplazo",
+      "opt_in_manual"
+    ],
+    "id": "b3ec090a-bdff-574f-afbc-32b0ce8a8986",
+    "nutrition_basis": "Por porción base; suma INS por ingrediente, no por 100 g de receta",
+    "nutrition_per_serving": {
+      "kcal": 594.6,
+      "protein": 48.56,
+      "carbs": 82.925,
+      "fat": 13.94
+    },
+    "difficulty": "Fácil",
+    "recommended_goals": [
+      "grasa",
+      "musculo",
+      "mantener",
+      "salud",
+      "tonificar",
+      "rendimiento"
+    ]
+  },
+  {
+    "slug": "batido-completo-de-platano-cacao-avena-y-mani",
+    "name": "Batido completo de plátano, cacao, avena y maní",
+    "meal_types": [
+      "almuerzo",
+      "cena"
+    ],
+    "servings": 1,
+    "minutes": 5,
+    "ingredients": [
+      {
+        "source_code": "ISO-WHEY-90",
+        "grams": 35,
+        "name": "Proteína aislada de suero de leche ISO WHEY 90",
+        "preparation_state": "Crudo; pesar solo la parte comestible antes de cocinar",
+        "kcal_per_100g": 370.0,
+        "kcal": 129.5
+      },
+      {
+        "source_code": "A7",
+        "grams": 50,
+        "name": "Avena, hojuela cruda",
+        "preparation_state": "Crudo; pesar solo la parte comestible antes de cocinar",
+        "kcal_per_100g": 333.0,
+        "kcal": 166.5
+      },
+      {
+        "source_code": "C71",
+        "grams": 120,
+        "name": "Plátano de seda",
+        "preparation_state": "Crudo; pesar solo la parte comestible antes de cocinar",
+        "kcal_per_100g": 74.0,
+        "kcal": 88.8
+      },
+      {
+        "source_code": "L6",
+        "grams": 8,
+        "name": "Cocoa",
+        "preparation_state": "Crudo; pesar solo la parte comestible antes de cocinar",
+        "kcal_per_100g": 404.0,
+        "kcal": 32.32
+      },
+      {
+        "source_code": "D16",
+        "grams": 18,
+        "name": "Maní tostado, sin piel",
+        "preparation_state": "Listo para consumir; pesar la cantidad indicada",
+        "kcal_per_100g": 590.0,
+        "kcal": 106.2
+      },
+      {
+        "source_code": "G21",
+        "grams": 300,
+        "name": "Leche fresca de vaca, descremada***",
+        "preparation_state": "Crudo; pesar solo la parte comestible antes de cocinar",
+        "kcal_per_100g": 30.0,
+        "kcal": 90.0
+      }
+    ],
+    "instructions": [
+      "Vierte la leche descremada en la licuadora.",
+      "Añade todos los ingredientes medidos; incorpora la proteína aislada al final para evitar que se adhiera al vaso.",
+      "Licúa 30–45 segundos hasta que quede homogéneo. No cueles y toma al momento."
+    ],
+    "tags": [
+      "requiere_suplemento",
+      "batido_reemplazo",
+      "opt_in_manual"
+    ],
+    "id": "6c37f742-b0fe-5118-be86-bbfe1c005e6d",
+    "nutrition_basis": "Por porción base; suma INS por ingrediente, no por 100 g de receta",
+    "nutrition_per_serving": {
+      "kcal": 613.32,
+      "protein": 50.348,
+      "carbs": 85.511,
+      "fat": 13.328
+    },
+    "difficulty": "Fácil",
+    "recommended_goals": [
+      "grasa",
+      "musculo",
+      "mantener",
+      "salud",
+      "tonificar",
+      "rendimiento"
+    ]
+  },
+  {
+    "slug": "batido-completo-de-cafe-platano-y-avena",
+    "name": "Batido completo de café, plátano y avena",
+    "meal_types": [
+      "almuerzo",
+      "cena"
+    ],
+    "servings": 1,
+    "minutes": 5,
+    "ingredients": [
+      {
+        "source_code": "ISO-WHEY-90",
+        "grams": 35,
+        "name": "Proteína aislada de suero de leche ISO WHEY 90",
+        "preparation_state": "Crudo; pesar solo la parte comestible antes de cocinar",
+        "kcal_per_100g": 370.0,
+        "kcal": 129.5
+      },
+      {
+        "source_code": "A7",
+        "grams": 55,
+        "name": "Avena, hojuela cruda",
+        "preparation_state": "Crudo; pesar solo la parte comestible antes de cocinar",
+        "kcal_per_100g": 333.0,
+        "kcal": 183.15
+      },
+      {
+        "source_code": "C71",
+        "grams": 120,
+        "name": "Plátano de seda",
+        "preparation_state": "Crudo; pesar solo la parte comestible antes de cocinar",
+        "kcal_per_100g": 74.0,
+        "kcal": 88.8
+      },
+      {
+        "source_code": "H16",
+        "grams": 120,
+        "name": "Café sin azúcar",
+        "preparation_state": "Crudo; pesar solo la parte comestible antes de cocinar",
+        "kcal_per_100g": 2.0,
+        "kcal": 2.4
+      },
+      {
+        "source_code": "D10",
+        "grams": 20,
+        "name": "Almendra",
+        "preparation_state": "Listo para consumir; pesar la cantidad indicada",
+        "kcal_per_100g": 554.0,
+        "kcal": 110.8
+      },
+      {
+        "source_code": "G21",
+        "grams": 250,
+        "name": "Leche fresca de vaca, descremada***",
+        "preparation_state": "Crudo; pesar solo la parte comestible antes de cocinar",
+        "kcal_per_100g": 30.0,
+        "kcal": 75.0
+      }
+    ],
+    "instructions": [
+      "Vierte la leche descremada en la licuadora.",
+      "Añade todos los ingredientes medidos; incorpora la proteína aislada al final para evitar que se adhiera al vaso.",
+      "Licúa 30–45 segundos hasta que quede homogéneo. No cueles y toma al momento."
+    ],
+    "tags": [
+      "requiere_suplemento",
+      "batido_reemplazo",
+      "opt_in_manual"
+    ],
+    "id": "cdbebbd2-05af-57c5-b494-c5a2cdd16fb7",
+    "nutrition_basis": "Por porción base; suma INS por ingrediente, no por 100 g de receta",
+    "nutrition_per_serving": {
+      "kcal": 589.65,
+      "protein": 47.365,
+      "carbs": 84.135,
+      "fat": 13.8
+    },
+    "difficulty": "Fácil",
+    "recommended_goals": [
+      "grasa",
+      "musculo",
+      "mantener",
+      "salud",
+      "tonificar",
+      "rendimiento"
+    ]
+  },
+  {
+    "slug": "batido-completo-de-lucuma-avena-y-nueces",
+    "name": "Batido completo de lúcuma, avena y nueces",
+    "meal_types": [
+      "almuerzo",
+      "cena"
+    ],
+    "servings": 1,
+    "minutes": 5,
+    "ingredients": [
+      {
+        "source_code": "ISO-WHEY-90",
+        "grams": 35,
+        "name": "Proteína aislada de suero de leche ISO WHEY 90",
+        "preparation_state": "Crudo; pesar solo la parte comestible antes de cocinar",
+        "kcal_per_100g": 370.0,
+        "kcal": 129.5
+      },
+      {
+        "source_code": "A7",
+        "grams": 45,
+        "name": "Avena, hojuela cruda",
+        "preparation_state": "Crudo; pesar solo la parte comestible antes de cocinar",
+        "kcal_per_100g": 333.0,
+        "kcal": 149.85
+      },
+      {
+        "source_code": "C35",
+        "grams": 100,
+        "name": "Lúcuma",
+        "preparation_state": "Crudo; pesar solo la parte comestible antes de cocinar",
+        "kcal_per_100g": 97.0,
+        "kcal": 97.0
+      },
+      {
+        "source_code": "D22",
+        "grams": 18,
+        "name": "Nuez",
+        "preparation_state": "Listo para consumir; pesar la cantidad indicada",
+        "kcal_per_100g": 654.0,
+        "kcal": 117.72
+      },
+      {
+        "source_code": "G21",
+        "grams": 300,
+        "name": "Leche fresca de vaca, descremada***",
+        "preparation_state": "Crudo; pesar solo la parte comestible antes de cocinar",
+        "kcal_per_100g": 30.0,
+        "kcal": 90.0
+      }
+    ],
+    "instructions": [
+      "Vierte la leche descremada en la licuadora.",
+      "Añade todos los ingredientes medidos; incorpora la proteína aislada al final para evitar que se adhiera al vaso.",
+      "Licúa 30–45 segundos hasta que quede homogéneo. No cueles y toma al momento."
+    ],
+    "tags": [
+      "requiere_suplemento",
+      "batido_reemplazo",
+      "opt_in_manual"
+    ],
+    "id": "0ae51114-5571-567f-848f-8cbee52b6855",
+    "nutrition_basis": "Por porción base; suma INS por ingrediente, no por 100 g de receta",
+    "nutrition_per_serving": {
+      "kcal": 584.07,
+      "protein": 46.249,
+      "carbs": 86.625,
+      "fat": 14.858
+    },
+    "difficulty": "Fácil",
+    "recommended_goals": [
+      "grasa",
+      "musculo",
+      "mantener",
+      "salud",
+      "tonificar",
+      "rendimiento"
+    ]
+  },
+  {
+    "slug": "batido-completo-de-aguaymanto-avena-y-chia",
+    "name": "Batido completo de aguaymanto, avena y chía",
+    "meal_types": [
+      "almuerzo",
+      "cena"
+    ],
+    "servings": 1,
+    "minutes": 5,
+    "ingredients": [
+      {
+        "source_code": "ISO-WHEY-90",
+        "grams": 35,
+        "name": "Proteína aislada de suero de leche ISO WHEY 90",
+        "preparation_state": "Crudo; pesar solo la parte comestible antes de cocinar",
+        "kcal_per_100g": 370.0,
+        "kcal": 129.5
+      },
+      {
+        "source_code": "A7",
+        "grams": 55,
+        "name": "Avena, hojuela cruda",
+        "preparation_state": "Crudo; pesar solo la parte comestible antes de cocinar",
+        "kcal_per_100g": 333.0,
+        "kcal": 183.15
+      },
+      {
+        "source_code": "C100",
+        "grams": 120,
+        "name": "Aguaymanto",
+        "preparation_state": "Crudo; pesar solo la parte comestible antes de cocinar",
+        "kcal_per_100g": 51.0,
+        "kcal": 61.2
+      },
+      {
+        "source_code": "D24",
+        "grams": 20,
+        "name": "Chía, semilla de",
+        "preparation_state": "Crudo; pesar solo la parte comestible antes de cocinar",
+        "kcal_per_100g": 362.0,
+        "kcal": 72.4
+      },
+      {
+        "source_code": "G21",
+        "grams": 300,
+        "name": "Leche fresca de vaca, descremada***",
+        "preparation_state": "Crudo; pesar solo la parte comestible antes de cocinar",
+        "kcal_per_100g": 30.0,
+        "kcal": 90.0
+      }
+    ],
+    "instructions": [
+      "Vierte la leche descremada en la licuadora.",
+      "Añade todos los ingredientes medidos; incorpora la proteína aislada al final para evitar que se adhiera al vaso.",
+      "Licúa 30–45 segundos hasta que quede homogéneo. No cueles y toma al momento."
+    ],
+    "tags": [
+      "requiere_suplemento",
+      "batido_reemplazo",
+      "opt_in_manual"
+    ],
+    "id": "15c8fc97-c5d8-5ad4-9339-3cb0a3749695",
+    "nutrition_basis": "Por porción base; suma INS por ingrediente, no por 100 g de receta",
+    "nutrition_per_serving": {
+      "kcal": 536.25,
+      "protein": 49.075,
+      "carbs": 84.875,
+      "fat": 9.12
+    },
+    "difficulty": "Fácil",
+    "recommended_goals": [
+      "grasa",
+      "musculo",
+      "mantener",
+      "salud",
+      "tonificar",
+      "rendimiento"
+    ]
+  },
+  {
+    "slug": "batido-completo-de-platano-palta-y-avena",
+    "name": "Batido completo de plátano, palta y avena",
+    "meal_types": [
+      "almuerzo",
+      "cena"
+    ],
+    "servings": 1,
+    "minutes": 5,
+    "ingredients": [
+      {
+        "source_code": "ISO-WHEY-90",
+        "grams": 35,
+        "name": "Proteína aislada de suero de leche ISO WHEY 90",
+        "preparation_state": "Crudo; pesar solo la parte comestible antes de cocinar",
+        "kcal_per_100g": 370.0,
+        "kcal": 129.5
+      },
+      {
+        "source_code": "A7",
+        "grams": 50,
+        "name": "Avena, hojuela cruda",
+        "preparation_state": "Crudo; pesar solo la parte comestible antes de cocinar",
+        "kcal_per_100g": 333.0,
+        "kcal": 166.5
+      },
+      {
+        "source_code": "C71",
+        "grams": 120,
+        "name": "Plátano de seda",
+        "preparation_state": "Crudo; pesar solo la parte comestible antes de cocinar",
+        "kcal_per_100g": 74.0,
+        "kcal": 88.8
+      },
+      {
+        "source_code": "C55",
+        "grams": 90,
+        "name": "Palta",
+        "preparation_state": "Crudo; pesar solo la parte comestible antes de cocinar",
+        "kcal_per_100g": 130.0,
+        "kcal": 117.0
+      },
+      {
+        "source_code": "G21",
+        "grams": 300,
+        "name": "Leche fresca de vaca, descremada***",
+        "preparation_state": "Crudo; pesar solo la parte comestible antes de cocinar",
+        "kcal_per_100g": 30.0,
+        "kcal": 90.0
+      }
+    ],
+    "instructions": [
+      "Vierte la leche descremada en la licuadora.",
+      "Añade todos los ingredientes medidos; incorpora la proteína aislada al final para evitar que se adhiera al vaso.",
+      "Licúa 30–45 segundos hasta que quede homogéneo. No cueles y toma al momento."
+    ],
+    "tags": [
+      "requiere_suplemento",
+      "batido_reemplazo",
+      "opt_in_manual"
+    ],
+    "id": "e8a6c195-eead-5c03-aa16-bd8c15cd2394",
+    "nutrition_basis": "Por porción base; suma INS por ingrediente, no por 100 g de receta",
+    "nutrition_per_serving": {
+      "kcal": 591.8,
+      "protein": 45.48,
+      "carbs": 83.685,
+      "fat": 14.03
+    },
+    "difficulty": "Fácil",
+    "recommended_goals": [
+      "grasa",
+      "musculo",
+      "mantener",
+      "salud",
+      "tonificar",
+      "rendimiento"
+    ]
+  },
+  {
+    "slug": "batido-verde-de-espinaca-platano-avena-y-mani",
+    "name": "Batido verde de espinaca, plátano, avena y maní",
+    "meal_types": [
+      "almuerzo",
+      "cena"
+    ],
+    "servings": 1,
+    "minutes": 5,
+    "ingredients": [
+      {
+        "source_code": "ISO-WHEY-90",
+        "grams": 35,
+        "name": "Proteína aislada de suero de leche ISO WHEY 90",
+        "preparation_state": "Crudo; pesar solo la parte comestible antes de cocinar",
+        "kcal_per_100g": 370.0,
+        "kcal": 129.5
+      },
+      {
+        "source_code": "A7",
+        "grams": 50,
+        "name": "Avena, hojuela cruda",
+        "preparation_state": "Crudo; pesar solo la parte comestible antes de cocinar",
+        "kcal_per_100g": 333.0,
+        "kcal": 166.5
+      },
+      {
+        "source_code": "C71",
+        "grams": 130,
+        "name": "Plátano de seda",
+        "preparation_state": "Crudo; pesar solo la parte comestible antes de cocinar",
+        "kcal_per_100g": 74.0,
+        "kcal": 96.2
+      },
+      {
+        "source_code": "B108",
+        "grams": 40,
+        "name": "Espinaca, hojas sin tallo",
+        "preparation_state": "Crudo; pesar solo la parte comestible antes de cocinar",
+        "kcal_per_100g": 30.0,
+        "kcal": 12.0
+      },
+      {
+        "source_code": "D16",
+        "grams": 18,
+        "name": "Maní tostado, sin piel",
+        "preparation_state": "Listo para consumir; pesar la cantidad indicada",
+        "kcal_per_100g": 590.0,
+        "kcal": 106.2
+      },
+      {
+        "source_code": "G21",
+        "grams": 300,
+        "name": "Leche fresca de vaca, descremada***",
+        "preparation_state": "Crudo; pesar solo la parte comestible antes de cocinar",
+        "kcal_per_100g": 30.0,
+        "kcal": 90.0
+      }
+    ],
+    "instructions": [
+      "Vierte la leche descremada en la licuadora.",
+      "Añade todos los ingredientes medidos; incorpora la proteína aislada al final para evitar que se adhiera al vaso.",
+      "Licúa 30–45 segundos hasta que quede homogéneo. No cueles y toma al momento."
+    ],
+    "tags": [
+      "requiere_suplemento",
+      "batido_reemplazo",
+      "opt_in_manual"
+    ],
+    "id": "8730a270-4b12-5d71-a4ce-7700913fb643",
+    "nutrition_basis": "Por porción base; suma INS por ingrediente, no por 100 g de receta",
+    "nutrition_per_serving": {
+      "kcal": 600.4,
+      "protein": 50.898,
+      "carbs": 85.667,
+      "fat": 12.55
+    },
+    "difficulty": "Fácil",
+    "recommended_goals": [
+      "grasa",
+      "musculo",
+      "mantener",
+      "salud",
+      "tonificar",
+      "rendimiento"
+    ]
   }
 ]

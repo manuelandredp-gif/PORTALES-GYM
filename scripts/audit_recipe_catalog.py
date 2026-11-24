@@ -17,17 +17,21 @@ def main():
     parser.add_argument('--require-photos', action='store_true')
     args = parser.parse_args()
     recipes = json.loads((DEST / 'recipes.json').read_text(encoding='utf-8'))
+    from build_nutrition_seed import SUPPLEMENT_FOODS
     foods = {r['source_code']: r for r in json.loads(
-        (DEST / 'ins_foods.json').read_text(encoding='utf-8'))}
-    assert len(recipes) == 1200
-    assert len({r['id'] for r in recipes}) == 1200
-    assert len({r['name'] for r in recipes}) == 1200
+        (DEST / 'ins_foods.json').read_text(encoding='utf-8')) + SUPPLEMENT_FOODS}
+    assert len(recipes) == 1212
+    assert len({r['id'] for r in recipes}) == 1212
+    assert len({r['name'] for r in recipes}) == 1212
     base_sets = {tuple(sorted(i['source_code'] for i in r['ingredients']))
                  for r in recipes[:250]}
-    new_sets = [tuple(sorted(i['source_code'] for i in r['ingredients']))
-                for r in recipes[250:]]
-    assert len(set(new_sets)) == 950
-    assert not base_sets.intersection(new_sets)
+    reviewed_sets = [tuple(sorted(i['source_code'] for i in r['ingredients']))
+                     for r in recipes[250:1200]]
+    shake_sets = [tuple(sorted(i['source_code'] for i in r['ingredients']))
+                  for r in recipes[1200:]]
+    assert len(set(reviewed_sets)) == 950
+    assert len(set(shake_sets)) == 12
+    assert not base_sets.intersection(reviewed_sets + shake_sets)
     expected = []
     rows = []
     vectors = set()
@@ -68,7 +72,7 @@ def main():
                 assert path.stat().st_size < 100000
     output = Path(args.output)
     output.mkdir(parents=True, exist_ok=True)
-    with (output / 'recetas-1200-calorias-ingredientes.csv').open('w', encoding='utf-8-sig', newline='') as handle:
+    with (output / 'recetas-1212-calorias-ingredientes.csv').open('w', encoding='utf-8-sig', newline='') as handle:
         writer = csv.writer(handle)
         writer.writerow(['receta_id','receta','codigo_INS','ingrediente','gramos_por_porcion',
                          'estado_pesado','kcal_por_100g_INS','kcal_ingrediente','fuente'])
@@ -86,13 +90,13 @@ do $$ begin
  where n.id is null or not n.nutrients_complete or n.kcal<>e.kcal or n.protein_g<>e.protein_g
  or n.carbs_g<>e.carbs_g or n.fat_g<>e.fat_g) then
  raise exception 'El servidor no coincide con la auditoría independiente de ingredientes';end if;
- if (select count(*) from public.recipe_library where gym_id is null and status='published')<>1200 then
- raise exception 'El catálogo compartido no tiene exactamente 1200 recetas';end if;
+ if (select count(*) from public.recipe_library where gym_id is null and status='published')<>1212 then
+   raise exception 'El catálogo compartido no tiene exactamente 1212 recetas';end if;
 end $$;
-select 'PASS: 1200 recetas, kcal/P/C/G iguales a la suma Decimal independiente' as resultado;
+select 'PASS: 1212 recetas, kcal/P/C/G iguales a la suma Decimal independiente' as resultado;
 rollback;
 """
-    (output / 'recetas-1200-verificacion-remota.sql').write_text(sql, encoding='utf-8')
+    (output / 'recetas-1212-verificacion-remota.sql').write_text(sql, encoding='utf-8')
     print(json.dumps({'recipes': len(recipes), 'ingredient_rows': len(rows),
                       'unique_compositions': len(vectors), 'photos_required': args.require_photos,
                       'calorie_audit': 'PASS'}))
