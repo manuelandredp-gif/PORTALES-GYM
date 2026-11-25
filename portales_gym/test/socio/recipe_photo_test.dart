@@ -33,7 +33,7 @@ void main() {
   };
 
   test(
-    '1200 recipes have explicit bundled photos; references retain credits',
+    '1255 recipes have explicit bundled photos; references retain credits',
     () async {
       final bundled = (await AssetManifest.loadFromAssetBundle(rootBundle))
           .listAssets();
@@ -41,7 +41,7 @@ void main() {
         bundled.where((p) => p.startsWith('assets/images/recipes/thumbs/')),
         isEmpty,
       );
-      expect(recipes.length, 1200);
+      expect(recipes.length, 1255);
       final assets = <String>{};
       for (var index = 0; index < recipes.length; index++) {
         final row = recipes[index];

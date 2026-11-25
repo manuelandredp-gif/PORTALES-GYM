@@ -1,4 +1,4 @@
-// 1200 recetas; asociaciones explícitas por receta y procedencia revisada.
+// 1255 recetas; asociaciones explícitas por receta y procedencia revisada.
 import 'recipe_photo_reference.dart';
 part 'recipe_photo_catalog_part_1.dart';
 part 'recipe_photo_catalog_part_2.dart';
@@ -12,6 +12,7 @@ part 'recipe_photo_catalog_part_9.dart';
 part 'recipe_photo_catalog_part_10.dart';
 part 'recipe_photo_catalog_part_11.dart';
 part 'recipe_photo_catalog_part_12.dart';
+part 'recipe_photo_catalog_part_13.dart';
 part 'recipe_photo_references.dart';
 
 abstract final class RecipePhotoCatalog {
@@ -28,6 +29,7 @@ abstract final class RecipePhotoCatalog {
     ..._photoAssets10,
     ..._photoAssets11,
     ..._photoAssets12,
+    ..._photoAssets13,
   };
   static const byName = <String, String>{
     ..._photoNames1,
@@ -42,6 +44,7 @@ abstract final class RecipePhotoCatalog {
     ..._photoNames10,
     ..._photoNames11,
     ..._photoNames12,
+    ..._photoNames13,
   };
   static String? asset(String id, String name) =>
       byId[id] ?? byId[byName[name.trim().toLowerCase()]];

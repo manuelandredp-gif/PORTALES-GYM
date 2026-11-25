@@ -39,13 +39,16 @@ def classify(food):
     group = food['food_group'].casefold()
     name = food['name'].casefold()
     allergens=[]
+    # El INS marca productos vegetales como bebida/"leche" o "queso" de soya.
+    # Esas comillas describen la forma culinaria, no un lácteo ni sus alérgenos.
+    plant_soy = bool(re.search(r'(?:bebida|"leche"|"queso").*soya|soya.*(?:bebida|"leche"|"queso")', name))
     for pattern,tag in [(r'trigo|cebada|centeno|avena|pan |fideo','gluten'),
         (r'leche|queso|yogur|crema de leche','leche'),(r'huevo','huevo'),
         (r'maní|mani','mani'),(r'nuez|nuec|almendra|castaña','nueces'),(r'soya|soya|tofu','soya'),
         (r'pescado|atún|sardina|anchoveta','pescado'),(r'camarón|langostino|concha|marisco','mariscos')]:
-        if re.search(pattern,name): allergens.append(tag)
+        if re.search(pattern,name) and not (tag == 'leche' and plant_soy): allergens.append(tag)
     animal=any(x in group for x in ['carne','pescado','marisco'])
-    dairy=any(x in group or x in name for x in ['leche','lácte','queso','yogur','crema de leche'])
+    dairy=not plant_soy and any(x in group or x in name for x in ['leche','lácte','queso','yogur','crema de leche'])
     if 'pescado' in group or 'marisco' in group:
         allergens.extend(['pescado','mariscos'])
     vegan=not animal and not dairy and 'huevo' not in group
@@ -53,6 +56,29 @@ def classify(food):
     if any(x in name for x in ['envasad','fortificad','fortiticad','sabor','barra de','galleta','dulce','embutid']):
         allergens.append('desconocido')
     return sorted(set(allergens)),vegan,not animal
+
+def supplement_recipes():
+    """Recetas con suplemento: gramos, porciones y preparación salen de la ficha."""
+    sheet=(ROOT/'docs/recetas_batidos_proteina.md').read_text(encoding='utf-8')
+    groups={'A':(['almuerzo','cena'],['requiere_suplemento','batido_reemplazo']),
+        'B':(['snack'],['requiere_suplemento']),'C':(['desayuno'],['requiere_suplemento']),
+        'D':(['snack'],['requiere_suplemento','postre']),'E':(['desayuno'],['requiere_suplemento'])}
+    also_breakfast={20,25,26,36,37,44,46,47}
+    minutes={31:10,32:10,33:15,34:10,35:10,37:10,38:30,39:10,40:10,41:15,42:20,43:50,44:40,45:40,
+        46:30,47:30,48:25,49:20,50:35,51:10,52:30,53:35,55:15}
+    result=[]
+    for section in re.split(r'^## (?=[A-E]\))',sheet,flags=re.M)[1:]:
+      types,tags=groups[section[0]]
+      for block in re.split(r'^### ',section,flags=re.M)[1:]:
+        number,name=re.match(r'(\d+)\. (.+)',block).groups()
+        number=int(number)
+        batch=re.search(r'rinde (\d+) porciones',block)
+        result.append(dict(name=name,types=types+(['desayuno'] if number in also_breakfast else []),
+            items=[(code,int(grams)) for grams,code in re.findall(r'\| (\d+) (?:g|ml) \| `([^`]+)`',block)],
+            instructions=re.findall(r'^\d+\. (.+)$',block.split('Preparación:')[1],flags=re.M),
+            minutes=minutes.get(number,5),tags=tags,servings=int(batch[1]) if batch else 1))
+    assert len(result) == 55
+    return result
 
 def main():
     foods=json.loads((DEST/'ins_foods.json').read_text(encoding='utf-8')) + SUPPLEMENT_FOODS
@@ -66,7 +92,7 @@ def main():
         statements.append('insert into public.food_library(id,source_code,name,food_group,kcal,protein_g,carbs_g,fat_g,fiber_g,source_name,source_url,retrieved_at,allergens,vegan,vegetarian) values('+','.join(sql(v) for v in values)+','+array(allergies)+','+sql(vegan)+','+sql(vegetarian)+') on conflict(source_code) do update set name=excluded.name,food_group=excluded.food_group,kcal=excluded.kcal,protein_g=excluded.protein_g,carbs_g=excluded.carbs_g,fat_g=excluded.fat_g,fiber_g=excluded.fiber_g,source_name=excluded.source_name,source_url=excluded.source_url,retrieved_at=excluded.retrieved_at,allergens=excluded.allergens,vegan=excluded.vegan,vegetarian=excluded.vegetarian;')
 
     recipes=[]
-    def recipe(name,types,items,instructions,minutes=15,tags=()):
+    def recipe(name,types,items,instructions,minutes=15,tags=(),servings=1):
         merged = {}
         for code, grams in items:
             merged[code] = merged.get(code, 0) + grams
@@ -74,7 +100,7 @@ def main():
         for code,grams in items:
             assert code in by_code and grams>0,(name,code)
             assert all(by_code[code][key] is not None for key in ['kcal_per_100g','protein_per_100g','carbs_per_100g','fat_per_100g']),(name,code,'nutriente desconocido')
-        recipes.append(dict(slug=slug(name),name=name,meal_types=types,servings=1,minutes=minutes,
+        recipes.append(dict(slug=slug(name),name=name,meal_types=types,servings=servings,minutes=minutes,
             ingredients=[dict(source_code=c,grams=g,name=by_code[c]['name']) for c,g in items],
             instructions=instructions,tags=list(tags)))
 
@@ -145,31 +171,10 @@ def main():
     expand_reviewed(recipe, recipes, by_code)
     assert len(recipes) == 1200
     assert len({r['slug'] for r in recipes}) == 1200
-    # Estas recetas requieren que la persona elija explícitamente un reemplazo
-    # con suplemento; el selector automático las excluye por batido_reemplazo.
-    shake_tags = ('requiere_suplemento', 'batido_reemplazo', 'opt_in_manual')
-    shakes = [
-      ('Batido completo de plátano, avena y maní', [('ISO-WHEY-90',35),('A7',55),('C71',120),('D16',20),('G21',300)]),
-      ('Batido completo de fresa, avena y chía', [('ISO-WHEY-90',35),('A7',60),('C18',150),('D24',20),('G21',300)]),
-      ('Batido completo de mango, avena y almendras', [('ISO-WHEY-90',35),('A7',55),('C41',150),('D10',20),('G21',300)]),
-      ('Batido completo de papaya, avena y linaza', [('ISO-WHEY-90',35),('A7',60),('C59',200),('D25',20),('G21',300)]),
-      ('Batido completo de manzana, canela, avena y nueces', [('ISO-WHEY-90',35),('A7',55),('C42',150),('D22',18),('L20',2),('G21',300)]),
-      ('Batido completo de durazno, avena y almendras', [('ISO-WHEY-90',35),('A7',60),('C7',150),('D10',20),('G21',300)]),
-      ('Batido completo de plátano, cacao, avena y maní', [('ISO-WHEY-90',35),('A7',50),('C71',120),('L6',8),('D16',18),('G21',300)]),
-      ('Batido completo de café, plátano y avena', [('ISO-WHEY-90',35),('A7',55),('C71',120),('H16',120),('D10',20),('G21',250)]),
-      ('Batido completo de lúcuma, avena y nueces', [('ISO-WHEY-90',35),('A7',45),('C35',100),('D22',18),('G21',300)]),
-      ('Batido completo de aguaymanto, avena y chía', [('ISO-WHEY-90',35),('A7',55),('C100',120),('D24',20),('G21',300)]),
-      ('Batido completo de plátano, palta y avena', [('ISO-WHEY-90',35),('A7',50),('C71',120),('C55',90),('G21',300)]),
-      ('Batido verde de espinaca, plátano, avena y maní', [('ISO-WHEY-90',35),('A7',50),('C71',130),('B108',40),('D16',18),('G21',300)]),
-    ]
-    for name, items in shakes:
-      recipe(name, ['almuerzo', 'cena'], items, [
-          'Vierte la leche descremada en la licuadora.',
-          'Añade todos los ingredientes medidos; incorpora la proteína aislada al final para evitar que se adhiera al vaso.',
-          'Licúa 30–45 segundos hasta que quede homogéneo. No cueles y toma al momento.',
-      ], 5, shake_tags)
-    assert len(recipes) == 1212
-    assert len({r['slug'] for r in recipes}) == 1212
+    for supplement in supplement_recipes():
+      recipe(**supplement)
+    assert len(recipes) == 1255
+    assert len({r['slug'] for r in recipes}) == 1255
     reviewed = sorted({i['source_code'] for r in recipes for i in r['ingredients']})
     for code in reviewed:
       f = by_code[code]
@@ -192,7 +197,7 @@ def main():
       text=' '.join(r['instructions']).casefold()
       light_preparation=any(word in text for word in
         ('sopa','crema','tortilla','ensalada','rollito'))
-      if ('cena' in r['meal_types'] and 'batido_reemplazo' not in r['tags'] and total_grams > 0 and
+      if ('cena' in r['meal_types'] and 'requiere_suplemento' not in r['tags'] and total_grams > 0 and
           Decimal(str(r['nutrition_per_serving']['kcal'])) / total_grams <= Decimal('1.45') and
           light_preparation):
         r['tags']=sorted(set(r['tags']) | {'cena_ligera'})

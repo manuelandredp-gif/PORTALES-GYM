@@ -15,7 +15,7 @@ def main():
     recipes=json.loads((ROOT/'supabase/seed/nutrition/recipes.json').read_text(encoding='utf-8'))
     records=json.loads((ROOT/'RECURSOS_FOTOGRAFICOS_RECETAS.json').read_text(encoding='utf-8'))
     by_id={r['id']:r for r in records}
-    assert len(recipes)==len(records)==len(by_id)==1200
+    assert len(recipes)==len(records)==len(by_id)==1255
     originals=[]
     for recipe in recipes:
         record=by_id[recipe['id']]
@@ -34,17 +34,17 @@ def main():
     assert len({r['source_sha256'] for r in originals})==len(originals)
     references=sum('reference_family' in r for r in records)
     if args.complete:
-        assert len(originals)==950 and references==0
-        assert len({r['asset'] for r in records})==1200
+        assert len(originals)==1005 and references==0
+        assert len({r['asset'] for r in records})==1255
         content_hashes={hashlib.sha256((ROOT/'portales_gym'/r['asset']).read_bytes()).hexdigest()
                         for r in records}
-        assert len(content_hashes)==1200, 'Repeated photo bytes across recipes'
+        assert len(content_hashes)==1255, 'Repeated photo bytes across recipes'
         for r in records:
             detail=ROOT/'portales_gym'/r['asset']
             thumb=ROOT/'portales_gym'/r.get('thumbnail',r['asset'].replace('recipes/','recipes/thumbs/'))
             assert detail.stat().st_size<=45000 and thumb.stat().st_size<=12000
-    print(json.dumps({'recipes':1200,'retained_originals':250,'reviewed_replacements':len(originals),
-                      'shared_references_remaining':references,'complete':len(originals)==950 and references==0}))
+    print(json.dumps({'recipes':1255,'retained_originals':250,'reviewed_replacements':len(originals),
+                      'shared_references_remaining':references,'complete':len(originals)==1005 and references==0}))
 
 
 if __name__=='__main__':main()

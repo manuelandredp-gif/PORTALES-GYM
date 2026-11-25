@@ -17,7 +17,7 @@ def main():
     references = json.loads((ROOT/'RECURSOS_FOTOGRAFICOS_REFERENCIAS.json').read_text(encoding='utf-8'))
     active_families={item.get('reference_family') for item in manifest.values()}
     references=[item for item in references if item['family'] in active_families]
-    assert len(recipes) == len(manifest) == 1200
+    assert len(recipes) == len(manifest) == 1255
     for r in recipes:
         item = manifest[r['id']]
         assert item['name'] == r['name']
@@ -25,7 +25,7 @@ def main():
         thumb = item.get('thumbnail', item['asset'].replace('recipes/', 'recipes/thumbs/'))
         assert (ROOT/'portales_gym'/thumb).is_file()
     count = (len(recipes)+99)//100
-    source = '// 1200 recetas; asociaciones explícitas por receta y procedencia revisada.\n'
+    source = f'// {len(recipes)} recetas; asociaciones explícitas por receta y procedencia revisada.\n'
     source += "import 'recipe_photo_reference.dart';\n"
     source += ''.join(f"part 'recipe_photo_catalog_part_{n}.dart';\n" for n in range(1,count+1))
     source += "part 'recipe_photo_references.dart';\n\nabstract final class RecipePhotoCatalog {\n"

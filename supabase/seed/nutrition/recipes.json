@@ -108361,7 +108361,7 @@
         "source_code": "ISO-WHEY-90",
         "grams": 35,
         "name": "Proteína aislada de suero de leche ISO WHEY 90",
-        "preparation_state": "Crudo; pesar solo la parte comestible antes de cocinar",
+        "preparation_state": "Listo para consumir; pesar la cantidad indicada",
         "kcal_per_100g": 370.0,
         "kcal": 129.5
       },
@@ -108393,20 +108393,19 @@
         "source_code": "G21",
         "grams": 300,
         "name": "Leche fresca de vaca, descremada***",
-        "preparation_state": "Crudo; pesar solo la parte comestible antes de cocinar",
+        "preparation_state": "Listo para consumir; pesar la cantidad indicada",
         "kcal_per_100g": 30.0,
         "kcal": 90.0
       }
     ],
     "instructions": [
-      "Vierte la leche descremada en la licuadora.",
-      "Añade todos los ingredientes medidos; incorpora la proteína aislada al final para evitar que se adhiera al vaso.",
-      "Licúa 30–45 segundos hasta que quede homogéneo. No cueles y toma al momento."
+      "Vierte 300 ml de leche descremada en la licuadora.",
+      "Agrega el resto de ingredientes; la proteína en polvo al final para que no se pegue.",
+      "Licúa 30–45 s hasta que quede homogéneo. Toma al momento."
     ],
     "tags": [
       "requiere_suplemento",
-      "batido_reemplazo",
-      "opt_in_manual"
+      "batido_reemplazo"
     ],
     "id": "a55579d1-04cb-5190-80cc-af7ae908a98d",
     "nutrition_basis": "Por porción base; suma INS por ingrediente, no por 100 g de receta",
@@ -108440,7 +108439,7 @@
         "source_code": "ISO-WHEY-90",
         "grams": 35,
         "name": "Proteína aislada de suero de leche ISO WHEY 90",
-        "preparation_state": "Crudo; pesar solo la parte comestible antes de cocinar",
+        "preparation_state": "Listo para consumir; pesar la cantidad indicada",
         "kcal_per_100g": 370.0,
         "kcal": 129.5
       },
@@ -108464,7 +108463,7 @@
         "source_code": "D24",
         "grams": 20,
         "name": "Chía, semilla de",
-        "preparation_state": "Crudo; pesar solo la parte comestible antes de cocinar",
+        "preparation_state": "Listo para consumir; pesar la cantidad indicada",
         "kcal_per_100g": 362.0,
         "kcal": 72.4
       },
@@ -108472,20 +108471,19 @@
         "source_code": "G21",
         "grams": 300,
         "name": "Leche fresca de vaca, descremada***",
-        "preparation_state": "Crudo; pesar solo la parte comestible antes de cocinar",
+        "preparation_state": "Listo para consumir; pesar la cantidad indicada",
         "kcal_per_100g": 30.0,
         "kcal": 90.0
       }
     ],
     "instructions": [
-      "Vierte la leche descremada en la licuadora.",
-      "Añade todos los ingredientes medidos; incorpora la proteína aislada al final para evitar que se adhiera al vaso.",
-      "Licúa 30–45 segundos hasta que quede homogéneo. No cueles y toma al momento."
+      "Vierte 300 ml de leche descremada en la licuadora.",
+      "Agrega el resto de ingredientes; la proteína en polvo al final para que no se pegue.",
+      "Licúa 30–45 s hasta que quede homogéneo. Toma al momento."
     ],
     "tags": [
       "requiere_suplemento",
-      "batido_reemplazo",
-      "opt_in_manual"
+      "batido_reemplazo"
     ],
     "id": "be14a2e1-f0fa-5645-91b1-9fccc68efee9",
     "nutrition_basis": "Por porción base; suma INS por ingrediente, no por 100 g de receta",
@@ -108519,7 +108517,7 @@
         "source_code": "ISO-WHEY-90",
         "grams": 35,
         "name": "Proteína aislada de suero de leche ISO WHEY 90",
-        "preparation_state": "Crudo; pesar solo la parte comestible antes de cocinar",
+        "preparation_state": "Listo para consumir; pesar la cantidad indicada",
         "kcal_per_100g": 370.0,
         "kcal": 129.5
       },
@@ -108551,20 +108549,19 @@
         "source_code": "G21",
         "grams": 300,
         "name": "Leche fresca de vaca, descremada***",
-        "preparation_state": "Crudo; pesar solo la parte comestible antes de cocinar",
+        "preparation_state": "Listo para consumir; pesar la cantidad indicada",
         "kcal_per_100g": 30.0,
         "kcal": 90.0
       }
     ],
     "instructions": [
-      "Vierte la leche descremada en la licuadora.",
-      "Añade todos los ingredientes medidos; incorpora la proteína aislada al final para evitar que se adhiera al vaso.",
-      "Licúa 30–45 segundos hasta que quede homogéneo. No cueles y toma al momento."
+      "Vierte 300 ml de leche descremada en la licuadora.",
+      "Agrega el resto de ingredientes; la proteína en polvo al final para que no se pegue.",
+      "Licúa 30–45 s hasta que quede homogéneo. Toma al momento."
     ],
     "tags": [
       "requiere_suplemento",
-      "batido_reemplazo",
-      "opt_in_manual"
+      "batido_reemplazo"
     ],
     "id": "c069dac2-9516-5593-bcd1-f9493d31219a",
     "nutrition_basis": "Por porción base; suma INS por ingrediente, no por 100 g de receta",
@@ -108598,7 +108595,7 @@
         "source_code": "ISO-WHEY-90",
         "grams": 35,
         "name": "Proteína aislada de suero de leche ISO WHEY 90",
-        "preparation_state": "Crudo; pesar solo la parte comestible antes de cocinar",
+        "preparation_state": "Listo para consumir; pesar la cantidad indicada",
         "kcal_per_100g": 370.0,
         "kcal": 129.5
       },
@@ -108622,7 +108619,7 @@
         "source_code": "D25",
         "grams": 20,
         "name": "Linaza, semilla de",
-        "preparation_state": "Crudo; pesar solo la parte comestible antes de cocinar",
+        "preparation_state": "Listo para consumir; pesar la cantidad indicada",
         "kcal_per_100g": 420.0,
         "kcal": 84.0
       },
@@ -108630,20 +108627,19 @@
         "source_code": "G21",
         "grams": 300,
         "name": "Leche fresca de vaca, descremada***",
-        "preparation_state": "Crudo; pesar solo la parte comestible antes de cocinar",
+        "preparation_state": "Listo para consumir; pesar la cantidad indicada",
         "kcal_per_100g": 30.0,
         "kcal": 90.0
       }
     ],
     "instructions": [
-      "Vierte la leche descremada en la licuadora.",
-      "Añade todos los ingredientes medidos; incorpora la proteína aislada al final para evitar que se adhiera al vaso.",
-      "Licúa 30–45 segundos hasta que quede homogéneo. No cueles y toma al momento."
+      "Vierte 300 ml de leche descremada en la licuadora.",
+      "Agrega el resto de ingredientes; la proteína en polvo al final para que no se pegue.",
+      "Licúa 30–45 s hasta que quede homogéneo. Toma al momento."
     ],
     "tags": [
       "requiere_suplemento",
-      "batido_reemplazo",
-      "opt_in_manual"
+      "batido_reemplazo"
     ],
     "id": "8a43fb56-58f3-54ed-910a-6451e2450598",
     "nutrition_basis": "Por porción base; suma INS por ingrediente, no por 100 g de receta",
@@ -108677,7 +108673,7 @@
         "source_code": "ISO-WHEY-90",
         "grams": 35,
         "name": "Proteína aislada de suero de leche ISO WHEY 90",
-        "preparation_state": "Crudo; pesar solo la parte comestible antes de cocinar",
+        "preparation_state": "Listo para consumir; pesar la cantidad indicada",
         "kcal_per_100g": 370.0,
         "kcal": 129.5
       },
@@ -108709,7 +108705,7 @@
         "source_code": "L20",
         "grams": 2,
         "name": "Canela, molida*",
-        "preparation_state": "Crudo; pesar solo la parte comestible antes de cocinar",
+        "preparation_state": "Listo para consumir; pesar la cantidad indicada",
         "kcal_per_100g": 261.0,
         "kcal": 5.22
       },
@@ -108717,20 +108713,19 @@
         "source_code": "G21",
         "grams": 300,
         "name": "Leche fresca de vaca, descremada***",
-        "preparation_state": "Crudo; pesar solo la parte comestible antes de cocinar",
+        "preparation_state": "Listo para consumir; pesar la cantidad indicada",
         "kcal_per_100g": 30.0,
         "kcal": 90.0
       }
     ],
     "instructions": [
-      "Vierte la leche descremada en la licuadora.",
-      "Añade todos los ingredientes medidos; incorpora la proteína aislada al final para evitar que se adhiera al vaso.",
-      "Licúa 30–45 segundos hasta que quede homogéneo. No cueles y toma al momento."
+      "Vierte 300 ml de leche descremada en la licuadora.",
+      "Agrega el resto de ingredientes; la proteína en polvo al final para que no se pegue.",
+      "Licúa 30–45 s hasta que quede homogéneo. Toma al momento."
     ],
     "tags": [
       "requiere_suplemento",
-      "batido_reemplazo",
-      "opt_in_manual"
+      "batido_reemplazo"
     ],
     "id": "da8acf7a-d188-50db-94a3-dbd4623aabb8",
     "nutrition_basis": "Por porción base; suma INS por ingrediente, no por 100 g de receta",
@@ -108764,7 +108759,7 @@
         "source_code": "ISO-WHEY-90",
         "grams": 35,
         "name": "Proteína aislada de suero de leche ISO WHEY 90",
-        "preparation_state": "Crudo; pesar solo la parte comestible antes de cocinar",
+        "preparation_state": "Listo para consumir; pesar la cantidad indicada",
         "kcal_per_100g": 370.0,
         "kcal": 129.5
       },
@@ -108796,20 +108791,19 @@
         "source_code": "G21",
         "grams": 300,
         "name": "Leche fresca de vaca, descremada***",
-        "preparation_state": "Crudo; pesar solo la parte comestible antes de cocinar",
+        "preparation_state": "Listo para consumir; pesar la cantidad indicada",
         "kcal_per_100g": 30.0,
         "kcal": 90.0
       }
     ],
     "instructions": [
-      "Vierte la leche descremada en la licuadora.",
-      "Añade todos los ingredientes medidos; incorpora la proteína aislada al final para evitar que se adhiera al vaso.",
-      "Licúa 30–45 segundos hasta que quede homogéneo. No cueles y toma al momento."
+      "Vierte 300 ml de leche descremada en la licuadora.",
+      "Agrega el resto de ingredientes; la proteína en polvo al final para que no se pegue.",
+      "Licúa 30–45 s hasta que quede homogéneo. Toma al momento."
     ],
     "tags": [
       "requiere_suplemento",
-      "batido_reemplazo",
-      "opt_in_manual"
+      "batido_reemplazo"
     ],
     "id": "b3ec090a-bdff-574f-afbc-32b0ce8a8986",
     "nutrition_basis": "Por porción base; suma INS por ingrediente, no por 100 g de receta",
@@ -108843,7 +108837,7 @@
         "source_code": "ISO-WHEY-90",
         "grams": 35,
         "name": "Proteína aislada de suero de leche ISO WHEY 90",
-        "preparation_state": "Crudo; pesar solo la parte comestible antes de cocinar",
+        "preparation_state": "Listo para consumir; pesar la cantidad indicada",
         "kcal_per_100g": 370.0,
         "kcal": 129.5
       },
@@ -108867,7 +108861,7 @@
         "source_code": "L6",
         "grams": 8,
         "name": "Cocoa",
-        "preparation_state": "Crudo; pesar solo la parte comestible antes de cocinar",
+        "preparation_state": "Listo para consumir; pesar la cantidad indicada",
         "kcal_per_100g": 404.0,
         "kcal": 32.32
       },
@@ -108883,20 +108877,19 @@
         "source_code": "G21",
         "grams": 300,
         "name": "Leche fresca de vaca, descremada***",
-        "preparation_state": "Crudo; pesar solo la parte comestible antes de cocinar",
+        "preparation_state": "Listo para consumir; pesar la cantidad indicada",
         "kcal_per_100g": 30.0,
         "kcal": 90.0
       }
     ],
     "instructions": [
-      "Vierte la leche descremada en la licuadora.",
-      "Añade todos los ingredientes medidos; incorpora la proteína aislada al final para evitar que se adhiera al vaso.",
-      "Licúa 30–45 segundos hasta que quede homogéneo. No cueles y toma al momento."
+      "Vierte 300 ml de leche descremada en la licuadora.",
+      "Agrega el resto de ingredientes; la proteína en polvo al final para que no se pegue.",
+      "Licúa 30–45 s hasta que quede homogéneo. Toma al momento."
     ],
     "tags": [
       "requiere_suplemento",
-      "batido_reemplazo",
-      "opt_in_manual"
+      "batido_reemplazo"
     ],
     "id": "6c37f742-b0fe-5118-be86-bbfe1c005e6d",
     "nutrition_basis": "Por porción base; suma INS por ingrediente, no por 100 g de receta",
@@ -108930,7 +108923,7 @@
         "source_code": "ISO-WHEY-90",
         "grams": 35,
         "name": "Proteína aislada de suero de leche ISO WHEY 90",
-        "preparation_state": "Crudo; pesar solo la parte comestible antes de cocinar",
+        "preparation_state": "Listo para consumir; pesar la cantidad indicada",
         "kcal_per_100g": 370.0,
         "kcal": 129.5
       },
@@ -108954,7 +108947,7 @@
         "source_code": "H16",
         "grams": 120,
         "name": "Café sin azúcar",
-        "preparation_state": "Crudo; pesar solo la parte comestible antes de cocinar",
+        "preparation_state": "Listo para consumir; pesar la cantidad indicada",
         "kcal_per_100g": 2.0,
         "kcal": 2.4
       },
@@ -108970,20 +108963,19 @@
         "source_code": "G21",
         "grams": 250,
         "name": "Leche fresca de vaca, descremada***",
-        "preparation_state": "Crudo; pesar solo la parte comestible antes de cocinar",
+        "preparation_state": "Listo para consumir; pesar la cantidad indicada",
         "kcal_per_100g": 30.0,
         "kcal": 75.0
       }
     ],
     "instructions": [
-      "Vierte la leche descremada en la licuadora.",
-      "Añade todos los ingredientes medidos; incorpora la proteína aislada al final para evitar que se adhiera al vaso.",
-      "Licúa 30–45 segundos hasta que quede homogéneo. No cueles y toma al momento."
+      "Vierte 120 ml de café sin azúcar en la licuadora.",
+      "Agrega el resto de ingredientes; la proteína en polvo al final para que no se pegue.",
+      "Licúa 30–45 s hasta que quede homogéneo. Toma al momento."
     ],
     "tags": [
       "requiere_suplemento",
-      "batido_reemplazo",
-      "opt_in_manual"
+      "batido_reemplazo"
     ],
     "id": "cdbebbd2-05af-57c5-b494-c5a2cdd16fb7",
     "nutrition_basis": "Por porción base; suma INS por ingrediente, no por 100 g de receta",
@@ -109017,7 +109009,7 @@
         "source_code": "ISO-WHEY-90",
         "grams": 35,
         "name": "Proteína aislada de suero de leche ISO WHEY 90",
-        "preparation_state": "Crudo; pesar solo la parte comestible antes de cocinar",
+        "preparation_state": "Listo para consumir; pesar la cantidad indicada",
         "kcal_per_100g": 370.0,
         "kcal": 129.5
       },
@@ -109049,20 +109041,19 @@
         "source_code": "G21",
         "grams": 300,
         "name": "Leche fresca de vaca, descremada***",
-        "preparation_state": "Crudo; pesar solo la parte comestible antes de cocinar",
+        "preparation_state": "Listo para consumir; pesar la cantidad indicada",
         "kcal_per_100g": 30.0,
         "kcal": 90.0
       }
     ],
     "instructions": [
-      "Vierte la leche descremada en la licuadora.",
-      "Añade todos los ingredientes medidos; incorpora la proteína aislada al final para evitar que se adhiera al vaso.",
-      "Licúa 30–45 segundos hasta que quede homogéneo. No cueles y toma al momento."
+      "Vierte 300 ml de leche descremada en la licuadora.",
+      "Agrega el resto de ingredientes; la proteína en polvo al final para que no se pegue.",
+      "Licúa 30–45 s hasta que quede homogéneo. Toma al momento."
     ],
     "tags": [
       "requiere_suplemento",
-      "batido_reemplazo",
-      "opt_in_manual"
+      "batido_reemplazo"
     ],
     "id": "0ae51114-5571-567f-848f-8cbee52b6855",
     "nutrition_basis": "Por porción base; suma INS por ingrediente, no por 100 g de receta",
@@ -109096,7 +109087,7 @@
         "source_code": "ISO-WHEY-90",
         "grams": 35,
         "name": "Proteína aislada de suero de leche ISO WHEY 90",
-        "preparation_state": "Crudo; pesar solo la parte comestible antes de cocinar",
+        "preparation_state": "Listo para consumir; pesar la cantidad indicada",
         "kcal_per_100g": 370.0,
         "kcal": 129.5
       },
@@ -109120,7 +109111,7 @@
         "source_code": "D24",
         "grams": 20,
         "name": "Chía, semilla de",
-        "preparation_state": "Crudo; pesar solo la parte comestible antes de cocinar",
+        "preparation_state": "Listo para consumir; pesar la cantidad indicada",
         "kcal_per_100g": 362.0,
         "kcal": 72.4
       },
@@ -109128,20 +109119,19 @@
         "source_code": "G21",
         "grams": 300,
         "name": "Leche fresca de vaca, descremada***",
-        "preparation_state": "Crudo; pesar solo la parte comestible antes de cocinar",
+        "preparation_state": "Listo para consumir; pesar la cantidad indicada",
         "kcal_per_100g": 30.0,
         "kcal": 90.0
       }
     ],
     "instructions": [
-      "Vierte la leche descremada en la licuadora.",
-      "Añade todos los ingredientes medidos; incorpora la proteína aislada al final para evitar que se adhiera al vaso.",
-      "Licúa 30–45 segundos hasta que quede homogéneo. No cueles y toma al momento."
+      "Vierte 300 ml de leche descremada en la licuadora.",
+      "Agrega el resto de ingredientes; la proteína en polvo al final para que no se pegue.",
+      "Licúa 30–45 s hasta que quede homogéneo. Toma al momento."
     ],
     "tags": [
       "requiere_suplemento",
-      "batido_reemplazo",
-      "opt_in_manual"
+      "batido_reemplazo"
     ],
     "id": "15c8fc97-c5d8-5ad4-9339-3cb0a3749695",
     "nutrition_basis": "Por porción base; suma INS por ingrediente, no por 100 g de receta",
@@ -109175,7 +109165,7 @@
         "source_code": "ISO-WHEY-90",
         "grams": 35,
         "name": "Proteína aislada de suero de leche ISO WHEY 90",
-        "preparation_state": "Crudo; pesar solo la parte comestible antes de cocinar",
+        "preparation_state": "Listo para consumir; pesar la cantidad indicada",
         "kcal_per_100g": 370.0,
         "kcal": 129.5
       },
@@ -109207,20 +109197,19 @@
         "source_code": "G21",
         "grams": 300,
         "name": "Leche fresca de vaca, descremada***",
-        "preparation_state": "Crudo; pesar solo la parte comestible antes de cocinar",
+        "preparation_state": "Listo para consumir; pesar la cantidad indicada",
         "kcal_per_100g": 30.0,
         "kcal": 90.0
       }
     ],
     "instructions": [
-      "Vierte la leche descremada en la licuadora.",
-      "Añade todos los ingredientes medidos; incorpora la proteína aislada al final para evitar que se adhiera al vaso.",
-      "Licúa 30–45 segundos hasta que quede homogéneo. No cueles y toma al momento."
+      "Vierte 300 ml de leche descremada en la licuadora.",
+      "Agrega el resto de ingredientes; la proteína en polvo al final para que no se pegue.",
+      "Licúa 30–45 s hasta que quede homogéneo. Toma al momento."
     ],
     "tags": [
       "requiere_suplemento",
-      "batido_reemplazo",
-      "opt_in_manual"
+      "batido_reemplazo"
     ],
     "id": "e8a6c195-eead-5c03-aa16-bd8c15cd2394",
     "nutrition_basis": "Por porción base; suma INS por ingrediente, no por 100 g de receta",
@@ -109254,7 +109243,7 @@
         "source_code": "ISO-WHEY-90",
         "grams": 35,
         "name": "Proteína aislada de suero de leche ISO WHEY 90",
-        "preparation_state": "Crudo; pesar solo la parte comestible antes de cocinar",
+        "preparation_state": "Listo para consumir; pesar la cantidad indicada",
         "kcal_per_100g": 370.0,
         "kcal": 129.5
       },
@@ -109294,20 +109283,19 @@
         "source_code": "G21",
         "grams": 300,
         "name": "Leche fresca de vaca, descremada***",
-        "preparation_state": "Crudo; pesar solo la parte comestible antes de cocinar",
+        "preparation_state": "Listo para consumir; pesar la cantidad indicada",
         "kcal_per_100g": 30.0,
         "kcal": 90.0
       }
     ],
     "instructions": [
-      "Vierte la leche descremada en la licuadora.",
-      "Añade todos los ingredientes medidos; incorpora la proteína aislada al final para evitar que se adhiera al vaso.",
-      "Licúa 30–45 segundos hasta que quede homogéneo. No cueles y toma al momento."
+      "Vierte 300 ml de leche descremada en la licuadora.",
+      "Agrega el resto de ingredientes; la proteína en polvo al final para que no se pegue.",
+      "Licúa 30–45 s hasta que quede homogéneo. Toma al momento."
     ],
     "tags": [
       "requiere_suplemento",
-      "batido_reemplazo",
-      "opt_in_manual"
+      "batido_reemplazo"
     ],
     "id": "8730a270-4b12-5d71-a4ce-7700913fb643",
     "nutrition_basis": "Por porción base; suma INS por ingrediente, no por 100 g de receta",
@@ -109316,6 +109304,3029 @@
       "protein": 50.898,
       "carbs": 85.667,
       "fat": 12.55
+    },
+    "difficulty": "Fácil",
+    "recommended_goals": [
+      "grasa",
+      "musculo",
+      "mantener",
+      "salud",
+      "tonificar",
+      "rendimiento"
+    ]
+  },
+  {
+    "slug": "batido-completo-de-quinua-platano-y-canela",
+    "name": "Batido completo de quinua, plátano y canela",
+    "meal_types": [
+      "almuerzo",
+      "cena"
+    ],
+    "servings": 1,
+    "minutes": 5,
+    "ingredients": [
+      {
+        "source_code": "ISO-WHEY-90",
+        "grams": 35,
+        "name": "Proteína aislada de suero de leche ISO WHEY 90",
+        "preparation_state": "Listo para consumir; pesar la cantidad indicada",
+        "kcal_per_100g": 370.0,
+        "kcal": 129.5
+      },
+      {
+        "source_code": "A53",
+        "grams": 200,
+        "name": "Quinua cocida",
+        "preparation_state": "Cocido; pesar escurrido y sin partes no comestibles",
+        "kcal_per_100g": 89.0,
+        "kcal": 178.0
+      },
+      {
+        "source_code": "C71",
+        "grams": 120,
+        "name": "Plátano de seda",
+        "preparation_state": "Crudo; pesar solo la parte comestible antes de cocinar",
+        "kcal_per_100g": 74.0,
+        "kcal": 88.8
+      },
+      {
+        "source_code": "D10",
+        "grams": 18,
+        "name": "Almendra",
+        "preparation_state": "Listo para consumir; pesar la cantidad indicada",
+        "kcal_per_100g": 554.0,
+        "kcal": 99.72
+      },
+      {
+        "source_code": "L20",
+        "grams": 2,
+        "name": "Canela, molida*",
+        "preparation_state": "Listo para consumir; pesar la cantidad indicada",
+        "kcal_per_100g": 261.0,
+        "kcal": 5.22
+      },
+      {
+        "source_code": "G21",
+        "grams": 300,
+        "name": "Leche fresca de vaca, descremada***",
+        "preparation_state": "Listo para consumir; pesar la cantidad indicada",
+        "kcal_per_100g": 30.0,
+        "kcal": 90.0
+      }
+    ],
+    "instructions": [
+      "Vierte 300 ml de leche descremada en la licuadora.",
+      "Agrega el resto de ingredientes; la proteína en polvo al final para que no se pegue.",
+      "Licúa 30–45 s hasta que quede homogéneo. Toma al momento."
+    ],
+    "tags": [
+      "requiere_suplemento",
+      "batido_reemplazo"
+    ],
+    "id": "0f23a161-8aa8-5059-b6cc-83a98bc0a917",
+    "nutrition_basis": "Por porción base; suma INS por ingrediente, no por 100 g de receta",
+    "nutrition_per_serving": {
+      "kcal": 591.24,
+      "protein": 46.47,
+      "carbs": 80.037,
+      "fat": 13.182
+    },
+    "difficulty": "Fácil",
+    "recommended_goals": [
+      "grasa",
+      "musculo",
+      "mantener",
+      "salud",
+      "tonificar",
+      "rendimiento"
+    ]
+  },
+  {
+    "slug": "batido-completo-de-pina-avena-y-coco",
+    "name": "Batido completo de piña, avena y coco",
+    "meal_types": [
+      "almuerzo",
+      "cena"
+    ],
+    "servings": 1,
+    "minutes": 5,
+    "ingredients": [
+      {
+        "source_code": "ISO-WHEY-90",
+        "grams": 35,
+        "name": "Proteína aislada de suero de leche ISO WHEY 90",
+        "preparation_state": "Listo para consumir; pesar la cantidad indicada",
+        "kcal_per_100g": 370.0,
+        "kcal": 129.5
+      },
+      {
+        "source_code": "A7",
+        "grams": 55,
+        "name": "Avena, hojuela cruda",
+        "preparation_state": "Crudo; pesar solo la parte comestible antes de cocinar",
+        "kcal_per_100g": 333.0,
+        "kcal": 183.15
+      },
+      {
+        "source_code": "C69",
+        "grams": 200,
+        "name": "Piña",
+        "preparation_state": "Crudo; pesar solo la parte comestible antes de cocinar",
+        "kcal_per_100g": 33.0,
+        "kcal": 66.0
+      },
+      {
+        "source_code": "C105",
+        "grams": 15,
+        "name": "Coco rallado",
+        "preparation_state": "Listo para consumir; pesar la cantidad indicada",
+        "kcal_per_100g": 596.0,
+        "kcal": 89.4
+      },
+      {
+        "source_code": "G21",
+        "grams": 300,
+        "name": "Leche fresca de vaca, descremada***",
+        "preparation_state": "Listo para consumir; pesar la cantidad indicada",
+        "kcal_per_100g": 30.0,
+        "kcal": 90.0
+      }
+    ],
+    "instructions": [
+      "Vierte 300 ml de leche descremada en la licuadora.",
+      "Agrega el resto de ingredientes; la proteína en polvo al final para que no se pegue.",
+      "Licúa 30–45 s hasta que quede homogéneo. Toma al momento."
+    ],
+    "tags": [
+      "requiere_suplemento",
+      "batido_reemplazo"
+    ],
+    "id": "617fec9c-18e7-56d2-a5f5-e3febe0dfa07",
+    "nutrition_basis": "Por porción base; suma INS por ingrediente, no por 100 g de receta",
+    "nutrition_per_serving": {
+      "kcal": 558.05,
+      "protein": 44.725,
+      "carbs": 79.58,
+      "fat": 13.04
+    },
+    "difficulty": "Fácil",
+    "recommended_goals": [
+      "grasa",
+      "musculo",
+      "mantener",
+      "salud",
+      "tonificar",
+      "rendimiento"
+    ]
+  },
+  {
+    "slug": "batido-vegetal-de-platano-avena-y-mani",
+    "name": "Batido vegetal de plátano, avena y maní",
+    "meal_types": [
+      "almuerzo",
+      "cena"
+    ],
+    "servings": 1,
+    "minutes": 5,
+    "ingredients": [
+      {
+        "source_code": "T85",
+        "grams": 65,
+        "name": "Proteínas, (proteína de soya)*",
+        "preparation_state": "Listo para consumir; pesar la cantidad indicada",
+        "kcal_per_100g": 350.0,
+        "kcal": 227.5
+      },
+      {
+        "source_code": "A7",
+        "grams": 30,
+        "name": "Avena, hojuela cruda",
+        "preparation_state": "Crudo; pesar solo la parte comestible antes de cocinar",
+        "kcal_per_100g": 333.0,
+        "kcal": 99.9
+      },
+      {
+        "source_code": "C71",
+        "grams": 90,
+        "name": "Plátano de seda",
+        "preparation_state": "Crudo; pesar solo la parte comestible antes de cocinar",
+        "kcal_per_100g": 74.0,
+        "kcal": 66.6
+      },
+      {
+        "source_code": "D16",
+        "grams": 15,
+        "name": "Maní tostado, sin piel",
+        "preparation_state": "Listo para consumir; pesar la cantidad indicada",
+        "kcal_per_100g": 590.0,
+        "kcal": 88.5
+      },
+      {
+        "source_code": "T72",
+        "grams": 200,
+        "name": "Frejol soya, bebida de, (\"leche\" de soya UHT)",
+        "preparation_state": "Listo para consumir; pesar la cantidad indicada",
+        "kcal_per_100g": 49.0,
+        "kcal": 98.0
+      }
+    ],
+    "instructions": [
+      "Vierte 200 ml de bebida de soya en la licuadora.",
+      "Agrega el resto de ingredientes; la proteína en polvo al final para que no se pegue.",
+      "Licúa 30–45 s hasta que quede homogéneo. Toma al momento."
+    ],
+    "tags": [
+      "requiere_suplemento",
+      "batido_reemplazo"
+    ],
+    "id": "06965e38-9788-5168-816e-13e5d0f970cf",
+    "nutrition_basis": "Por porción base; suma INS por ingrediente, no por 100 g de receta",
+    "nutrition_per_serving": {
+      "kcal": 580.5,
+      "protein": 47.45,
+      "carbs": 78.495,
+      "fat": 13.045
+    },
+    "difficulty": "Fácil",
+    "recommended_goals": [
+      "grasa",
+      "musculo",
+      "mantener",
+      "salud",
+      "tonificar",
+      "rendimiento"
+    ]
+  },
+  {
+    "slug": "batido-vegetal-de-fresa-avena-y-chia",
+    "name": "Batido vegetal de fresa, avena y chía",
+    "meal_types": [
+      "almuerzo",
+      "cena"
+    ],
+    "servings": 1,
+    "minutes": 5,
+    "ingredients": [
+      {
+        "source_code": "T85",
+        "grams": 65,
+        "name": "Proteínas, (proteína de soya)*",
+        "preparation_state": "Listo para consumir; pesar la cantidad indicada",
+        "kcal_per_100g": 350.0,
+        "kcal": 227.5
+      },
+      {
+        "source_code": "A7",
+        "grams": 30,
+        "name": "Avena, hojuela cruda",
+        "preparation_state": "Crudo; pesar solo la parte comestible antes de cocinar",
+        "kcal_per_100g": 333.0,
+        "kcal": 99.9
+      },
+      {
+        "source_code": "C18",
+        "grams": 150,
+        "name": "Fresa",
+        "preparation_state": "Crudo; pesar solo la parte comestible antes de cocinar",
+        "kcal_per_100g": 34.0,
+        "kcal": 51.0
+      },
+      {
+        "source_code": "D24",
+        "grams": 18,
+        "name": "Chía, semilla de",
+        "preparation_state": "Listo para consumir; pesar la cantidad indicada",
+        "kcal_per_100g": 362.0,
+        "kcal": 65.16
+      },
+      {
+        "source_code": "T72",
+        "grams": 250,
+        "name": "Frejol soya, bebida de, (\"leche\" de soya UHT)",
+        "preparation_state": "Listo para consumir; pesar la cantidad indicada",
+        "kcal_per_100g": 49.0,
+        "kcal": 122.5
+      }
+    ],
+    "instructions": [
+      "Vierte 250 ml de bebida de soya en la licuadora.",
+      "Agrega el resto de ingredientes; la proteína en polvo al final para que no se pegue.",
+      "Licúa 30–45 s hasta que quede homogéneo. Toma al momento."
+    ],
+    "tags": [
+      "requiere_suplemento",
+      "batido_reemplazo"
+    ],
+    "id": "dd8421ea-0b82-54cd-b0eb-f65435c51212",
+    "nutrition_basis": "Por porción base; suma INS por ingrediente, no por 100 g de receta",
+    "nutrition_per_serving": {
+      "kcal": 566.06,
+      "protein": 48.167,
+      "carbs": 79.764,
+      "fat": 13.075
+    },
+    "difficulty": "Fácil",
+    "recommended_goals": [
+      "grasa",
+      "musculo",
+      "mantener",
+      "salud",
+      "tonificar",
+      "rendimiento"
+    ]
+  },
+  {
+    "slug": "batido-vegetal-de-mango-quinua-y-almendras",
+    "name": "Batido vegetal de mango, quinua y almendras",
+    "meal_types": [
+      "almuerzo",
+      "cena"
+    ],
+    "servings": 1,
+    "minutes": 5,
+    "ingredients": [
+      {
+        "source_code": "T85",
+        "grams": 65,
+        "name": "Proteínas, (proteína de soya)*",
+        "preparation_state": "Listo para consumir; pesar la cantidad indicada",
+        "kcal_per_100g": 350.0,
+        "kcal": 227.5
+      },
+      {
+        "source_code": "A53",
+        "grams": 100,
+        "name": "Quinua cocida",
+        "preparation_state": "Cocido; pesar escurrido y sin partes no comestibles",
+        "kcal_per_100g": 89.0,
+        "kcal": 89.0
+      },
+      {
+        "source_code": "C41",
+        "grams": 120,
+        "name": "Mango",
+        "preparation_state": "Crudo; pesar solo la parte comestible antes de cocinar",
+        "kcal_per_100g": 54.0,
+        "kcal": 64.8
+      },
+      {
+        "source_code": "D10",
+        "grams": 18,
+        "name": "Almendra",
+        "preparation_state": "Listo para consumir; pesar la cantidad indicada",
+        "kcal_per_100g": 554.0,
+        "kcal": 99.72
+      },
+      {
+        "source_code": "T72",
+        "grams": 250,
+        "name": "Frejol soya, bebida de, (\"leche\" de soya UHT)",
+        "preparation_state": "Listo para consumir; pesar la cantidad indicada",
+        "kcal_per_100g": 49.0,
+        "kcal": 122.5
+      }
+    ],
+    "instructions": [
+      "Vierte 250 ml de bebida de soya en la licuadora.",
+      "Agrega el resto de ingredientes; la proteína en polvo al final para que no se pegue.",
+      "Licúa 30–45 s hasta que quede homogéneo. Toma al momento."
+    ],
+    "tags": [
+      "requiere_suplemento",
+      "batido_reemplazo"
+    ],
+    "id": "71b62867-77e7-52d5-9bc0-2947b1e97dc9",
+    "nutrition_basis": "Por porción base; suma INS por ingrediente, no por 100 g de receta",
+    "nutrition_per_serving": {
+      "kcal": 603.52,
+      "protein": 46.317,
+      "carbs": 77.074,
+      "fat": 16.103
+    },
+    "difficulty": "Fácil",
+    "recommended_goals": [
+      "grasa",
+      "musculo",
+      "mantener",
+      "salud",
+      "tonificar",
+      "rendimiento"
+    ]
+  },
+  {
+    "slug": "batido-vegetal-de-cacao-platano-y-avena",
+    "name": "Batido vegetal de cacao, plátano y avena",
+    "meal_types": [
+      "almuerzo",
+      "cena"
+    ],
+    "servings": 1,
+    "minutes": 5,
+    "ingredients": [
+      {
+        "source_code": "T85",
+        "grams": 65,
+        "name": "Proteínas, (proteína de soya)*",
+        "preparation_state": "Listo para consumir; pesar la cantidad indicada",
+        "kcal_per_100g": 350.0,
+        "kcal": 227.5
+      },
+      {
+        "source_code": "A7",
+        "grams": 25,
+        "name": "Avena, hojuela cruda",
+        "preparation_state": "Crudo; pesar solo la parte comestible antes de cocinar",
+        "kcal_per_100g": 333.0,
+        "kcal": 83.25
+      },
+      {
+        "source_code": "C71",
+        "grams": 90,
+        "name": "Plátano de seda",
+        "preparation_state": "Crudo; pesar solo la parte comestible antes de cocinar",
+        "kcal_per_100g": 74.0,
+        "kcal": 66.6
+      },
+      {
+        "source_code": "L6",
+        "grams": 8,
+        "name": "Cocoa",
+        "preparation_state": "Listo para consumir; pesar la cantidad indicada",
+        "kcal_per_100g": 404.0,
+        "kcal": 32.32
+      },
+      {
+        "source_code": "D16",
+        "grams": 12,
+        "name": "Maní tostado, sin piel",
+        "preparation_state": "Listo para consumir; pesar la cantidad indicada",
+        "kcal_per_100g": 590.0,
+        "kcal": 70.8
+      },
+      {
+        "source_code": "T72",
+        "grams": 200,
+        "name": "Frejol soya, bebida de, (\"leche\" de soya UHT)",
+        "preparation_state": "Listo para consumir; pesar la cantidad indicada",
+        "kcal_per_100g": 49.0,
+        "kcal": 98.0
+      }
+    ],
+    "instructions": [
+      "Vierte 200 ml de bebida de soya en la licuadora.",
+      "Agrega el resto de ingredientes; la proteína en polvo al final para que no se pegue.",
+      "Licúa 30–45 s hasta que quede homogéneo. Toma al momento."
+    ],
+    "tags": [
+      "requiere_suplemento",
+      "batido_reemplazo"
+    ],
+    "id": "8c65fabd-1401-5ead-8c50-0ea0e1f7a326",
+    "nutrition_basis": "Por porción base; suma INS por ingrediente, no por 100 g de receta",
+    "nutrition_per_serving": {
+      "kcal": 578.47,
+      "protein": 47.492,
+      "carbs": 78.202,
+      "fat": 12.683
+    },
+    "difficulty": "Fácil",
+    "recommended_goals": [
+      "grasa",
+      "musculo",
+      "mantener",
+      "salud",
+      "tonificar",
+      "rendimiento"
+    ]
+  },
+  {
+    "slug": "batido-de-proteina-con-platano",
+    "name": "Batido de proteína con plátano",
+    "meal_types": [
+      "snack"
+    ],
+    "servings": 1,
+    "minutes": 5,
+    "ingredients": [
+      {
+        "source_code": "ISO-WHEY-90",
+        "grams": 30,
+        "name": "Proteína aislada de suero de leche ISO WHEY 90",
+        "preparation_state": "Listo para consumir; pesar la cantidad indicada",
+        "kcal_per_100g": 370.0,
+        "kcal": 111.0
+      },
+      {
+        "source_code": "C71",
+        "grams": 120,
+        "name": "Plátano de seda",
+        "preparation_state": "Crudo; pesar solo la parte comestible antes de cocinar",
+        "kcal_per_100g": 74.0,
+        "kcal": 88.8
+      }
+    ],
+    "instructions": [
+      "Vierte 250–300 ml de agua fría en la licuadora (el agua no aporta nutrientes).",
+      "Agrega el resto de ingredientes; la proteína en polvo al final para que no se pegue.",
+      "Licúa 30–45 s hasta que quede homogéneo. Toma al momento."
+    ],
+    "tags": [
+      "requiere_suplemento"
+    ],
+    "id": "89df27d6-b783-53d6-a429-091c688bc69f",
+    "nutrition_basis": "Por porción base; suma INS por ingrediente, no por 100 g de receta",
+    "nutrition_per_serving": {
+      "kcal": 199.8,
+      "protein": 25.8,
+      "carbs": 27.21,
+      "fat": 0.72
+    },
+    "difficulty": "Fácil",
+    "recommended_goals": [
+      "grasa",
+      "musculo",
+      "mantener",
+      "salud",
+      "tonificar",
+      "rendimiento"
+    ]
+  },
+  {
+    "slug": "batido-de-proteina-con-leche",
+    "name": "Batido de proteína con leche",
+    "meal_types": [
+      "snack",
+      "desayuno"
+    ],
+    "servings": 1,
+    "minutes": 5,
+    "ingredients": [
+      {
+        "source_code": "ISO-WHEY-90",
+        "grams": 30,
+        "name": "Proteína aislada de suero de leche ISO WHEY 90",
+        "preparation_state": "Listo para consumir; pesar la cantidad indicada",
+        "kcal_per_100g": 370.0,
+        "kcal": 111.0
+      },
+      {
+        "source_code": "G21",
+        "grams": 300,
+        "name": "Leche fresca de vaca, descremada***",
+        "preparation_state": "Listo para consumir; pesar la cantidad indicada",
+        "kcal_per_100g": 30.0,
+        "kcal": 90.0
+      }
+    ],
+    "instructions": [
+      "Vierte 300 ml de leche descremada en la licuadora.",
+      "Agrega el resto de ingredientes; la proteína en polvo al final para que no se pegue.",
+      "Licúa 30–45 s hasta que quede homogéneo. Toma al momento."
+    ],
+    "tags": [
+      "requiere_suplemento"
+    ],
+    "id": "c1f9a33c-4619-58e7-bdd8-87482a33c28e",
+    "nutrition_basis": "Por porción base; suma INS por ingrediente, no por 100 g de receta",
+    "nutrition_per_serving": {
+      "kcal": 201.0,
+      "protein": 31.5,
+      "carbs": 17.01,
+      "fat": 0.36
+    },
+    "difficulty": "Fácil",
+    "recommended_goals": [
+      "grasa",
+      "musculo",
+      "mantener",
+      "salud",
+      "tonificar",
+      "rendimiento"
+    ]
+  },
+  {
+    "slug": "batido-de-proteina-con-fresa",
+    "name": "Batido de proteína con fresa",
+    "meal_types": [
+      "snack"
+    ],
+    "servings": 1,
+    "minutes": 5,
+    "ingredients": [
+      {
+        "source_code": "ISO-WHEY-90",
+        "grams": 30,
+        "name": "Proteína aislada de suero de leche ISO WHEY 90",
+        "preparation_state": "Listo para consumir; pesar la cantidad indicada",
+        "kcal_per_100g": 370.0,
+        "kcal": 111.0
+      },
+      {
+        "source_code": "C18",
+        "grams": 200,
+        "name": "Fresa",
+        "preparation_state": "Crudo; pesar solo la parte comestible antes de cocinar",
+        "kcal_per_100g": 34.0,
+        "kcal": 68.0
+      }
+    ],
+    "instructions": [
+      "Vierte 250–300 ml de agua fría en la licuadora (el agua no aporta nutrientes).",
+      "Agrega el resto de ingredientes; la proteína en polvo al final para que no se pegue.",
+      "Licúa 30–45 s hasta que quede homogéneo. Toma al momento."
+    ],
+    "tags": [
+      "requiere_suplemento"
+    ],
+    "id": "8e6d41d1-abcf-50b8-89ab-c4620eb495cf",
+    "nutrition_basis": "Por porción base; suma INS por ingrediente, no por 100 g de receta",
+    "nutrition_per_serving": {
+      "kcal": 179.0,
+      "protein": 25.4,
+      "carbs": 19.81,
+      "fat": 1.96
+    },
+    "difficulty": "Fácil",
+    "recommended_goals": [
+      "grasa",
+      "musculo",
+      "mantener",
+      "salud",
+      "tonificar",
+      "rendimiento"
+    ]
+  },
+  {
+    "slug": "batido-de-proteina-con-papaya",
+    "name": "Batido de proteína con papaya",
+    "meal_types": [
+      "snack"
+    ],
+    "servings": 1,
+    "minutes": 5,
+    "ingredients": [
+      {
+        "source_code": "ISO-WHEY-90",
+        "grams": 30,
+        "name": "Proteína aislada de suero de leche ISO WHEY 90",
+        "preparation_state": "Listo para consumir; pesar la cantidad indicada",
+        "kcal_per_100g": 370.0,
+        "kcal": 111.0
+      },
+      {
+        "source_code": "C59",
+        "grams": 250,
+        "name": "Papaya",
+        "preparation_state": "Crudo; pesar solo la parte comestible antes de cocinar",
+        "kcal_per_100g": 25.0,
+        "kcal": 62.5
+      }
+    ],
+    "instructions": [
+      "Vierte 250–300 ml de agua fría en la licuadora (el agua no aporta nutrientes).",
+      "Agrega el resto de ingredientes; la proteína en polvo al final para que no se pegue.",
+      "Licúa 30–45 s hasta que quede homogéneo. Toma al momento."
+    ],
+    "tags": [
+      "requiere_suplemento"
+    ],
+    "id": "9fdeb490-1cf2-54a8-b7e6-248607653433",
+    "nutrition_basis": "Por porción base; suma INS por ingrediente, no por 100 g de receta",
+    "nutrition_per_serving": {
+      "kcal": 173.5,
+      "protein": 25.0,
+      "carbs": 22.51,
+      "fat": 0.61
+    },
+    "difficulty": "Fácil",
+    "recommended_goals": [
+      "grasa",
+      "musculo",
+      "mantener",
+      "salud",
+      "tonificar",
+      "rendimiento"
+    ]
+  },
+  {
+    "slug": "batido-de-proteina-con-mango",
+    "name": "Batido de proteína con mango",
+    "meal_types": [
+      "snack"
+    ],
+    "servings": 1,
+    "minutes": 5,
+    "ingredients": [
+      {
+        "source_code": "ISO-WHEY-90",
+        "grams": 30,
+        "name": "Proteína aislada de suero de leche ISO WHEY 90",
+        "preparation_state": "Listo para consumir; pesar la cantidad indicada",
+        "kcal_per_100g": 370.0,
+        "kcal": 111.0
+      },
+      {
+        "source_code": "C41",
+        "grams": 150,
+        "name": "Mango",
+        "preparation_state": "Crudo; pesar solo la parte comestible antes de cocinar",
+        "kcal_per_100g": 54.0,
+        "kcal": 81.0
+      }
+    ],
+    "instructions": [
+      "Vierte 250–300 ml de agua fría en la licuadora (el agua no aporta nutrientes).",
+      "Agrega el resto de ingredientes; la proteína en polvo al final para que no se pegue.",
+      "Licúa 30–45 s hasta que quede homogéneo. Toma al momento."
+    ],
+    "tags": [
+      "requiere_suplemento"
+    ],
+    "id": "20dea32f-3728-51b5-8cdb-70cdc5d3b80a",
+    "nutrition_basis": "Por porción base; suma INS por ingrediente, no por 100 g de receta",
+    "nutrition_per_serving": {
+      "kcal": 192.0,
+      "protein": 24.6,
+      "carbs": 25.86,
+      "fat": 0.66
+    },
+    "difficulty": "Fácil",
+    "recommended_goals": [
+      "grasa",
+      "musculo",
+      "mantener",
+      "salud",
+      "tonificar",
+      "rendimiento"
+    ]
+  },
+  {
+    "slug": "batido-de-proteina-con-pina",
+    "name": "Batido de proteína con piña",
+    "meal_types": [
+      "snack"
+    ],
+    "servings": 1,
+    "minutes": 5,
+    "ingredients": [
+      {
+        "source_code": "ISO-WHEY-90",
+        "grams": 30,
+        "name": "Proteína aislada de suero de leche ISO WHEY 90",
+        "preparation_state": "Listo para consumir; pesar la cantidad indicada",
+        "kcal_per_100g": 370.0,
+        "kcal": 111.0
+      },
+      {
+        "source_code": "C69",
+        "grams": 200,
+        "name": "Piña",
+        "preparation_state": "Crudo; pesar solo la parte comestible antes de cocinar",
+        "kcal_per_100g": 33.0,
+        "kcal": 66.0
+      }
+    ],
+    "instructions": [
+      "Vierte 250–300 ml de agua fría en la licuadora (el agua no aporta nutrientes).",
+      "Agrega el resto de ingredientes; la proteína en polvo al final para que no se pegue.",
+      "Licúa 30–45 s hasta que quede homogéneo. Toma al momento."
+    ],
+    "tags": [
+      "requiere_suplemento"
+    ],
+    "id": "206c60b6-793f-5470-9389-1f30d73c312a",
+    "nutrition_basis": "Por porción base; suma INS por ingrediente, no por 100 g de receta",
+    "nutrition_per_serving": {
+      "kcal": 177.0,
+      "protein": 24.8,
+      "carbs": 21.61,
+      "fat": 0.76
+    },
+    "difficulty": "Fácil",
+    "recommended_goals": [
+      "grasa",
+      "musculo",
+      "mantener",
+      "salud",
+      "tonificar",
+      "rendimiento"
+    ]
+  },
+  {
+    "slug": "batido-de-proteina-con-cacao-y-leche",
+    "name": "Batido de proteína con cacao y leche",
+    "meal_types": [
+      "snack",
+      "desayuno"
+    ],
+    "servings": 1,
+    "minutes": 5,
+    "ingredients": [
+      {
+        "source_code": "ISO-WHEY-90",
+        "grams": 30,
+        "name": "Proteína aislada de suero de leche ISO WHEY 90",
+        "preparation_state": "Listo para consumir; pesar la cantidad indicada",
+        "kcal_per_100g": 370.0,
+        "kcal": 111.0
+      },
+      {
+        "source_code": "L6",
+        "grams": 8,
+        "name": "Cocoa",
+        "preparation_state": "Listo para consumir; pesar la cantidad indicada",
+        "kcal_per_100g": 404.0,
+        "kcal": 32.32
+      },
+      {
+        "source_code": "G21",
+        "grams": 300,
+        "name": "Leche fresca de vaca, descremada***",
+        "preparation_state": "Listo para consumir; pesar la cantidad indicada",
+        "kcal_per_100g": 30.0,
+        "kcal": 90.0
+      }
+    ],
+    "instructions": [
+      "Vierte 300 ml de leche descremada en la licuadora.",
+      "Agrega el resto de ingredientes; la proteína en polvo al final para que no se pegue.",
+      "Licúa 30–45 s hasta que quede homogéneo. Toma al momento."
+    ],
+    "tags": [
+      "requiere_suplemento"
+    ],
+    "id": "243dafdd-a142-5168-a424-adbe418ce001",
+    "nutrition_basis": "Por porción base; suma INS por ingrediente, no por 100 g de receta",
+    "nutrition_per_serving": {
+      "kcal": 233.32,
+      "protein": 33.02,
+      "carbs": 20.834,
+      "fat": 1.728
+    },
+    "difficulty": "Fácil",
+    "recommended_goals": [
+      "grasa",
+      "musculo",
+      "mantener",
+      "salud",
+      "tonificar",
+      "rendimiento"
+    ]
+  },
+  {
+    "slug": "bowl-de-yogur-con-proteina-y-canela",
+    "name": "Bowl de yogur con proteína y canela",
+    "meal_types": [
+      "snack",
+      "desayuno"
+    ],
+    "servings": 1,
+    "minutes": 5,
+    "ingredients": [
+      {
+        "source_code": "ISO-WHEY-90",
+        "grams": 20,
+        "name": "Proteína aislada de suero de leche ISO WHEY 90",
+        "preparation_state": "Listo para consumir; pesar la cantidad indicada",
+        "kcal_per_100g": 370.0,
+        "kcal": 74.0
+      },
+      {
+        "source_code": "G20",
+        "grams": 200,
+        "name": "Yogurt natural de leche descremada",
+        "preparation_state": "Listo para consumir; pesar la cantidad indicada",
+        "kcal_per_100g": 56.0,
+        "kcal": 112.0
+      },
+      {
+        "source_code": "L20",
+        "grams": 2,
+        "name": "Canela, molida*",
+        "preparation_state": "Listo para consumir; pesar la cantidad indicada",
+        "kcal_per_100g": 261.0,
+        "kcal": 5.22
+      },
+      {
+        "source_code": "C71",
+        "grams": 60,
+        "name": "Plátano de seda",
+        "preparation_state": "Crudo; pesar solo la parte comestible antes de cocinar",
+        "kcal_per_100g": 74.0,
+        "kcal": 44.4
+      }
+    ],
+    "instructions": [
+      "Mezcla el yogur con la proteína y la canela hasta que quede liso.",
+      "Sirve con el plátano en rodajas.",
+      "Consume al momento o refrigera, tapado, hasta 24 horas."
+    ],
+    "tags": [
+      "requiere_suplemento"
+    ],
+    "id": "246166b9-ddbe-5cf5-940f-e5cd7deb6993",
+    "nutrition_basis": "Por porción base; suma INS por ingrediente, no por 100 g de receta",
+    "nutrition_per_serving": {
+      "kcal": 235.62,
+      "protein": 28.378,
+      "carbs": 30.938,
+      "fat": 0.884
+    },
+    "difficulty": "Fácil",
+    "recommended_goals": [
+      "grasa",
+      "musculo",
+      "mantener",
+      "salud",
+      "tonificar",
+      "rendimiento"
+    ]
+  },
+  {
+    "slug": "batido-de-proteina-con-cafe-helado-y-leche",
+    "name": "Batido de proteína con café helado y leche",
+    "meal_types": [
+      "snack"
+    ],
+    "servings": 1,
+    "minutes": 5,
+    "ingredients": [
+      {
+        "source_code": "ISO-WHEY-90",
+        "grams": 30,
+        "name": "Proteína aislada de suero de leche ISO WHEY 90",
+        "preparation_state": "Listo para consumir; pesar la cantidad indicada",
+        "kcal_per_100g": 370.0,
+        "kcal": 111.0
+      },
+      {
+        "source_code": "H16",
+        "grams": 150,
+        "name": "Café sin azúcar",
+        "preparation_state": "Listo para consumir; pesar la cantidad indicada",
+        "kcal_per_100g": 2.0,
+        "kcal": 3.0
+      },
+      {
+        "source_code": "G21",
+        "grams": 200,
+        "name": "Leche fresca de vaca, descremada***",
+        "preparation_state": "Listo para consumir; pesar la cantidad indicada",
+        "kcal_per_100g": 30.0,
+        "kcal": 60.0
+      }
+    ],
+    "instructions": [
+      "Prepara el café y déjalo enfriar.",
+      "Licúa el café, la leche y la proteína con hielo 20–30 s.",
+      "Sirve frío y toma al momento."
+    ],
+    "tags": [
+      "requiere_suplemento"
+    ],
+    "id": "075c2722-7253-522e-a67c-c38e19d3d542",
+    "nutrition_basis": "Por porción base; suma INS por ingrediente, no por 100 g de receta",
+    "nutrition_per_serving": {
+      "kcal": 174.0,
+      "protein": 29.15,
+      "carbs": 12.91,
+      "fat": 0.36
+    },
+    "difficulty": "Fácil",
+    "recommended_goals": [
+      "grasa",
+      "musculo",
+      "mantener",
+      "salud",
+      "tonificar",
+      "rendimiento"
+    ]
+  },
+  {
+    "slug": "batido-vegetal-de-proteina-con-platano",
+    "name": "Batido vegetal de proteína con plátano",
+    "meal_types": [
+      "snack"
+    ],
+    "servings": 1,
+    "minutes": 5,
+    "ingredients": [
+      {
+        "source_code": "T85",
+        "grams": 45,
+        "name": "Proteínas, (proteína de soya)*",
+        "preparation_state": "Listo para consumir; pesar la cantidad indicada",
+        "kcal_per_100g": 350.0,
+        "kcal": 157.5
+      },
+      {
+        "source_code": "C71",
+        "grams": 100,
+        "name": "Plátano de seda",
+        "preparation_state": "Crudo; pesar solo la parte comestible antes de cocinar",
+        "kcal_per_100g": 74.0,
+        "kcal": 74.0
+      }
+    ],
+    "instructions": [
+      "Vierte 250–300 ml de agua fría en la licuadora (el agua no aporta nutrientes).",
+      "Agrega el resto de ingredientes; la proteína en polvo al final para que no se pegue.",
+      "Licúa 30–45 s hasta que quede homogéneo. Toma al momento."
+    ],
+    "tags": [
+      "requiere_suplemento"
+    ],
+    "id": "0ecf5ac4-b025-53c6-aeea-1b17a21ed147",
+    "nutrition_basis": "Por porción base; suma INS por ingrediente, no por 100 g de receta",
+    "nutrition_per_serving": {
+      "kcal": 231.5,
+      "protein": 23.685,
+      "carbs": 37.2,
+      "fat": 0.525
+    },
+    "difficulty": "Fácil",
+    "recommended_goals": [
+      "grasa",
+      "musculo",
+      "mantener",
+      "salud",
+      "tonificar",
+      "rendimiento"
+    ]
+  },
+  {
+    "slug": "batido-vegetal-de-proteina-con-fresa",
+    "name": "Batido vegetal de proteína con fresa",
+    "meal_types": [
+      "snack"
+    ],
+    "servings": 1,
+    "minutes": 5,
+    "ingredients": [
+      {
+        "source_code": "T85",
+        "grams": 45,
+        "name": "Proteínas, (proteína de soya)*",
+        "preparation_state": "Listo para consumir; pesar la cantidad indicada",
+        "kcal_per_100g": 350.0,
+        "kcal": 157.5
+      },
+      {
+        "source_code": "C18",
+        "grams": 200,
+        "name": "Fresa",
+        "preparation_state": "Crudo; pesar solo la parte comestible antes de cocinar",
+        "kcal_per_100g": 34.0,
+        "kcal": 68.0
+      }
+    ],
+    "instructions": [
+      "Vierte 250–300 ml de agua fría en la licuadora (el agua no aporta nutrientes).",
+      "Agrega el resto de ingredientes; la proteína en polvo al final para que no se pegue.",
+      "Licúa 30–45 s hasta que quede homogéneo. Toma al momento."
+    ],
+    "tags": [
+      "requiere_suplemento"
+    ],
+    "id": "9ff9489d-7907-5d8a-afc5-c06adfaa1ac4",
+    "nutrition_basis": "Por porción base; suma INS por ingrediente, no por 100 g de receta",
+    "nutrition_per_serving": {
+      "kcal": 225.5,
+      "protein": 23.585,
+      "carbs": 34.0,
+      "fat": 1.825
+    },
+    "difficulty": "Fácil",
+    "recommended_goals": [
+      "grasa",
+      "musculo",
+      "mantener",
+      "salud",
+      "tonificar",
+      "rendimiento"
+    ]
+  },
+  {
+    "slug": "batido-vegetal-de-proteina-con-cacao",
+    "name": "Batido vegetal de proteína con cacao",
+    "meal_types": [
+      "snack"
+    ],
+    "servings": 1,
+    "minutes": 5,
+    "ingredients": [
+      {
+        "source_code": "T85",
+        "grams": 45,
+        "name": "Proteínas, (proteína de soya)*",
+        "preparation_state": "Listo para consumir; pesar la cantidad indicada",
+        "kcal_per_100g": 350.0,
+        "kcal": 157.5
+      },
+      {
+        "source_code": "L6",
+        "grams": 8,
+        "name": "Cocoa",
+        "preparation_state": "Listo para consumir; pesar la cantidad indicada",
+        "kcal_per_100g": 404.0,
+        "kcal": 32.32
+      },
+      {
+        "source_code": "T72",
+        "grams": 200,
+        "name": "Frejol soya, bebida de, (\"leche\" de soya UHT)",
+        "preparation_state": "Listo para consumir; pesar la cantidad indicada",
+        "kcal_per_100g": 49.0,
+        "kcal": 98.0
+      }
+    ],
+    "instructions": [
+      "Vierte 200 ml de bebida de soya en la licuadora.",
+      "Agrega el resto de ingredientes; la proteína en polvo al final para que no se pegue.",
+      "Licúa 30–45 s hasta que quede homogéneo. Toma al momento."
+    ],
+    "tags": [
+      "requiere_suplemento"
+    ],
+    "id": "02ef9aee-6b47-5f0f-86e9-9d3ec1529dd2",
+    "nutrition_basis": "Por porción base; suma INS por ingrediente, no por 100 g de receta",
+    "nutrition_per_serving": {
+      "kcal": 287.82,
+      "protein": 29.705,
+      "carbs": 32.024,
+      "fat": 5.193
+    },
+    "difficulty": "Fácil",
+    "recommended_goals": [
+      "grasa",
+      "musculo",
+      "mantener",
+      "salud",
+      "tonificar",
+      "rendimiento"
+    ]
+  },
+  {
+    "slug": "avena-cocida-proteica-con-platano",
+    "name": "Avena cocida proteica con plátano",
+    "meal_types": [
+      "desayuno"
+    ],
+    "servings": 1,
+    "minutes": 10,
+    "ingredients": [
+      {
+        "source_code": "A7",
+        "grams": 50,
+        "name": "Avena, hojuela cruda",
+        "preparation_state": "Crudo; pesar solo la parte comestible antes de cocinar",
+        "kcal_per_100g": 333.0,
+        "kcal": 166.5
+      },
+      {
+        "source_code": "G21",
+        "grams": 250,
+        "name": "Leche fresca de vaca, descremada***",
+        "preparation_state": "Listo para consumir; pesar la cantidad indicada",
+        "kcal_per_100g": 30.0,
+        "kcal": 75.0
+      },
+      {
+        "source_code": "ISO-WHEY-90",
+        "grams": 30,
+        "name": "Proteína aislada de suero de leche ISO WHEY 90",
+        "preparation_state": "Listo para consumir; pesar la cantidad indicada",
+        "kcal_per_100g": 370.0,
+        "kcal": 111.0
+      },
+      {
+        "source_code": "C71",
+        "grams": 100,
+        "name": "Plátano de seda",
+        "preparation_state": "Crudo; pesar solo la parte comestible antes de cocinar",
+        "kcal_per_100g": 74.0,
+        "kcal": 74.0
+      },
+      {
+        "source_code": "L20",
+        "grams": 2,
+        "name": "Canela, molida*",
+        "preparation_state": "Listo para consumir; pesar la cantidad indicada",
+        "kcal_per_100g": 261.0,
+        "kcal": 5.22
+      }
+    ],
+    "instructions": [
+      "Cocina la avena en la leche a fuego bajo 5 min, removiendo.",
+      "Retira del fuego, espera 1 min y mezcla la proteína hasta disolver (sin hervirla).",
+      "Sirve con el plátano en rodajas y la canela."
+    ],
+    "tags": [
+      "requiere_suplemento"
+    ],
+    "id": "e764089b-ff34-550d-9935-4ebd68d7b137",
+    "nutrition_basis": "Por porción base; suma INS por ingrediente, no por 100 g de receta",
+    "nutrition_per_serving": {
+      "kcal": 431.72,
+      "protein": 38.478,
+      "carbs": 73.208,
+      "fat": 2.724
+    },
+    "difficulty": "Fácil",
+    "recommended_goals": [
+      "grasa",
+      "musculo",
+      "mantener",
+      "salud",
+      "tonificar",
+      "rendimiento"
+    ]
+  },
+  {
+    "slug": "avena-remojada-con-proteina-yogur-y-fresa",
+    "name": "Avena remojada con proteína, yogur y fresa",
+    "meal_types": [
+      "desayuno"
+    ],
+    "servings": 1,
+    "minutes": 10,
+    "ingredients": [
+      {
+        "source_code": "A7",
+        "grams": 50,
+        "name": "Avena, hojuela cruda",
+        "preparation_state": "Crudo; pesar solo la parte comestible antes de cocinar",
+        "kcal_per_100g": 333.0,
+        "kcal": 166.5
+      },
+      {
+        "source_code": "G20",
+        "grams": 150,
+        "name": "Yogurt natural de leche descremada",
+        "preparation_state": "Listo para consumir; pesar la cantidad indicada",
+        "kcal_per_100g": 56.0,
+        "kcal": 84.0
+      },
+      {
+        "source_code": "ISO-WHEY-90",
+        "grams": 30,
+        "name": "Proteína aislada de suero de leche ISO WHEY 90",
+        "preparation_state": "Listo para consumir; pesar la cantidad indicada",
+        "kcal_per_100g": 370.0,
+        "kcal": 111.0
+      },
+      {
+        "source_code": "C18",
+        "grams": 120,
+        "name": "Fresa",
+        "preparation_state": "Crudo; pesar solo la parte comestible antes de cocinar",
+        "kcal_per_100g": 34.0,
+        "kcal": 40.8
+      },
+      {
+        "source_code": "D24",
+        "grams": 10,
+        "name": "Chía, semilla de",
+        "preparation_state": "Listo para consumir; pesar la cantidad indicada",
+        "kcal_per_100g": 362.0,
+        "kcal": 36.2
+      }
+    ],
+    "instructions": [
+      "Mezcla la avena, el yogur, la proteína y la chía en un frasco.",
+      "Tapa y refrigera de 6 a 8 horas (o toda la noche).",
+      "Sirve con la fresa picada."
+    ],
+    "tags": [
+      "requiere_suplemento"
+    ],
+    "id": "0440b126-ce3f-50af-af25-3e0812085a50",
+    "nutrition_basis": "Por porción base; suma INS por ingrediente, no por 100 g de receta",
+    "nutrition_per_serving": {
+      "kcal": 438.5,
+      "protein": 42.03,
+      "carbs": 63.87,
+      "fat": 6.87
+    },
+    "difficulty": "Fácil",
+    "recommended_goals": [
+      "grasa",
+      "musculo",
+      "mantener",
+      "salud",
+      "tonificar",
+      "rendimiento"
+    ]
+  },
+  {
+    "slug": "panqueques-de-avena-huevo-y-proteina-con-fruta",
+    "name": "Panqueques de avena, huevo y proteína con fruta",
+    "meal_types": [
+      "desayuno"
+    ],
+    "servings": 1,
+    "minutes": 15,
+    "ingredients": [
+      {
+        "source_code": "A7",
+        "grams": 50,
+        "name": "Avena, hojuela cruda",
+        "preparation_state": "Crudo; pesar solo la parte comestible antes de cocinar",
+        "kcal_per_100g": 333.0,
+        "kcal": 166.5
+      },
+      {
+        "source_code": "J4",
+        "grams": 55,
+        "name": "Huevo de gallina entero, crudo",
+        "preparation_state": "Crudo; pesar solo la parte comestible antes de cocinar",
+        "kcal_per_100g": 166.0,
+        "kcal": 91.3
+      },
+      {
+        "source_code": "J2",
+        "grams": 60,
+        "name": "Huevo de gallina, clara de",
+        "preparation_state": "Crudo; pesar solo la parte comestible antes de cocinar",
+        "kcal_per_100g": 51.0,
+        "kcal": 30.6
+      },
+      {
+        "source_code": "ISO-WHEY-90",
+        "grams": 25,
+        "name": "Proteína aislada de suero de leche ISO WHEY 90",
+        "preparation_state": "Listo para consumir; pesar la cantidad indicada",
+        "kcal_per_100g": 370.0,
+        "kcal": 92.5
+      },
+      {
+        "source_code": "C71",
+        "grams": 80,
+        "name": "Plátano de seda",
+        "preparation_state": "Crudo; pesar solo la parte comestible antes de cocinar",
+        "kcal_per_100g": 74.0,
+        "kcal": 59.2
+      },
+      {
+        "source_code": "C18",
+        "grams": 80,
+        "name": "Fresa",
+        "preparation_state": "Crudo; pesar solo la parte comestible antes de cocinar",
+        "kcal_per_100g": 34.0,
+        "kcal": 27.2
+      }
+    ],
+    "instructions": [
+      "Licúa la avena, el huevo, las claras y la proteína hasta obtener una mezcla espesa.",
+      "Cocina porciones en sartén antiadherente a fuego medio, 1–2 min por lado, sin aceite.",
+      "Sirve con el plátano y la fresa en trozos."
+    ],
+    "tags": [
+      "requiere_suplemento"
+    ],
+    "id": "83fa50e6-05fe-598a-99db-b7db0db73d76",
+    "nutrition_basis": "Por porción base; suma INS por ingrediente, no por 100 g de receta",
+    "nutrition_per_serving": {
+      "kcal": 467.3,
+      "protein": 41.935,
+      "carbs": 63.71,
+      "fat": 9.405
+    },
+    "difficulty": "Fácil",
+    "recommended_goals": [
+      "grasa",
+      "musculo",
+      "mantener",
+      "salud",
+      "tonificar",
+      "rendimiento"
+    ]
+  },
+  {
+    "slug": "bowl-de-yogur-con-proteina-avena-y-papaya",
+    "name": "Bowl de yogur con proteína, avena y papaya",
+    "meal_types": [
+      "desayuno"
+    ],
+    "servings": 1,
+    "minutes": 10,
+    "ingredients": [
+      {
+        "source_code": "G20",
+        "grams": 200,
+        "name": "Yogurt natural de leche descremada",
+        "preparation_state": "Listo para consumir; pesar la cantidad indicada",
+        "kcal_per_100g": 56.0,
+        "kcal": 112.0
+      },
+      {
+        "source_code": "ISO-WHEY-90",
+        "grams": 25,
+        "name": "Proteína aislada de suero de leche ISO WHEY 90",
+        "preparation_state": "Listo para consumir; pesar la cantidad indicada",
+        "kcal_per_100g": 370.0,
+        "kcal": 92.5
+      },
+      {
+        "source_code": "A7",
+        "grams": 40,
+        "name": "Avena, hojuela cruda",
+        "preparation_state": "Crudo; pesar solo la parte comestible antes de cocinar",
+        "kcal_per_100g": 333.0,
+        "kcal": 133.2
+      },
+      {
+        "source_code": "C59",
+        "grams": 150,
+        "name": "Papaya",
+        "preparation_state": "Crudo; pesar solo la parte comestible antes de cocinar",
+        "kcal_per_100g": 25.0,
+        "kcal": 37.5
+      },
+      {
+        "source_code": "D25",
+        "grams": 8,
+        "name": "Linaza, semilla de",
+        "preparation_state": "Listo para consumir; pesar la cantidad indicada",
+        "kcal_per_100g": 420.0,
+        "kcal": 33.6
+      }
+    ],
+    "instructions": [
+      "Mezcla el yogur con la proteína hasta que quede liso.",
+      "Agrega la avena y deja reposar 5 min.",
+      "Cubre con la papaya en cubos y la linaza."
+    ],
+    "tags": [
+      "requiere_suplemento"
+    ],
+    "id": "b9fbfc96-e9b5-5f95-af81-d1986c268096",
+    "nutrition_basis": "Por porción base; suma INS por ingrediente, no por 100 g de receta",
+    "nutrition_per_serving": {
+      "kcal": 408.8,
+      "protein": 38.744,
+      "carbs": 60.551,
+      "fat": 5.85
+    },
+    "difficulty": "Fácil",
+    "recommended_goals": [
+      "grasa",
+      "musculo",
+      "mantener",
+      "salud",
+      "tonificar",
+      "rendimiento"
+    ]
+  },
+  {
+    "slug": "quinua-con-leche-proteina-canela-y-manzana",
+    "name": "Quinua con leche, proteína, canela y manzana",
+    "meal_types": [
+      "desayuno"
+    ],
+    "servings": 1,
+    "minutes": 10,
+    "ingredients": [
+      {
+        "source_code": "A53",
+        "grams": 180,
+        "name": "Quinua cocida",
+        "preparation_state": "Cocido; pesar escurrido y sin partes no comestibles",
+        "kcal_per_100g": 89.0,
+        "kcal": 160.2
+      },
+      {
+        "source_code": "G21",
+        "grams": 250,
+        "name": "Leche fresca de vaca, descremada***",
+        "preparation_state": "Listo para consumir; pesar la cantidad indicada",
+        "kcal_per_100g": 30.0,
+        "kcal": 75.0
+      },
+      {
+        "source_code": "ISO-WHEY-90",
+        "grams": 30,
+        "name": "Proteína aislada de suero de leche ISO WHEY 90",
+        "preparation_state": "Listo para consumir; pesar la cantidad indicada",
+        "kcal_per_100g": 370.0,
+        "kcal": 111.0
+      },
+      {
+        "source_code": "C42",
+        "grams": 100,
+        "name": "Manzana nacional",
+        "preparation_state": "Crudo; pesar solo la parte comestible antes de cocinar",
+        "kcal_per_100g": 50.0,
+        "kcal": 50.0
+      },
+      {
+        "source_code": "L20",
+        "grams": 2,
+        "name": "Canela, molida*",
+        "preparation_state": "Listo para consumir; pesar la cantidad indicada",
+        "kcal_per_100g": 261.0,
+        "kcal": 5.22
+      }
+    ],
+    "instructions": [
+      "Calienta la quinua cocida con la leche y la canela 3–4 min.",
+      "Retira del fuego, espera 1 min y mezcla la proteína (sin hervirla).",
+      "Sirve con la manzana picada."
+    ],
+    "tags": [
+      "requiere_suplemento"
+    ],
+    "id": "b76924e7-41ff-5e37-9df7-0ad486975d42",
+    "nutrition_basis": "Por porción base; suma INS por ingrediente, no por 100 g de receta",
+    "nutrition_per_serving": {
+      "kcal": 401.42,
+      "protein": 35.668,
+      "carbs": 60.048,
+      "fat": 2.864
+    },
+    "difficulty": "Fácil",
+    "recommended_goals": [
+      "grasa",
+      "musculo",
+      "mantener",
+      "salud",
+      "tonificar",
+      "rendimiento"
+    ]
+  },
+  {
+    "slug": "mug-cake-de-cacao-y-proteina",
+    "name": "Mug cake de cacao y proteína",
+    "meal_types": [
+      "snack",
+      "desayuno"
+    ],
+    "servings": 1,
+    "minutes": 5,
+    "ingredients": [
+      {
+        "source_code": "A7",
+        "grams": 25,
+        "name": "Avena, hojuela cruda",
+        "preparation_state": "Crudo; pesar solo la parte comestible antes de cocinar",
+        "kcal_per_100g": 333.0,
+        "kcal": 83.25
+      },
+      {
+        "source_code": "J4",
+        "grams": 50,
+        "name": "Huevo de gallina entero, crudo",
+        "preparation_state": "Crudo; pesar solo la parte comestible antes de cocinar",
+        "kcal_per_100g": 166.0,
+        "kcal": 83.0
+      },
+      {
+        "source_code": "ISO-WHEY-90",
+        "grams": 20,
+        "name": "Proteína aislada de suero de leche ISO WHEY 90",
+        "preparation_state": "Listo para consumir; pesar la cantidad indicada",
+        "kcal_per_100g": 370.0,
+        "kcal": 74.0
+      },
+      {
+        "source_code": "L6",
+        "grams": 8,
+        "name": "Cocoa",
+        "preparation_state": "Listo para consumir; pesar la cantidad indicada",
+        "kcal_per_100g": 404.0,
+        "kcal": 32.32
+      },
+      {
+        "source_code": "C71",
+        "grams": 50,
+        "name": "Plátano de seda",
+        "preparation_state": "Crudo; pesar solo la parte comestible antes de cocinar",
+        "kcal_per_100g": 74.0,
+        "kcal": 37.0
+      },
+      {
+        "source_code": "G21",
+        "grams": 30,
+        "name": "Leche fresca de vaca, descremada***",
+        "preparation_state": "Listo para consumir; pesar la cantidad indicada",
+        "kcal_per_100g": 30.0,
+        "kcal": 9.0
+      }
+    ],
+    "instructions": [
+      "Aplasta el plátano en una taza grande apta para microondas.",
+      "Agrega el huevo, la leche, la avena, la cocoa y la proteína; mezcla hasta que no queden grumos.",
+      "Cocina en microondas a potencia alta 70–90 s, hasta que el centro esté firme. Deja reposar 1 min."
+    ],
+    "tags": [
+      "requiere_suplemento",
+      "postre"
+    ],
+    "id": "8bc902fc-1293-5437-9472-5cad0b1eac54",
+    "nutrition_basis": "Por porción base; suma INS por ingrediente, no por 100 g de receta",
+    "nutrition_per_serving": {
+      "kcal": 318.57,
+      "protein": 28.695,
+      "carbs": 36.664,
+      "fat": 8.308
+    },
+    "difficulty": "Fácil",
+    "recommended_goals": [
+      "grasa",
+      "musculo",
+      "mantener",
+      "salud",
+      "tonificar",
+      "rendimiento"
+    ]
+  },
+  {
+    "slug": "pudin-de-chia-proteico-con-mango",
+    "name": "Pudín de chía proteico con mango",
+    "meal_types": [
+      "snack",
+      "desayuno"
+    ],
+    "servings": 1,
+    "minutes": 10,
+    "ingredients": [
+      {
+        "source_code": "D24",
+        "grams": 25,
+        "name": "Chía, semilla de",
+        "preparation_state": "Listo para consumir; pesar la cantidad indicada",
+        "kcal_per_100g": 362.0,
+        "kcal": 90.5
+      },
+      {
+        "source_code": "G21",
+        "grams": 200,
+        "name": "Leche fresca de vaca, descremada***",
+        "preparation_state": "Listo para consumir; pesar la cantidad indicada",
+        "kcal_per_100g": 30.0,
+        "kcal": 60.0
+      },
+      {
+        "source_code": "ISO-WHEY-90",
+        "grams": 25,
+        "name": "Proteína aislada de suero de leche ISO WHEY 90",
+        "preparation_state": "Listo para consumir; pesar la cantidad indicada",
+        "kcal_per_100g": 370.0,
+        "kcal": 92.5
+      },
+      {
+        "source_code": "C41",
+        "grams": 100,
+        "name": "Mango",
+        "preparation_state": "Crudo; pesar solo la parte comestible antes de cocinar",
+        "kcal_per_100g": 54.0,
+        "kcal": 54.0
+      }
+    ],
+    "instructions": [
+      "Mezcla la leche con la proteína hasta disolver.",
+      "Agrega la chía, mezcla y refrigera al menos 3 horas (o toda la noche), removiendo una vez a los 15 min.",
+      "Sirve con el mango en cubos."
+    ],
+    "tags": [
+      "requiere_suplemento",
+      "postre"
+    ],
+    "id": "d6166da4-4014-5718-8a24-3a6a42bdebd9",
+    "nutrition_basis": "Por porción base; suma INS por ingrediente, no por 100 g de receta",
+    "nutrition_per_serving": {
+      "kcal": 297.0,
+      "protein": 30.375,
+      "carbs": 36.4,
+      "fat": 8.625
+    },
+    "difficulty": "Fácil",
+    "recommended_goals": [
+      "grasa",
+      "musculo",
+      "mantener",
+      "salud",
+      "tonificar",
+      "rendimiento"
+    ]
+  },
+  {
+    "slug": "mousse-de-yogur-cacao-y-proteina-con-fresas",
+    "name": "Mousse de yogur, cacao y proteína con fresas",
+    "meal_types": [
+      "snack"
+    ],
+    "servings": 1,
+    "minutes": 30,
+    "ingredients": [
+      {
+        "source_code": "G20",
+        "grams": 200,
+        "name": "Yogurt natural de leche descremada",
+        "preparation_state": "Listo para consumir; pesar la cantidad indicada",
+        "kcal_per_100g": 56.0,
+        "kcal": 112.0
+      },
+      {
+        "source_code": "ISO-WHEY-90",
+        "grams": 25,
+        "name": "Proteína aislada de suero de leche ISO WHEY 90",
+        "preparation_state": "Listo para consumir; pesar la cantidad indicada",
+        "kcal_per_100g": 370.0,
+        "kcal": 92.5
+      },
+      {
+        "source_code": "L6",
+        "grams": 8,
+        "name": "Cocoa",
+        "preparation_state": "Listo para consumir; pesar la cantidad indicada",
+        "kcal_per_100g": 404.0,
+        "kcal": 32.32
+      },
+      {
+        "source_code": "C18",
+        "grams": 100,
+        "name": "Fresa",
+        "preparation_state": "Crudo; pesar solo la parte comestible antes de cocinar",
+        "kcal_per_100g": 34.0,
+        "kcal": 34.0
+      }
+    ],
+    "instructions": [
+      "Bate el yogur con la proteína y la cocoa hasta que quede cremoso.",
+      "Refrigera 20 min para que tome cuerpo.",
+      "Sirve con las fresas picadas."
+    ],
+    "tags": [
+      "requiere_suplemento",
+      "postre"
+    ],
+    "id": "a9aa1cc8-eedb-56ce-be84-0c53bbf1e9d9",
+    "nutrition_basis": "Por porción base; suma INS por ingrediente, no por 100 g de receta",
+    "nutrition_per_serving": {
+      "kcal": 270.82,
+      "protein": 33.62,
+      "carbs": 29.799,
+      "fat": 2.868
+    },
+    "difficulty": "Media",
+    "recommended_goals": [
+      "grasa",
+      "musculo",
+      "mantener",
+      "salud",
+      "tonificar",
+      "rendimiento"
+    ]
+  },
+  {
+    "slug": "helado-de-platano-y-cacao-con-proteina",
+    "name": "Helado de plátano y cacao con proteína",
+    "meal_types": [
+      "snack"
+    ],
+    "servings": 1,
+    "minutes": 10,
+    "ingredients": [
+      {
+        "source_code": "C71",
+        "grams": 150,
+        "name": "Plátano de seda",
+        "preparation_state": "Crudo; pesar solo la parte comestible antes de cocinar",
+        "kcal_per_100g": 74.0,
+        "kcal": 111.0
+      },
+      {
+        "source_code": "ISO-WHEY-90",
+        "grams": 25,
+        "name": "Proteína aislada de suero de leche ISO WHEY 90",
+        "preparation_state": "Listo para consumir; pesar la cantidad indicada",
+        "kcal_per_100g": 370.0,
+        "kcal": 92.5
+      },
+      {
+        "source_code": "L6",
+        "grams": 6,
+        "name": "Cocoa",
+        "preparation_state": "Listo para consumir; pesar la cantidad indicada",
+        "kcal_per_100g": 404.0,
+        "kcal": 24.24
+      },
+      {
+        "source_code": "G21",
+        "grams": 40,
+        "name": "Leche fresca de vaca, descremada***",
+        "preparation_state": "Listo para consumir; pesar la cantidad indicada",
+        "kcal_per_100g": 30.0,
+        "kcal": 12.0
+      }
+    ],
+    "instructions": [
+      "Corta el plátano en rodajas y congélalo al menos 4 horas.",
+      "Procesa el plátano congelado con la leche, la proteína y la cocoa hasta obtener textura de helado.",
+      "Sirve al momento o congela 20 min más para que quede firme."
+    ],
+    "tags": [
+      "requiere_suplemento",
+      "postre"
+    ],
+    "id": "32027bd4-f53a-5316-ba94-6392dd98c000",
+    "nutrition_basis": "Por porción base; suma INS por ingrediente, no por 100 g de receta",
+    "nutrition_per_serving": {
+      "kcal": 239.74,
+      "protein": 24.39,
+      "carbs": 38.043,
+      "fat": 1.776
+    },
+    "difficulty": "Fácil",
+    "recommended_goals": [
+      "grasa",
+      "musculo",
+      "mantener",
+      "salud",
+      "tonificar",
+      "rendimiento"
+    ]
+  },
+  {
+    "slug": "helado-de-fresa-yogur-y-proteina",
+    "name": "Helado de fresa, yogur y proteína",
+    "meal_types": [
+      "snack"
+    ],
+    "servings": 1,
+    "minutes": 10,
+    "ingredients": [
+      {
+        "source_code": "C18",
+        "grams": 200,
+        "name": "Fresa",
+        "preparation_state": "Crudo; pesar solo la parte comestible antes de cocinar",
+        "kcal_per_100g": 34.0,
+        "kcal": 68.0
+      },
+      {
+        "source_code": "G20",
+        "grams": 100,
+        "name": "Yogurt natural de leche descremada",
+        "preparation_state": "Listo para consumir; pesar la cantidad indicada",
+        "kcal_per_100g": 56.0,
+        "kcal": 56.0
+      },
+      {
+        "source_code": "ISO-WHEY-90",
+        "grams": 25,
+        "name": "Proteína aislada de suero de leche ISO WHEY 90",
+        "preparation_state": "Listo para consumir; pesar la cantidad indicada",
+        "kcal_per_100g": 370.0,
+        "kcal": 92.5
+      }
+    ],
+    "instructions": [
+      "Congela las fresas al menos 4 horas.",
+      "Procesa las fresas congeladas con el yogur y la proteína hasta que quede cremoso.",
+      "Sirve al momento."
+    ],
+    "tags": [
+      "requiere_suplemento",
+      "postre"
+    ],
+    "id": "0a829cc0-567b-5c55-bae6-7f22030342a1",
+    "nutrition_basis": "Por porción base; suma INS por ingrediente, no por 100 g de receta",
+    "nutrition_per_serving": {
+      "kcal": 216.5,
+      "protein": 27.1,
+      "carbs": 27.175,
+      "fat": 2.1
+    },
+    "difficulty": "Fácil",
+    "recommended_goals": [
+      "grasa",
+      "musculo",
+      "mantener",
+      "salud",
+      "tonificar",
+      "rendimiento"
+    ]
+  },
+  {
+    "slug": "arroz-con-leche-proteico",
+    "name": "Arroz con leche proteico",
+    "meal_types": [
+      "snack"
+    ],
+    "servings": 1,
+    "minutes": 15,
+    "ingredients": [
+      {
+        "source_code": "A2",
+        "grams": 120,
+        "name": "Arroz pilado o pulido cocido",
+        "preparation_state": "Cocido; pesar escurrido y sin partes no comestibles",
+        "kcal_per_100g": 115.0,
+        "kcal": 138.0
+      },
+      {
+        "source_code": "G21",
+        "grams": 200,
+        "name": "Leche fresca de vaca, descremada***",
+        "preparation_state": "Listo para consumir; pesar la cantidad indicada",
+        "kcal_per_100g": 30.0,
+        "kcal": 60.0
+      },
+      {
+        "source_code": "ISO-WHEY-90",
+        "grams": 20,
+        "name": "Proteína aislada de suero de leche ISO WHEY 90",
+        "preparation_state": "Listo para consumir; pesar la cantidad indicada",
+        "kcal_per_100g": 370.0,
+        "kcal": 74.0
+      },
+      {
+        "source_code": "L20",
+        "grams": 2,
+        "name": "Canela, molida*",
+        "preparation_state": "Listo para consumir; pesar la cantidad indicada",
+        "kcal_per_100g": 261.0,
+        "kcal": 5.22
+      }
+    ],
+    "instructions": [
+      "Calienta el arroz cocido con la leche y la canela a fuego bajo 8–10 min, removiendo, hasta que espese.",
+      "Retira del fuego, espera 2 min y mezcla la proteína (sin hervirla).",
+      "Sirve tibio o frío."
+    ],
+    "tags": [
+      "requiere_suplemento",
+      "postre"
+    ],
+    "id": "747f5140-3706-53e7-a015-d3746b106cc3",
+    "nutrition_basis": "Por porción base; suma INS por ingrediente, no por 100 g de receta",
+    "nutrition_per_serving": {
+      "kcal": 277.22,
+      "protein": 23.958,
+      "carbs": 43.178,
+      "fat": 0.424
+    },
+    "difficulty": "Fácil",
+    "recommended_goals": [
+      "grasa",
+      "musculo",
+      "mantener",
+      "salud",
+      "tonificar",
+      "rendimiento"
+    ]
+  },
+  {
+    "slug": "mazamorra-morada-proteica",
+    "name": "Mazamorra morada proteica",
+    "meal_types": [
+      "snack"
+    ],
+    "servings": 1,
+    "minutes": 20,
+    "ingredients": [
+      {
+        "source_code": "A104",
+        "grams": 25,
+        "name": "Maíz morado, harina de (api)",
+        "preparation_state": "Crudo; pesar solo la parte comestible antes de cocinar",
+        "kcal_per_100g": 318.0,
+        "kcal": 79.5
+      },
+      {
+        "source_code": "C69",
+        "grams": 80,
+        "name": "Piña",
+        "preparation_state": "Crudo; pesar solo la parte comestible antes de cocinar",
+        "kcal_per_100g": 33.0,
+        "kcal": 26.4
+      },
+      {
+        "source_code": "C42",
+        "grams": 80,
+        "name": "Manzana nacional",
+        "preparation_state": "Crudo; pesar solo la parte comestible antes de cocinar",
+        "kcal_per_100g": 50.0,
+        "kcal": 40.0
+      },
+      {
+        "source_code": "ISO-WHEY-90",
+        "grams": 20,
+        "name": "Proteína aislada de suero de leche ISO WHEY 90",
+        "preparation_state": "Listo para consumir; pesar la cantidad indicada",
+        "kcal_per_100g": 370.0,
+        "kcal": 74.0
+      },
+      {
+        "source_code": "L20",
+        "grams": 2,
+        "name": "Canela, molida*",
+        "preparation_state": "Listo para consumir; pesar la cantidad indicada",
+        "kcal_per_100g": 261.0,
+        "kcal": 5.22
+      }
+    ],
+    "instructions": [
+      "Hierve 300 ml de agua con la canela; agrega la piña y la manzana picadas y cocina 5 min.",
+      "Disuelve la harina de maíz morado en 100 ml de agua fría, agrégala y cocina 5 min removiendo hasta espesar.",
+      "Retira del fuego, espera 3 min y mezcla la proteína. Sirve tibia o fría."
+    ],
+    "tags": [
+      "requiere_suplemento",
+      "postre"
+    ],
+    "id": "40979e64-ccef-531a-aa53-6d745486694a",
+    "nutrition_basis": "Por porción base; suma INS por ingrediente, no por 100 g de receta",
+    "nutrition_per_serving": {
+      "kcal": 225.12,
+      "protein": 18.763,
+      "carbs": 41.033,
+      "fat": 1.594
+    },
+    "difficulty": "Fácil",
+    "recommended_goals": [
+      "grasa",
+      "musculo",
+      "mantener",
+      "salud",
+      "tonificar",
+      "rendimiento"
+    ]
+  },
+  {
+    "slug": "flan-de-leche-proteico",
+    "name": "Flan de leche proteico",
+    "meal_types": [
+      "snack"
+    ],
+    "servings": 1,
+    "minutes": 50,
+    "ingredients": [
+      {
+        "source_code": "J4",
+        "grams": 100,
+        "name": "Huevo de gallina entero, crudo",
+        "preparation_state": "Crudo; pesar solo la parte comestible antes de cocinar",
+        "kcal_per_100g": 166.0,
+        "kcal": 166.0
+      },
+      {
+        "source_code": "G21",
+        "grams": 200,
+        "name": "Leche fresca de vaca, descremada***",
+        "preparation_state": "Listo para consumir; pesar la cantidad indicada",
+        "kcal_per_100g": 30.0,
+        "kcal": 60.0
+      },
+      {
+        "source_code": "ISO-WHEY-90",
+        "grams": 20,
+        "name": "Proteína aislada de suero de leche ISO WHEY 90",
+        "preparation_state": "Listo para consumir; pesar la cantidad indicada",
+        "kcal_per_100g": 370.0,
+        "kcal": 74.0
+      },
+      {
+        "source_code": "L20",
+        "grams": 1,
+        "name": "Canela, molida*",
+        "preparation_state": "Listo para consumir; pesar la cantidad indicada",
+        "kcal_per_100g": 261.0,
+        "kcal": 2.61
+      }
+    ],
+    "instructions": [
+      "Precalienta el horno a 160 °C.",
+      "Bate los huevos con la leche, la proteína y la canela sin hacer espuma.",
+      "Vierte en moldes individuales y hornea a baño María 35–40 min, hasta que cuaje. Enfría y refrigera 2 horas."
+    ],
+    "tags": [
+      "requiere_suplemento",
+      "postre"
+    ],
+    "id": "515c6603-e10d-5451-a63f-e2009fab6356",
+    "nutrition_basis": "Por porción base; suma INS por ingrediente, no por 100 g de receta",
+    "nutrition_per_serving": {
+      "kcal": 302.61,
+      "protein": 33.739,
+      "carbs": 15.039,
+      "fat": 11.372
+    },
+    "difficulty": "Media",
+    "recommended_goals": [
+      "grasa",
+      "musculo",
+      "mantener",
+      "salud",
+      "tonificar",
+      "rendimiento"
+    ]
+  },
+  {
+    "slug": "cheesecake-ligero-en-vaso-con-fresa",
+    "name": "Cheesecake ligero en vaso con fresa",
+    "meal_types": [
+      "snack",
+      "desayuno"
+    ],
+    "servings": 1,
+    "minutes": 40,
+    "ingredients": [
+      {
+        "source_code": "G31",
+        "grams": 50,
+        "name": "Queso fresco, parcialmente descremado, reducido en grasa",
+        "preparation_state": "Listo para consumir; pesar la cantidad indicada",
+        "kcal_per_100g": 153.0,
+        "kcal": 76.5
+      },
+      {
+        "source_code": "G20",
+        "grams": 150,
+        "name": "Yogurt natural de leche descremada",
+        "preparation_state": "Listo para consumir; pesar la cantidad indicada",
+        "kcal_per_100g": 56.0,
+        "kcal": 84.0
+      },
+      {
+        "source_code": "ISO-WHEY-90",
+        "grams": 20,
+        "name": "Proteína aislada de suero de leche ISO WHEY 90",
+        "preparation_state": "Listo para consumir; pesar la cantidad indicada",
+        "kcal_per_100g": 370.0,
+        "kcal": 74.0
+      },
+      {
+        "source_code": "A7",
+        "grams": 15,
+        "name": "Avena, hojuela cruda",
+        "preparation_state": "Crudo; pesar solo la parte comestible antes de cocinar",
+        "kcal_per_100g": 333.0,
+        "kcal": 49.95
+      },
+      {
+        "source_code": "C18",
+        "grams": 80,
+        "name": "Fresa",
+        "preparation_state": "Crudo; pesar solo la parte comestible antes de cocinar",
+        "kcal_per_100g": 34.0,
+        "kcal": 27.2
+      }
+    ],
+    "instructions": [
+      "Coloca la avena en el fondo de un vaso.",
+      "Bate el queso fresco con el yogur y la proteína hasta que quede liso y viértelo sobre la avena.",
+      "Cubre con la fresa picada y refrigera 30 min."
+    ],
+    "tags": [
+      "requiere_suplemento",
+      "postre"
+    ],
+    "id": "9fc1be40-85cc-5477-a369-8a558b063f60",
+    "nutrition_basis": "Por porción base; suma INS por ingrediente, no por 100 g de receta",
+    "nutrition_per_serving": {
+      "kcal": 311.65,
+      "protein": 35.905,
+      "carbs": 32.14,
+      "fat": 5.63
+    },
+    "difficulty": "Media",
+    "recommended_goals": [
+      "grasa",
+      "musculo",
+      "mantener",
+      "salud",
+      "tonificar",
+      "rendimiento"
+    ]
+  },
+  {
+    "slug": "bolitas-energeticas-de-avena-mani-y-cacao",
+    "name": "Bolitas energéticas de avena, maní y cacao",
+    "meal_types": [
+      "snack"
+    ],
+    "servings": 2,
+    "minutes": 40,
+    "ingredients": [
+      {
+        "source_code": "A7",
+        "grams": 40,
+        "name": "Avena, hojuela cruda",
+        "preparation_state": "Crudo; pesar solo la parte comestible antes de cocinar",
+        "kcal_per_100g": 333.0,
+        "kcal": 66.6
+      },
+      {
+        "source_code": "D16",
+        "grams": 20,
+        "name": "Maní tostado, sin piel",
+        "preparation_state": "Listo para consumir; pesar la cantidad indicada",
+        "kcal_per_100g": 590.0,
+        "kcal": 59.0
+      },
+      {
+        "source_code": "ISO-WHEY-90",
+        "grams": 25,
+        "name": "Proteína aislada de suero de leche ISO WHEY 90",
+        "preparation_state": "Listo para consumir; pesar la cantidad indicada",
+        "kcal_per_100g": 370.0,
+        "kcal": 46.25
+      },
+      {
+        "source_code": "L6",
+        "grams": 5,
+        "name": "Cocoa",
+        "preparation_state": "Listo para consumir; pesar la cantidad indicada",
+        "kcal_per_100g": 404.0,
+        "kcal": 10.1
+      },
+      {
+        "source_code": "C71",
+        "grams": 40,
+        "name": "Plátano de seda",
+        "preparation_state": "Crudo; pesar solo la parte comestible antes de cocinar",
+        "kcal_per_100g": 74.0,
+        "kcal": 14.8
+      }
+    ],
+    "instructions": [
+      "Aplasta el plátano y mézclalo con la avena, el maní picado, la proteína y la cocoa hasta formar una masa.",
+      "Forma 6 bolitas del mismo tamaño.",
+      "Refrigera 30 min. Rinde 2 porciones de 3 bolitas."
+    ],
+    "tags": [
+      "requiere_suplemento",
+      "postre"
+    ],
+    "id": "9940e967-8d99-5196-8df3-9feef41979d1",
+    "nutrition_basis": "Por porción base; suma INS por ingrediente, no por 100 g de receta",
+    "nutrition_per_serving": {
+      "kcal": 196.75,
+      "protein": 16.145,
+      "carbs": 22.3625,
+      "fat": 6.5375
+    },
+    "difficulty": "Media",
+    "recommended_goals": [
+      "grasa",
+      "musculo",
+      "mantener",
+      "salud",
+      "tonificar",
+      "rendimiento"
+    ]
+  },
+  {
+    "slug": "barritas-horneadas-de-avena-y-proteina",
+    "name": "Barritas horneadas de avena y proteína",
+    "meal_types": [
+      "snack",
+      "desayuno"
+    ],
+    "servings": 2,
+    "minutes": 30,
+    "ingredients": [
+      {
+        "source_code": "A7",
+        "grams": 50,
+        "name": "Avena, hojuela cruda",
+        "preparation_state": "Crudo; pesar solo la parte comestible antes de cocinar",
+        "kcal_per_100g": 333.0,
+        "kcal": 83.25
+      },
+      {
+        "source_code": "J2",
+        "grams": 60,
+        "name": "Huevo de gallina, clara de",
+        "preparation_state": "Crudo; pesar solo la parte comestible antes de cocinar",
+        "kcal_per_100g": 51.0,
+        "kcal": 15.3
+      },
+      {
+        "source_code": "ISO-WHEY-90",
+        "grams": 25,
+        "name": "Proteína aislada de suero de leche ISO WHEY 90",
+        "preparation_state": "Listo para consumir; pesar la cantidad indicada",
+        "kcal_per_100g": 370.0,
+        "kcal": 46.25
+      },
+      {
+        "source_code": "C71",
+        "grams": 60,
+        "name": "Plátano de seda",
+        "preparation_state": "Crudo; pesar solo la parte comestible antes de cocinar",
+        "kcal_per_100g": 74.0,
+        "kcal": 22.2
+      },
+      {
+        "source_code": "D22",
+        "grams": 10,
+        "name": "Nuez",
+        "preparation_state": "Listo para consumir; pesar la cantidad indicada",
+        "kcal_per_100g": 654.0,
+        "kcal": 32.7
+      }
+    ],
+    "instructions": [
+      "Precalienta el horno a 180 °C.",
+      "Mezcla el plátano aplastado, las claras, la avena, la proteína y la nuez picada.",
+      "Extiende en un molde pequeño, hornea 18–20 min, enfría y corta en 2 barritas (1 barrita = 1 porción)."
+    ],
+    "tags": [
+      "requiere_suplemento",
+      "postre"
+    ],
+    "id": "80619141-6e5b-525a-9e2e-c800667aeead",
+    "nutrition_basis": "Por porción base; suma INS por ingrediente, no por 100 g de receta",
+    "nutrition_per_serving": {
+      "kcal": 199.7,
+      "protein": 17.785,
+      "carbs": 25.9225,
+      "fat": 4.755
+    },
+    "difficulty": "Media",
+    "recommended_goals": [
+      "grasa",
+      "musculo",
+      "mantener",
+      "salud",
+      "tonificar",
+      "rendimiento"
+    ]
+  },
+  {
+    "slug": "muffins-de-platano-y-proteina",
+    "name": "Muffins de plátano y proteína",
+    "meal_types": [
+      "snack",
+      "desayuno"
+    ],
+    "servings": 2,
+    "minutes": 30,
+    "ingredients": [
+      {
+        "source_code": "A7",
+        "grams": 50,
+        "name": "Avena, hojuela cruda",
+        "preparation_state": "Crudo; pesar solo la parte comestible antes de cocinar",
+        "kcal_per_100g": 333.0,
+        "kcal": 83.25
+      },
+      {
+        "source_code": "J4",
+        "grams": 50,
+        "name": "Huevo de gallina entero, crudo",
+        "preparation_state": "Crudo; pesar solo la parte comestible antes de cocinar",
+        "kcal_per_100g": 166.0,
+        "kcal": 41.5
+      },
+      {
+        "source_code": "ISO-WHEY-90",
+        "grams": 25,
+        "name": "Proteína aislada de suero de leche ISO WHEY 90",
+        "preparation_state": "Listo para consumir; pesar la cantidad indicada",
+        "kcal_per_100g": 370.0,
+        "kcal": 46.25
+      },
+      {
+        "source_code": "C71",
+        "grams": 100,
+        "name": "Plátano de seda",
+        "preparation_state": "Crudo; pesar solo la parte comestible antes de cocinar",
+        "kcal_per_100g": 74.0,
+        "kcal": 37.0
+      },
+      {
+        "source_code": "L20",
+        "grams": 2,
+        "name": "Canela, molida*",
+        "preparation_state": "Listo para consumir; pesar la cantidad indicada",
+        "kcal_per_100g": 261.0,
+        "kcal": 2.61
+      }
+    ],
+    "instructions": [
+      "Precalienta el horno a 180 °C.",
+      "Licúa el plátano, el huevo, la avena, la proteína y la canela.",
+      "Reparte en 2 moldes de muffin y hornea 18–22 min, hasta que un palillo salga limpio (1 muffin = 1 porción)."
+    ],
+    "tags": [
+      "requiere_suplemento",
+      "postre"
+    ],
+    "id": "187b727e-54dc-55da-b1e0-fa44a6b9f733",
+    "nutrition_basis": "Por porción base; suma INS por ingrediente, no por 100 g de receta",
+    "nutrition_per_serving": {
+      "kcal": 210.61,
+      "protein": 17.289,
+      "carbs": 30.9115,
+      "fat": 4.107
+    },
+    "difficulty": "Media",
+    "recommended_goals": [
+      "grasa",
+      "musculo",
+      "mantener",
+      "salud",
+      "tonificar",
+      "rendimiento"
+    ]
+  },
+  {
+    "slug": "galletas-de-avena-manzana-y-proteina",
+    "name": "Galletas de avena, manzana y proteína",
+    "meal_types": [
+      "snack"
+    ],
+    "servings": 1,
+    "minutes": 25,
+    "ingredients": [
+      {
+        "source_code": "A7",
+        "grams": 40,
+        "name": "Avena, hojuela cruda",
+        "preparation_state": "Crudo; pesar solo la parte comestible antes de cocinar",
+        "kcal_per_100g": 333.0,
+        "kcal": 133.2
+      },
+      {
+        "source_code": "ISO-WHEY-90",
+        "grams": 20,
+        "name": "Proteína aislada de suero de leche ISO WHEY 90",
+        "preparation_state": "Listo para consumir; pesar la cantidad indicada",
+        "kcal_per_100g": 370.0,
+        "kcal": 74.0
+      },
+      {
+        "source_code": "J2",
+        "grams": 30,
+        "name": "Huevo de gallina, clara de",
+        "preparation_state": "Crudo; pesar solo la parte comestible antes de cocinar",
+        "kcal_per_100g": 51.0,
+        "kcal": 15.3
+      },
+      {
+        "source_code": "C42",
+        "grams": 60,
+        "name": "Manzana nacional",
+        "preparation_state": "Crudo; pesar solo la parte comestible antes de cocinar",
+        "kcal_per_100g": 50.0,
+        "kcal": 30.0
+      },
+      {
+        "source_code": "L20",
+        "grams": 2,
+        "name": "Canela, molida*",
+        "preparation_state": "Listo para consumir; pesar la cantidad indicada",
+        "kcal_per_100g": 261.0,
+        "kcal": 5.22
+      }
+    ],
+    "instructions": [
+      "Precalienta el horno a 180 °C.",
+      "Mezcla la avena, la proteína, la clara, la manzana rallada y la canela.",
+      "Forma 3 galletas planas sobre papel de horno y hornea 12–15 min."
+    ],
+    "tags": [
+      "requiere_suplemento",
+      "postre"
+    ],
+    "id": "ffc9b001-898e-53b6-b876-14dbcd7816de",
+    "nutrition_basis": "Por porción base; suma INS por ingrediente, no por 100 g de receta",
+    "nutrition_per_serving": {
+      "kcal": 257.72,
+      "protein": 24.848,
+      "carbs": 40.788,
+      "fat": 2.024
+    },
+    "difficulty": "Media",
+    "recommended_goals": [
+      "grasa",
+      "musculo",
+      "mantener",
+      "salud",
+      "tonificar",
+      "rendimiento"
+    ]
+  },
+  {
+    "slug": "crema-de-lucuma-con-proteina",
+    "name": "Crema de lúcuma con proteína",
+    "meal_types": [
+      "snack"
+    ],
+    "servings": 1,
+    "minutes": 20,
+    "ingredients": [
+      {
+        "source_code": "C35",
+        "grams": 120,
+        "name": "Lúcuma",
+        "preparation_state": "Crudo; pesar solo la parte comestible antes de cocinar",
+        "kcal_per_100g": 97.0,
+        "kcal": 116.4
+      },
+      {
+        "source_code": "G20",
+        "grams": 150,
+        "name": "Yogurt natural de leche descremada",
+        "preparation_state": "Listo para consumir; pesar la cantidad indicada",
+        "kcal_per_100g": 56.0,
+        "kcal": 84.0
+      },
+      {
+        "source_code": "ISO-WHEY-90",
+        "grams": 20,
+        "name": "Proteína aislada de suero de leche ISO WHEY 90",
+        "preparation_state": "Listo para consumir; pesar la cantidad indicada",
+        "kcal_per_100g": 370.0,
+        "kcal": 74.0
+      }
+    ],
+    "instructions": [
+      "Licúa la lúcuma con el yogur hasta que quede liso.",
+      "Agrega la proteína y mezcla 10 s más.",
+      "Refrigera 15 min y sirve."
+    ],
+    "tags": [
+      "requiere_suplemento",
+      "postre"
+    ],
+    "id": "fe09385b-d248-5b77-89da-5557fd7c2ae2",
+    "nutrition_basis": "Por porción base; suma INS por ingrediente, no por 100 g de receta",
+    "nutrition_per_serving": {
+      "kcal": 274.4,
+      "protein": 27.07,
+      "carbs": 54.77,
+      "fat": 0.78
+    },
+    "difficulty": "Fácil",
+    "recommended_goals": [
+      "grasa",
+      "musculo",
+      "mantener",
+      "salud",
+      "tonificar",
+      "rendimiento"
+    ]
+  },
+  {
+    "slug": "manzana-asada-con-yogur-proteico-y-canela",
+    "name": "Manzana asada con yogur proteico y canela",
+    "meal_types": [
+      "snack"
+    ],
+    "servings": 1,
+    "minutes": 35,
+    "ingredients": [
+      {
+        "source_code": "C42",
+        "grams": 200,
+        "name": "Manzana nacional",
+        "preparation_state": "Crudo; pesar solo la parte comestible antes de cocinar",
+        "kcal_per_100g": 50.0,
+        "kcal": 100.0
+      },
+      {
+        "source_code": "G20",
+        "grams": 150,
+        "name": "Yogurt natural de leche descremada",
+        "preparation_state": "Listo para consumir; pesar la cantidad indicada",
+        "kcal_per_100g": 56.0,
+        "kcal": 84.0
+      },
+      {
+        "source_code": "ISO-WHEY-90",
+        "grams": 20,
+        "name": "Proteína aislada de suero de leche ISO WHEY 90",
+        "preparation_state": "Listo para consumir; pesar la cantidad indicada",
+        "kcal_per_100g": 370.0,
+        "kcal": 74.0
+      },
+      {
+        "source_code": "L20",
+        "grams": 2,
+        "name": "Canela, molida*",
+        "preparation_state": "Listo para consumir; pesar la cantidad indicada",
+        "kcal_per_100g": 261.0,
+        "kcal": 5.22
+      },
+      {
+        "source_code": "D22",
+        "grams": 10,
+        "name": "Nuez",
+        "preparation_state": "Listo para consumir; pesar la cantidad indicada",
+        "kcal_per_100g": 654.0,
+        "kcal": 65.4
+      }
+    ],
+    "instructions": [
+      "Precalienta el horno a 180 °C. Corta la manzana en mitades, retira el centro y espolvorea la mitad de la canela.",
+      "Hornea 20–25 min, hasta que esté blanda.",
+      "Mezcla el yogur con la proteína y el resto de la canela; sirve sobre la manzana con la nuez picada."
+    ],
+    "tags": [
+      "requiere_suplemento",
+      "postre"
+    ],
+    "id": "104c582c-ea7d-57ef-b271-cec798d220cf",
+    "nutrition_basis": "Por porción base; suma INS por ingrediente, no por 100 g de receta",
+    "nutrition_per_serving": {
+      "kcal": 328.62,
+      "protein": 26.708,
+      "carbs": 44.738,
+      "fat": 7.714
+    },
+    "difficulty": "Media",
+    "recommended_goals": [
+      "grasa",
+      "musculo",
+      "mantener",
+      "salud",
+      "tonificar",
+      "rendimiento"
+    ]
+  },
+  {
+    "slug": "tostadas-francesas-proteicas-con-fresa",
+    "name": "Tostadas francesas proteicas con fresa",
+    "meal_types": [
+      "desayuno"
+    ],
+    "servings": 1,
+    "minutes": 10,
+    "ingredients": [
+      {
+        "source_code": "A186",
+        "grams": 60,
+        "name": "Pan de molde integral",
+        "preparation_state": "Listo para consumir; pesar la cantidad indicada",
+        "kcal_per_100g": 274.0,
+        "kcal": 164.4
+      },
+      {
+        "source_code": "J4",
+        "grams": 50,
+        "name": "Huevo de gallina entero, crudo",
+        "preparation_state": "Crudo; pesar solo la parte comestible antes de cocinar",
+        "kcal_per_100g": 166.0,
+        "kcal": 83.0
+      },
+      {
+        "source_code": "G21",
+        "grams": 60,
+        "name": "Leche fresca de vaca, descremada***",
+        "preparation_state": "Listo para consumir; pesar la cantidad indicada",
+        "kcal_per_100g": 30.0,
+        "kcal": 18.0
+      },
+      {
+        "source_code": "ISO-WHEY-90",
+        "grams": 15,
+        "name": "Proteína aislada de suero de leche ISO WHEY 90",
+        "preparation_state": "Listo para consumir; pesar la cantidad indicada",
+        "kcal_per_100g": 370.0,
+        "kcal": 55.5
+      },
+      {
+        "source_code": "C18",
+        "grams": 100,
+        "name": "Fresa",
+        "preparation_state": "Crudo; pesar solo la parte comestible antes de cocinar",
+        "kcal_per_100g": 34.0,
+        "kcal": 34.0
+      }
+    ],
+    "instructions": [
+      "Bate el huevo con la leche y la proteína.",
+      "Pasa el pan por la mezcla por ambos lados.",
+      "Dora en sartén antiadherente a fuego medio 2 min por lado. Sirve con la fresa picada."
+    ],
+    "tags": [
+      "requiere_suplemento"
+    ],
+    "id": "8925e5a7-e211-5285-858a-6be07ccf5a7d",
+    "nutrition_basis": "Por porción base; suma INS por ingrediente, no por 100 g de receta",
+    "nutrition_per_serving": {
+      "kcal": 354.9,
+      "protein": 27.99,
+      "carbs": 43.875,
+      "fat": 10.07
+    },
+    "difficulty": "Fácil",
+    "recommended_goals": [
+      "grasa",
+      "musculo",
+      "mantener",
+      "salud",
+      "tonificar",
+      "rendimiento"
+    ]
+  },
+  {
+    "slug": "panqueques-de-camote-y-proteina",
+    "name": "Panqueques de camote y proteína",
+    "meal_types": [
+      "desayuno"
+    ],
+    "servings": 1,
+    "minutes": 30,
+    "ingredients": [
+      {
+        "source_code": "U3",
+        "grams": 120,
+        "name": "Camote amarillo sin cáscara",
+        "preparation_state": "Crudo; pesar solo la parte comestible antes de cocinar",
+        "kcal_per_100g": 95.0,
+        "kcal": 114.0
+      },
+      {
+        "source_code": "J4",
+        "grams": 50,
+        "name": "Huevo de gallina entero, crudo",
+        "preparation_state": "Crudo; pesar solo la parte comestible antes de cocinar",
+        "kcal_per_100g": 166.0,
+        "kcal": 83.0
+      },
+      {
+        "source_code": "ISO-WHEY-90",
+        "grams": 25,
+        "name": "Proteína aislada de suero de leche ISO WHEY 90",
+        "preparation_state": "Listo para consumir; pesar la cantidad indicada",
+        "kcal_per_100g": 370.0,
+        "kcal": 92.5
+      },
+      {
+        "source_code": "A7",
+        "grams": 30,
+        "name": "Avena, hojuela cruda",
+        "preparation_state": "Crudo; pesar solo la parte comestible antes de cocinar",
+        "kcal_per_100g": 333.0,
+        "kcal": 99.9
+      },
+      {
+        "source_code": "L20",
+        "grams": 2,
+        "name": "Canela, molida*",
+        "preparation_state": "Listo para consumir; pesar la cantidad indicada",
+        "kcal_per_100g": 261.0,
+        "kcal": 5.22
+      }
+    ],
+    "instructions": [
+      "Cocina el camote al vapor o sancochado hasta que esté blando y aplástalo.",
+      "Mezcla con el huevo, la avena, la proteína y la canela.",
+      "Cocina porciones en sartén antiadherente a fuego medio, 2 min por lado."
+    ],
+    "tags": [
+      "requiere_suplemento"
+    ],
+    "id": "8a96bf16-fa74-5665-ac8e-a75fb5f7dbc1",
+    "nutrition_basis": "Por porción base; suma INS por ingrediente, no por 100 g de receta",
+    "nutrition_per_serving": {
+      "kcal": 394.62,
+      "protein": 32.818,
+      "carbs": 54.463,
+      "fat": 7.114
+    },
+    "difficulty": "Media",
+    "recommended_goals": [
+      "grasa",
+      "musculo",
+      "mantener",
+      "salud",
+      "tonificar",
+      "rendimiento"
+    ]
+  },
+  {
+    "slug": "avena-horneada-proteica-de-manzana",
+    "name": "Avena horneada proteica de manzana",
+    "meal_types": [
+      "desayuno"
+    ],
+    "servings": 1,
+    "minutes": 35,
+    "ingredients": [
+      {
+        "source_code": "A7",
+        "grams": 50,
+        "name": "Avena, hojuela cruda",
+        "preparation_state": "Crudo; pesar solo la parte comestible antes de cocinar",
+        "kcal_per_100g": 333.0,
+        "kcal": 166.5
+      },
+      {
+        "source_code": "J4",
+        "grams": 50,
+        "name": "Huevo de gallina entero, crudo",
+        "preparation_state": "Crudo; pesar solo la parte comestible antes de cocinar",
+        "kcal_per_100g": 166.0,
+        "kcal": 83.0
+      },
+      {
+        "source_code": "G21",
+        "grams": 100,
+        "name": "Leche fresca de vaca, descremada***",
+        "preparation_state": "Listo para consumir; pesar la cantidad indicada",
+        "kcal_per_100g": 30.0,
+        "kcal": 30.0
+      },
+      {
+        "source_code": "ISO-WHEY-90",
+        "grams": 20,
+        "name": "Proteína aislada de suero de leche ISO WHEY 90",
+        "preparation_state": "Listo para consumir; pesar la cantidad indicada",
+        "kcal_per_100g": 370.0,
+        "kcal": 74.0
+      },
+      {
+        "source_code": "C42",
+        "grams": 120,
+        "name": "Manzana nacional",
+        "preparation_state": "Crudo; pesar solo la parte comestible antes de cocinar",
+        "kcal_per_100g": 50.0,
+        "kcal": 60.0
+      },
+      {
+        "source_code": "L20",
+        "grams": 2,
+        "name": "Canela, molida*",
+        "preparation_state": "Listo para consumir; pesar la cantidad indicada",
+        "kcal_per_100g": 261.0,
+        "kcal": 5.22
+      }
+    ],
+    "instructions": [
+      "Precalienta el horno a 180 °C.",
+      "Mezcla la avena, el huevo, la leche, la proteína, la canela y la mitad de la manzana picada.",
+      "Vierte en un molde pequeño, cubre con el resto de la manzana y hornea 25 min."
+    ],
+    "tags": [
+      "requiere_suplemento"
+    ],
+    "id": "cb9cacdd-772e-5b84-83b2-fca60fa07cd5",
+    "nutrition_basis": "Por porción base; suma INS por ingrediente, no por 100 g de receta",
+    "nutrition_per_serving": {
+      "kcal": 418.72,
+      "protein": 31.938,
+      "carbs": 63.008,
+      "fat": 7.974
+    },
+    "difficulty": "Media",
+    "recommended_goals": [
+      "grasa",
+      "musculo",
+      "mantener",
+      "salud",
+      "tonificar",
+      "rendimiento"
+    ]
+  },
+  {
+    "slug": "bowl-de-kiwicha-pop-yogur-proteico-y-fresa",
+    "name": "Bowl de kiwicha pop, yogur proteico y fresa",
+    "meal_types": [
+      "desayuno"
+    ],
+    "servings": 1,
+    "minutes": 5,
+    "ingredients": [
+      {
+        "source_code": "A98",
+        "grams": 30,
+        "name": "Kiwicha pop de Huánuco (listo para consumo)",
+        "preparation_state": "Listo para consumir; pesar la cantidad indicada",
+        "kcal_per_100g": 370.0,
+        "kcal": 111.0
+      },
+      {
+        "source_code": "G20",
+        "grams": 200,
+        "name": "Yogurt natural de leche descremada",
+        "preparation_state": "Listo para consumir; pesar la cantidad indicada",
+        "kcal_per_100g": 56.0,
+        "kcal": 112.0
+      },
+      {
+        "source_code": "ISO-WHEY-90",
+        "grams": 20,
+        "name": "Proteína aislada de suero de leche ISO WHEY 90",
+        "preparation_state": "Listo para consumir; pesar la cantidad indicada",
+        "kcal_per_100g": 370.0,
+        "kcal": 74.0
+      },
+      {
+        "source_code": "C18",
+        "grams": 100,
+        "name": "Fresa",
+        "preparation_state": "Crudo; pesar solo la parte comestible antes de cocinar",
+        "kcal_per_100g": 34.0,
+        "kcal": 34.0
+      }
+    ],
+    "instructions": [
+      "Mezcla el yogur con la proteína hasta que quede liso.",
+      "Sirve en un bowl y cubre con la kiwicha pop y la fresa picada.",
+      "Come al momento, para que la kiwicha quede crocante."
+    ],
+    "tags": [
+      "requiere_suplemento"
+    ],
+    "id": "23577ff0-f745-5eb7-b445-c8663736adcc",
+    "nutrition_basis": "Por porción base; suma INS por ingrediente, no por 100 g de receta",
+    "nutrition_per_serving": {
+      "kcal": 331.0,
+      "protein": 32.03,
+      "carbs": 45.59,
+      "fat": 4.11
+    },
+    "difficulty": "Fácil",
+    "recommended_goals": [
+      "grasa",
+      "musculo",
+      "mantener",
+      "salud",
+      "tonificar",
+      "rendimiento"
+    ]
+  },
+  {
+    "slug": "crepes-de-avena-y-proteina-con-platano",
+    "name": "Crepes de avena y proteína con plátano",
+    "meal_types": [
+      "desayuno"
+    ],
+    "servings": 1,
+    "minutes": 15,
+    "ingredients": [
+      {
+        "source_code": "A7",
+        "grams": 40,
+        "name": "Avena, hojuela cruda",
+        "preparation_state": "Crudo; pesar solo la parte comestible antes de cocinar",
+        "kcal_per_100g": 333.0,
+        "kcal": 133.2
+      },
+      {
+        "source_code": "J4",
+        "grams": 50,
+        "name": "Huevo de gallina entero, crudo",
+        "preparation_state": "Crudo; pesar solo la parte comestible antes de cocinar",
+        "kcal_per_100g": 166.0,
+        "kcal": 83.0
+      },
+      {
+        "source_code": "J2",
+        "grams": 60,
+        "name": "Huevo de gallina, clara de",
+        "preparation_state": "Crudo; pesar solo la parte comestible antes de cocinar",
+        "kcal_per_100g": 51.0,
+        "kcal": 30.6
+      },
+      {
+        "source_code": "ISO-WHEY-90",
+        "grams": 20,
+        "name": "Proteína aislada de suero de leche ISO WHEY 90",
+        "preparation_state": "Listo para consumir; pesar la cantidad indicada",
+        "kcal_per_100g": 370.0,
+        "kcal": 74.0
+      },
+      {
+        "source_code": "G21",
+        "grams": 60,
+        "name": "Leche fresca de vaca, descremada***",
+        "preparation_state": "Listo para consumir; pesar la cantidad indicada",
+        "kcal_per_100g": 30.0,
+        "kcal": 18.0
+      },
+      {
+        "source_code": "C71",
+        "grams": 100,
+        "name": "Plátano de seda",
+        "preparation_state": "Crudo; pesar solo la parte comestible antes de cocinar",
+        "kcal_per_100g": 74.0,
+        "kcal": 74.0
+      }
+    ],
+    "instructions": [
+      "Licúa la avena, el huevo, las claras, la leche y la proteína hasta obtener una mezcla líquida.",
+      "Cocina capas finas en sartén antiadherente a fuego medio, 1 min por lado.",
+      "Rellena con el plátano en rodajas."
+    ],
+    "tags": [
+      "requiere_suplemento"
+    ],
+    "id": "82aade7d-f758-5269-96b4-4fe16ad6a187",
+    "nutrition_basis": "Por porción base; suma INS por ingrediente, no por 100 g de receta",
+    "nutrition_per_serving": {
+      "kcal": 412.8,
+      "protein": 37.21,
+      "carbs": 56.09,
+      "fat": 7.81
     },
     "difficulty": "Fácil",
     "recommended_goals": [

@@ -61,7 +61,7 @@ CASE_SENSITIVE_SCOPES = (FLUTTER_ASSETS, 'lib/', 'META-INF/', 'AndroidManifest.x
 class Expectations:
     """Recuentos esperados del catálogo offline; los tests usan valores pequeños."""
 
-    recipe_images: int = 1200  # full originals, also decoded at thumbnail size
+    recipe_images: int = 1255  # full originals, also decoded at thumbnail size
     machine_videos: int = 6
     machine_thumbs: int = 6  # only the six real machine photographs are bundled
     ofl_files: tuple[str, ...] = ('OFL-Inter.txt', 'OFL-BigShoulders.txt')
