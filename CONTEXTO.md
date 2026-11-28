@@ -17,6 +17,8 @@ Parte de una **maqueta web** ya aprobada por la gerencia (`Maqueta MVP del appli
 
 ## 2. Estado actual
 
+24–28/11, consolidación y producción: todo el trabajo está en `main` en esta carpeta (se quitaron las carpetas de trabajo paralelas; las ramas se conservan). Batidos con proteína (55 recetas opt-in, 1255 en el catálogo, fotos propias), revisión de bugs y lentitud (Comidas, Recetario, Logros, Inicio, mala señal, historial), endurecimiento (`20261128300000`: RLS en todas las tablas con guarda global, check-in idempotente, avisos programados y republicados, eliminación de cuenta), atrás de Android vuelve a Inicio, la bienvenida no pide "Entrar" con sesión, panel admin con fechas de membresía correctas. Modo demo `portales_gym/test/demo/demo_main.dart` para revisar pantallas sin contraseña. Pasos para publicar en `docs/PRODUCCION.md`; borradores legales en `web/legal/`. Migraciones desde `20261123000100` aún sin aplicar en Supabase.
+
 23/11, Comidas más rápida: `weekly_nutrition_cache_valid` (4 búsquedas en vez de 28 al abrir) y `weekly_nutrition_version()` para invalidar semanas; la app muestra primero el plan guardado (`NutritionRepository.cachedPlan`) y refresca en segundo plano. Migración `20261123000300`, sin aplicar en Supabase.
 
 23/11, entrenamiento: récords solo con series de trabajo (calentamiento excluido, récords recalculados). Motor con tope de 4 días de fuerza para principiantes/retorno, segundo empuje para músculo intermedio, ejercicios según tiempo (5–8, máx. 24 series/día) e indicación de 150 min de cardio para grasa/salud. Migraciones `20261123000100` y `20261123000200`, aún sin aplicar en Supabase. Sin IA externa.
@@ -111,6 +113,9 @@ APP Portales Gym/                      ← repositorio Git (rama main)
 ├── CLAUDE.md                          ← reglas para Claude en este proyecto
 ├── ARQUITECTURA.md                    ← especificación completa (≈1 800 líneas; leer solo la sección que haga falta)
 ├── PLAN_IMPLEMENTACION_FASES.md       ← 10 fases con casillas [x]/[ ]; la Fase I registra todo lo hecho
+├── docs/PRODUCCION.md                 ← pasos para publicar (Supabase prod, firma, Play, legal)
+├── web/legal/                         ← borradores de privacidad y eliminación de cuenta (publicar en https)
+├── work/                              ← material de trabajo fuera de Git (fuentes de fotos, informes)
 ├── Maqueta MVP del applicativo/       ← REFERENCIA, no se modifica (ver 4.2)
 ├── deploy-….zip                       ← copia de despliegue de la maqueta (fuera de Git)
 ├── supabase/                          ← BACKEND: migraciones, semilla y pruebas RLS (ver 4.3)

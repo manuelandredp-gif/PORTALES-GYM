@@ -719,6 +719,15 @@ class _SubstitutesState extends State<_Substitutes> {
       for (final r in widget.recipes)
         if (!r.tags.contains('requiere_suplemento')) r,
     ];
+    if (widget.recipes.isEmpty) {
+      return const Padding(
+        padding: EdgeInsets.symmetric(vertical: 12),
+        child: Text(
+          'No hay otras recetas compatibles con tus preferencias y tu despensa. '
+          'Agrega alimentos en "Mis alimentos disponibles" para ver más opciones.',
+        ),
+      );
+    }
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [

@@ -645,3 +645,14 @@ Hecho en esta auditoría: [x] entitlements de push y `remote-notification` en iO
 - [x] Límites: 100 altas por hora por empleado, 120 consultas QR por minuto por IP y mensaje real del alta en el panel.
 - [ ] Aplicar en Supabase las migraciones desde `20261123000100` (`supabase db push`) y desplegar la función `alta-socio`.
 - [ ] Prueba con sesión iniciada en un teléfono real.
+
+### Preparación para producción — 28/11/2026
+
+- [x] Todo integrado en `main` (carpeta única); PATH de Flutter corregido; `dart format` en todo el código.
+- [x] Codex: velocidad de Comidas (2× al abrir), avisos por socio y Logros con caché; revisado y corregido (plan base, logros por antigüedad, regla de riesgo única, pruebas de comportamiento).
+- [x] Endurecimiento (`20261128300000`, `production_hardening_test.sql`): RLS en las tablas nuevas y guarda global para todas; selector de recetas interno; borrado en cascada; check-in idempotente; avisos programados >30 días y republicados; reprogramar exige membresía; eliminación borra el estado de logros. Push: reserva de 300 s y token por envío.
+- [x] App: atrás de Android vuelve a Inicio; la bienvenida no pide "Entrar" con sesión; mensaje sin alternativas; panel admin con fin de membresía recalculado, renovación sin cortar y horas locales.
+- [x] Modo demo (`test/demo/demo_main.dart`), guía `docs/PRODUCCION.md` y borradores legales `web/legal/`.
+- [ ] (tú) Decisiones, Supabase prod, keystore, páginas legales publicadas y Play Console (ver `docs/PRODUCCION.md`).
+- [ ] Push antes de activarse: 403 como reintento y borrar el token al cerrar sesión; pruebas con Deno.
+- [ ] QR de entrada rotativo; tarea que complete eliminaciones a medias; fotos desde Storage para bajar de 25 MB.

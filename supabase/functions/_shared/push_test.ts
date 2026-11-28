@@ -234,7 +234,7 @@ test('worker: envía, reintenta, retira UNREGISTERED, ignora acuses viejos y no 
   assert.equal(result.status, 200);
   assert.deepEqual({...result.body, prepared: undefined},
     {claimed: 6, sent: 1, retried: 2, failed: 1, unregistered: 1, stale: 1, prepared: undefined});
-  assert.deepEqual(log.slice(0, 3), ['token', 'prepare', 'claim:50:120']);
+  assert.deepEqual(log.slice(0, 3), ['token', 'prepare', 'claim:50:300']);
   assert.ok(log.includes('invalidate'));
   assert.equal(sent.length, 5);
   const byId = Object.fromEntries(acks.map((a) => [a[0], a.slice(1)]));

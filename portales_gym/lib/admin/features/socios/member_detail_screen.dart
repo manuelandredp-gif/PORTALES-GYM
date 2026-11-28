@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:intl/intl.dart';
 
 import '../operations/admin_operations_providers.dart';
 
@@ -11,11 +12,56 @@ class MemberDetailScreen extends ConsumerStatefulWidget {
 }
 
 class _MemberDetailScreenState extends ConsumerState<MemberDetailScreen> {
-  final _start = TextEditingController(
-    text: DateTime.now().toIso8601String().substring(0, 10),
-  );
+  final _start = TextEditingController(text: _iso(DateTime.now()));
   final _end = TextEditingController();
   String? _plan, _message;
+  int? _durationDays;
+  bool _startEdited = false;
+
+  /// Fecha AAAA-MM-DD sin hora: sumar días en UTC evita que el horario de
+  /// verano del navegador mueva el fin un día.
+  static String _iso(DateTime d) =>
+      DateTime.utc(d.year, d.month, d.day).toIso8601String().substring(0, 10);
+
+  static DateTime? _date(String text) {
+    final d = DateTime.tryParse(text.trim());
+    return d == null ? null : DateTime.utc(d.year, d.month, d.day);
+  }
+
+  void _recomputeEnd() {
+    final start = _date(_start.text);
+    if (start == null || _durationDays == null) return;
+    _end.text = _iso(start.add(Duration(days: _durationDays! - 1)));
+  }
+
+  /// Renovar sin cortar: si hay una membresía vigente, el inicio propuesto es
+  /// el día siguiente a su fin (solo si el personal no escribió otra fecha).
+  void _suggestRenewalStart() {
+    if (_startEdited) return;
+    final rows = ref
+        .read(
+          adminMemberRowsProvider((
+            table: 'memberships',
+            member: widget.memberId,
+          )),
+        )
+        .value;
+    final today = _date(_iso(DateTime.now()))!;
+    DateTime? currentEnd;
+    for (final row in rows ?? const <Map<String, dynamic>>[]) {
+      final end = _date('${row['ends_on']}');
+      if (['activa', 'por_vencer'].contains(row['status']) &&
+          end != null &&
+          !end.isBefore(today) &&
+          (currentEnd == null || end.isAfter(currentEnd))) {
+        currentEnd = end;
+      }
+    }
+    if (currentEnd != null) {
+      _start.text = _iso(currentEnd.add(const Duration(days: 1)));
+    }
+  }
+
   String _status = 'activa';
   bool _busy = false;
   @override
@@ -140,26 +186,23 @@ class _MemberDetailScreenState extends ConsumerState<MemberDetailScreen> {
                 onChanged: _busy
                     ? null
                     : (value) {
-                        setState(() => _plan = value);
                         final row = rows.firstWhere((r) => r['id'] == value);
-                        final start = DateTime.tryParse(_start.text);
-                        if (start != null) {
-                          _end.text = start
-                              .add(
-                                Duration(
-                                  days:
-                                      (row['duration_days'] as num).toInt() - 1,
-                                ),
-                              )
-                              .toIso8601String()
-                              .substring(0, 10);
-                        }
+                        setState(() {
+                          _plan = value;
+                          _durationDays = (row['duration_days'] as num).toInt();
+                          _suggestRenewalStart();
+                          _recomputeEnd();
+                        });
                       },
               ),
             ),
         TextField(
           controller: _start,
           decoration: const InputDecoration(labelText: 'Inicio (AAAA-MM-DD)'),
+          onChanged: (_) => setState(() {
+            _startEdited = true;
+            _recomputeEnd();
+          }),
         ),
         TextField(
           controller: _end,
@@ -206,7 +249,12 @@ class _MemberDetailScreenState extends ConsumerState<MemberDetailScreen> {
                   if (rows.isEmpty) const Text('Sin entradas registradas.'),
                   for (final row in rows)
                     ListTile(
-                      title: Text(row['checked_in_at']),
+                      // Hora local de recepción, no la marca UTC del servidor.
+                      title: Text(
+                        DateFormat('dd/MM/yyyy HH:mm').format(
+                          DateTime.parse('${row['checked_in_at']}').toLocal(),
+                        ),
+                      ),
                       subtitle: Text(row['method']),
                     ),
                 ],

@@ -61,6 +61,12 @@ begin
  if not exists(select 1 from personal_records where member_id=auth.uid() and exercise_id=exercise and weight_kg=12.5) then
    raise exception 'No se calculó el récord';end if;
  perform check_in(auth.uid(),'test-a');
+ -- Un reintento inmediato (red lenta) devuelve la misma entrada, sin duplicarla.
+ perform check_in(auth.uid(),'test-a');
+ if (select count(*) from check_ins where member_id=auth.uid())<>1 then raise exception 'El reintento duplicó la entrada';end if;
+ reset role;
+ update check_ins set checked_in_at=checked_in_at-interval '30 minutes' where member_id=auth.uid();
+ set local role authenticated;
  begin perform check_in(auth.uid(),'test-a');raise exception 'Entrada duplicada en menos de 3 h';
  exception when invalid_parameter_value then null;end;
  begin perform check_in(auth.uid(),'test-b');raise exception 'Entrada a gym ajeno';

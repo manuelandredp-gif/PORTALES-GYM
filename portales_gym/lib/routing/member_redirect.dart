@@ -23,7 +23,10 @@ String? memberRedirect({
   required MemberContext? member,
   required DateTime today,
 }) {
-  if (path == '/' ||
+  // Con sesión iniciada, la bienvenida no pide tocar "Entrar" cada vez: pasa
+  // directo a Inicio o al paso pendiente (cargando, consentimiento, etc.).
+  final welcomeWithSession = path == '/' && connected && signedIn;
+  if ((path == '/' && !welcomeWithSession) ||
       path == '/licencias' ||
       path == '/informacion' ||
       path == '/recuperar' ||
@@ -52,6 +55,7 @@ String? memberRedirect({
     return path == '/onboarding' ? null : '/onboarding';
   }
   if (const [
+    '/',
     '/login',
     '/cargando',
     '/consentimiento',

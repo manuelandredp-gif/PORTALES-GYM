@@ -4,7 +4,9 @@
 import {buildFcmMessage, parseClaim, type SendOutcome} from './fcm_send.ts';
 
 export const WORKER_BATCH = 50;
-export const LEASE_SECONDS = 120;
+// 300 s: 50 envíos de 5 en 5, con 10 s de espera cada uno, caben con margen;
+// con 120 s una reserva podía vencer antes de enviar y otra corrida repetirlo.
+export const LEASE_SECONDS = 300;
 const CONCURRENCY = 5;
 
 export type AckOutcome = 'sent' | 'retry' | 'invalid_token' | 'failed';
@@ -27,9 +29,9 @@ const unavailable: WorkerResult = {status: 503, body: {error: 'Notificaciones no
 
 export async function runPushWorker(ports: WorkerPorts): Promise<WorkerResult> {
   if (!ports.configured) return unavailable;
-  let accessToken: string;
+  // Sin token no hay envío posible: se comprueba antes de reservar entregas.
   try {
-    accessToken = await ports.accessToken();
+    await ports.accessToken();
   } catch {
     return unavailable;
   }
@@ -58,7 +60,9 @@ export async function runPushWorker(ports: WorkerPorts): Promise<WorkerResult> {
     }
     let result: SendOutcome;
     try {
-      result = await ports.send(buildFcmMessage(claim), accessToken);
+      // El token se pide en cada envío (viene de caché): uno renovado tras un 401
+      // o al vencer a mitad del lote se usa de inmediato.
+      result = await ports.send(buildFcmMessage(claim), await ports.accessToken());
     } catch {
       result = {outcome: 'retry', error: 'network'};
     }

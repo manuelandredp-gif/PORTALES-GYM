@@ -23,19 +23,27 @@ class MemberShell extends ConsumerWidget {
         ownAppBar ||
         index == MemberBranch.comidas ||
         index == MemberBranch.inicio;
-    return GymBackdrop(
-      image: index == MemberBranch.entreno
-          ? GymImages.athlete(ref.watch(memberContextProvider).value?.sex)
-          : GymImages.background,
-      child: Scaffold(
-        backgroundColor: Colors.transparent,
-        appBar: noAppBar ? null : const MemberToolbar(),
-        body: SafeArea(
-          top: noAppBar && !ownAppBar,
-          bottom: false,
-          child: navigation,
+    // En Android, "atrás" desde otra pestaña vuelve a Inicio; solo desde Inicio
+    // sale de la app (antes cerraba la app desde Comidas, Perfil, etc.).
+    return PopScope(
+      canPop: index == MemberBranch.inicio,
+      onPopInvokedWithResult: (didPop, _) {
+        if (!didPop) navigation.goBranch(MemberBranch.inicio);
+      },
+      child: GymBackdrop(
+        image: index == MemberBranch.entreno
+            ? GymImages.athlete(ref.watch(memberContextProvider).value?.sex)
+            : GymImages.background,
+        child: Scaffold(
+          backgroundColor: Colors.transparent,
+          appBar: noAppBar ? null : const MemberToolbar(),
+          body: SafeArea(
+            top: noAppBar && !ownAppBar,
+            bottom: false,
+            child: navigation,
+          ),
+          bottomNavigationBar: MemberNavigation(navigation: navigation),
         ),
-        bottomNavigationBar: MemberNavigation(navigation: navigation),
       ),
     );
   }
@@ -60,6 +68,9 @@ class MemberNavigation extends StatelessWidget {
       IconData selectedIcon,
       String label,
     ) => Expanded(
+      // Con letra grande solo la pestaña activa muestra su nombre: le damos el
+      // triple de ancho para que no se corte ("Log…", "Entr…").
+      flex: compact && navigation.currentIndex == branch ? 3 : 1,
       child: MemberNavItem(
         icon: icon,
         selectedIcon: selectedIcon,
