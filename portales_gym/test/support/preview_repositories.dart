@@ -3,6 +3,7 @@ import 'package:portales_gym/core/models/nutrition.dart';
 import 'package:portales_gym/core/models/training.dart';
 import 'package:portales_gym/core/repositories/nutrition_repository.dart';
 import 'package:portales_gym/core/repositories/training_repository.dart';
+import 'package:portales_gym/socio/features/nutrition/nutrition_controller.dart';
 
 /// Datos de escenario solo para revisar diseño, nunca se incluyen en la app.
 const previewRoutine = TrainingRoutine(
@@ -108,6 +109,8 @@ class PreviewNutritionRepository implements NutritionRepository {
   @override
   Future<NutritionPlan?> cachedPlan() async => null;
   @override
+  Future<List<Recipe>?> cachedCatalog() async => null;
+  @override
   Future<Result<void>> generatePlan() async => const Exito(null);
   @override
   Future<Result<List<Recipe>>> recommendations(String mealType) async =>
@@ -119,4 +122,12 @@ class PreviewNutritionRepository implements NutritionRepository {
   @override
   Future<Result<void>> substitute(String mealId, String recipeId) async =>
       const Exito(null);
+}
+
+/// Catálogo fijo para pruebas de pantallas que leen recipeCatalogProvider.
+class FixedRecipeCatalog extends RecipeCatalogController {
+  FixedRecipeCatalog(this.recipes);
+  final List<Recipe> recipes;
+  @override
+  Future<List<Recipe>> build() async => recipes;
 }

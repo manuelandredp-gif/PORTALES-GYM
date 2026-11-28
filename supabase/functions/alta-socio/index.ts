@@ -22,7 +22,8 @@ Deno.serve(async (req: Request)=>{
  // reservar para proteger también intentos que fallen en Auth.
  const limitError=()=>response(429,{error:'Demasiadas solicitudes. Espera antes de volver a intentar.'});
  const {error:staffLimitError}=await admin.rpc('consume_rate_limit',{
-   p_key:`alta-socio:staff:${actor}`,p_window_seconds:3600,p_limit:20,
+   // 100 por hora: el día de inscripciones la recepción registra muchos socios seguidos.
+   p_key:`alta-socio:staff:${actor}`,p_window_seconds:3600,p_limit:100,
  });
  if(staffLimitError)return staffLimitError.code==='PGRL1'?limitError():response(503,{error:'No se pudo comprobar el límite de solicitudes'});
  if(email.length>254)return response(400,{error:'Datos inválidos'});

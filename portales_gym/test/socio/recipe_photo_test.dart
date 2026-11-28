@@ -19,6 +19,8 @@ import 'package:portales_gym/socio/features/nutrition/recipe_photo.dart';
 import 'package:portales_gym/socio/features/nutrition/recipe_photo_catalog.dart';
 import 'package:portales_gym/socio/features/nutrition/nutrition_screen.dart';
 
+import '../support/preview_repositories.dart';
+
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
   setUpAll(loadPreviewFonts);
@@ -229,7 +231,9 @@ void main() {
       await tester.pumpWidget(
         ProviderScope(
           overrides: [
-            recipeCatalogProvider.overrideWith((_) async => catalog),
+            recipeCatalogProvider.overrideWith(
+              () => FixedRecipeCatalog(catalog),
+            ),
             identidadSesionProvider.overrideWith((_) async* {
               yield 'preview-user';
             }),

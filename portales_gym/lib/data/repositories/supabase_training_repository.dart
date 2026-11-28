@@ -14,12 +14,16 @@ class SupabaseTrainingRepository implements TrainingRepository {
     this.client,
     this.database, {
     this.requestTimeout = const Duration(seconds: 12),
+    this.savedDataTimeout = const Duration(seconds: 4),
     this.gymId,
     this.isCurrent,
   });
   final SupabaseClient client;
   final LocalDatabase database;
   final Duration requestTimeout;
+
+  /// Espera máxima cuando ya hay datos guardados que mostrar.
+  final Duration savedDataTimeout;
   final String? gymId;
   final bool Function()? isCurrent;
   Future<void>? _syncing;
@@ -27,18 +31,21 @@ class SupabaseTrainingRepository implements TrainingRepository {
       isCurrent?.call() == false ? '' : client.auth.currentUser?.id ?? '';
   String _scope(String uid) => gymId == null ? uid : '$uid:$gymId';
 
-  Failure _remoteFailure(PostgrestException error) => switch (error.code) {
-    '42501' ||
-    'PGRST301' ||
-    'PGRST302' ||
-    'PGRST303' => const SesionNecesaria(),
-    'PGRST202' || 'PGRST205' => const DatosInvalidos(
-      'El servicio de entrenamiento todavía no está habilitado en tu gimnasio.',
-    ),
-    _ => const DatosInvalidos(
-      'No se pudo consultar tu entrenamiento. Inténtalo de nuevo.',
-    ),
-  };
+  Failure _remoteFailure(PostgrestException error) =>
+      MembresiaNoVigente.matches(error.code, error.message)
+      ? const MembresiaNoVigente()
+      : switch (error.code) {
+          '42501' ||
+          'PGRST301' ||
+          'PGRST302' ||
+          'PGRST303' => const SesionNecesaria(),
+          'PGRST202' || 'PGRST205' => const DatosInvalidos(
+            'El servicio de entrenamiento todavía no está habilitado en tu gimnasio.',
+          ),
+          _ => const DatosInvalidos(
+            'No se pudo consultar tu entrenamiento. Inténtalo de nuevo.',
+          ),
+        };
 
   Future<void> _cache(
     String uid,
@@ -78,10 +85,14 @@ class SupabaseTrainingRepository implements TrainingRepository {
   Future<Result<TrainingRoutine?>> loadRoutine() async {
     final uid = _uid;
     if (uid.isEmpty) return const Fallo(SesionNecesaria());
+    // Con una rutina guardada no se hace esperar 12 s a quien tiene mala señal.
+    final saved = await database
+        .read(_scope(uid), 'routine')
+        .then((v) => v != null, onError: (_) => false);
     try {
       final value = await client
           .rpc('get_my_routine', params: {'p_member': uid})
-          .timeout(requestTimeout);
+          .timeout(saved ? savedDataTimeout : requestTimeout);
       final row = value == null
           ? null
           : Map<String, dynamic>.from(value as Map);
@@ -218,24 +229,33 @@ class SupabaseTrainingRepository implements TrainingRepository {
   }
 
   Future<void> _drain(String uid) async {
+    final rejected = <String>{};
     try {
       while (_uid == uid) {
-        var found = false;
+        var progressed = false;
         for (final scope in [_scope(uid), if (gymId != null) uid]) {
           final items = (await database.pending(scope))
               .where((x) => x.kind == 'workout')
               .toList();
-          found |= items.isNotEmpty;
           for (final item in items) {
             if (_uid != uid) return;
-            await client
-                .rpc('save_workout', params: item.payload)
-                .timeout(requestTimeout);
+            if (rejected.contains('$scope/${item.id}')) continue;
+            try {
+              await client
+                  .rpc('save_workout', params: item.payload)
+                  .timeout(requestTimeout);
+            } on PostgrestException {
+              rejected.add('$scope/${item.id}');
+              // Rechazado por el servidor: queda guardado para reintentar,
+              // pero no bloquea a los entrenamientos que vienen detrás.
+              continue;
+            }
             if (_uid != uid) return;
             await database.acknowledge(scope, item.id, expected: item.payload);
+            progressed = true;
           }
         }
-        if (!found) return;
+        if (!progressed) return;
       }
     } catch (_) {
       /* La escritura permanece en disco para reintentar. */
@@ -286,8 +306,13 @@ class SupabaseTrainingRepository implements TrainingRepository {
     try {
       // This RPC deliberately returns only the signed-in member's sessions and
       // sets. It contains no progress photos or onboarding/health data.
+      // Solo los últimos 90 días: el historial completo crece sin límite.
+      final from = DateTime.now().subtract(const Duration(days: 90));
       final value = await client
-          .rpc('my_training_history')
+          .rpc(
+            'my_training_history',
+            params: {'p_from': from.toIso8601String().substring(0, 10)},
+          )
           .timeout(requestTimeout);
       if (_uid != uid) return const Fallo(SesionNecesaria());
       final rows = (value as List)

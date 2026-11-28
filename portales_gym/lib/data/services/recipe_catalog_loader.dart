@@ -6,7 +6,9 @@ class RecipeCatalogLoader {
   const RecipeCatalogLoader({
     required this.fetch,
     required this.isCurrentSession,
+    this.pageSize = 50,
   });
+  final int pageSize;
   final Future<RecipeCatalogBatch> Function(int page) fetch;
   final bool Function() isCurrentSession;
 
@@ -17,7 +19,7 @@ class RecipeCatalogLoader {
       throw const FormatException('Unsupported catalog size');
     }
     final rows = [...first.rows];
-    final pages = (first.total + 49) ~/ 50;
+    final pages = (first.total + pageSize - 1) ~/ pageSize;
     for (var start = 1; start < pages; start += 4) {
       if (!isCurrentSession()) throw StateError('Session changed');
       final end = (start + 4).clamp(start, pages);

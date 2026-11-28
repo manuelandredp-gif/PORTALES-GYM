@@ -1,6 +1,7 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 
+import '../../../../data/providers.dart';
 import 'home_feature_card.dart';
 
 const _defaultOrder = [
@@ -32,6 +33,8 @@ List<HomeDestination> orderedHomeDestinations(Iterable<String> saved) {
 }
 
 final homeDashboardOrderProvider = FutureProvider<List<String>>((ref) async {
+  // Otra cuenta en el mismo teléfono tiene su propio orden.
+  await ref.watch(identidadSesionProvider.future);
   try {
     final value = await Supabase.instance.client.rpc(
       'my_dashboard_preferences',

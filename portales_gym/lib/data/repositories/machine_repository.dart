@@ -70,6 +70,9 @@ class MachineRepository {
           ? Result.ok()
           : const Fallo(SesionNecesaria());
     } on PostgrestException catch (e) {
+      if (MembresiaNoVigente.matches(e.code, e.message)) {
+        return const Fallo(MembresiaNoVigente());
+      }
       return Fallo(
         DatosInvalidos(
           e.code == '22023'

@@ -431,7 +431,7 @@ class _WorkoutHistorySummary extends StatelessWidget {
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Text(
-            'Resumen del periodo',
+            'Últimos 90 días',
             style: Theme.of(context).textTheme.titleSmall,
           ),
           const SizedBox(height: 4),

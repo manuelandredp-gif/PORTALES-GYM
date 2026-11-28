@@ -220,6 +220,31 @@ void main() {
       await tester.pumpWidget(const SizedBox.shrink());
     },
   );
+  testWidgets('una sesión terminada antes permite comenzar otra', (
+    tester,
+  ) async {
+    final repository = _Repository()
+      ..workout = WorkoutLog(
+        id: 'semana-pasada',
+        dayId: 'day',
+        startedAt: DateTime.utc(2026, 11, 20),
+        finishedAt: DateTime.utc(2026, 11, 20, 1),
+        sets: const [],
+      );
+    await _mount(tester, repository);
+    final start = find.text('Comenzar otra sesión');
+    await tester.scrollUntilVisible(
+      start,
+      200,
+      scrollable: find.byType(Scrollable).first,
+    );
+    await tester.tap(start);
+    await tester.pumpAndSettle();
+    expect(repository.workout!.id, isNot('semana-pasada'));
+    expect(repository.workout!.finishedAt, isNull);
+    expect(find.text('Guardar serie'), findsOneWidget);
+    await tester.pumpWidget(const SizedBox.shrink());
+  });
   testWidgets(
     'load failure blocks writes; retry restores the existing session',
     (tester) async {

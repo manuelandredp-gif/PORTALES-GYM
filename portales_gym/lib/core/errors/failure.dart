@@ -48,6 +48,18 @@ class DemasiadosIntentos extends Failure {
     : super('Demasiados intentos. Espera un momento e inténtalo de nuevo.');
 }
 
+/// El servidor rechazó la operación porque la membresía venció o no empezó.
+class MembresiaNoVigente extends Failure {
+  const MembresiaNoVigente()
+    : super(
+        'Tu membresía no está vigente. Acércate a recepción para renovarla.',
+      );
+
+  /// El servidor responde 42501 «Membresía no vigente» (require_active_member).
+  static bool matches(String? code, String? message) =>
+      code == '42501' && (message ?? '').contains('Membresía no vigente');
+}
+
 /// Límite del servidor al consultar códigos QR públicos.
 class LimiteDeConsultasAlcanzado extends Failure {
   const LimiteDeConsultasAlcanzado()

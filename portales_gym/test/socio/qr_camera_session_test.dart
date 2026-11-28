@@ -14,6 +14,12 @@ void main() {
     expect(firstGymQr(['PORTALES-003', 'PORTALES-004']), '/m/PORTALES-003');
   });
 
+  test('el texto impreso de la entrada abre el registro de asistencia', () {
+    expect(qrLocation('ENTRADA-portales'), '/entrada/portales');
+    expect(qrLocation(' entrada-Portales '), '/entrada/portales');
+    expect(qrLocation('PORTALES-001'), '/m/PORTALES-001');
+  });
+
   test(
     'backgrounding during startup stops after permission completes',
     () async {

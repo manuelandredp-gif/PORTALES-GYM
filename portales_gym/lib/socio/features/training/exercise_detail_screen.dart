@@ -104,6 +104,14 @@ class _ExerciseDetailContentState
     });
   }
 
+  Future<void> _startNew() => _save(
+    WorkoutLog(
+      id: const Uuid().v4(),
+      dayId: widget.dayId,
+      startedAt: ref.read(clockProvider).now(),
+    ),
+  );
+
   Future<void> _save(WorkoutLog next) async {
     final result = await ref.read(trainingRepositoryProvider).saveWorkout(next);
     if (!mounted) return;
@@ -555,7 +563,7 @@ class _ExerciseDetailContentState
                               ),
                             ),
                           ),
-                        ] else
+                        ] else ...[
                           MobileFeaturePanel(
                             calm: true,
                             child: Row(
@@ -577,6 +585,17 @@ class _ExerciseDetailContentState
                               ],
                             ),
                           ),
+                          // La sesión guardada puede ser de otro día: permite
+                          // empezar una nueva, como en la pantalla de sesión.
+                          if (canRecord) ...[
+                            const SizedBox(height: 12),
+                            FilledButton.icon(
+                              onPressed: _busy ? null : _startNew,
+                              icon: const Icon(Icons.replay),
+                              label: const Text('Comenzar otra sesión'),
+                            ),
+                          ],
+                        ],
 
                         // Logged sets for this exercise
                         if (mySets.isNotEmpty) ...[

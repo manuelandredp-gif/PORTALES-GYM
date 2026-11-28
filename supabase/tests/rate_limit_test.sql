@@ -8,7 +8,7 @@ select "is"((select relrowsecurity from pg_class where oid='public.rate_limit_co
 select "is"(has_table_privilege('anon','public.rate_limit_counters','select'),false,'Anon no lee contadores');
 select set_config('request.jwt.claim.sub','',true),set_config('request.jwt.claims','{}',true),set_config('request.headers','{"cf-connecting-ip":"198.51.100.10"}',true);
 do $$ begin
-  for i in 1..30 loop perform * from machine_by_qr('RATE-LIMIT-QR'); end loop;
+  for i in 1..120 loop perform * from machine_by_qr('RATE-LIMIT-QR'); end loop;
 end $$;
 select throws_ok($stmt$select * from machine_by_qr('RATE-LIMIT-QR')$stmt$,'PGRL1','Demasiadas solicitudes','Anon supera el límite por IP');
 select set_config('request.headers','{"x-forwarded-for":"198.51.100.11, 10.0.0.1"}',true);

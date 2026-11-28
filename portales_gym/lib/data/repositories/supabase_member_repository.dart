@@ -27,9 +27,14 @@ class SupabaseMemberRepository implements MemberRepository {
   Future<Result<MemberContext>> loadContext() async {
     final uid = _uid;
     if (uid.isEmpty) return const Fallo(SesionNecesaria());
+    // Con datos guardados, la pantalla de carga no espera 8 s con mala señal;
+    // el servidor sigue validando la membresía en cada operación.
+    final saved = await database
+        .read(uid, 'context')
+        .then((v) => v != null, onError: (_) => false);
     try {
       final context = await _fetchContext(uid)
-          .timeout(const Duration(seconds: 8));
+          .timeout(Duration(seconds: saved ? 3 : 8));
       if (_uid != uid) return const Fallo(SesionNecesaria());
       if (!context.onboardingDone) {
         final previous = await database.read(uid, 'context');
@@ -238,12 +243,18 @@ class SupabaseMemberRepository implements MemberRepository {
           .timeout(const Duration(seconds: 15));
       return _uid == uid ? Result.ok() : const Fallo(SesionNecesaria());
     } on PostgrestException catch (error) {
+      if (MembresiaNoVigente.matches(error.code, error.message)) {
+        return const Fallo(MembresiaNoVigente());
+      }
       return Fallo(
         DatosInvalidos(
           error.code == 'PGRST202'
               ? 'Este servicio todavía no está habilitado en tu gimnasio. Contacta con la administración.'
               : error.code == '42501'
               ? 'No tienes permiso para esta operación.'
+              // Los 22023 del servidor ya dicen qué corregir.
+              : error.code == '22023' && error.message.isNotEmpty
+              ? error.message
               : 'No se pudo guardar. Revisa los datos o inténtalo de nuevo.',
         ),
       );

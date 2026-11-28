@@ -353,6 +353,61 @@ void main() {
     expect(await db.pending('member-a'), isEmpty);
   });
 
+  test(
+    'con rutina guardada y mala señal no espera el tiempo completo',
+    () async {
+      await db.write('member-a', 'routine', _routine);
+      handle = (_) =>
+          Completer<http.Response>().future; // el servidor no responde
+      final repo = SupabaseTrainingRepository(
+        client,
+        db,
+        savedDataTimeout: const Duration(milliseconds: 50),
+      );
+      final watch = Stopwatch()..start();
+      final result = await repo.loadRoutine();
+      expect(result.valorOnull?.title, 'Mi rutina privada');
+      expect(watch.elapsed, lessThan(const Duration(seconds: 2)));
+    },
+  );
+
+  test('un entrenamiento rechazado no bloquea a los siguientes', () async {
+    await db.enqueue('member-a', 'session-a', 'workout', {
+      'p_member': 'member-a',
+      'p_session': {'id': 'session-a'},
+    });
+    await db.enqueue('member-a', 'session-b', 'workout', {
+      'p_member': 'member-a',
+      'p_session': {'id': 'session-b'},
+    });
+    final sent = <String>[];
+    handle = (request) async {
+      final id =
+          ((jsonDecode(request.body) as Map)['p_session'] as Map)['id']
+              as String;
+      sent.add(id);
+      return id == 'session-a'
+          ? _response({
+              'code': '22023',
+              'message': 'Hora de inicio inválida',
+            }, status: 400)
+          : _response(null);
+    };
+    final repo = SupabaseTrainingRepository(client, db);
+    await repo.synchronize();
+    expect(sent, ['session-a', 'session-b']);
+    expect((await db.pending('member-a')).map((x) => x.id), ['session-a']);
+  });
+
+  test('membresía vencida muestra su propio mensaje', () async {
+    handle = (_) async => _response({
+      'code': '42501',
+      'message': 'Membresía no vigente',
+    }, status: 403);
+    final result = await SupabaseTrainingRepository(client, db).loadRoutine();
+    expect(result.falloOnull, isA<MembresiaNoVigente>());
+  });
+
   test('failed synchronization preserves queued workout for retry', () async {
     await db.enqueue('member-a', 'session-a', 'workout', {
       'p_member': 'member-a',

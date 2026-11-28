@@ -10,6 +10,9 @@ abstract interface class NutritionRepository {
   Future<Result<void>> generatePlan();
   Future<Result<List<Recipe>>> recommendations(String mealType);
   Future<Result<List<Recipe>>> catalog();
+
+  /// Último catálogo guardado en el teléfono, sin usar la red; null si no hay.
+  Future<List<Recipe>?> cachedCatalog();
   Future<Result<Recipe>> recipe(String id);
   Future<Result<void>> substitute(String mealId, String recipeId);
 }

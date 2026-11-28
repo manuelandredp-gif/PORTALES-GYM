@@ -31,6 +31,24 @@ void main() {
     },
   );
 
+  test('con páginas de 500, 1255 recetas llegan en 3 consultas', () async {
+    final requested = <int>[];
+    final loader = RecipeCatalogLoader(
+      pageSize: 500,
+      isCurrentSession: () => true,
+      fetch: (page) async {
+        requested.add(page);
+        final count = page == 2 ? 255 : 500;
+        return (
+          total: 1255,
+          rows: List.generate(count, (i) => {'id': '${page * 500 + i}'}),
+        );
+      },
+    );
+    expect((await loader.load()).length, 1255);
+    expect(requested, [0, 1, 2]);
+  });
+
   test('Session change stops reads and rejects stale results', () async {
     var current = true;
     var calls = 0;

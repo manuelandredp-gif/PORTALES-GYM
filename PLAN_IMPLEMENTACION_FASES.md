@@ -629,3 +629,19 @@ Hecho en esta auditoría: [x] entitlements de push y `remote-notification` en iO
 - [x] Benchmark en PGlite contra main, misma corrida: quinua 12→4, pollo 10→6 (omnívoro 3 días), 7/7 cenas ligeras, más proteínas distintas; armado de la semana más rápido en los 5 perfiles (p. ej. 17,7→7,7 s).
 - [ ] Error medio de macros: 4 de 5 perfiles dentro del +10 % frente a main; alergia maní+leche queda en 15,6 % frente a 12,7 % (catálogo muy restringido). Validar con nutricionista.
 - [ ] Ejecutar `scripts/verificar.ps1` y aplicar las migraciones en Supabase.
+
+### Batidos con proteína — 24–25/11/2026
+
+- [x] 55 recetas con proteína en polvo (whey ISO 90 y soya INS) leídas de `docs/recetas_batidos_proteina.md`: 18 reemplazan almuerzo o cena, 12 snacks, 15 postres y 10 desayunos (`20261124000100`). Catálogo: 1255 recetas.
+- [x] Solo se eligen a mano: el plan base y la semana automática no ponen suplementos; máximo un batido de reemplazo por día; alergias, dieta y despensa siguen filtrando (prueba `protein_shake_replacements_test.sql`, 8 mutaciones detectadas).
+- [x] 55 fotos originales con sus miniaturas y registro en `RECURSOS_FOTOGRAFICOS_RECETAS.json`.
+- [ ] Regenerar 4 fotos: 13 (falta almendra), 18 (falta maní), 48 (3 galletas) y 34 (linaza).
+- [ ] Revisión de la ficha por nutricionista.
+
+### Revisión de bugs y lentitud — 27–28/11/2026
+
+- [x] Bugs con prueba (`20261127000100`, `20261128200000`, `review_fixes_test.sql`, `retention_and_qr_test.sql`): la despensa ya no esconde la rutina; renovar antes de vencer no corta el acceso; reprogramar para hoy funciona de noche; el peso se guarda aunque el plan no se rehaga; no se sugieren suplementos; "Mis récords" muestra el ejercicio; riesgo de socios nuevos; QR únicos por gimnasio; texto `ENTRADA-<slug>`; "Comenzar otra sesión" en el detalle del ejercicio; mensajes de membresía vencida; un entrenamiento rechazado no bloquea la cola; orden de Inicio por cuenta.
+- [x] Lentitud: alternativas de comida de 12 en 12; repositorios que no recargan todas las pestañas; zonas horarias una vez; Recetario con lo guardado primero y 3 consultas en vez de 26; con datos guardados se esperan 3–4 s en vez de 8–12; historial de 90 días.
+- [x] Límites: 100 altas por hora por empleado, 120 consultas QR por minuto por IP y mensaje real del alta en el panel.
+- [ ] Aplicar en Supabase las migraciones desde `20261123000100` (`supabase db push`) y desplegar la función `alta-socio`.
+- [ ] Prueba con sesión iniciada en un teléfono real.

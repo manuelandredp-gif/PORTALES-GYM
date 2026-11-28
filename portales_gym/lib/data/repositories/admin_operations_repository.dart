@@ -127,6 +127,17 @@ class AdminOperationsRepository {
       return response.status == 200
           ? Result.ok()
           : const Fallo(DatosInvalidos('No se pudo crear el socio.'));
+    } on FunctionException catch (error) {
+      // La función responde en español qué pasó (límite, datos, permisos).
+      final details = error.details;
+      final message = details is Map ? details['error'] : null;
+      return Fallo(
+        DatosInvalidos(
+          message is String && message.isNotEmpty
+              ? message
+              : 'No se pudo crear el socio.',
+        ),
+      );
     } catch (_) {
       return const Fallo(
         DatosInvalidos(

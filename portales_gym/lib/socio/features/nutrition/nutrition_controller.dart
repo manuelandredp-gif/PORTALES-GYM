@@ -109,12 +109,36 @@ final nutritionControllerProvider =
       NutritionController.new,
       retry: (_, _) => null,
     );
-final recipeCatalogProvider = FutureProvider<List<Recipe>>((ref) async {
-  ref.watch(identidadSesionProvider);
-  final result = await ref.watch(nutritionRepositoryProvider).catalog();
-  if (result.falloOnull != null) throw result.falloOnull!;
-  return result.valorOnull!;
-}, retry: (_, _) => null);
+
+/// El recetario abre con el catálogo guardado y lo actualiza por detrás; si
+/// no hay nada guardado, espera al servidor.
+class RecipeCatalogController extends AsyncNotifier<List<Recipe>> {
+  @override
+  Future<List<Recipe>> build() async {
+    await ref.watch(identidadSesionProvider.future);
+    final repository = ref.watch(nutritionRepositoryProvider);
+    final cached = await repository.cachedCatalog();
+    if (cached != null && cached.isNotEmpty) {
+      unawaited(Future(_refresh));
+      return cached;
+    }
+    final result = await repository.catalog();
+    if (result.falloOnull != null) throw result.falloOnull!;
+    return result.valorOnull!;
+  }
+
+  Future<void> _refresh() async {
+    final result = await ref.read(nutritionRepositoryProvider).catalog();
+    if (!ref.mounted || !result.esExito) return;
+    state = AsyncData(result.valorOnull!);
+  }
+}
+
+final recipeCatalogProvider =
+    AsyncNotifierProvider<RecipeCatalogController, List<Recipe>>(
+      RecipeCatalogController.new,
+      retry: (_, _) => null,
+    );
 final recipeSearchIndexProvider = Provider<AsyncValue<RecipeSearchIndex>>(
   (ref) => ref.watch(recipeCatalogProvider).whenData(RecipeSearchIndex.new),
 );

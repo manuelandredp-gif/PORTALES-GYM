@@ -147,17 +147,39 @@ class SupabaseNutritionRepository
   }
 
   @override
+  Future<List<Recipe>?> cachedCatalog() async {
+    final uid = _uid;
+    if (uid.isEmpty) return null;
+    try {
+      final cached = await database.read(_scopeFor(uid), 'recipe_catalog');
+      if (_uid != uid || cached == null) return null;
+      final rows = (cached['rows'] as List)
+          .map((e) => Map<String, dynamic>.from(e as Map))
+          .toList();
+      if (gymId != null &&
+          rows.any((r) => r['gym_id'] != null && r['gym_id'] != gymId)) {
+        return null;
+      }
+      return rows.map(Recipe.fromJson).toList();
+    } catch (_) {
+      return null;
+    }
+  }
+
+  @override
   Future<Result<List<Recipe>>> catalog() async {
     final uid = _uid;
     if (uid.isEmpty) return const Fallo(SesionNecesaria());
     try {
       final rows = await RecipeCatalogLoader(
+        // Páginas grandes: 3 consultas en paralelo en vez de 26 en 7 tandas.
+        pageSize: 500,
         isCurrentSession: () => _uid == uid,
         fetch: (page) async {
           final payload = await client
               .rpc(
                 'recipe_catalog_page',
-                params: {'p_page': page, 'p_size': 50},
+                params: {'p_page': page, 'p_size': 500},
               )
               .timeout(const Duration(seconds: 12));
           final data = Map<String, dynamic>.from(payload as Map);

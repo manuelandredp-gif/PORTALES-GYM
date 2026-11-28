@@ -33,7 +33,9 @@ void main() {
       await tester.pumpWidget(
         ProviderScope(
           overrides: [
-            recipeCatalogProvider.overrideWith((_) async => recipes),
+            recipeCatalogProvider.overrideWith(
+              () => FixedRecipeCatalog(recipes),
+            ),
             recipeFavoritesProvider.overrideWith((_) async => {}),
           ],
           child: MaterialApp(
