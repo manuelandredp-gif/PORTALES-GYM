@@ -654,8 +654,10 @@ Hecho en esta auditoría: [x] entitlements de push y `remote-notification` en iO
 - [x] App: atrás de Android vuelve a Inicio; la bienvenida no pide "Entrar" con sesión; mensaje sin alternativas; panel admin con fin de membresía recalculado, renovación sin cortar y horas locales.
 - [x] Modo demo (`test/demo/demo_main.dart`), guía `docs/PRODUCCION.md` y borradores legales `web/legal/`.
 - [ ] (tú) Decisiones, Supabase prod, keystore, páginas legales publicadas y Play Console (ver `docs/PRODUCCION.md`).
-- [ ] Push antes de activarse: 403 como reintento y borrar el token al cerrar sesión; pruebas con Deno.
+- [x] Push antes de activarse: un 403 de configuración se reintenta en 1 h con token nuevo; cerrar sesión borra el token del servidor primero; al volver a la app no repite la red si registró hace <12 h. Pruebas de funciones con Node 24 (`--experimental-strip-types`).
 - [x] QR de entrada que cambia cada 5 min, activable por gimnasio (`20261128400000`, `rotating_entrance_code_test.sql`, pantalla de recepción en el panel).
 - [x] Recorrido en emulador (modo demo): navegación, letra al 200 %, plural del recetario.
+- [x] Cuestionario recorrido completo en emulador: cada paso empieza arriba; campo de lesiones legible; "Prefiero evitar" separado de "Tengo alergia a"; resumen con nombres legibles; lista de alimentos vacía con reintento; sin aviso de borrador al terminar.
+- [x] Fotos de progreso firmadas en una sola petición (antes una por foto, hasta 60); calendario de entrenamiento desde hace 2 semanas y máximo 120 sesiones.
 - [ ] (tú) Decidir peso: fotos desde Storage y/o lector de QR de Play Services (ver `docs/PRODUCCION.md` §11).
 - [ ] Tarea programada que complete eliminaciones de cuenta a medias.

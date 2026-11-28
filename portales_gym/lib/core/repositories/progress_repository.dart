@@ -17,6 +17,7 @@ abstract interface class ProgressRepository {
   Future<Result<ProgressSnapshot>> addPhoto(Uint8List bytes, DateTime takenOn);
   Future<Result<void>> deletePhoto(ProgressPhoto photo);
 
-  /// URL firmada de una hora para una foto propia.
-  Future<Result<String>> photoUrl(ProgressPhoto photo);
+  /// URLs firmadas de una hora para fotos propias, por id, en una sola
+  /// petición. Las que no se pudieron firmar no aparecen.
+  Future<Result<Map<String, String>>> photoUrls(List<ProgressPhoto> photos);
 }

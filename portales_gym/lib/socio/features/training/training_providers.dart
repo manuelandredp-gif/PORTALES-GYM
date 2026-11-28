@@ -7,6 +7,7 @@ import '../../../core/errors/failure.dart';
 import '../../../core/repositories/training_repository.dart';
 import '../../../data/feature_providers.dart';
 import '../../../data/providers.dart';
+import '../../../data/repositories/rpc_failures.dart';
 import '../../../data/repositories/supabase_training_repository.dart';
 import '../../../data/services/foreground_queue_retry.dart';
 
@@ -40,6 +41,11 @@ final routineProvider = FutureProvider.autoDispose<TrainingRoutine?>((
 final trainingCalendarProvider =
     FutureProvider.autoDispose<List<PlannedTrainingSession>>((ref) async {
       final member = await ref.watch(memberContextProvider.future);
+      final today = gymToday(
+        ref.read(clockProvider),
+        timezone: member.gymTimezone,
+      );
+      final from = today.subtract(const Duration(days: 14));
       final rows = await Supabase.instance.client
           .from('training_calendar_entries')
           .select(
@@ -47,7 +53,10 @@ final trainingCalendarProvider =
           )
           .eq('member_id', member.id)
           .eq('gym_id', member.gymId)
-          .order('scheduled_for');
+          // Acotado: sin esto la lista crece con cada programa publicado.
+          .gte('scheduled_for', isoDay(from))
+          .order('scheduled_for')
+          .limit(120);
       return (rows as List)
           .map(
             (row) => PlannedTrainingSession.fromJson(

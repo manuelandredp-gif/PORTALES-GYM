@@ -62,7 +62,7 @@ class _TrainingCalendarScreenState
     body: MobilePage(
       children: [
         const Text(
-          'Los descansos planificados cuentan como parte de tu plan. Reprogramar conserva el registro original y revisa la recuperación.',
+          'Se muestran tus sesiones desde hace dos semanas. Los descansos planificados cuentan como parte de tu plan. Reprogramar conserva el registro original y revisa la recuperación.',
         ),
         if (_message != null)
           Padding(

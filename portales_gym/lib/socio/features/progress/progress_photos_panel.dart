@@ -243,16 +243,19 @@ class _PhotoTile extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) => ClipRRect(
     borderRadius: BorderRadius.circular(12),
     child: ref
-        .watch(progressPhotoUrlProvider(photo))
+        .watch(progressPhotoUrlsProvider)
         .when(
           loading: () => const _Placeholder('Cargando'),
           error: (_, _) => const _Placeholder('No disponible'),
-          data: (url) => Image.network(
-            url,
-            fit: BoxFit.cover,
-            cacheWidth: 480,
-            errorBuilder: (_, _, _) => const _Placeholder('No disponible'),
-          ),
+          data: (urls) => switch (urls[photo.id]) {
+            final url? => Image.network(
+              url,
+              fit: BoxFit.cover,
+              cacheWidth: 480,
+              errorBuilder: (_, _, _) => const _Placeholder('No disponible'),
+            ),
+            null => const _Placeholder('No disponible'),
+          },
         ),
   );
 }

@@ -213,20 +213,31 @@ class SupabaseProgressRepository implements ProgressRepository {
   }
 
   @override
-  Future<Result<String>> photoUrl(ProgressPhoto photo) async {
+  Future<Result<Map<String, String>>> photoUrls(
+    List<ProgressPhoto> photos,
+  ) async {
     final scope = _scope();
-    if (scope == null || !_owns(scope, photo)) {
+    if (scope == null || photos.any((photo) => !_owns(scope, photo))) {
       return const Fallo(SesionNecesaria());
     }
+    if (photos.isEmpty) return const Exito({});
     try {
-      final url = await client.storage
+      final signed = await client.storage
           .from(_bucket)
-          .createSignedUrl(photo.storagePath, 3600)
+          .createSignedUrlsResult([
+            for (final photo in photos) photo.storagePath,
+          ], 3600)
           .timeout(timeout);
+      // El servidor responde una entrada por ruta, en el mismo orden.
+      final urls = {
+        for (var i = 0; i < photos.length && i < signed.length; i++)
+          if (signed[i] case SignedUrlSuccess(:final signedUrl))
+            photos[i].id: signedUrl,
+      };
       // Una URL firmada de otra sesión o gimnasio no se entrega.
-      return _still(scope) ? Exito(url) : const Fallo(SesionNecesaria());
+      return _still(scope) ? Exito(urls) : const Fallo(SesionNecesaria());
     } on StorageException {
-      return const Fallo(DatosInvalidos('Foto no disponible.'));
+      return const Fallo(DatosInvalidos('Fotos no disponibles.'));
     } on Error {
       rethrow;
     } catch (_) {

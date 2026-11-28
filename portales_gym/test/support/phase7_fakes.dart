@@ -100,8 +100,9 @@ class FakeProgressRepository implements ProgressRepository {
 
   /// Nunca devuelve una URL real: las pruebas no salen a la red.
   @override
-  Future<Result<String>> photoUrl(ProgressPhoto photo) async =>
-      const Fallo(SinConexion());
+  Future<Result<Map<String, String>>> photoUrls(
+    List<ProgressPhoto> photos,
+  ) async => const Fallo(SinConexion());
 }
 
 class FakeNoticeRepository implements NoticeRepository {

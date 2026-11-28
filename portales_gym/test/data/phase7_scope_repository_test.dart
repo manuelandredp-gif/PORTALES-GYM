@@ -119,18 +119,55 @@ void main() {
       },
     );
 
+    test(
+      'firma todas las fotos en una petición y omite las fallidas',
+      () async {
+        var requests = 0;
+        final client = await mockSupabase(
+          fakeHttp((request) async {
+            requests++;
+            return jsonResponse([
+              {
+                'path': 'gym-a/member-a/1.png',
+                'signedURL': '/object/sign/progress-photos/1?token=a',
+              },
+              {'path': 'gym-a/member-a/2.png', 'error': 'not found'},
+            ]);
+          }),
+        );
+        final repo = SupabaseProgressRepository(
+          client,
+          _db(),
+          currentScope: () => _a,
+        );
+        ProgressPhoto photo(String id) => ProgressPhoto(
+          id: id,
+          takenOn: DateTime.utc(2026, 11, 2),
+          storagePath: 'gym-a/member-a/$id.png',
+        );
+        final urls = (await repo.photoUrls([photo('1'), photo('2')]))
+            .valorOnull!;
+        expect(requests, 1);
+        expect(urls.keys, ['1']);
+        expect(urls['1'], contains('/object/sign/progress-photos/1?token=a'));
+      },
+    );
+
     test('URL firmada retenida y cambio de cuenta: no se entrega', () async {
       final release = Completer<void>();
       final client = await mockSupabase(
         fakeHttp((request) async {
           expect(
             request.url.path,
-            contains('/storage/v1/object/sign/progress-photos/'),
+            endsWith('/storage/v1/object/sign/progress-photos'),
           );
           await release.future;
-          return jsonResponse({
-            'signedURL': '/object/sign/progress-photos/x?token=t',
-          });
+          return jsonResponse([
+            {
+              'path': 'gym-a/member-a/1.png',
+              'signedURL': '/object/sign/progress-photos/x?token=t',
+            },
+          ]);
         }),
       );
       final repo = SupabaseProgressRepository(
@@ -143,7 +180,7 @@ void main() {
         takenOn: DateTime.utc(2026, 11, 2),
         storagePath: 'gym-a/member-a/1.png',
       );
-      final pending = repo.photoUrl(photo);
+      final pending = repo.photoUrls([photo]);
       await Future<void>.delayed(Duration.zero);
       await signInAs(client, 'member-b');
       release.complete();
@@ -171,7 +208,7 @@ void main() {
           storagePath: 'gym-b/member-a/9.png',
         );
         expect(
-          (await repo.photoUrl(foreign)).falloOnull,
+          (await repo.photoUrls([foreign])).falloOnull,
           isA<SesionNecesaria>(),
         );
         expect(

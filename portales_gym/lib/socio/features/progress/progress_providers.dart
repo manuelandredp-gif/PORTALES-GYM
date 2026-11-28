@@ -79,12 +79,14 @@ final progressProvider = FutureProvider.autoDispose<ProgressSnapshot>((
   return result.valorOnull!;
 }, retry: (_, _) => null);
 
-/// URL firmada (1 h) de una foto propia; se descarta al salir de la vista.
-final progressPhotoUrlProvider = FutureProvider.autoDispose
-    .family<String, ProgressPhoto>((ref, photo) async {
+/// URLs firmadas (1 h) de todas las fotos propias, por id, en una sola
+/// petición; se descartan al salir de la vista.
+final progressPhotoUrlsProvider =
+    FutureProvider.autoDispose<Map<String, String>>((ref) async {
       ref.watch(identidadSesionProvider);
+      final photos = (await ref.watch(progressProvider.future)).photos;
       final repo = ref.watch(progressRepositoryProvider);
-      final result = await readInScope(ref, () => repo.photoUrl(photo));
+      final result = await readInScope(ref, () => repo.photoUrls(photos));
       if (result.falloOnull != null) throw result.falloOnull!;
       return result.valorOnull!;
     }, retry: (_, _) => null);
