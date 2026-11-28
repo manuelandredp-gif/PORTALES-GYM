@@ -55,7 +55,20 @@ void main() {
       receptionQrData('', 'portales', 'AB12CD'),
       '/entrada/portales?c=AB12CD',
     );
+    // Con subcarpeta, el enlace la conserva.
+    expect(
+      receptionQrData('https://portales.pe/app', 'portales', 'AB12CD'),
+      'https://portales.pe/app/entrada/portales?c=AB12CD',
+    );
+    // Exigir el código pide confirmación: cancelar no cambia nada.
     await tester.tap(find.byType(Switch));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Cancelar'));
+    await tester.pumpAndSettle();
+    expect(operations.calls, isEmpty);
+    await tester.tap(find.byType(Switch));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Exigir código'));
     await tester.pump();
     await tester.pump();
     expect(operations.calls, ['admin_set_entrance_code_required:true']);

@@ -3,6 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../core/models/socio_resumen.dart';
 import '../../../design_system/design_system.dart';
+import '../auth/rol_panel.dart';
 import 'socios_controller.dart';
 import 'member_detail_screen.dart';
 import 'new_member_dialog.dart';
@@ -64,15 +65,18 @@ class _SociosScreenState extends ConsumerState<SociosScreen> {
           ),
           const SizedBox(height: AppEspaciado.l),
           FilledButton.icon(
-            onPressed: () async {
-              final saved = await showDialog<bool>(
-                context: context,
-                builder: (_) => const NewMemberDialog(),
-              );
-              if (saved == true && mounted) {
-                await controlador.buscar(estado.busqueda);
-              }
-            },
+            // Las altas son de dueño y administración (el servidor también lo exige).
+            onPressed: ref.watch(rolPanelProvider).value == RolPanel.coach
+                ? null
+                : () async {
+                    final saved = await showDialog<bool>(
+                      context: context,
+                      builder: (_) => const NewMemberDialog(),
+                    );
+                    if (saved == true && mounted) {
+                      await controlador.buscar(estado.busqueda);
+                    }
+                  },
             icon: const Icon(Icons.person_add),
             label: const Text('Nuevo socio'),
           ),

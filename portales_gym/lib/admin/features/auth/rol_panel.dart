@@ -35,5 +35,7 @@ final rolPanelProvider = FutureProvider<RolPanel?>((ref) async {
   if (!haySesion) return null;
 
   final resultado = await ref.watch(perfilRepositoryProvider).miRol();
+  // Un fallo de red no es "sin acceso": se lanza para que el panel ofrezca reintentar.
+  if (resultado.falloOnull case final fallo?) throw fallo;
   return RolPanel.desdeTexto(resultado.valorOnull);
-});
+}, retry: (_, _) => null);

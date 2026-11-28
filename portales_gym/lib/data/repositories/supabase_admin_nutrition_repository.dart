@@ -18,6 +18,20 @@ class SupabaseAdminNutritionRepository
 
   final SupabaseClient _client;
 
+  /// El servidor corta cada respuesta en 1000 filas (`max_rows`); el catálogo
+  /// tiene más, así que se pide por páginas hasta la última.
+  static Future<List<Map<String, dynamic>>> _allPages(
+    Future<List<Map<String, dynamic>>> Function(int from, int to) page,
+  ) async {
+    const size = 1000;
+    final rows = <Map<String, dynamic>>[];
+    for (var from = 0; ; from += size) {
+      final chunk = await page(from, from + size - 1);
+      rows.addAll(chunk);
+      if (chunk.length < size) return rows;
+    }
+  }
+
   @override
   Future<Result<NutricionAdminDatos>> cargar() async {
     // Captura la cuenta actual; si cambia durante los awaits, se descarta el
@@ -25,19 +39,27 @@ class SupabaseAdminNutritionRepository
     final uid = _client.auth.currentUser?.id;
     if (uid == null) return const Fallo(SesionNecesaria());
     try {
-      final List<Map<String, dynamic>> recetasRaw = await _client
-          .from('recipe_nutrients')
-          .select(
-            'id,name,meal_types,kcal,protein_g,carbs_g,fat_g,nutrients_complete',
-          )
-          .order('name');
+      final recetasRaw = await _allPages(
+        (from, to) => _client
+            .from('recipe_nutrients')
+            .select(
+              'id,name,meal_types,kcal,protein_g,carbs_g,fat_g,nutrients_complete',
+            )
+            .order('name')
+            .order('id')
+            .range(from, to),
+      );
       if (_client.auth.currentUser?.id != uid) {
         return const Fallo(SesionNecesaria());
       }
       // Ajustes por gimnasio (RLS lo limita al gimnasio del usuario).
-      final List<Map<String, dynamic>> ajustes = await _client
-          .from('gym_recipe_settings')
-          .select('recipe_id,enabled');
+      final ajustes = await _allPages(
+        (from, to) => _client
+            .from('gym_recipe_settings')
+            .select('recipe_id,enabled')
+            .order('recipe_id')
+            .range(from, to),
+      );
       if (_client.auth.currentUser?.id != uid) {
         return const Fallo(SesionNecesaria());
       }

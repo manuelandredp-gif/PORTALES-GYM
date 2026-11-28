@@ -118,6 +118,9 @@ class _MachineEditorState extends ConsumerState<MachineEditor> {
               controller: _code,
               decoration: const InputDecoration(
                 labelText: 'Código QR único, por ejemplo PORTALES-001',
+                // Misma regla que el servidor: ^[A-Za-z0-9_-]{3,80}$.
+                helperText:
+                    'Mínimo 3 caracteres: letras, números, guion o guion bajo.',
               ),
               maxLength: 80,
             ),

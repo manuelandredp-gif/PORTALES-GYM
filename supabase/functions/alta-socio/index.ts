@@ -33,7 +33,8 @@ Deno.serve(async (req: Request)=>{
  if(emailLimitError)return emailLimitError.code==='PGRL1'?limitError():response(503,{error:'No se pudo comprobar el límite de solicitudes'});
  const {data:reservation,error:reserveError}=await admin.rpc('reserve_member_invitation',{
    p_actor:actor,p_request:request,p_email:email,p_name:body.full_name,p_code:body.member_code});
- if(reserveError)return response(reserveError.code==='42501'?403:400,{error:'Revisa los datos, permisos y capacidad del gimnasio'});
+ // 22023 trae un motivo para el personal (correo o código repetido, límite de socios); el resto, genérico.
+ if(reserveError)return response(reserveError.code==='42501'?403:400,{error:reserveError.code==='22023'&&reserveError.message?reserveError.message:'Revisa los datos, permisos y capacidad del gimnasio'});
  if(reservation.status==='ready')return response(200,{member_id:reservation.member_id});
  if(!reservation.created)return response(409,{error:'El alta está en curso. No se envía una segunda invitación.'});
  const redirect=Deno.env.get('PUBLIC_APP_URL');

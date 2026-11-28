@@ -68,12 +68,11 @@ class _AdminMachinesScreenState extends ConsumerState<AdminMachinesScreen> {
                         pw.SizedBox(height: 12),
                         pw.BarcodeWidget(
                           barcode: pw.Barcode.qrCode(),
-                          data: base
-                              .resolve(
-                                machine['qr_path'] as String? ??
-                                    '/m/${Uri.encodeComponent(machine['qr_code'])}',
-                              )
-                              .toString(),
+                          data: publicAppLink(
+                            _base.text,
+                            machine['qr_path'] as String? ??
+                                '/m/${Uri.encodeComponent(machine['qr_code'])}',
+                          ),
                           width: 140,
                           height: 140,
                         ),
@@ -154,11 +153,13 @@ class _AdminMachinesScreenState extends ConsumerState<AdminMachinesScreen> {
                   ),
           ),
       OutlinedButton.icon(
-        onPressed: () => Navigator.of(context).push(
-          MaterialPageRoute<void>(
-            builder: (_) => ReceptionCodeScreen(publicAppUrl: _base.text),
-          ),
-        ),
+        onPressed: widget.rol == RolPanel.coach
+            ? null
+            : () => Navigator.of(context).push(
+                MaterialPageRoute<void>(
+                  builder: (_) => ReceptionCodeScreen(publicAppUrl: _base.text),
+                ),
+              ),
         icon: const Icon(Icons.qr_code_2),
         label: const Text('Pantalla de recepción (QR que cambia)'),
       ),

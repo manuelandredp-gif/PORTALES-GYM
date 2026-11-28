@@ -49,11 +49,19 @@ class _NoticeEditorDialogState extends ConsumerState<NoticeEditorDialog> {
 
   Future<DateTime?> _pick(DateTime? current) async {
     final now = DateTime.now();
+    final first = now.subtract(const Duration(days: 1));
+    final last = now.add(const Duration(days: 365));
+    // Un aviso ya empezado puede tener fecha anterior al rango: sin acotar, el selector falla.
+    final initial = current == null || current.isBefore(first)
+        ? now
+        : current.isAfter(last)
+        ? last
+        : current;
     final date = await showDatePicker(
       context: context,
-      initialDate: current ?? now,
-      firstDate: now.subtract(const Duration(days: 1)),
-      lastDate: now.add(const Duration(days: 365)),
+      initialDate: initial,
+      firstDate: first,
+      lastDate: last,
     );
     if (date == null || !mounted) return current;
     final time = await showTimePicker(

@@ -16,7 +16,10 @@ class _NewMemberDialogState extends ConsumerState<NewMemberDialog> {
   final _name = TextEditingController(),
       _email = TextEditingController(),
       _code = TextEditingController();
-  final _request = const Uuid().v4();
+  // Misma petición si se reintenta con los mismos datos (no duplica el alta);
+  // nueva si el personal corrige algo tras un fallo.
+  String _request = const Uuid().v4();
+  String? _sent;
   bool _busy = false;
   String? _message;
   @override
@@ -29,6 +32,10 @@ class _NewMemberDialogState extends ConsumerState<NewMemberDialog> {
 
   Future<void> _save() async {
     if (!_form.currentState!.validate()) return;
+    final data = [_name.text.trim(), _email.text.trim(), _code.text.trim()];
+    final key = data.join('|');
+    if (_sent != null && _sent != key) _request = const Uuid().v4();
+    _sent = key;
     setState(() => _busy = true);
     final result = await ref.read(adminOperationsProvider).invite({
       'request_id': _request,

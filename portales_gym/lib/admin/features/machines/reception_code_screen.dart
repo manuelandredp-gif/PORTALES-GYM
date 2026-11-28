@@ -8,12 +8,18 @@ import '../operations/admin_operations_providers.dart';
 
 /// Contenido del QR de recepción: enlace https si hay URL pública; si no, la
 /// ruta, que el escáner de la app también entiende.
-String receptionQrData(String publicAppUrl, String slug, String code) {
-  final path = '/entrada/$slug?c=$code';
+String receptionQrData(String publicAppUrl, String slug, String code) =>
+    publicAppLink(publicAppUrl, '/entrada/$slug?c=$code');
+
+/// Enlace a una ruta de la app pública. Conserva la subcarpeta de la URL
+/// (`https://dominio/app/` → `https://dominio/app/m/…`); sin https, solo la ruta.
+String publicAppLink(String publicAppUrl, String path) {
   final base = Uri.tryParse(publicAppUrl.trim());
-  return base != null && base.scheme == 'https' && base.host.isNotEmpty
-      ? base.resolve(path).toString()
-      : path;
+  if (base == null || base.scheme != 'https' || base.host.isEmpty) return path;
+  final folder = base.path.endsWith('/')
+      ? base
+      : base.replace(path: '${base.path}/');
+  return folder.resolve(path.replaceFirst(RegExp('^/+'), '')).toString();
 }
 
 /// Pantalla para dejar abierta en recepción: QR de entrada que cambia cada
@@ -32,6 +38,7 @@ class ReceptionCodeScreen extends ConsumerStatefulWidget {
 
 class _ReceptionCodeScreenState extends ConsumerState<ReceptionCodeScreen> {
   Map<String, dynamic>? _info;
+  DateTime? _loadedAt;
   String? _error;
   bool _busy = false;
   Timer? _timer;
@@ -54,12 +61,44 @@ class _ReceptionCodeScreenState extends ConsumerState<ReceptionCodeScreen> {
     final result = await ref.read(adminOperationsProvider).entranceCode();
     if (!mounted) return;
     setState(() {
-      _info = result.valorOnull ?? _info;
+      if (result.valorOnull case final info?) {
+        _info = info;
+        _loadedAt = DateTime.now();
+      }
       _error = result.falloOnull?.mensaje;
     });
   }
 
+  /// Un código vale como mínimo 5 min desde que se leyó (ventana actual y la
+  /// anterior). Pasado ese tiempo sin refrescar, el QR ya no sirve: no se muestra.
+  bool get _stale =>
+      _loadedAt == null ||
+      DateTime.now().difference(_loadedAt!) > const Duration(minutes: 5);
+
   Future<void> _setRequired(bool value) async {
+    if (value) {
+      final ok = await showDialog<bool>(
+        context: context,
+        builder: (context) => AlertDialog(
+          title: const Text('¿Exigir el código de esta pantalla?'),
+          content: const Text(
+            'Desde ahora el QR impreso de la entrada dejará de registrar asistencia. '
+            'Actívalo solo si esta pantalla queda encendida y visible en recepción.',
+          ),
+          actions: [
+            TextButton(
+              onPressed: () => Navigator.pop(context, false),
+              child: const Text('Cancelar'),
+            ),
+            FilledButton(
+              onPressed: () => Navigator.pop(context, true),
+              child: const Text('Exigir código'),
+            ),
+          ],
+        ),
+      );
+      if (ok != true || !mounted) return;
+    }
     setState(() => _busy = true);
     final result = await ref.read(adminOperationsProvider).call(
       'admin_set_entrance_code_required',
@@ -87,7 +126,19 @@ class _ReceptionCodeScreenState extends ConsumerState<ReceptionCodeScreen> {
         children: [
           if (_error != null) Text(_error!),
           if (code == null || slug == null)
-            const Center(child: CircularProgressIndicator())
+            _error == null
+                ? const Center(child: CircularProgressIndicator())
+                : const SizedBox.shrink()
+          else if (_stale)
+            const Center(
+              child: Padding(
+                padding: EdgeInsets.all(32),
+                child: Text(
+                  'Sin conexión: el código venció. Se mostrará uno nuevo al recuperar la conexión.',
+                  textAlign: TextAlign.center,
+                ),
+              ),
+            )
           else ...[
             Center(
               child: Container(

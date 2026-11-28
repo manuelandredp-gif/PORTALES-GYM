@@ -1,6 +1,7 @@
 import 'recipe_choice_tags.dart';
 import 'recipe_ingredient_picker.dart';
 import '../../../core/domain/services/nutrition_calculator.dart';
+import '../../../data/feature_providers.dart';
 import '../../../data/providers.dart';
 
 import 'package:flutter/material.dart';
@@ -63,7 +64,15 @@ class _RecipeEditorDialogState extends ConsumerState<RecipeEditorDialog> {
     _difficulty = recipe['difficulty'] as String? ?? 'Fácil';
     _types.clear();
     _types.addAll((recipe['meal_types'] as List).cast<String>());
-    _tags.addAll((recipe['tags'] as List).cast<String>());
+    // Vegetariana, sin gluten y alta en proteína las calcula el servidor según
+    // los ingredientes; si se guardaran como elegidas, un cambio de ingredientes
+    // daría "Las etiquetas no coinciden".
+    _tags.addAll(
+      (recipe['tags'] as List).cast<String>().where(
+        (tag) =>
+            !const {'vegetariana', 'sin_gluten', 'alta_proteina'}.contains(tag),
+      ),
+    );
     _goals.clear();
     _goals.addAll((recipe['recommended_goals'] as List? ?? []).cast<String>());
     for (final i in (recipe['ingredients'] as List? ?? []).map(
@@ -104,6 +113,9 @@ class _RecipeEditorDialogState extends ConsumerState<RecipeEditorDialog> {
       );
       return;
     }
+    // Sin el error anterior, se ve el del servidor si lo hay.
+    setState(() => _error = null);
+    final adapting = _editableId == null && widget.recipeId.isNotEmpty;
     final saved = await ref
         .read(recipeEditorProvider(widget.recipeId).notifier)
         .save(_editableId, {
@@ -123,6 +135,22 @@ class _RecipeEditorDialogState extends ConsumerState<RecipeEditorDialog> {
           'thumbnail_url': _thumbnail.text.trim(),
         });
     if (!mounted) return;
+    if (saved && adapting) {
+      // La copia del gimnasio reemplaza a la compartida: si no, los socios verían las dos.
+      final hidden = await ref
+          .read(adminNutritionRepositoryProvider)
+          .habilitarReceta(widget.recipeId, habilitada: false);
+      if (!mounted) return;
+      if (!hidden.esExito) {
+        ScaffoldMessenger.of(context).showSnackBar(
+          const SnackBar(
+            content: Text(
+              'Copia guardada. Desactiva la receta original para que no aparezcan las dos.',
+            ),
+          ),
+        );
+      }
+    }
     if (saved) {
       ref.invalidate(nutricionAdminControllerProvider);
       Navigator.pop(context);
@@ -236,12 +264,7 @@ class _RecipeEditorDialogState extends ConsumerState<RecipeEditorDialog> {
                           onChanged: (v) => setState(() => _difficulty = v!),
                         ),
                         RecipeChoiceTags(
-                          values: const {
-                            'vegetariana': 'Vegetariana',
-                            'sin_gluten': 'Sin gluten',
-                            'economica': 'Económica',
-                            'alta_proteina': 'Alta en proteína',
-                          },
+                          values: const {'economica': 'Económica'},
                           selected: _tags,
                           onToggle: (key, v) => setState(() {
                             if (v) {
@@ -250,6 +273,9 @@ class _RecipeEditorDialogState extends ConsumerState<RecipeEditorDialog> {
                               _tags.remove(key);
                             }
                           }),
+                        ),
+                        const Text(
+                          'Vegetariana, sin gluten y alta en proteína se marcan solas según los ingredientes.',
                         ),
                         RecipeChoiceTags(
                           values: NutritionCalculator.goals,
