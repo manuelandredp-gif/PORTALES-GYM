@@ -6,6 +6,8 @@ import 'package:portales_gym/socio/features/onboarding/application/onboarding_co
 import 'dart:convert';
 
 import 'package:flutter/material.dart';
+import 'package:drift/native.dart';
+import 'package:portales_gym/data/local/local_database.dart';
 import 'package:qr_flutter/qr_flutter.dart';
 import 'package:clock/clock.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -193,6 +195,12 @@ Future<GoRouter> _mount(
         achievementRepositoryProvider.overrideWithValue(
           PreviewAchievementRepository(),
         ),
+        // Logros guarda su último resultado en la base local.
+        localDatabaseProvider.overrideWith((ref) {
+          final db = LocalDatabase(NativeDatabase.memory());
+          ref.onDispose(db.close);
+          return db;
+        }),
       ],
       child: RepaintBoundary(
         key: const ValueKey('preview'),
