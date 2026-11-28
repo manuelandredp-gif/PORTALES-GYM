@@ -182,15 +182,13 @@ void main() {
     (tester) async {
       final repository = _Repository();
       final router = await _mount(tester, repository);
-      Future<void> effort(String value) async {
-        final field = find.byKey(const ValueKey('workout-set-effort'));
+      // Cada pantalla tiene su propia clave para el mismo campo.
+      Future<void> effort(String key, String value) async {
+        final field = find.byKey(ValueKey(key));
         await tester.scrollUntilVisible(
           field,
           220,
-          scrollable: find.ancestor(
-            of: field,
-            matching: find.byType(Scrollable),
-          ),
+          scrollable: find.byType(Scrollable).first,
         );
         await tester.ensureVisible(field);
         await tester.pumpAndSettle();
@@ -205,12 +203,12 @@ void main() {
         await tester.pumpAndSettle();
       }
 
-      await effort('Al límite');
+      await effort('exercise-set-effort', 'Al límite');
       await _saveSet(tester);
       final id = repository.workout!.id;
       unawaited(router.push<void>('/sesion'));
       await tester.pumpAndSettle();
-      await effort('Fácil');
+      await effort('workout-set-effort', 'Fácil');
       await _saveSet(tester);
       expect(repository.workout!.id, id);
       expect(repository.workout!.sets.map((s) => s['set_number']), [1, 2]);
