@@ -42,7 +42,10 @@ El proyecto actual (`qvfj…`) es de **desarrollo**: así está registrado en `r
    ```
 
 5. Crea el gimnasio, el plan de membresía y el primer usuario `owner` (ver `release/BETA_LOCAL.md`).
-6. **Desarrollo también necesita las migraciones nuevas**, desde `20261123000100`. Sin ellas, la app de prueba
+6. Antes de `db push`, revisa qué está aplicado con `npx supabase migration list`. Las migraciones nuevas van de
+   `20261123000100` a `20261128400000`; si el servidor ya tiene alguna posterior, `db push` las rechaza y hay que
+   usar `--include-all`.
+7. **Desarrollo también necesita las migraciones nuevas**, desde `20261123000100`. Sin ellas, la app de prueba
    no muestra los batidos ni las correcciones del servidor. Usa el mismo `npx supabase db push` con el proyecto
    de desarrollo enlazado.
 
