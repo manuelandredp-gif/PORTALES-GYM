@@ -1,7 +1,6 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 import 'package:timezone/timezone.dart' as tz;
-import 'package:timezone/data/latest.dart' as tzdata;
 
 import '../../../core/errors/failure.dart';
 import '../../../core/models/workout_summary.dart';
@@ -27,7 +26,6 @@ final workoutSummaryRepositoryProvider = Provider<WorkoutSummaryRepository>(
   ),
 );
 
-bool _zonesReady = false;
 final workoutSummaryProvider = FutureProvider.autoDispose<WorkoutSummary>((
   ref,
 ) async {
@@ -35,10 +33,7 @@ final workoutSummaryProvider = FutureProvider.autoDispose<WorkoutSummary>((
   if (!ref.mounted || uid == null) throw const SesionNecesaria();
   final member = await ref.watch(memberContextProvider.future);
   if (!ref.mounted || member.id != uid) throw const SesionNecesaria();
-  if (!_zonesReady) {
-    tzdata.initializeTimeZones();
-    _zonesReady = true;
-  }
+  ensureTimeZones();
   final zone = tz.getLocation(member.gymTimezone);
   final now = tz.TZDateTime.from(ref.watch(clockProvider).now(), zone);
   final start = tz.TZDateTime(zone, now.year, now.month, 1).toUtc();

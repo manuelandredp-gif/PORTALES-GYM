@@ -11,9 +11,15 @@ import '../../../data/repositories/supabase_training_repository.dart';
 import '../../../data/services/foreground_queue_retry.dart';
 
 final trainingRepositoryProvider = Provider<TrainingRepository>((ref) {
-  final member = ref.watch(memberContextProvider).asData?.value;
+  // .value conserva el gimnasio mientras se recarga; select evita
+  // reconstruir el repositorio (y recargar cada pestaña) si no cambia.
+  final member = ref.watch(
+    memberContextProvider.select(
+      (s) => (id: s.value?.id, gymId: s.value?.gymId),
+    ),
+  );
   final uid = ref.watch(identidadSesionProvider).asData?.value;
-  final gymId = member?.id == uid ? member?.gymId : null;
+  final gymId = member.id == uid ? member.gymId : null;
   return SupabaseTrainingRepository(
     Supabase.instance.client,
     ref.watch(localDatabaseProvider),

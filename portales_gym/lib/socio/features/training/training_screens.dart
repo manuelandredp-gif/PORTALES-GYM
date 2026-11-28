@@ -487,7 +487,9 @@ class _RecordCard extends StatelessWidget {
     final weight = row['weight_kg'];
     final reps = row['reps'];
     final date = row['achieved_on']?.toString() ?? '';
-    final name = row['exercise_name']?.toString();
+    final name =
+        (row['exercise'] as Map?)?['name']?.toString() ??
+        row['exercise_name']?.toString();
 
     return Padding(
       padding: const EdgeInsets.only(bottom: 8),
