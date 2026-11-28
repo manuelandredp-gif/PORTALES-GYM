@@ -123,11 +123,28 @@ class _PantryFoodPickerState extends ConsumerState<PantryFoodPicker> {
                 '${data.total} alimentos disponibles · ${data.foods.length} resultados',
               ),
               const SizedBox(height: 8),
-              if (data.foods.isEmpty)
-                const Padding(
-                  padding: EdgeInsets.all(20),
+              if (data.total == 0)
+                Padding(
+                  padding: const EdgeInsets.all(20),
+                  child: Column(
+                    children: [
+                      const Text(
+                        'No pudimos cargar la lista de alimentos. Revisa tu conexión.',
+                      ),
+                      TextButton(
+                        onPressed: () => ref.invalidate(pantryFoodsProvider),
+                        child: const Text('Reintentar alimentos'),
+                      ),
+                    ],
+                  ),
+                )
+              else if (data.foods.isEmpty)
+                Padding(
+                  padding: const EdgeInsets.all(20),
                   child: Text(
-                    'No hay coincidencias. Prueba otro nombre o grupo.',
+                    _selectedOnly && widget.selectedIds.isEmpty
+                        ? 'Aún no marcaste alimentos.'
+                        : 'No hay coincidencias. Prueba otro nombre o grupo.',
                   ),
                 )
               else

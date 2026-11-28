@@ -112,7 +112,8 @@ class OnboardingFields extends StatelessWidget {
       children: [
         AnswerField(
           field: 'limitations',
-          label: 'Lesiones, dolor o limitaciones (opcional)',
+          label: 'Lesiones o dolor',
+          helper: 'Opcional. Cuéntanos cualquier limitación para entrenar.',
           draft: draft,
           onChange: onChange,
           lines: 3,
@@ -129,42 +130,31 @@ class OnboardingFields extends StatelessWidget {
     ),
     8 => Choices(
       field: 'diet_mode',
-      values: const {
-        'omnivora': 'Omnívora',
-        'vegetariana': 'Vegetariana',
-        'vegana': 'Vegana',
-      },
+      values: dietLabels,
       draft: draft,
       onChange: onChange,
     ),
     9 => PantryFields(draft: draft, onChange: onChange),
     10 => Column(
       children: [
-        const Text('Ingredientes que prefieres evitar'),
+        const Text('Prefiero evitar (no es alergia)'),
         Choices(
           field: 'excluded_allergens',
-          values: const {'gluten': 'Sin gluten', 'leche': 'Sin lácteos'},
+          values: avoidLabels,
           draft: draft,
           onChange: onChange,
           multiple: true,
         ),
         const SizedBox(height: 24),
+        const Text('Tengo alergia a'),
         Choices(
           field: 'allergens',
-          values: const {
-            'gluten': 'Gluten / trigo',
-            'leche': 'Leche',
-            'huevo': 'Huevo',
-            'mani': 'Maní',
-            'nueces': 'Frutos secos',
-            'soya': 'Soya',
-            'pescado': 'Pescado',
-            'mariscos': 'Mariscos',
-          },
+          values: allergenLabels,
           draft: draft,
           onChange: onChange,
           multiple: true,
         ),
+        const SizedBox(height: 16),
         AnswerField(
           field: 'allergies',
           label: 'Otras alergias (opcional)',

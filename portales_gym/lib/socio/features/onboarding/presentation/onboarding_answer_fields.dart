@@ -4,6 +4,41 @@ import '../../../../core/models/onboarding_draft.dart';
 import '../../../../core/domain/services/nutrition_calculator.dart';
 import 'onboarding_schedule.dart';
 
+const levelLabels = {
+  'principiante': 'Principiante',
+  'intermedio': 'Intermedio',
+  'avanzado': 'Avanzado',
+};
+const dietLabels = {
+  'omnivora': 'Omnívora',
+  'vegetariana': 'Vegetariana',
+  'vegana': 'Vegana',
+};
+const avoidLabels = {'gluten': 'Sin gluten', 'leche': 'Sin lácteos'};
+const allergenLabels = {
+  'gluten': 'Gluten / trigo',
+  'leche': 'Leche',
+  'huevo': 'Huevo',
+  'mani': 'Maní',
+  'nueces': 'Frutos secos',
+  'soya': 'Soya',
+  'pescado': 'Pescado',
+  'mariscos': 'Mariscos',
+};
+
+String _labels(Iterable<Object?> keys, Map<String, String> labels) =>
+    keys.map((key) => labels[key] ?? '$key').join(', ');
+
+String _allergies(OnboardingDraft draft) {
+  final all = [
+    if (draft.list('allergens').isNotEmpty)
+      _labels(draft.list('allergens'), allergenLabels),
+    if (draft.text('allergies').trim().isNotEmpty)
+      draft.text('allergies').trim(),
+  ].join(', ');
+  return all.isEmpty ? 'Ninguna' : all;
+}
+
 class AnswerField extends StatelessWidget {
   const AnswerField({
     super.key,
@@ -13,12 +48,16 @@ class AnswerField extends StatelessWidget {
     required this.onChange,
     this.numeric = false,
     this.lines = 1,
+    this.helper,
   });
   final String field, label;
   final OnboardingDraft draft;
   final void Function(String, Object?) onChange;
   final bool numeric;
   final int lines;
+
+  /// Texto bajo el campo; a diferencia de la etiqueta, se ajusta en varias líneas.
+  final String? helper;
   bool get _imperial => draft.text('units') == 'imperial';
   String get _displayValue {
     final value = draft.number(field);
@@ -71,6 +110,8 @@ class AnswerField extends StatelessWidget {
           _ => Icons.edit_note,
         }),
         counterText: '',
+        helperText: helper,
+        helperMaxLines: 3,
         errorText: _validationMessage,
       ),
       maxLines: lines,
@@ -97,17 +138,23 @@ class DraftSummary extends StatelessWidget {
         'Peso: ${draft.number('weight_kg')?.toStringAsFixed(1) ?? '—'} kg · Talla: ${draft.number('height_cm')?.toStringAsFixed(1) ?? '—'} cm',
       ),
       Text('Edad: ${draft.text('age')} · Días: ${draft.text('days_per_week')}'),
-      Text('Experiencia: ${draft.text('level')}'),
+      Text(
+        'Experiencia: ${levelLabels[draft.text('level')] ?? draft.text('level')}',
+      ),
       if (draft.text('training_status').isNotEmpty)
         Text(
           'Estado actual: ${OnboardingDraft.trainingStatuses[draft.text('training_status')] ?? 'Por revisar'}',
         ),
       if (draft.text('session_minutes').isNotEmpty)
         Text('Tiempo por sesión: ${draft.text('session_minutes')} minutos'),
-      Text('Alimentación: ${draft.text('diet_mode')}'),
       Text(
-        'Alergias: ${draft.list('allergens').join(', ')} ${draft.text('allergies')}',
+        'Alimentación: ${dietLabels[draft.text('diet_mode')] ?? draft.text('diet_mode')}',
       ),
+      if (draft.list('excluded_allergens').isNotEmpty)
+        Text(
+          'Prefiero evitar: ${_labels(draft.list('excluded_allergens'), avoidLabels)}',
+        ),
+      Text('Alergias: ${_allergies(draft)}'),
       const SizedBox(height: 16),
       for (final day in draft.trainingSchedule.entries)
         Text(

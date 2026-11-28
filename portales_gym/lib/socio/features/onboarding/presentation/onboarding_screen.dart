@@ -45,6 +45,8 @@ class OnboardingScreen extends ConsumerWidget {
           ),
         ),
         data: (current) => MobilePage(
+          // Cada paso empieza arriba; sin clave, el desplazamiento del paso anterior se conserva.
+          key: ValueKey(current.draft.step),
           children: [
             QuestionHero(step: current.draft.step),
             if (current.complete)
@@ -74,21 +76,22 @@ class OnboardingScreen extends ConsumerWidget {
             const SizedBox(height: 24),
             CajaError(mensaje: current.error),
             const SizedBox(height: 16),
-            Row(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                const ExcludeSemantics(
-                  child: Icon(Icons.lock_outline, size: 18),
-                ),
-                const SizedBox(width: 8),
-                Expanded(
-                  child: Text(
-                    'Tus respuestas son privadas. Puedes salir y retomar tu borrador.',
-                    style: Theme.of(context).textTheme.bodySmall,
+            if (!current.complete)
+              Row(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  const ExcludeSemantics(
+                    child: Icon(Icons.lock_outline, size: 18),
                   ),
-                ),
-              ],
-            ),
+                  const SizedBox(width: 8),
+                  Expanded(
+                    child: Text(
+                      'Tus respuestas son privadas. Puedes salir y retomar tu borrador.',
+                      style: Theme.of(context).textTheme.bodySmall,
+                    ),
+                  ),
+                ],
+              ),
           ],
         ),
       ),

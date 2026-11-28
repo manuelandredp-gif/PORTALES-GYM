@@ -161,7 +161,7 @@ class CaloriePreview extends StatelessWidget {
               ),
             const SizedBox(height: 8),
             const Text(
-              'La fórmula orienta el punto de partida. Ajusta con un profesional según tu evolución; no predice una pérdida de peso exacta.',
+              'La fórmula orienta el punto de partida. Ajusta con un profesional según tu evolución; no predice un cambio de peso exacto.',
             ),
           ],
         ),
