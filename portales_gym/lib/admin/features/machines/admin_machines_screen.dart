@@ -7,6 +7,7 @@ import 'package:printing/printing.dart';
 import '../operations/admin_operations_providers.dart';
 import 'machine_editor.dart';
 import 'machine_exercises_dialog.dart';
+import 'reception_code_screen.dart';
 import '../auth/rol_panel.dart';
 
 class AdminMachinesScreen extends ConsumerStatefulWidget {
@@ -152,6 +153,15 @@ class _AdminMachinesScreenState extends ConsumerState<AdminMachinesScreen> {
                     label: const Text('Imprimir QR de la entrada'),
                   ),
           ),
+      OutlinedButton.icon(
+        onPressed: () => Navigator.of(context).push(
+          MaterialPageRoute<void>(
+            builder: (_) => ReceptionCodeScreen(publicAppUrl: _base.text),
+          ),
+        ),
+        icon: const Icon(Icons.qr_code_2),
+        label: const Text('Pantalla de recepción (QR que cambia)'),
+      ),
       ref
           .watch(adminRowsProvider('machines'))
           .when(

@@ -176,7 +176,10 @@ final socioRouterProvider = Provider<GoRouter>((ref) {
       ),
       GoRoute(
         path: '/entrada/:slug',
-        builder: (_, s) => CheckInScreen(slug: s.pathParameters['slug']!),
+        builder: (_, s) => CheckInScreen(
+          slug: s.pathParameters['slug']!,
+          code: s.uri.queryParameters['c'],
+        ),
       ),
       GoRoute(path: '/recetas', builder: (_, _) => const RecipeCatalogScreen()),
       GoRoute(

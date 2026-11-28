@@ -59,12 +59,15 @@ class MachineRepository {
     }
   }
 
-  Future<Result<void>> checkIn(String slug) async {
+  Future<Result<void>> checkIn(String slug, {String? code}) async {
     final uid = client.auth.currentUser?.id;
     if (uid == null) return const Fallo(SesionNecesaria());
     try {
       await client
-          .rpc('check_in', params: {'p_member': uid, 'p_gym_slug': slug})
+          .rpc(
+            'check_in',
+            params: {'p_member': uid, 'p_gym_slug': slug, 'p_code': ?code},
+          )
           .timeout(requestTimeout);
       return client.auth.currentUser?.id == uid
           ? Result.ok()

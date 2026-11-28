@@ -195,8 +195,11 @@ class MachineScreen extends ConsumerWidget {
 }
 
 class CheckInScreen extends ConsumerStatefulWidget {
-  const CheckInScreen({super.key, required this.slug});
+  const CheckInScreen({super.key, required this.slug, this.code});
   final String slug;
+
+  /// Código de la pantalla de recepción, si el gimnasio lo exige.
+  final String? code;
   @override
   ConsumerState<CheckInScreen> createState() => _CheckInScreenState();
 }
@@ -210,7 +213,7 @@ class _CheckInScreenState extends ConsumerState<CheckInScreen> {
     setState(() => _busy = true);
     final result = await ref
         .read(machineRepositoryProvider)
-        .checkIn(widget.slug);
+        .checkIn(widget.slug, code: widget.code);
     if (!mounted) return;
     setState(() {
       _busy = false;

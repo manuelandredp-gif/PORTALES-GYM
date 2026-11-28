@@ -118,6 +118,22 @@ class AdminOperationsRepository {
     }
   }
 
+  /// Código de entrada vigente para la pantalla de recepción.
+  Future<Result<Map<String, dynamic>>> entranceCode() async {
+    try {
+      final value = await client.rpc('admin_entrance_code');
+      return Exito(Map<String, dynamic>.from(value as Map));
+    } on PostgrestException {
+      return const Fallo(
+        DatosInvalidos(
+          'Solo la administración puede ver el código de entrada.',
+        ),
+      );
+    } catch (_) {
+      return const Fallo(SinConexion());
+    }
+  }
+
   Future<Result<void>> invite(Map<String, Object?> params) async {
     try {
       final response = await client.functions.invoke(

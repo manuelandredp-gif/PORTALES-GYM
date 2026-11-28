@@ -127,9 +127,30 @@ La segunda línea empieza por el cuestionario inicial.
 
 - Regenerar 4 fotos de batidos: la 13 y la 18 no muestran alérgenos de su receta (almendra y maní), la 48 debe
   tener 3 galletas y en la 34 falta la linaza.
-- El QR de entrada es fijo: un socio podría registrar asistencia sin estar en el gimnasio. La solución es mostrar
-  en recepción un código que cambie cada pocos minutos.
 - Si falla la eliminación de una cuenta a mitad de camino, nadie la completa automáticamente. Falta una tarea
   programada que la termine.
-- Peso de la app: unos 61 MB, de los cuales 53 MB son fotos de recetas. Para bajar de 25 MB hay que servir las
-  fotos desde Supabase Storage con caché en el teléfono.
+- Fotos de recetas desde Supabase Storage (con caché en el teléfono) para bajar el peso de la app; ver §11.
+
+## 10. Código de entrada en recepción (recomendado)
+
+El QR impreso de la entrada es fijo: con él, un socio puede registrar asistencia desde su casa e inflar rachas,
+logros y estadísticas. El panel trae una pantalla para dejar en recepción, en una tablet o un monitor:
+
+1. Panel admin → **Máquinas** → **Pantalla de recepción (QR que cambia)**. El código cambia cada 5 minutos; se
+   acepta también el anterior, por si alguien escanea justo al cambiar.
+2. Cuando la pantalla esté instalada, activa **Exigir este código**. Desde ese momento el QR impreso ya no registra
+   asistencia; solo vale el de la pantalla. Se puede desactivar en cualquier momento.
+3. La recepción puede seguir registrando entradas a mano desde la ficha del socio.
+
+## 11. Peso de la app (decisiones)
+
+APK release para teléfonos arm64: **102,7 MB**. Google Play acepta hasta 200 MB, así que no bloquea la publicación.
+
+| Parte | MB | Opción para reducir | Contra |
+|---|---|---|---|
+| Fotos de recetas (1255) | 51,5 | Servirlas desde Supabase Storage con caché | Sin conexión, las recetas nunca abiertas se ven sin foto |
+| Lector de QR incluido (ML Kit) | 13,4 | `dev.steenbakker.mobile_scanner.useUnbundled=true` en `android/gradle.properties` | Teléfonos sin Google Play Services (varios Huawei) no podrán escanear; el primer escaneo descarga el modelo |
+| Flutter + código de la app | 20,3 | — | — |
+
+Opción intermedia para las fotos: volver a comprimirlas desde los originales (`work/recipe-photo-replacement`) a
+unos 25 KB cada una. Ahorra cerca de 20 MB, pero hay que revisar la calidad visual antes.

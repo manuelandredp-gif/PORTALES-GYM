@@ -10,9 +10,16 @@ String? qrLocation(String raw) {
   if (RegExp(r'^[A-Za-z0-9_-]{3,80}$').hasMatch(value)) return '/m/$value';
   final uri = Uri.tryParse(value);
   if (uri == null) return null;
-  return RegExp(r'^/(m|entrada)/[A-Za-z0-9_-]{2,80}$').hasMatch(uri.path)
-      ? uri.path
-      : null;
+  if (!RegExp(r'^/(m|entrada)/[A-Za-z0-9_-]{2,80}$').hasMatch(uri.path)) {
+    return null;
+  }
+  // El QR de la pantalla de recepción trae un código que cambia cada 5 min.
+  final code = uri.queryParameters['c'];
+  return uri.path.startsWith('/entrada/') &&
+          code != null &&
+          RegExp(r'^[A-Za-z0-9]{6}$').hasMatch(code)
+      ? '${uri.path}?c=$code'
+      : uri.path;
 }
 
 /// A capture can contain several codes; an unrelated first code must not hide

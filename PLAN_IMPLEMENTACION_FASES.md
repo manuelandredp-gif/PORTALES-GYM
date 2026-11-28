@@ -655,4 +655,7 @@ Hecho en esta auditoría: [x] entitlements de push y `remote-notification` en iO
 - [x] Modo demo (`test/demo/demo_main.dart`), guía `docs/PRODUCCION.md` y borradores legales `web/legal/`.
 - [ ] (tú) Decisiones, Supabase prod, keystore, páginas legales publicadas y Play Console (ver `docs/PRODUCCION.md`).
 - [ ] Push antes de activarse: 403 como reintento y borrar el token al cerrar sesión; pruebas con Deno.
-- [ ] QR de entrada rotativo; tarea que complete eliminaciones a medias; fotos desde Storage para bajar de 25 MB.
+- [x] QR de entrada que cambia cada 5 min, activable por gimnasio (`20261128400000`, `rotating_entrance_code_test.sql`, pantalla de recepción en el panel).
+- [x] Recorrido en emulador (modo demo): navegación, letra al 200 %, plural del recetario.
+- [ ] (tú) Decidir peso: fotos desde Storage y/o lector de QR de Play Services (ver `docs/PRODUCCION.md` §11).
+- [ ] Tarea programada que complete eliminaciones de cuenta a medias.

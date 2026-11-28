@@ -92,7 +92,7 @@ class _RecipeCatalogScreenState extends ConsumerState<RecipeCatalogScreen> {
                           Padding(
                             padding: const EdgeInsets.only(bottom: 16),
                             child: Text(
-                              '${recipes.length} recetas con gramos y cálculo INS',
+                              '${recipes.length} ${recipes.length == 1 ? 'receta' : 'recetas'} con gramos y cálculo INS',
                             ),
                           ),
                         TextField(

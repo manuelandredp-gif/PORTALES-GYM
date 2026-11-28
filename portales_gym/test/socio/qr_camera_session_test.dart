@@ -14,6 +14,19 @@ void main() {
     expect(firstGymQr(['PORTALES-003', 'PORTALES-004']), '/m/PORTALES-003');
   });
 
+  test('el QR de recepción conserva su código y descarta basura', () {
+    expect(
+      qrLocation('/entrada/portales?c=AB12CD'),
+      '/entrada/portales?c=AB12CD',
+    );
+    expect(
+      qrLocation('https://app.portales.pe/entrada/portales?c=AB12CD'),
+      '/entrada/portales?c=AB12CD',
+    );
+    expect(qrLocation('/entrada/portales?c=<x>'), '/entrada/portales');
+    expect(qrLocation('/m/PORTALES-001?c=AB12CD'), '/m/PORTALES-001');
+  });
+
   test('el texto impreso de la entrada abre el registro de asistencia', () {
     expect(qrLocation('ENTRADA-portales'), '/entrada/portales');
     expect(qrLocation(' entrada-Portales '), '/entrada/portales');
