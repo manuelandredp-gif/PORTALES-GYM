@@ -15,7 +15,10 @@ void main() {
 
   test('normaliza progreso remoto negativo o por encima del umbral', () {
     final negative = AchievementProgress(achievement: achievement, current: -1);
-    final excessive = AchievementProgress(achievement: achievement, current: 99);
+    final excessive = AchievementProgress(
+      achievement: achievement,
+      current: 99,
+    );
     expect(negative.progress, 0);
     expect(negative.progressLabel, '0 / 3');
     expect(excessive.progress, 1);

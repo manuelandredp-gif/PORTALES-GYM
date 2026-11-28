@@ -311,7 +311,11 @@ Widget previewApp({
   overrides: overrides,
   child: RepaintBoundary(
     key: const ValueKey('preview'),
-    child: MaterialApp(debugShowCheckedModeBanner: false, theme: theme, home: child),
+    child: MaterialApp(
+      debugShowCheckedModeBanner: false,
+      theme: theme,
+      home: child,
+    ),
   ),
 );
 

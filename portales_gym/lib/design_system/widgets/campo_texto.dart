@@ -34,20 +34,20 @@ class CampoTexto extends StatefulWidget {
     bool enabled = true,
     Iterable<String>? autofillHints,
   }) : this(
-          key: key,
-          etiqueta: etiqueta,
-          controller: controller,
-          hint: hint,
-          keyboardType: TextInputType.visiblePassword,
-          textInputAction: textInputAction,
-          validator: validator,
-          onChanged: onChanged,
-          onSubmitted: onSubmitted,
-          enabled: enabled,
-          autofillHints: autofillHints,
-          esPassword: true,
-          iconoInicio: Icons.lock_outline,
-        );
+         key: key,
+         etiqueta: etiqueta,
+         controller: controller,
+         hint: hint,
+         keyboardType: TextInputType.visiblePassword,
+         textInputAction: textInputAction,
+         validator: validator,
+         onChanged: onChanged,
+         onSubmitted: onSubmitted,
+         enabled: enabled,
+         autofillHints: autofillHints,
+         esPassword: true,
+         iconoInicio: Icons.lock_outline,
+       );
 
   final String etiqueta;
   final TextEditingController? controller;
@@ -85,11 +85,17 @@ class _CampoTextoState extends State<CampoTexto> {
       decoration: InputDecoration(
         labelText: widget.etiqueta,
         hintText: widget.hint,
-        prefixIcon: widget.iconoInicio == null ? null : Icon(widget.iconoInicio),
+        prefixIcon: widget.iconoInicio == null
+            ? null
+            : Icon(widget.iconoInicio),
         suffixIcon: widget.esPassword
             ? IconButton(
                 onPressed: () => setState(() => _oculto = !_oculto),
-                icon: Icon(_oculto ? Icons.visibility_outlined : Icons.visibility_off_outlined),
+                icon: Icon(
+                  _oculto
+                      ? Icons.visibility_outlined
+                      : Icons.visibility_off_outlined,
+                ),
                 tooltip: _oculto ? 'Mostrar contraseña' : 'Ocultar contraseña',
               )
             : null,

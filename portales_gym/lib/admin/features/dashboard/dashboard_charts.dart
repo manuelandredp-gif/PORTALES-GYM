@@ -53,7 +53,12 @@ class _BarsPainter extends CustomPainter {
     for (var i = 0; i < days.length; i++) {
       final h = (size.height - 4) * days[i].visits / top;
       canvas.drawRect(
-        Rect.fromLTWH(i * width + 1, size.height - h, math.max(1, width - 2), h),
+        Rect.fromLTWH(
+          i * width + 1,
+          size.height - h,
+          math.max(1, width - 2),
+          h,
+        ),
         paint,
       );
     }
@@ -81,7 +86,9 @@ class OccupancyGrid extends StatelessWidget {
     }
     final hours = cells.map((c) => c.hour).toSet().toList()..sort();
     final byKey = {for (final c in cells) (c.weekday, c.hour): c};
-    final busiest = cells.reduce((a, b) => b.avgArrivals > a.avgArrivals ? b : a);
+    final busiest = cells.reduce(
+      (a, b) => b.avgArrivals > a.avgArrivals ? b : a,
+    );
     final textos = Theme.of(context).textTheme;
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
@@ -111,7 +118,10 @@ class OccupancyGrid extends StatelessWidget {
                   children: [
                     Padding(
                       padding: const EdgeInsets.all(4),
-                      child: Text(weekdayNames[day - 1], style: textos.labelMedium),
+                      child: Text(
+                        weekdayNames[day - 1],
+                        style: textos.labelMedium,
+                      ),
                     ),
                     for (final h in hours) _Cell(byKey[(day, h)]),
                   ],

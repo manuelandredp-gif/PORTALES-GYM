@@ -99,10 +99,14 @@ class _Body extends StatelessWidget {
           Card(
             child: ListTile(
               leading: const Icon(Icons.schedule),
-              title: Text('Empieza: ${noticeDateTime.format(notice.startsAt!.toLocal())}'),
+              title: Text(
+                'Empieza: ${noticeDateTime.format(notice.startsAt!.toLocal())}',
+              ),
               subtitle: notice.endsAt == null
                   ? null
-                  : Text('Termina: ${noticeDateTime.format(notice.endsAt!.toLocal())}'),
+                  : Text(
+                      'Termina: ${noticeDateTime.format(notice.endsAt!.toLocal())}',
+                    ),
             ),
           ),
         ],

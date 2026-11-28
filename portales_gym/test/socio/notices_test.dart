@@ -26,7 +26,13 @@ List<GymNotice> _sample() => [
     type: NoticeType.clase,
     startsAt: DateTime.utc(2026, 11, 4, 23),
   ),
-  notice('n3', 'Torneo interno de press banca', type: NoticeType.evento, read: true, startsAt: DateTime.utc(2026, 11, 20, 14)),
+  notice(
+    'n3',
+    'Torneo interno de press banca',
+    type: NoticeType.evento,
+    read: true,
+    startsAt: DateTime.utc(2026, 11, 20, 14),
+  ),
 ];
 
 Future<GoRouter> _mount(
@@ -42,7 +48,8 @@ Future<GoRouter> _mount(
       GoRoute(path: '/avisos', builder: (_, _) => const NoticesScreen()),
       GoRoute(
         path: '/avisos/:id',
-        builder: (_, s) => NoticeDetailScreen(noticeId: s.pathParameters['id']!),
+        builder: (_, s) =>
+            NoticeDetailScreen(noticeId: s.pathParameters['id']!),
       ),
     ],
   );
@@ -71,33 +78,37 @@ Future<GoRouter> _mount(
 void main() {
   setUpAll(loadPreviewFonts);
 
-  testWidgets('lista con no leídos, filtros por tipo y detalle que marca leído', (
-    tester,
-  ) async {
-    final repo = FakeNoticeRepository(_sample());
-    final router = await _mount(tester, repo);
-    expect(find.text('Tienes 2 avisos sin leer.'), findsOneWidget);
-    expect(find.text('Nuevo'), findsNWidgets(2));
-    await captureLayoutPreview(tester, 'fase7-avisos-lista');
+  testWidgets(
+    'lista con no leídos, filtros por tipo y detalle que marca leído',
+    (tester) async {
+      final repo = FakeNoticeRepository(_sample());
+      final router = await _mount(tester, repo);
+      expect(find.text('Tienes 2 avisos sin leer.'), findsOneWidget);
+      expect(find.text('Nuevo'), findsNWidgets(2));
+      await captureLayoutPreview(tester, 'fase7-avisos-lista');
 
-    await tester.tap(find.widgetWithText(ChoiceChip, 'Clases'));
-    await tester.pumpAndSettle();
-    expect(find.text('Clase de movilidad para principiantes'), findsOneWidget);
-    expect(find.text('Horario especial por feriado'), findsNothing);
-    await tester.tap(find.widgetWithText(ChoiceChip, 'Todos'));
-    await tester.pumpAndSettle();
+      await tester.tap(find.widgetWithText(ChoiceChip, 'Clases'));
+      await tester.pumpAndSettle();
+      expect(
+        find.text('Clase de movilidad para principiantes'),
+        findsOneWidget,
+      );
+      expect(find.text('Horario especial por feriado'), findsNothing);
+      await tester.tap(find.widgetWithText(ChoiceChip, 'Todos'));
+      await tester.pumpAndSettle();
 
-    await tester.tap(find.text('Horario especial por feriado'));
-    await tester.pumpAndSettle();
-    expect(repo.read, ['n1']);
-    expect(find.textContaining('El lunes abrimos'), findsOneWidget);
-    await captureLayoutPreview(tester, 'fase7-avisos-detalle');
+      await tester.tap(find.text('Horario especial por feriado'));
+      await tester.pumpAndSettle();
+      expect(repo.read, ['n1']);
+      expect(find.textContaining('El lunes abrimos'), findsOneWidget);
+      await captureLayoutPreview(tester, 'fase7-avisos-detalle');
 
-    router.pop();
-    await tester.pumpAndSettle();
-    expect(find.text('Tienes 1 aviso sin leer.'), findsOneWidget);
-    expect(find.text('Nuevo'), findsOneWidget);
-  });
+      router.pop();
+      await tester.pumpAndSettle();
+      expect(find.text('Tienes 1 aviso sin leer.'), findsOneWidget);
+      expect(find.text('Nuevo'), findsOneWidget);
+    },
+  );
 
   testWidgets('un aviso ya leído no se vuelve a marcar', (tester) async {
     final repo = FakeNoticeRepository(_sample());

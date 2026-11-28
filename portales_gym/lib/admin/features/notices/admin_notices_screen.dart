@@ -83,13 +83,10 @@ class AdminNoticesScreen extends ConsumerWidget {
                           const SizedBox(height: AppEspaciado.s),
                       itemBuilder: (context, i) => _NoticeRow(
                         item: data.notices[i],
-                        onEdit: () => _edit(
-                          context,
-                          ref,
-                          data.notices[i],
-                          data.audience,
-                        ),
-                        onArchive: () => _archive(context, ref, data.notices[i]),
+                        onEdit: () =>
+                            _edit(context, ref, data.notices[i], data.audience),
+                        onArchive: () =>
+                            _archive(context, ref, data.notices[i]),
                       ),
                     ),
             ),
@@ -142,9 +139,7 @@ class AdminNoticesScreen extends ConsumerWidget {
         .read(adminNoticeRepositoryProvider)
         .archive(item.notice.id);
     messenger?.showSnackBar(
-      SnackBar(
-        content: Text(result.falloOnull?.mensaje ?? 'Aviso archivado.'),
-      ),
+      SnackBar(content: Text(result.falloOnull?.mensaje ?? 'Aviso archivado.')),
     );
     if (result.esExito) ref.invalidate(adminNoticeBoardProvider);
   }

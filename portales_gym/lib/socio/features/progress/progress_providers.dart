@@ -92,5 +92,6 @@ final progressPhotoUrlProvider = FutureProvider.autoDispose
 /// Fecha de hoy en la zona horaria del gimnasio del socio.
 DateTime progressToday(WidgetRef ref) => gymToday(
   ref.read(clockProvider),
-  timezone: ref.read(memberContextProvider).value?.gymTimezone ?? 'America/Lima',
+  timezone:
+      ref.read(memberContextProvider).value?.gymTimezone ?? 'America/Lima',
 );

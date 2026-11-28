@@ -8,7 +8,13 @@ abstract final class AppRadios {
   static const double grande = 22; // banners y hojas inferiores
   static const double pildora = 999; // chips
 
-  static const BorderRadius bordeMedio = BorderRadius.all(Radius.circular(medio));
-  static const BorderRadius bordeTarjeta = BorderRadius.all(Radius.circular(tarjeta));
-  static const BorderRadius bordeGrande = BorderRadius.all(Radius.circular(grande));
+  static const BorderRadius bordeMedio = BorderRadius.all(
+    Radius.circular(medio),
+  );
+  static const BorderRadius bordeTarjeta = BorderRadius.all(
+    Radius.circular(tarjeta),
+  );
+  static const BorderRadius bordeGrande = BorderRadius.all(
+    Radius.circular(grande),
+  );
 }

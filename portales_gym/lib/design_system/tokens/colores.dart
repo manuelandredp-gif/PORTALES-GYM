@@ -38,7 +38,9 @@ abstract final class AppColores {
   static const acentoTextoTenue = Color(0xFFB9AC59); // --acc-text-dim
   static const acentoMedio = Color(0xFF918011); // --acc-mid
   static const acentoBrillo = Color(0x29F2D307); // --acc-glow (16 %)
-  static const acentoBrilloFuerte = Color(0x73F2D307); // --acc-glow-strong (45 %)
+  static const acentoBrilloFuerte = Color(
+    0x73F2D307,
+  ); // --acc-glow-strong (45 %)
   static const acentoTinte8 = Color(0x14F2D307); // --acc-a8
   static const acentoTinte12 = Color(0x1FF2D307); // --acc-a12
   static const acentoTinte22 = Color(0x38F2D307); // --acc-a22

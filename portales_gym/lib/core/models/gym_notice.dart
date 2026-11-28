@@ -205,7 +205,8 @@ class NoticeDraft {
   };
 }
 
-DateTime? _date(Object? raw) => raw == null ? null : DateTime.parse(raw as String);
+DateTime? _date(Object? raw) =>
+    raw == null ? null : DateTime.parse(raw as String);
 
 /// Solo se muestran banners https; cualquier otro valor se ignora.
 String? _https(Object? raw) {

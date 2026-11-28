@@ -27,7 +27,8 @@ bool validDiagnosticsDsn(String value) {
       uri.scheme == 'https' &&
       uri.userInfo.isNotEmpty &&
       !uri.userInfo.contains(':') &&
-      RegExp(r'^o\d+\.ingest(?:\.(?:us|de))?\.sentry\.io$').hasMatch(uri.host) &&
+      RegExp(r'^o\d+\.ingest(?:\.(?:us|de))?\.sentry\.io$')
+          .hasMatch(uri.host) &&
       RegExp(r'^/\d+$').hasMatch(uri.path) &&
       !uri.hasQuery &&
       !uri.hasFragment;

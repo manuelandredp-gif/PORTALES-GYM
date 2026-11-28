@@ -138,7 +138,9 @@ class RetentionSection extends ConsumerWidget {
         .read(gymMetricsRepositoryProvider)
         .validateRulesAsOwner();
     messenger?.showSnackBar(
-      SnackBar(content: Text(result.falloOnull?.mensaje ?? 'Reglas validadas.')),
+      SnackBar(
+        content: Text(result.falloOnull?.mensaje ?? 'Reglas validadas.'),
+      ),
     );
     if (result.esExito) ref.invalidate(gymDashboardProvider);
   }
@@ -212,7 +214,9 @@ class _RulesEditorDialogState extends ConsumerState<RulesEditorDialog> {
       _mediumAdh,
     ].map((c) => int.tryParse(c.text.trim())).toList();
     if (values.contains(null)) {
-      setState(() => _error = 'Completa todos los valores con números enteros.');
+      setState(
+        () => _error = 'Completa todos los valores con números enteros.',
+      );
       return;
     }
     final rules = RetentionRules(
@@ -228,7 +232,9 @@ class _RulesEditorDialogState extends ConsumerState<RulesEditorDialog> {
       _saving = true;
       _error = null;
     });
-    final result = await ref.read(gymMetricsRepositoryProvider).saveRules(rules);
+    final result = await ref
+        .read(gymMetricsRepositoryProvider)
+        .saveRules(rules);
     if (!mounted) return;
     if (result.esExito) {
       Navigator.pop(context, true);

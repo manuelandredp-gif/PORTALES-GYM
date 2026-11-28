@@ -51,8 +51,16 @@ final _history = ProgressSnapshot(
     ),
   ],
   photos: [
-    ProgressPhoto(id: 'p1', takenOn: DateTime.utc(2026, 11, 1), storagePath: 'g/m/1.png'),
-    ProgressPhoto(id: 'p2', takenOn: DateTime.utc(2026, 10, 1), storagePath: 'g/m/2.png'),
+    ProgressPhoto(
+      id: 'p1',
+      takenOn: DateTime.utc(2026, 11, 1),
+      storagePath: 'g/m/1.png',
+    ),
+    ProgressPhoto(
+      id: 'p2',
+      takenOn: DateTime.utc(2026, 10, 1),
+      storagePath: 'g/m/2.png',
+    ),
   ],
   photoLimit: 60,
 );
@@ -70,11 +78,14 @@ Future<void> _mount(
       theme: TemaSocio.oscuro,
       overrides: [
         progressRepositoryProvider.overrideWithValue(repo),
-        photoCompressorProvider.overrideWithValue(const _PassThroughCompressor()),
+        photoCompressorProvider.overrideWithValue(
+          const _PassThroughCompressor(),
+        ),
         progressPhotoPickerProvider.overrideWithValue(
           picker ?? () async => Uint8List.fromList([1, 2, 3]),
         ),
-        if (camera != null) progressCameraPickerProvider.overrideWithValue(camera),
+        if (camera != null)
+          progressCameraPickerProvider.overrideWithValue(camera),
         identidadSesionProvider.overrideWith((_) => Stream.value('member-a')),
         memberContextProvider.overrideWith((_) async => _member),
         clockProvider.overrideWithValue(
@@ -124,20 +135,29 @@ void main() {
     final repo = FakeProgressRepository();
     await _mount(tester, repo);
     expect(find.text('Aún no registraste medidas.'), findsOneWidget);
-    await _see(tester, find.text('Aún no tienes fotos. Una por mes ayuda a ver cambios.'));
+    await _see(
+      tester,
+      find.text('Aún no tienes fotos. Una por mes ayuda a ver cambios.'),
+    );
     await captureLayoutPreview(tester, 'fase7-progreso-vacio');
 
     await _tap(tester, find.text('Guardar medidas'));
     expect(find.text('Escribe al menos una medida.'), findsOneWidget);
 
     await _see(tester, find.widgetWithText(TextField, 'Cintura (cm)'));
-    await tester.enterText(find.widgetWithText(TextField, 'Cintura (cm)'), '20');
+    await tester.enterText(
+      find.widgetWithText(TextField, 'Cintura (cm)'),
+      '20',
+    );
     await _tap(tester, find.text('Guardar medidas'));
     expect(find.textContaining('entre 40 y 250'), findsOneWidget);
     expect(repo.saved, isEmpty);
 
     await _see(tester, find.widgetWithText(TextField, 'Cintura (cm)'));
-    await tester.enterText(find.widgetWithText(TextField, 'Cintura (cm)'), '80,5');
+    await tester.enterText(
+      find.widgetWithText(TextField, 'Cintura (cm)'),
+      '80,5',
+    );
     await _tap(tester, find.text('Guardar medidas'));
     expect(repo.saved.single, {MeasurementKind.waist: 80.5});
     expect(find.text('Medidas guardadas.'), findsOneWidget);
@@ -192,7 +212,11 @@ void main() {
     expect(find.text('Foto guardada de forma privada.'), findsOneWidget);
 
     final failing = FakeProgressRepository(initial: _history);
-    await _mount(tester, failing, camera: () async => throw Exception('sin permiso'));
+    await _mount(
+      tester,
+      failing,
+      camera: () async => throw Exception('sin permiso'),
+    );
     await _tap(tester, find.text('Tomar foto'));
     expect(failing.added, isEmpty);
     expect(find.textContaining('No se pudo abrir la cámara'), findsOneWidget);
@@ -210,7 +234,10 @@ void main() {
     );
     await _mount(tester, repo, picker: () async => null);
     await _see(tester, find.text('Agregar foto de la galería'));
-    expect(find.text('Llegaste al máximo. Borra alguna para subir otra.'), findsOneWidget);
+    expect(
+      find.text('Llegaste al máximo. Borra alguna para subir otra.'),
+      findsOneWidget,
+    );
     final add = tester.widget<ButtonStyleButton>(
       find.ancestor(
         of: find.text('Agregar foto de la galería'),
@@ -242,8 +269,14 @@ void main() {
       ),
     );
     await _mount(tester, repo);
-    expect(find.textContaining('Sin conexión: ves tus últimas medidas'), findsOneWidget);
-    await _see(tester, find.text('Sin conexión: las fotos se ven al recuperar internet.'));
+    expect(
+      find.textContaining('Sin conexión: ves tus últimas medidas'),
+      findsOneWidget,
+    );
+    await _see(
+      tester,
+      find.text('Sin conexión: las fotos se ven al recuperar internet.'),
+    );
     await _see(tester, find.text('Agregar foto de la galería'));
     expect(find.text('Sin conexión'), findsNWidgets(2));
     final delete = tester.widget<IconButton>(
@@ -265,8 +298,14 @@ void main() {
     expect(find.text('Aún no registraste medidas.'), findsOneWidget);
   });
 
-  testWidgets('letra al 200 % en teléfono pequeño sin desbordes', (tester) async {
-    await _mount(tester, FakeProgressRepository(initial: _history), textScale: 2);
+  testWidgets('letra al 200 % en teléfono pequeño sin desbordes', (
+    tester,
+  ) async {
+    await _mount(
+      tester,
+      FakeProgressRepository(initial: _history),
+      textScale: 2,
+    );
     await captureLayoutPreview(tester, 'fase7-progreso-200');
     await scrollWholePage(tester);
   });

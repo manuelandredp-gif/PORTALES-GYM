@@ -93,7 +93,10 @@ void main() {
           title: 'Ok',
           segment: NoticeSegment.todos,
         ).problems(),
-        ['El título debe tener entre 3 y 120 caracteres.', 'Indica cuándo empieza.'],
+        [
+          'El título debe tener entre 3 y 120 caracteres.',
+          'Indica cuándo empieza.',
+        ],
       );
       final draft = NoticeDraft(
         type: NoticeType.clase,

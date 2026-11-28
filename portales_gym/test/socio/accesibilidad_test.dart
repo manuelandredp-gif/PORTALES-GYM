@@ -123,10 +123,7 @@ void main() {
         theme: TemaSocio.oscuro,
         home: Scaffold(
           body: MemberCardContent(
-            data: MemberPassData(
-              member: member,
-              today: DateTime(2026, 10, 14),
-            ),
+            data: MemberPassData(member: member, today: DateTime(2026, 10, 14)),
             refresh: () {},
           ),
         ),

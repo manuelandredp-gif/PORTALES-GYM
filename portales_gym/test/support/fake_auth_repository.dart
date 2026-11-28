@@ -6,7 +6,8 @@ import 'package:portales_gym/core/repositories/auth_repository.dart';
 /// Repositorio de autenticación falso para pruebas: no toca Supabase.
 /// Se configura qué debe devolver cada acción con [siguienteResultado].
 class FakeAuthRepository implements AuthRepository {
-  @override String? get userId=>_haySesion?'member-a':null;
+  @override
+  String? get userId => _haySesion ? 'member-a' : null;
   FakeAuthRepository({
     this.siguienteResultado = const Exito<void>(null),
     bool sesionInicial = false,

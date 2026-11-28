@@ -14,21 +14,17 @@ class SupabaseGymMetricsRepository implements GymMetricsRepository {
   static const _fallback = 'Las métricas no están disponibles.';
 
   @override
-  Future<Result<GymDashboard>> dashboard(int days) => _call(
-    'admin_dashboard',
-    {'p_days': days},
-    (raw) => GymDashboard.fromJson(Map<String, dynamic>.from(raw as Map)),
-  );
+  Future<Result<GymDashboard>> dashboard(int days) => _call('admin_dashboard', {
+    'p_days': days,
+  }, (raw) => GymDashboard.fromJson(Map<String, dynamic>.from(raw as Map)));
 
   @override
   Future<Result<RetentionRules>> saveRules(RetentionRules rules) {
     final problem = rules.problem();
     if (problem != null) return Future.value(Fallo(DatosInvalidos(problem)));
-    return _call(
-      'admin_save_retention_rules',
-      {'p_rules': rules.toJson()},
-      (raw) => RetentionRules.fromJson(Map<String, dynamic>.from(raw as Map)),
-    );
+    return _call('admin_save_retention_rules', {
+      'p_rules': rules.toJson(),
+    }, (raw) => RetentionRules.fromJson(Map<String, dynamic>.from(raw as Map)));
   }
 
   @override

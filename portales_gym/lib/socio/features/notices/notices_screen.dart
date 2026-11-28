@@ -96,8 +96,7 @@ class _NoticesScreenState extends ConsumerState<NoticesScreen> {
                       title: feed.notices.isEmpty
                           ? 'Aún no hay avisos'
                           : 'Nada en esta categoría',
-                      detail:
-                          'Aquí verás horarios, eventos y clases que publique tu gimnasio.',
+                      detail: 'Aquí verás horarios, eventos y clases que publique tu gimnasio.',
                     ),
                   for (final notice in shown) _NoticeTile(notice: notice),
                 ],
@@ -140,7 +139,10 @@ class _NoticeTile extends StatelessWidget {
                         spacing: 8,
                         crossAxisAlignment: WrapCrossAlignment.center,
                         children: [
-                          Text(notice.type.label, style: theme.textTheme.labelLarge),
+                          Text(
+                            notice.type.label,
+                            style: theme.textTheme.labelLarge,
+                          ),
                           if (!notice.isRead)
                             Container(
                               padding: const EdgeInsets.symmetric(
@@ -164,7 +166,9 @@ class _NoticeTile extends StatelessWidget {
                       Text(
                         notice.title,
                         style: theme.textTheme.titleMedium?.copyWith(
-                          fontWeight: notice.isRead ? FontWeight.w400 : FontWeight.w700,
+                          fontWeight: notice.isRead
+                              ? FontWeight.w400
+                              : FontWeight.w700,
                         ),
                       ),
                       const SizedBox(height: 4),

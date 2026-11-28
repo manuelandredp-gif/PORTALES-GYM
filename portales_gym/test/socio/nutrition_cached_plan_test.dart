@@ -43,18 +43,24 @@ Future<ProviderContainer> _start(_SlowServerRepository repository) async {
 }
 
 void main() {
-  test('muestra el plan guardado sin esperar al servidor y luego lo actualiza', () async {
-    final repository = _SlowServerRepository(const Exito(null));
-    final container = await _start(repository);
+  test(
+    'muestra el plan guardado sin esperar al servidor y luego lo actualiza',
+    () async {
+      final repository = _SlowServerRepository(const Exito(null));
+      final container = await _start(repository);
 
-    expect(container.read(nutritionControllerProvider).value?.plan, previewPlan);
+      expect(
+        container.read(nutritionControllerProvider).value?.plan,
+        previewPlan,
+      );
 
-    repository.server.complete();
-    await Future<void>.delayed(Duration.zero);
-    await Future<void>.delayed(Duration.zero);
-    expect(repository.loads, 1);
-    expect(container.read(nutritionControllerProvider).value?.plan, isNull);
-  });
+      repository.server.complete();
+      await Future<void>.delayed(Duration.zero);
+      await Future<void>.delayed(Duration.zero);
+      expect(repository.loads, 1);
+      expect(container.read(nutritionControllerProvider).value?.plan, isNull);
+    },
+  );
 
   test('si el servidor falla conserva el plan guardado', () async {
     final repository = _SlowServerRepository(const Fallo(SinConexion()));
@@ -64,6 +70,9 @@ void main() {
     await Future<void>.delayed(Duration.zero);
     await Future<void>.delayed(Duration.zero);
     expect(repository.loads, 1);
-    expect(container.read(nutritionControllerProvider).value?.plan, previewPlan);
+    expect(
+      container.read(nutritionControllerProvider).value?.plan,
+      previewPlan,
+    );
   });
 }

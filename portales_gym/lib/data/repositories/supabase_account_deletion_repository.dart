@@ -64,9 +64,10 @@ class SupabaseAccountDeletionRepository implements AccountDeletionRepository {
       final message = details is Map ? details['error'] : null;
       return Fallo(switch (error.status) {
         401 => const SesionNecesaria(),
-        400 || 403 || 404 || 502 when message is String => DatosInvalidos(
-          message,
-        ),
+        400 ||
+        403 ||
+        404 ||
+        502 when message is String => DatosInvalidos(message),
         _ => _uncertain,
       });
     } on Error {

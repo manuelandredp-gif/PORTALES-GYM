@@ -23,7 +23,8 @@ class SupabaseNoticeRepository implements NoticeRepository {
   final LocalDatabase database;
   final MemberScope? Function() currentScope;
   final Duration timeout;
-  static const _fallback = 'Los avisos no están disponibles. Inténtalo de nuevo.';
+  static const _fallback =
+      'Los avisos no están disponibles. Inténtalo de nuevo.';
 
   MemberScope? _scope() {
     final scope = currentScope();

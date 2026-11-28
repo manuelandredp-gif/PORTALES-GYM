@@ -11,7 +11,9 @@ final gymMetricsRepositoryProvider = Provider<GymMetricsRepository>(
 
 final gymDashboardProvider = FutureProvider.autoDispose
     .family<GymDashboard, int>((ref, days) async {
-      final result = await ref.watch(gymMetricsRepositoryProvider).dashboard(days);
+      final result = await ref
+          .watch(gymMetricsRepositoryProvider)
+          .dashboard(days);
       if (result.falloOnull != null) throw result.falloOnull!;
       return result.valorOnull!;
     }, retry: (_, _) => null);

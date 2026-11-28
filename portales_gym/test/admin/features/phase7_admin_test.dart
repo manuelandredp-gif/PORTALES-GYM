@@ -16,10 +16,42 @@ AdminNoticeBoard _board() => AdminNoticeBoard.fromJson({
   'audience_counts': {'todos': 412, 'activos': 371, 'en_riesgo': 38},
   'notices': [
     for (final (id, title, type, status, segment, reads, reach) in const [
-      ('a1', 'Horario especial por feriado', 'aviso', 'publicado', 'todos', 205, 412),
-      ('a2', 'Torneo interno de press banca', 'evento', 'programado', 'activos', 0, 0),
-      ('a3', 'Te extrañamos: vuelve esta semana', 'aviso', 'borrador', 'en_riesgo', 0, 0),
-      ('a4', 'Cambio de horario de spinning', 'clase', 'archivado', 'activos', 120, 0),
+      (
+        'a1',
+        'Horario especial por feriado',
+        'aviso',
+        'publicado',
+        'todos',
+        205,
+        412,
+      ),
+      (
+        'a2',
+        'Torneo interno de press banca',
+        'evento',
+        'programado',
+        'activos',
+        0,
+        0,
+      ),
+      (
+        'a3',
+        'Te extrañamos: vuelve esta semana',
+        'aviso',
+        'borrador',
+        'en_riesgo',
+        0,
+        0,
+      ),
+      (
+        'a4',
+        'Cambio de horario de spinning',
+        'clase',
+        'archivado',
+        'activos',
+        120,
+        0,
+      ),
     ])
       {
         'id': id,
@@ -112,19 +144,23 @@ void main() {
       expect(repo.boardCalls, 2);
     });
 
-    testWidgets('un evento exige fecha de inicio y el error del servidor se muestra', (
-      tester,
-    ) async {
-      final repo = await mount(tester, RolPanel.admin);
-      repo.saveFailure = const DatosInvalidos('Aviso no encontrado');
-      await tester.tap(find.text('Editar').first);
-      await tester.pumpAndSettle();
-      await tester.tap(find.text('Guardar'));
-      await tester.pumpAndSettle();
-      expect(find.text('Aviso no encontrado'), findsOneWidget);
-      expect(repo.saves.single.$1, 'a1');
-      expect(repo.saves.single.$2.publishAt, DateTime.parse('2026-11-01T14:00:00Z'));
-    });
+    testWidgets(
+      'un evento exige fecha de inicio y el error del servidor se muestra',
+      (tester) async {
+        final repo = await mount(tester, RolPanel.admin);
+        repo.saveFailure = const DatosInvalidos('Aviso no encontrado');
+        await tester.tap(find.text('Editar').first);
+        await tester.pumpAndSettle();
+        await tester.tap(find.text('Guardar'));
+        await tester.pumpAndSettle();
+        expect(find.text('Aviso no encontrado'), findsOneWidget);
+        expect(repo.saves.single.$1, 'a1');
+        expect(
+          repo.saves.single.$2.publishAt,
+          DateTime.parse('2026-11-01T14:00:00Z'),
+        );
+      },
+    );
 
     testWidgets('archivar pide confirmación', (tester) async {
       final repo = await mount(tester, RolPanel.admin);
@@ -137,7 +173,10 @@ void main() {
 
     testWidgets('el coach no consulta ni publica avisos', (tester) async {
       final repo = await mount(tester, RolPanel.coach);
-      expect(find.textContaining('corresponde a administración'), findsOneWidget);
+      expect(
+        find.textContaining('corresponde a administración'),
+        findsOneWidget,
+      );
       expect(find.text('Nuevo aviso'), findsNothing);
       expect(repo.boardCalls, 0);
     });
@@ -175,18 +214,34 @@ void main() {
       expect(repo.requestedDays, [28]);
       expect(find.text('Socios activos'), findsOneWidget);
       expect(find.text('63 %'), findsOneWidget);
-      expect(find.textContaining('Pendientes de validación del dueño'.toLowerCase()), findsOneWidget);
+      expect(
+        find.textContaining('Pendientes de validación del dueño'.toLowerCase()),
+        findsOneWidget,
+      );
       expect(find.textContaining('no están aprobados'), findsOneWidget);
       expect(find.textContaining('Validadas'), findsNothing);
       expect(find.text('Validar como dueño'), findsNothing);
-      expect(find.textContaining('no se muestra un porcentaje de ocupación'), findsOneWidget);
+      expect(
+        find.textContaining('no se muestra un porcentaje de ocupación'),
+        findsOneWidget,
+      );
       await captureLayoutPreview(tester, 'fase7-panel-dashboard');
-      await tester.scrollUntilVisible(find.text('Socio de prueba sin visitas · PG-T2'), 300, scrollable: find.byType(Scrollable).first);
-      await tester.ensureVisible(find.text('Socio de prueba sin visitas · PG-T2'));
+      await tester.scrollUntilVisible(
+        find.text('Socio de prueba sin visitas · PG-T2'),
+        300,
+        scrollable: find.byType(Scrollable).first,
+      );
+      await tester.ensureVisible(
+        find.text('Socio de prueba sin visitas · PG-T2'),
+      );
       await tester.pumpAndSettle();
       await captureLayoutPreview(tester, 'fase7-panel-retencion');
 
-      await tester.scrollUntilVisible(find.text('7 días'), -300, scrollable: find.byType(Scrollable).first);
+      await tester.scrollUntilVisible(
+        find.text('7 días'),
+        -300,
+        scrollable: find.byType(Scrollable).first,
+      );
       await tester.tap(find.text('7 días'));
       await tester.pumpAndSettle();
       expect(repo.requestedDays, [28, 7]);
@@ -194,7 +249,11 @@ void main() {
 
     testWidgets('editar reglas las guarda como propuesta', (tester) async {
       final repo = await mount(tester, RolPanel.admin);
-      await tester.scrollUntilVisible(find.text('Editar reglas'), 300, scrollable: find.byType(Scrollable).first);
+      await tester.scrollUntilVisible(
+        find.text('Editar reglas'),
+        300,
+        scrollable: find.byType(Scrollable).first,
+      );
       await tester.ensureVisible(find.text('Editar reglas'));
       await tester.pumpAndSettle();
       await tester.tap(find.text('Editar reglas'));
@@ -210,23 +269,28 @@ void main() {
       expect(saved.validatedByOwner, isFalse);
     });
 
-    testWidgets('solo el dueño ve «Validar» y únicamente sobre reglas guardadas', (
-      tester,
-    ) async {
-      var repo = await mount(tester, RolPanel.owner);
-      expect(find.text('Validar como dueño'), findsNothing);
-      repo = await mount(tester, RolPanel.owner, isDefault: false);
-      await tester.scrollUntilVisible(find.text('Validar como dueño'), 300, scrollable: find.byType(Scrollable).first);
-      await tester.ensureVisible(find.text('Validar como dueño'));
-      await tester.pumpAndSettle();
-      await tester.tap(find.text('Validar como dueño'));
-      await tester.pumpAndSettle();
-      await tester.tap(find.widgetWithText(FilledButton, 'Validar'));
-      await tester.pumpAndSettle();
-      expect(repo.validations, 1);
-      repo = await mount(tester, RolPanel.admin, isDefault: false);
-      expect(find.text('Validar como dueño'), findsNothing);
-    });
+    testWidgets(
+      'solo el dueño ve «Validar» y únicamente sobre reglas guardadas',
+      (tester) async {
+        var repo = await mount(tester, RolPanel.owner);
+        expect(find.text('Validar como dueño'), findsNothing);
+        repo = await mount(tester, RolPanel.owner, isDefault: false);
+        await tester.scrollUntilVisible(
+          find.text('Validar como dueño'),
+          300,
+          scrollable: find.byType(Scrollable).first,
+        );
+        await tester.ensureVisible(find.text('Validar como dueño'));
+        await tester.pumpAndSettle();
+        await tester.tap(find.text('Validar como dueño'));
+        await tester.pumpAndSettle();
+        await tester.tap(find.widgetWithText(FilledButton, 'Validar'));
+        await tester.pumpAndSettle();
+        expect(repo.validations, 1);
+        repo = await mount(tester, RolPanel.admin, isDefault: false);
+        expect(find.text('Validar como dueño'), findsNothing);
+      },
+    );
 
     testWidgets('error y coach', (tester) async {
       await mount(tester, RolPanel.admin, failure: const SinConexion());

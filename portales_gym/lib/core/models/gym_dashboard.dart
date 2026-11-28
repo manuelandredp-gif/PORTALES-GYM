@@ -165,7 +165,9 @@ class GymDashboard {
   factory GymDashboard.fromJson(Map<String, dynamic> json) => GymDashboard(
     days: _int(json['days']),
     today: DateTime.parse(json['today'] as String),
-    kpis: DashboardKpis.fromJson(Map<String, dynamic>.from(json['kpis'] as Map)),
+    kpis: DashboardKpis.fromJson(
+      Map<String, dynamic>.from(json['kpis'] as Map),
+    ),
     attendance: List.unmodifiable(
       (json['attendance'] as List).map((e) {
         final m = Map<String, dynamic>.from(e as Map);

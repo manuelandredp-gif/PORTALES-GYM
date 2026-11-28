@@ -3,7 +3,12 @@ import 'package:portales_gym/socio/features/home/presentation/home_dashboard_pre
 
 void main() {
   test('keeps valid saved order and appends missing cards once', () {
-    final order = completeHomeOrder(['progress', 'progress', 'unknown', 'routines']);
+    final order = completeHomeOrder([
+      'progress',
+      'progress',
+      'unknown',
+      'routines',
+    ]);
     expect(order.take(2), ['progress', 'routines']);
     expect(order, hasLength(8));
     expect(order.toSet(), hasLength(8));

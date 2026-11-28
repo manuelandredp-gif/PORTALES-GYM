@@ -34,7 +34,9 @@ class _ProgressPhotosPanelState extends ConsumerState<ProgressPhotosPanel> {
         if (mounted) setState(() => _busy = false);
         return;
       }
-      final compressed = await ref.read(photoCompressorProvider).compress(picked);
+      final compressed = await ref
+          .read(photoCompressorProvider)
+          .compress(picked);
       if (!mounted) return;
       final bytes = compressed.valorOnull;
       if (bytes == null) {
@@ -91,7 +93,9 @@ class _ProgressPhotosPanelState extends ConsumerState<ProgressPhotosPanel> {
       context: context,
       builder: (context) => AlertDialog(
         title: const Text('¿Borrar esta foto?'),
-        content: const Text('Se elimina del almacenamiento y no se puede recuperar.'),
+        content: const Text(
+          'Se elimina del almacenamiento y no se puede recuperar.',
+        ),
         actions: [
           TextButton(
             onPressed: () => Navigator.pop(context, false),
@@ -106,7 +110,9 @@ class _ProgressPhotosPanelState extends ConsumerState<ProgressPhotosPanel> {
     );
     if (confirmed != true || !mounted) return;
     setState(() => _busy = true);
-    final result = await ref.read(progressRepositoryProvider).deletePhoto(photo);
+    final result = await ref
+        .read(progressRepositoryProvider)
+        .deletePhoto(photo);
     if (!mounted) return;
     setState(() {
       _busy = false;
@@ -137,7 +143,10 @@ class _ProgressPhotosPanelState extends ConsumerState<ProgressPhotosPanel> {
                 const Icon(Icons.lock_outline),
                 const SizedBox(width: 8),
                 Expanded(
-                  child: Text('Fotos privadas', style: theme.textTheme.titleLarge),
+                  child: Text(
+                    'Fotos privadas',
+                    style: theme.textTheme.titleLarge,
+                  ),
                 ),
               ],
             ),
@@ -148,19 +157,29 @@ class _ProgressPhotosPanelState extends ConsumerState<ProgressPhotosPanel> {
             progress.when(
               loading: () => const LinearProgressIndicator(),
               error: (error, _) => Text(
-                error is Failure ? error.mensaje : 'No se pudieron cargar tus fotos.',
+                error is Failure
+                    ? error.mensaje
+                    : 'No se pudieron cargar tus fotos.',
               ),
               data: (snapshot) => Column(
                 crossAxisAlignment: CrossAxisAlignment.stretch,
                 children: [
-                  Text('${snapshot.photos.length} de ${snapshot.photoLimit} fotos'),
+                  Text(
+                    '${snapshot.photos.length} de ${snapshot.photoLimit} fotos',
+                  ),
                   if (snapshot.fromCache)
-                    const Text('Sin conexión: las fotos se ven al recuperar internet.'),
+                    const Text(
+                      'Sin conexión: las fotos se ven al recuperar internet.',
+                    ),
                   if (snapshot.photoLimitReached)
-                    const Text('Llegaste al máximo. Borra alguna para subir otra.'),
+                    const Text(
+                      'Llegaste al máximo. Borra alguna para subir otra.',
+                    ),
                   const SizedBox(height: 8),
                   if (snapshot.photos.isEmpty)
-                    const Text('Aún no tienes fotos. Una por mes ayuda a ver cambios.')
+                    const Text(
+                      'Aún no tienes fotos. Una por mes ayuda a ver cambios.',
+                    )
                   else
                     LayoutBuilder(
                       builder: (context, constraints) => GridView.count(
@@ -174,7 +193,8 @@ class _ProgressPhotosPanelState extends ConsumerState<ProgressPhotosPanel> {
                           for (final photo in snapshot.photos)
                             Semantics(
                               button: true,
-                              label: 'Foto del ${_day.format(photo.takenOn)}. Abrir',
+                              label:
+                                  'Foto del ${_day.format(photo.takenOn)}. Abrir',
                               excludeSemantics: true,
                               child: InkWell(
                                 onTap: _busy ? null : () => _open(photo),
@@ -193,7 +213,10 @@ class _ProgressPhotosPanelState extends ConsumerState<ProgressPhotosPanel> {
               const SizedBox(height: 8),
               Text(_error!, style: TextStyle(color: theme.colorScheme.error)),
             ],
-            if (_message != null) ...[const SizedBox(height: 8), Text(_message!)],
+            if (_message != null) ...[
+              const SizedBox(height: 8),
+              Text(_message!),
+            ],
             const SizedBox(height: 12),
             OutlinedButton.icon(
               onPressed: canAdd ? () => _add(camera: true) : null,

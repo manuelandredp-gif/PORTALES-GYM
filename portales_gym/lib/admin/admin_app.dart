@@ -34,10 +34,14 @@ class _AdminGate extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    ref.listen(sesionProvider,(_,next){
-      if(next.asData?.value==false){WidgetsBinding.instance.addPostFrameCallback((_){
-        if(context.mounted){Navigator.of(context).popUntil((route)=>route.isFirst);}
-      });}
+    ref.listen(sesionProvider, (_, next) {
+      if (next.asData?.value == false) {
+        WidgetsBinding.instance.addPostFrameCallback((_) {
+          if (context.mounted) {
+            Navigator.of(context).popUntil((route) => route.isFirst);
+          }
+        });
+      }
     });
     final conexion = ref.watch(estadoConexionProvider);
 

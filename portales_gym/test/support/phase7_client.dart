@@ -45,7 +45,10 @@ Future<void> signInAs(SupabaseClient client, String uid) =>
     );
 
 /// Cliente Supabase real con transporte simulado y sesión de [uid].
-Future<SupabaseClient> mockSupabase(MockClient http, {String uid = 'member-a'}) async {
+Future<SupabaseClient> mockSupabase(
+  MockClient http, {
+  String uid = 'member-a',
+}) async {
   final client = SupabaseClient(
     phase7Url,
     'test-key',

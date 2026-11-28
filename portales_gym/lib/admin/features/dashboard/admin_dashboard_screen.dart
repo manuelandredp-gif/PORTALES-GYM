@@ -106,7 +106,11 @@ class _Content extends StatelessWidget {
           spacing: AppEspaciado.m,
           runSpacing: AppEspaciado.m,
           children: [
-            _Kpi('Socios activos', '${k.activeMembers}', 'con membresía vigente hoy'),
+            _Kpi(
+              'Socios activos',
+              '${k.activeMembers}',
+              'con membresía vigente hoy',
+            ),
             _Kpi('Visitas hoy', '${k.visitsToday}', 'entradas registradas'),
             _Kpi(
               'Presentes ahora',
@@ -118,9 +122,21 @@ class _Content extends StatelessWidget {
               k.avgAdherencePct == null ? '—' : '${k.avgAdherencePct} %',
               '${k.membersWithPlan} socios con días planificados',
             ),
-            _Kpi('Riesgo alto', '${k.riskHigh}', 'según reglas ${data.rules.validatedByOwner ? 'validadas' : 'sin validar'}'),
-            _Kpi('Riesgo medio', '${k.riskMedium}', 'según reglas ${data.rules.validatedByOwner ? 'validadas' : 'sin validar'}'),
-            _Kpi('Vencen en 7 días', '${k.expiringIn7Days}', 'membresías sin renovación'),
+            _Kpi(
+              'Riesgo alto',
+              '${k.riskHigh}',
+              'según reglas ${data.rules.validatedByOwner ? 'validadas' : 'sin validar'}',
+            ),
+            _Kpi(
+              'Riesgo medio',
+              '${k.riskMedium}',
+              'según reglas ${data.rules.validatedByOwner ? 'validadas' : 'sin validar'}',
+            ),
+            _Kpi(
+              'Vencen en 7 días',
+              '${k.expiringIn7Days}',
+              'membresías sin renovación',
+            ),
           ],
         ),
         const SizedBox(height: AppEspaciado.xxxl),

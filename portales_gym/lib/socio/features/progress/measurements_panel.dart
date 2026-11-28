@@ -84,7 +84,9 @@ class _MeasurementsPanelState extends ConsumerState<MeasurementsPanel> {
       context: context,
       builder: (context) => AlertDialog(
         title: const Text('¿Borrar estas medidas?'),
-        content: Text('Se borrarán las medidas del ${_day.format(row.measuredOn)}.'),
+        content: Text(
+          'Se borrarán las medidas del ${_day.format(row.measuredOn)}.',
+        ),
         actions: [
           TextButton(
             onPressed: () => Navigator.pop(context, false),
@@ -159,7 +161,10 @@ class _MeasurementsPanelState extends ConsumerState<MeasurementsPanel> {
               children: [
                 for (final kind in MeasurementKind.values)
                   ConstrainedBox(
-                    constraints: const BoxConstraints(minWidth: 140, maxWidth: 220),
+                    constraints: const BoxConstraints(
+                      minWidth: 140,
+                      maxWidth: 220,
+                    ),
                     child: TextField(
                       controller: _fields[kind],
                       enabled: !_saving,
@@ -211,9 +216,7 @@ class _History extends StatelessWidget {
     final available = MeasurementKind.values
         .where((k) => rows.any((r) => r.values.containsKey(k)))
         .toList();
-    final selected = available.contains(chart)
-        ? chart
-        : available.firstOrNull;
+    final selected = available.contains(chart) ? chart : available.firstOrNull;
     final points = selected == null
         ? const <(DateTime, double)>[]
         : [
@@ -257,7 +260,9 @@ class _History extends StatelessWidget {
               title: Text(_day.format(row.measuredOn)),
               subtitle: Text(
                 row.values.entries
-                    .map((e) => '${e.key.label} ${_value(e.value)} ${e.key.unit}')
+                    .map(
+                      (e) => '${e.key.label} ${_value(e.value)} ${e.key.unit}',
+                    )
                     .join(' · '),
               ),
               trailing: IconButton(

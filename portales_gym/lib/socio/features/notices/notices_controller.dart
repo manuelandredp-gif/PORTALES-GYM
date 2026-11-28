@@ -16,9 +16,7 @@ final noticeRepositoryProvider = Provider<NoticeRepository>(
     ref.watch(localDatabaseProvider),
     currentScope: () {
       final member = ref.read(memberContextProvider).value;
-      return member == null
-          ? null
-          : (memberId: member.id, gymId: member.gymId);
+      return member == null ? null : (memberId: member.id, gymId: member.gymId);
     },
   ),
 );

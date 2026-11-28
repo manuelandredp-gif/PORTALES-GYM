@@ -22,8 +22,6 @@ void main() {
     expect(log.sets.single['rpe'], 'Fácil');
     final restored = WorkoutLog.fromJson(log.toJson());
     expect(restored.sets.single['rpe'], 'Fácil');
-    expect(restored.toJson()['sets'], [
-      containsPair('rpe', 'Fácil'),
-    ]);
+    expect(restored.toJson()['sets'], [containsPair('rpe', 'Fácil')]);
   });
 }

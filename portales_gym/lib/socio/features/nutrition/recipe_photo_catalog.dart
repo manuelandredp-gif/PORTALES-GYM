@@ -49,7 +49,9 @@ abstract final class RecipePhotoCatalog {
   static String? asset(String id, String name) =>
       byId[id] ?? byId[byName[name.trim().toLowerCase()]];
   static RecipePhotoReference? reference(String id, String name) {
-    final resolved = byId.containsKey(id) ? id : byName[name.trim().toLowerCase()];
+    final resolved = byId.containsKey(id)
+        ? id
+        : byName[name.trim().toLowerCase()];
     return _photoReferences[_referenceFamilies[resolved]];
   }
 }

@@ -62,7 +62,9 @@ abstract final class TemaAdmin {
           disabledForegroundColor: AppColores.textoApagado,
           minimumSize: const Size(0, 44),
           padding: const EdgeInsets.symmetric(horizontal: AppEspaciado.l),
-          shape: const RoundedRectangleBorder(borderRadius: AppRadios.bordeMedio),
+          shape: const RoundedRectangleBorder(
+            borderRadius: AppRadios.bordeMedio,
+          ),
           textStyle: textos.labelLarge,
         ),
       ),
@@ -74,7 +76,9 @@ abstract final class TemaAdmin {
           minimumSize: const Size(0, 44),
           padding: const EdgeInsets.symmetric(horizontal: AppEspaciado.l),
           side: const BorderSide(color: AppColores.borde),
-          shape: const RoundedRectangleBorder(borderRadius: AppRadios.bordeMedio),
+          shape: const RoundedRectangleBorder(
+            borderRadius: AppRadios.bordeMedio,
+          ),
           textStyle: textos.labelLarge,
         ),
       ),
@@ -124,12 +128,18 @@ abstract final class TemaAdmin {
         indicatorColor: AppColores.acentoTinte12,
         selectedIconTheme: const IconThemeData(color: AppColores.acento),
         unselectedIconTheme: const IconThemeData(color: AppColores.textoTenue),
-        selectedLabelTextStyle: textos.labelMedium?.copyWith(color: AppColores.texto),
-        unselectedLabelTextStyle: textos.labelMedium?.copyWith(color: AppColores.textoTenue),
+        selectedLabelTextStyle: textos.labelMedium?.copyWith(
+          color: AppColores.texto,
+        ),
+        unselectedLabelTextStyle: textos.labelMedium?.copyWith(
+          color: AppColores.textoTenue,
+        ),
       ),
 
       dataTableTheme: DataTableThemeData(
-        headingTextStyle: textos.labelMedium?.copyWith(color: AppColores.textoTenue),
+        headingTextStyle: textos.labelMedium?.copyWith(
+          color: AppColores.textoTenue,
+        ),
         dataTextStyle: textos.bodyMedium,
         dividerThickness: 1,
         headingRowColor: const WidgetStatePropertyAll(AppColores.fondoProfundo),

@@ -71,34 +71,34 @@ class FakeAdminNutritionRepository implements AdminNutritionRepository {
   }
 
   static NutricionAdminDatos _demo() => const NutricionAdminDatos(
-        politicas: [
-          PoliticaNutricion(id: 'pol_v1', etiqueta: 'Estándar', version: 1),
-          PoliticaNutricion(id: 'pol_v2', etiqueta: 'Conservadora', version: 2),
-        ],
-        politicaActual: 'pol_v1',
-        recetas: [
-          RecetaGimnasio(
-            id: 'r1',
-            nombre: 'Avena con huevos',
-            tiposComida: ['desayuno'],
-            kcal: 520,
-            proteinaG: 30,
-            carbohidratosG: 60,
-            grasaG: 15,
-            nutrientesCompletos: true,
-            habilitada: true,
-          ),
-          RecetaGimnasio(
-            id: 'r2',
-            nombre: 'Pollo con arroz',
-            tiposComida: ['almuerzo'],
-            kcal: 640,
-            proteinaG: 50,
-            carbohidratosG: 70,
-            grasaG: 12,
-            nutrientesCompletos: true,
-            habilitada: true,
-          ),
-        ],
-      );
+    politicas: [
+      PoliticaNutricion(id: 'pol_v1', etiqueta: 'Estándar', version: 1),
+      PoliticaNutricion(id: 'pol_v2', etiqueta: 'Conservadora', version: 2),
+    ],
+    politicaActual: 'pol_v1',
+    recetas: [
+      RecetaGimnasio(
+        id: 'r1',
+        nombre: 'Avena con huevos',
+        tiposComida: ['desayuno'],
+        kcal: 520,
+        proteinaG: 30,
+        carbohidratosG: 60,
+        grasaG: 15,
+        nutrientesCompletos: true,
+        habilitada: true,
+      ),
+      RecetaGimnasio(
+        id: 'r2',
+        nombre: 'Pollo con arroz',
+        tiposComida: ['almuerzo'],
+        kcal: 640,
+        proteinaG: 50,
+        carbohidratosG: 70,
+        grasaG: 12,
+        nutrientesCompletos: true,
+        habilitada: true,
+      ),
+    ],
+  );
 }
