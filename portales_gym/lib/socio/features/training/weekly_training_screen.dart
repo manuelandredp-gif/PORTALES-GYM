@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
+import '../../../core/domain/services/nutrition_calculator.dart';
 import '../../../core/models/onboarding_draft.dart';
 import '../../../core/models/training.dart';
 import '../../../core/models/training_week.dart';
@@ -224,29 +225,17 @@ class TrainingPlanSummary extends StatelessWidget {
   final OnboardingDraft? preferences;
   @override
   Widget build(BuildContext context) {
-    const goals = {
-      'grasa': 'Perder grasa',
-      'musculo': 'Ganar músculo',
-      'mantener': 'Mantener',
-      'tonificar': 'Tonificación',
-      'rendimiento': 'Rendimiento',
-      'salud': 'Salud',
-    };
-    const levels = {
-      'principiante': 'Principiante',
-      'intermedio': 'Intermedio',
-      'avanzado': 'Avanzado',
-    };
     final values = [
       (
         Icons.track_changes,
         'Objetivo',
-        goals[preferences?.text('goal')] ?? 'Tu plan actual',
+        NutritionCalculator.goals[preferences?.text('goal')] ??
+            'Tu plan actual',
       ),
       (
         Icons.signal_cellular_alt,
         'Nivel',
-        levels[preferences?.text('level')] ?? 'Por definir',
+        OnboardingDraft.levels[preferences?.text('level')] ?? 'Por definir',
       ),
       (
         Icons.calendar_today_outlined,

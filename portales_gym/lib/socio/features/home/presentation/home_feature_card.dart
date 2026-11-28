@@ -192,10 +192,14 @@ class HomeFeatureCard extends StatelessWidget {
                               const SizedBox(height: 7),
                               Text(
                                 destination.description,
+                                // Más claro y con sombra: va sobre la foto.
                                 style: const TextStyle(
                                   fontSize: 13,
-                                  color: Color(0xFFD2D4D5),
+                                  color: Color(0xFFF2F3F4),
                                   height: 1.4,
+                                  shadows: [
+                                    Shadow(color: Colors.black, blurRadius: 6),
+                                  ],
                                 ),
                               ),
                             ],

@@ -4,11 +4,6 @@ import '../../../../core/models/onboarding_draft.dart';
 import '../../../../core/domain/services/nutrition_calculator.dart';
 import 'onboarding_schedule.dart';
 
-const levelLabels = {
-  'principiante': 'Principiante',
-  'intermedio': 'Intermedio',
-  'avanzado': 'Avanzado',
-};
 const dietLabels = {
   'omnivora': 'Omnívora',
   'vegetariana': 'Vegetariana',
@@ -139,7 +134,7 @@ class DraftSummary extends StatelessWidget {
       ),
       Text('Edad: ${draft.text('age')} · Días: ${draft.text('days_per_week')}'),
       Text(
-        'Experiencia: ${levelLabels[draft.text('level')] ?? draft.text('level')}',
+        'Experiencia: ${OnboardingDraft.levels[draft.text('level')] ?? draft.text('level')}',
       ),
       if (draft.text('training_status').isNotEmpty)
         Text(

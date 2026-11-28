@@ -196,14 +196,10 @@ class _NutritionScreenState extends ConsumerState<NutritionScreen> {
                     for (final meal in plan.meals)
                       Column(
                         children: [
-                          MealCompletion(
-                            meal: meal,
-                            date: nutritionDateKey(selectedDate),
-                          ),
                           RecipePhotoCard(
                             recipe: meal.recipe,
                             detail:
-                                '${meal.kcal.toStringAsFixed(2)} kcal · ${meal.recipe.minutes} min · Ver receta',
+                                '${meal.kcal.round()} kcal · ${meal.recipe.minutes} min · Ver receta',
                             caption:
                                 day?['training'] == true && meal.type == 'snack'
                                 ? 'Recuperación después de entrenar · ${day?['slot']}'
@@ -212,6 +208,12 @@ class _NutritionScreenState extends ConsumerState<NutritionScreen> {
                               '/nutricion/comida/${meal.id}?date=${nutritionDateKey(selectedDate)}',
                             ),
                           ),
+                          // Debajo de su tarjeta: así se sabe a qué comida se refiere.
+                          MealCompletion(
+                            meal: meal,
+                            date: nutritionDateKey(selectedDate),
+                          ),
+                          const SizedBox(height: 8),
                         ],
                       ),
                     ShoppingList(plan: plan),
@@ -280,64 +282,81 @@ class _PlanWeek extends StatelessWidget {
     ).subtract(Duration(days: selected.weekday - 1));
     final theme = Theme.of(context);
     final scaler = MediaQuery.textScalerOf(context);
+    final minWidth = (scaler.scale(22) + 24).clamp(48.0, double.infinity);
     return SizedBox(
       height: scaler.scale(20) * 2 + (week.isEmpty ? 20 : 40),
-      child: ListView.separated(
-        scrollDirection: Axis.horizontal,
-        itemCount: 7,
-        separatorBuilder: (_, _) => const SizedBox(width: 4),
-        itemBuilder: (context, index) {
-          final date = first.add(Duration(days: index));
-          final active =
-              date.day == selected.day && date.month == selected.month;
-          final ink = active
-              ? theme.colorScheme.onPrimary
-              : theme.colorScheme.onSurfaceVariant;
-          return Semantics(
-            selected: active,
-            label: 'Ver plan vigente el ${date.day}/${date.month}/${date.year}',
-            child: SizedBox(
-              width: (scaler.scale(22) + 24).clamp(48, double.infinity),
-              child: FilledButton(
-                onPressed: () => onChanged(date),
-                style: FilledButton.styleFrom(
-                  padding: const EdgeInsets.all(8),
-                  minimumSize: const Size(48, 48),
-                  backgroundColor: active
-                      ? theme.colorScheme.primary
-                      : theme.colorScheme.surface,
-                  foregroundColor: ink,
-                  shape: RoundedRectangleBorder(
-                    borderRadius: BorderRadius.circular(10),
+      // Los 7 días ocupan todo el ancho; con letra grande se desplaza.
+      child: LayoutBuilder(
+        builder: (context, constraints) {
+          final width = ((constraints.maxWidth - 6 * 4) / 7).clamp(
+            minWidth,
+            double.infinity,
+          );
+          return ListView.separated(
+            scrollDirection: Axis.horizontal,
+            itemCount: 7,
+            separatorBuilder: (_, _) => const SizedBox(width: 4),
+            itemBuilder: (context, index) {
+              final date = first.add(Duration(days: index));
+              final active =
+                  date.day == selected.day && date.month == selected.month;
+              final ink = active
+                  ? theme.colorScheme.onPrimary
+                  : theme.colorScheme.onSurfaceVariant;
+              return Semantics(
+                selected: active,
+                label:
+                    'Ver plan vigente el ${date.day}/${date.month}/${date.year}',
+                child: SizedBox(
+                  width: width,
+                  child: FilledButton(
+                    onPressed: () => onChanged(date),
+                    style: FilledButton.styleFrom(
+                      padding: const EdgeInsets.all(8),
+                      minimumSize: const Size(48, 48),
+                      backgroundColor: active
+                          ? theme.colorScheme.primary
+                          : theme.colorScheme.surface,
+                      foregroundColor: ink,
+                      shape: RoundedRectangleBorder(
+                        borderRadius: BorderRadius.circular(10),
+                      ),
+                    ),
+                    child: Column(
+                      mainAxisAlignment: MainAxisAlignment.center,
+                      children: [
+                        Text(
+                          const ['L', 'M', 'M', 'J', 'V', 'S', 'D'][index],
+                          style: theme.textTheme.labelSmall?.copyWith(
+                            color: ink,
+                          ),
+                        ),
+                        const SizedBox(height: 6),
+                        if (week.isNotEmpty)
+                          Icon(
+                            week
+                                        .where(
+                                          (d) => d['weekday'] == date.weekday,
+                                        )
+                                        .firstOrNull?['training'] ==
+                                    true
+                                ? Icons.fitness_center
+                                : Icons.hotel_outlined,
+                            size: 14,
+                            color: ink,
+                          ),
+                        Text(
+                          '${date.day}',
+                          style: theme.textTheme.labelMedium?.copyWith(
+                            color: ink,
+                          ),
+                        ),
+                      ],
+                    ),
                   ),
                 ),
-                child: Column(
-                  mainAxisAlignment: MainAxisAlignment.center,
-                  children: [
-                    Text(
-                      const ['L', 'M', 'M', 'J', 'V', 'S', 'D'][index],
-                      style: theme.textTheme.labelSmall?.copyWith(color: ink),
-                    ),
-                    const SizedBox(height: 6),
-                    if (week.isNotEmpty)
-                      Icon(
-                        week
-                                    .where((d) => d['weekday'] == date.weekday)
-                                    .firstOrNull?['training'] ==
-                                true
-                            ? Icons.fitness_center
-                            : Icons.hotel_outlined,
-                        size: 14,
-                        color: ink,
-                      ),
-                    Text(
-                      '${date.day}',
-                      style: theme.textTheme.labelMedium?.copyWith(color: ink),
-                    ),
-                  ],
-                ),
-              ),
-            ),
+              );
+            },
           );
         },
       ),
@@ -694,8 +713,7 @@ class _SubstitutesState extends State<_Substitutes> {
 
   Widget _card(Recipe recipe) => RecipePhotoCard(
     recipe: recipe,
-    detail:
-        '${recipe.kcalForPortion(1).toStringAsFixed(2)} kcal por porción base',
+    detail: '${recipe.kcalForPortion(1).round()} kcal por porción base',
     caption: 'Sustituir por esta receta · Foto ilustrativa',
     onTap: widget.onSelect == null ? null : () => widget.onSelect!(recipe),
   );

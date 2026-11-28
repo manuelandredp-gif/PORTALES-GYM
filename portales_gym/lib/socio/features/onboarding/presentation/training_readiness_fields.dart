@@ -1,7 +1,6 @@
 import 'package:flutter/material.dart';
 
 import '../../../../core/models/onboarding_draft.dart';
-import 'onboarding_answer_fields.dart';
 import 'onboarding_choices.dart';
 
 class TrainingReadinessFields extends StatelessWidget {
@@ -21,7 +20,7 @@ class TrainingReadinessFields extends StatelessWidget {
       const SizedBox(height: 12),
       Choices(
         field: 'level',
-        values: levelLabels,
+        values: OnboardingDraft.levels,
         draft: draft,
         onChange: onChange,
       ),

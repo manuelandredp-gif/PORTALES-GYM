@@ -8,6 +8,7 @@ export 'onboarding_choices.dart';
 
 import 'package:flutter/material.dart';
 
+import '../../../../core/domain/services/nutrition_calculator.dart';
 import '../../../../core/models/onboarding_draft.dart';
 
 class OnboardingFields extends StatelessWidget {
@@ -26,14 +27,7 @@ class OnboardingFields extends StatelessWidget {
     ),
     1 => Choices(
       field: 'goal',
-      values: const {
-        'grasa': 'Reducir grasa',
-        'musculo': 'Ganar músculo',
-        'mantener': 'Mantener peso',
-        'tonificar': 'Tonificar',
-        'rendimiento': 'Rendimiento',
-        'salud': 'Bienestar',
-      },
+      values: NutritionCalculator.goals,
       draft: draft,
       onChange: onChange,
     ),

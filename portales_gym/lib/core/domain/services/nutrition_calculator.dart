@@ -30,9 +30,11 @@ abstract final class NutritionCalculator {
     'Trabajo físico o mucho movimiento durante gran parte del día.',
     'Trabajo físico exigente y entrenamiento de gran volumen.',
   ];
+
+  /// Mismos nombres en el cuestionario, el resumen, Entreno y las recetas.
   static const goals = {
-    'grasa': 'Bajar grasa',
-    'musculo': 'Ganar masa muscular',
+    'grasa': 'Reducir grasa',
+    'musculo': 'Ganar músculo',
     'mantener': 'Mantener peso',
     'tonificar': 'Tonificar',
     'rendimiento': 'Rendimiento',

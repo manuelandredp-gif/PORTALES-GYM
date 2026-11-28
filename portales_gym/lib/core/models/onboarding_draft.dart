@@ -7,6 +7,11 @@ class OnboardingDraft {
   final int step;
   final Map<String, Object?> answers;
 
+  static const levels = {
+    'principiante': 'Principiante',
+    'intermedio': 'Intermedio',
+    'avanzado': 'Avanzado',
+  };
   static const trainingStatuses = {
     'starting': 'Estoy empezando o llevo tiempo sin entrenar',
     'returning': 'Estoy retomando después de una pausa',

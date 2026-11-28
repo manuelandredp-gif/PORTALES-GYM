@@ -38,7 +38,7 @@ class _MealCompletionState extends ConsumerState<MealCompletion> {
     final done = ref.watch(completedMealsProvider(widget.date));
     return CheckboxListTile(
       contentPadding: EdgeInsets.zero,
-      title: const Text('Comida completada'),
+      title: const Text('Ya comí esta receta'),
       subtitle: const Text('Registro personal en este dispositivo'),
       value:
           done.value?.contains('${widget.meal.id}:${widget.meal.recipe.id}') ==

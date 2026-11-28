@@ -64,7 +64,7 @@ class _CatalogRecipe extends StatelessWidget {
     recipe: recipe,
     trailingAction: FavoriteButton(recipeId: recipe.id),
     detail:
-        '${recipe.kcalForPortion(1).toStringAsFixed(2)} kcal · ${recipe.minutes} min${recipe.vegan
+        '${recipe.kcalForPortion(1).round()} kcal · ${recipe.minutes} min${recipe.vegan
             ? ' · Vegana'
             : recipe.vegetarian
             ? ' · Vegetariana'
