@@ -48,6 +48,12 @@ class DemasiadosIntentos extends Failure {
     : super('Demasiados intentos. Espera un momento e inténtalo de nuevo.');
 }
 
+/// Límite del servidor al consultar códigos QR públicos.
+class LimiteDeConsultasAlcanzado extends Failure {
+  const LimiteDeConsultasAlcanzado()
+    : super('Demasiados intentos. Espera un minuto e inténtalo de nuevo.');
+}
+
 /// La cuenta es válida pero no tiene permiso para entrar al panel admin
 /// (p. ej. un socio que intenta abrir el panel). Se cierra su sesión.
 class SinAccesoAlPanel extends Failure {

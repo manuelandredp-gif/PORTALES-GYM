@@ -45,7 +45,10 @@ class MachineRepository {
                 rows.first as Map<String, dynamic>,
               ),
       );
-    } on PostgrestException {
+    } on PostgrestException catch (error) {
+      if (error.code == 'PGRL1') {
+        return const Fallo(LimiteDeConsultasAlcanzado());
+      }
       return const Fallo(
         DatosInvalidos(
           'No se pudo consultar esta máquina. Inténtalo de nuevo.',
