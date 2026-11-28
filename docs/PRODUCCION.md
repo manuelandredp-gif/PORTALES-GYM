@@ -146,15 +146,12 @@ logros y estadísticas. El panel trae una pantalla para dejar en recepción, en 
    asistencia; solo vale el de la pantalla. Se puede desactivar en cualquier momento.
 3. La recepción puede seguir registrando entradas a mano desde la ficha del socio.
 
-## 11. Peso de la app (decisiones)
+## 11. Peso de la app
 
-APK release para teléfonos arm64: **102,7 MB**. Google Play acepta hasta 200 MB, así que no bloquea la publicación.
+APK release para teléfonos arm64: **60 MB** (antes 92). Google Play acepta hasta 200 MB.
 
-| Parte | MB | Opción para reducir | Contra |
-|---|---|---|---|
-| Fotos de recetas (1255) | 51,5 | Servirlas desde Supabase Storage con caché | Sin conexión, las recetas nunca abiertas se ven sin foto |
-| Lector de QR incluido (ML Kit) | 13,4 | `dev.steenbakker.mobile_scanner.useUnbundled=true` en `android/gradle.properties` | Teléfonos sin Google Play Services (varios Huawei) no podrán escanear; el primer escaneo descarga el modelo |
-| Flutter + código de la app | 20,3 | — | — |
-
-Opción intermedia para las fotos: volver a comprimirlas desde los originales (`work/recipe-photo-replacement`) a
-unos 25 KB cada una. Ahorra cerca de 20 MB, pero hay que revisar la calidad visual antes.
+- Fotos de recetas (1255): recomprimidas a 480 px, calidad WebP 45 (28/11/2026): de 51,5 a 19,4 MB, sin necesitar
+  internet. Las miniaturas de `assets/images/recipes/thumbs/` no entran en la app.
+- Si hiciera falta bajar más: el lector de QR liviano (`dev.steenbakker.mobile_scanner.useUnbundled=true` en
+  `android/gradle.properties`) ahorra 13 MB, pero en teléfonos sin Google Play Services (varios Huawei) no se
+  podría escanear.

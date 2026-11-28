@@ -659,5 +659,5 @@ Hecho en esta auditoría: [x] entitlements de push y `remote-notification` en iO
 - [x] Recorrido en emulador (modo demo): navegación, letra al 200 %, plural del recetario.
 - [x] Cuestionario recorrido completo en emulador: cada paso empieza arriba; campo de lesiones legible; "Prefiero evitar" separado de "Tengo alergia a"; resumen con nombres legibles; lista de alimentos vacía con reintento; sin aviso de borrador al terminar.
 - [x] Fotos de progreso firmadas en una sola petición (antes una por foto, hasta 60); calendario de entrenamiento desde hace 2 semanas y máximo 120 sesiones.
-- [ ] (tú) Decidir peso: fotos desde Storage y/o lector de QR de Play Services (ver `docs/PRODUCCION.md` §11).
+- [x] Peso: fotos de recetas a 480 px (de 51,5 a 19,4 MB); APK arm64 de 92 a 60 MB, todo sin internet.
 - [x] Eliminaciones de cuenta a medias: `eliminar-cuenta` con `{action:'resume'}` (solo service_role) las termina; falta programarla en Supabase (ver `docs/PRODUCCION.md` §2.5).
