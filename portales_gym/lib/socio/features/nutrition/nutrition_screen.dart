@@ -651,28 +651,20 @@ class MealDetailScreen extends ConsumerWidget {
                             error: (_, _) => const Text(
                               'No se pudieron cargar las alternativas.',
                             ),
-                            data: (recipes) => Column(
-                              children: [
-                                for (final recipe in recipes.where(
-                                  (r) => r.id != meal.recipe.id,
-                                ))
-                                  RecipePhotoCard(
-                                    recipe: recipe,
-                                    detail:
-                                        '${recipe.kcalForPortion(1).toStringAsFixed(2)} kcal por porción base',
-                                    caption: 'Sustituir por esta receta · Foto ilustrativa',
-                                    onTap: value.busy
-                                        ? null
-                                        : () => unawaited(
-                                            ref
-                                                .read(
-                                                  nutritionControllerProvider
-                                                      .notifier,
-                                                )
-                                                .substitute(mealId, recipe.id),
-                                          ),
-                                  ),
-                              ],
+                            data: (recipes) => _Substitutes(
+                              recipes: recipes
+                                  .where((r) => r.id != meal.recipe.id)
+                                  .toList(),
+                              onSelect: value.busy
+                                  ? null
+                                  : (recipe) => unawaited(
+                                      ref
+                                          .read(
+                                            nutritionControllerProvider
+                                                .notifier,
+                                          )
+                                          .substitute(mealId, recipe.id),
+                                    ),
                             ),
                           ),
                     ],
@@ -681,6 +673,69 @@ class MealDetailScreen extends ConsumerWidget {
               ),
         ),
       ),
+    );
+  }
+}
+
+/// Muestra las alternativas por partes: el servidor puede devolver cientos y
+/// construirlas todas a la vez congela la pantalla. Las recetas con
+/// suplemento, opcionales, van en su propio grupo para que no queden al final.
+class _Substitutes extends StatefulWidget {
+  const _Substitutes({required this.recipes, required this.onSelect});
+  final List<Recipe> recipes;
+  final void Function(Recipe)? onSelect;
+  @override
+  State<_Substitutes> createState() => _SubstitutesState();
+}
+
+class _SubstitutesState extends State<_Substitutes> {
+  static const _page = 12;
+  int _regular = _page, _supplement = _page;
+
+  Widget _card(Recipe recipe) => RecipePhotoCard(
+    recipe: recipe,
+    detail:
+        '${recipe.kcalForPortion(1).toStringAsFixed(2)} kcal por porción base',
+    caption: 'Sustituir por esta receta · Foto ilustrativa',
+    onTap: widget.onSelect == null ? null : () => widget.onSelect!(recipe),
+  );
+
+  List<Widget> _group(List<Recipe> items, int shown, VoidCallback more) => [
+    for (final recipe in items.take(shown)) _card(recipe),
+    if (items.length > shown)
+      TextButton(
+        onPressed: more,
+        child: Text('Ver más (${items.length - shown})'),
+      ),
+  ];
+
+  @override
+  Widget build(BuildContext context) {
+    final supplement = [
+      for (final r in widget.recipes)
+        if (r.tags.contains('requiere_suplemento')) r,
+    ];
+    final regular = [
+      for (final r in widget.recipes)
+        if (!r.tags.contains('requiere_suplemento')) r,
+    ];
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        ..._group(regular, _regular, () => setState(() => _regular += _page)),
+        if (supplement.isNotEmpty) ...[
+          const SizedBox(height: 16),
+          Text(
+            'Con proteína en polvo (opcional)',
+            style: Theme.of(context).textTheme.titleMedium,
+          ),
+          ..._group(
+            supplement,
+            _supplement,
+            () => setState(() => _supplement += _page),
+          ),
+        ],
+      ],
     );
   }
 }

@@ -12,12 +12,18 @@ import '../../../data/repositories/supabase_nutrition_repository.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 
 final nutritionRepositoryProvider = Provider<NutritionRepository>((ref) {
-  final member = ref.watch(memberContextProvider).asData?.value;
+  // .value conserva el gimnasio mientras se recarga; select evita
+  // reconstruir el repositorio (y recargar cada pestaña) si no cambia.
+  final member = ref.watch(
+    memberContextProvider.select(
+      (s) => (id: s.value?.id, gymId: s.value?.gymId),
+    ),
+  );
   final uid = ref.watch(identidadSesionProvider).asData?.value;
   return SupabaseNutritionRepository(
     Supabase.instance.client,
     ref.watch(localDatabaseProvider),
-    gymId: member?.id == uid ? member?.gymId : null,
+    gymId: member.id == uid ? member.gymId : null,
   );
 });
 

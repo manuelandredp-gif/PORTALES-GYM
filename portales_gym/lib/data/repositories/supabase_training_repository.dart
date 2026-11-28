@@ -244,12 +244,13 @@ class SupabaseTrainingRepository implements TrainingRepository {
 
   Future<Result<List<Map<String, dynamic>>>> _list(
     String table,
-    String key,
-  ) async {
+    String key, {
+    String columns = '*',
+  }) async {
     final uid = _uid;
     if (uid.isEmpty) return const Fallo(SesionNecesaria());
     try {
-      var query = client.from(table).select().eq('member_id', uid);
+      var query = client.from(table).select(columns).eq('member_id', uid);
       if (gymId != null) query = query.eq('gym_id', gymId!);
       final rows = await query
           .order('created_at', ascending: false)
@@ -320,5 +321,10 @@ class SupabaseTrainingRepository implements TrainingRepository {
 
   @override
   Future<Result<List<Map<String, dynamic>>>> records() =>
-      _list('personal_records', 'records');
+      // El nombre del ejercicio no está en personal_records: se trae de exercises.
+      _list(
+        'personal_records',
+        'records',
+        columns: '*, exercise:exercises(name)',
+      );
 }

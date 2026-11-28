@@ -15,7 +15,7 @@ WORK=ROOT/'work/recipe-photo-replacement'
 
 def prompt(recipe):
     ingredients='; '.join(i['name'] for i in recipe['ingredients'])
-    preparation=' '.join(recipe['instructions'][2:])
+    preparation=' '.join(recipe['instructions'])
     return (
         "Use case: photorealistic-natural. One original professional food photograph for a premium fitness cookbook. "
         f"Exact recipe: {recipe['name']}. Ingredients ONLY: {ingredients}. "
@@ -38,6 +38,8 @@ def main():
     parser.add_argument('--source')
     parser.add_argument('--finalize', action='store_true')
     parser.add_argument('--publish-reviewed', action='store_true')
+    parser.add_argument('--approve', action='store_true',
+                        help='Mark an already reviewed source record as approved.')
     args=parser.parse_args()
     recipes=json.loads((ROOT/'supabase/seed/nutrition/recipes.json').read_text(encoding='utf-8'))
     manifest=json.loads((ROOT/'RECURSOS_FOTOGRAFICOS_RECETAS.json').read_text(encoding='utf-8'))
@@ -49,7 +51,7 @@ def main():
                         for p in WORK.glob('*.json') if p.stem in targets})
         ready=[r for r in records.values() if r.get('review_status')=='approved']
         if args.finalize:
-            assert len(ready)==len(targets)==950, f'Ready {len(ready)}/950; complete visual review before publishing'
+            assert len(ready)==len(targets)==1005, f'Ready {len(ready)}/1005; complete visual review before publishing'
         else:
             assert ready, 'No reviewed images to publish'
         hashes=[r['source_sha256'] for r in ready]
@@ -60,9 +62,11 @@ def main():
                 assert hashlib.sha256(asset.read_bytes()).hexdigest()==output['sha256']
         reviewed={r['id']:r for r in ready}
         result=[reviewed.get(r['id'],r) for r in manifest]
-        assert len(result)==1200
+        existing={r['id'] for r in result}
+        result += [reviewed[rid] for rid in sorted(set(reviewed)-existing)]
+        assert len(result)==1255
         if args.finalize:
-            assert len({r['asset'] for r in result})==1200
+            assert len({r['asset'] for r in result})==1255
         (ROOT/'RECURSOS_FOTOGRAFICOS_RECETAS.json').write_text(
             json.dumps(result,ensure_ascii=False,indent=2)+'\n',encoding='utf-8')
         print(f'Published {len(ready)} distinct reviewed originals; previous 250 retained. No nutritional changes.')
@@ -81,6 +85,15 @@ def main():
         print(json.dumps(jobs[:args.limit],ensure_ascii=True))
         return
     recipe=targets[args.id]
+    if args.approve:
+        record_path=WORK/(args.id+'.json')
+        assert record_path.exists(), f'No generated record for {args.id}'
+        record=json.loads(record_path.read_text(encoding='utf-8'))
+        assert record['id']==args.id
+        record['review_status']='approved'
+        record_path.write_text(json.dumps(record,ensure_ascii=False,indent=2)+'\n',encoding='utf-8')
+        print(json.dumps({'id':args.id,'approved':True}))
+        return
     source=Path(args.source).resolve(strict=True)
     assert source.suffix.lower()=='.png'
     image=Image.open(source).convert('RGB')

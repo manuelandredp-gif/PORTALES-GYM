@@ -34053,5 +34053,1325 @@
       "sheet_sha256": "31ae069fd5c46d0e244773c4f77c0cb46597321ca13f1e6771b405966e1af165",
       "criterion": "Finished dish and named ingredients visually checked; illustrative serving."
     }
+  },
+  {
+    "id": "02ef9aee-6b47-5f0f-86e9-9d3ec1529dd2",
+    "name": "Batido vegetal de proteína con cacao",
+    "asset": "assets/images/recipes/batido-vegetal-de-proteina-con-cacao-own.webp",
+    "thumbnail": "assets/images/recipes/thumbs/batido-vegetal-de-proteina-con-cacao-own.webp",
+    "prompt": "Use case: photorealistic-natural. One original professional food photograph for a premium fitness cookbook. Exact recipe: Batido vegetal de proteína con cacao. Ingredients ONLY: Proteínas, (proteína de soya)*; Cocoa; Frejol soya, bebida de, (\"leche\" de soya UHT). Preparation to depict: Vierte 200 ml de bebida de soya en la licuadora. Agrega el resto de ingredientes; la proteína en polvo al final para que no se pegue. Licúa 30–45 s hasta que quede homogéneo. Toma al momento. Show the finished, cooked/assembled dish rather than a pile of raw ingredients. Make the named fruits, vegetables and nuts visually recognizable where appropriate; blended drinks have their natural blended color. No extra foods, herbs, sauces, garnishes or decorative ingredients. No substitutions. One appetizing serving, a complete plate/bowl or glass, entirely in frame and occupying 80 percent of the image. Dark charcoal neutral tabletop, natural warm side lighting, high-end editorial photography, realistic textures, 45-degree overhead angle, landscape 3:2. No text, logos, hands, people or collage. This is an illustrative serving, never label calories or claim weighed photographic accuracy.",
+    "source_image": "D:\\Manuel_Dongo\\Pictures\\portales-batidos\\work\\recipe-photo-replacement\\02ef9aee-6b47-5f0f-86e9-9d3ec1529dd2.png",
+    "source_sha256": "e7abd0edf078cd9a00c24484202c17114e045b95955f678d58bfc3a15d0c7d93",
+    "outputs": [
+      {
+        "asset": "assets/images/recipes/batido-vegetal-de-proteina-con-cacao-own.webp",
+        "sha256": "95bb6d0b342da63c7265c83a6d4e50ca06199e0bc200909a7a4ab22391b02db3",
+        "bytes": 24926
+      },
+      {
+        "asset": "assets/images/recipes/thumbs/batido-vegetal-de-proteina-con-cacao-own.webp",
+        "sha256": "5f5466a99cdac21b8f189b29b9bf51e7ce9cdcd65f8a2714b76fb52dc5b50904",
+        "bytes": 6102
+      }
+    ],
+    "method": "Built-in ImageGen",
+    "illustrative": true,
+    "review_status": "approved"
+  },
+  {
+    "id": "0440b126-ce3f-50af-af25-3e0812085a50",
+    "name": "Avena remojada con proteína, yogur y fresa",
+    "asset": "assets/images/recipes/avena-remojada-con-proteina-yogur-y-fresa-own.webp",
+    "thumbnail": "assets/images/recipes/thumbs/avena-remojada-con-proteina-yogur-y-fresa-own.webp",
+    "prompt": "Use case: photorealistic-natural. One original professional food photograph for a premium fitness cookbook. Exact recipe: Avena remojada con proteína, yogur y fresa. Ingredients ONLY: Avena, hojuela cruda; Yogurt natural de leche descremada; Proteína aislada de suero de leche ISO WHEY 90; Fresa; Chía, semilla de. Preparation to depict: Mezcla la avena, el yogur, la proteína y la chía en un frasco. Tapa y refrigera de 6 a 8 horas (o toda la noche). Sirve con la fresa picada. Show the finished, cooked/assembled dish rather than a pile of raw ingredients. Make the named fruits, vegetables and nuts visually recognizable where appropriate; blended drinks have their natural blended color. No extra foods, herbs, sauces, garnishes or decorative ingredients. No substitutions. One appetizing serving, a complete plate/bowl or glass, entirely in frame and occupying 80 percent of the image. Dark charcoal neutral tabletop, natural warm side lighting, high-end editorial photography, realistic textures, 45-degree overhead angle, landscape 3:2. No text, logos, hands, people or collage. This is an illustrative serving, never label calories or claim weighed photographic accuracy.",
+    "source_image": "D:\\Manuel_Dongo\\Pictures\\portales-batidos\\work\\recipe-photo-replacement\\0440b126-ce3f-50af-af25-3e0812085a50.png",
+    "source_sha256": "1ec88e6e3eb3e855a2db276fa1ee8562f10159c9a4bddc217eeee717f4d59aea",
+    "outputs": [
+      {
+        "asset": "assets/images/recipes/avena-remojada-con-proteina-yogur-y-fresa-own.webp",
+        "sha256": "b0459b25a4c227a4544b101b7d7ef36596564c9e5fc2fbb708cf6ca8ba2ea4d3",
+        "bytes": 35364
+      },
+      {
+        "asset": "assets/images/recipes/thumbs/avena-remojada-con-proteina-yogur-y-fresa-own.webp",
+        "sha256": "21b9a20aee9651c0059baa79856bc1fbb3ffe52c85911d2e9a717d6306b58c2a",
+        "bytes": 10434
+      }
+    ],
+    "method": "Built-in ImageGen",
+    "illustrative": true,
+    "review_status": "approved"
+  },
+  {
+    "id": "06965e38-9788-5168-816e-13e5d0f970cf",
+    "name": "Batido vegetal de plátano, avena y maní",
+    "asset": "assets/images/recipes/batido-vegetal-de-platano-avena-y-mani-own.webp",
+    "thumbnail": "assets/images/recipes/thumbs/batido-vegetal-de-platano-avena-y-mani-own.webp",
+    "prompt": "Use case: photorealistic-natural. One original professional food photograph for a premium fitness cookbook. Exact recipe: Batido vegetal de plátano, avena y maní. Ingredients ONLY: Proteínas, (proteína de soya)*; Avena, hojuela cruda; Plátano de seda; Maní tostado, sin piel; Frejol soya, bebida de, (\"leche\" de soya UHT). Preparation to depict: Vierte 200 ml de bebida de soya en la licuadora. Agrega el resto de ingredientes; la proteína en polvo al final para que no se pegue. Licúa 30–45 s hasta que quede homogéneo. Toma al momento. Show the finished, cooked/assembled dish rather than a pile of raw ingredients. Make the named fruits, vegetables and nuts visually recognizable where appropriate; blended drinks have their natural blended color. No extra foods, herbs, sauces, garnishes or decorative ingredients. No substitutions. One appetizing serving, a complete plate/bowl or glass, entirely in frame and occupying 80 percent of the image. Dark charcoal neutral tabletop, natural warm side lighting, high-end editorial photography, realistic textures, 45-degree overhead angle, landscape 3:2. No text, logos, hands, people or collage. This is an illustrative serving, never label calories or claim weighed photographic accuracy.",
+    "source_image": "D:\\Manuel_Dongo\\Pictures\\portales-batidos\\work\\recipe-photo-replacement\\06965e38-9788-5168-816e-13e5d0f970cf.png",
+    "source_sha256": "9e452eac3e3c5d288e13a98205d2ee0d4e5be954cd33087c6bb5ddfd789c5e22",
+    "outputs": [
+      {
+        "asset": "assets/images/recipes/batido-vegetal-de-platano-avena-y-mani-own.webp",
+        "sha256": "ccac7aaa760d2c70cc1941e88920f9a89fda4d2cf185e5d04382fad965faa51e",
+        "bytes": 29094
+      },
+      {
+        "asset": "assets/images/recipes/thumbs/batido-vegetal-de-platano-avena-y-mani-own.webp",
+        "sha256": "3cdcef8622697c390acc9c13f3fc5793d59df563a053b33096e8f420d6dfa576",
+        "bytes": 10186
+      }
+    ],
+    "method": "Built-in ImageGen",
+    "illustrative": true,
+    "review_status": "approved"
+  },
+  {
+    "id": "075c2722-7253-522e-a67c-c38e19d3d542",
+    "name": "Batido de proteína con café helado y leche",
+    "asset": "assets/images/recipes/batido-de-proteina-con-cafe-helado-y-leche-own.webp",
+    "thumbnail": "assets/images/recipes/thumbs/batido-de-proteina-con-cafe-helado-y-leche-own.webp",
+    "prompt": "Use case: photorealistic-natural. One original professional food photograph for a premium fitness cookbook. Exact recipe: Batido de proteína con café helado y leche. Ingredients ONLY: Proteína aislada de suero de leche ISO WHEY 90; Café sin azúcar; Leche fresca de vaca, descremada***. Preparation to depict: Prepara el café y déjalo enfriar. Licúa el café, la leche y la proteína con hielo 20–30 s. Sirve frío y toma al momento. Show the finished, cooked/assembled dish rather than a pile of raw ingredients. Make the named fruits, vegetables and nuts visually recognizable where appropriate; blended drinks have their natural blended color. No extra foods, herbs, sauces, garnishes or decorative ingredients. No substitutions. One appetizing serving, a complete plate/bowl or glass, entirely in frame and occupying 80 percent of the image. Dark charcoal neutral tabletop, natural warm side lighting, high-end editorial photography, realistic textures, 45-degree overhead angle, landscape 3:2. No text, logos, hands, people or collage. This is an illustrative serving, never label calories or claim weighed photographic accuracy.",
+    "source_image": "D:\\Manuel_Dongo\\Pictures\\portales-batidos\\work\\recipe-photo-replacement\\075c2722-7253-522e-a67c-c38e19d3d542.png",
+    "source_sha256": "a13b1e41893ece06821903d38ef1ce19790981f046ac3d6d049d1cf4d5cf637a",
+    "outputs": [
+      {
+        "asset": "assets/images/recipes/batido-de-proteina-con-cafe-helado-y-leche-own.webp",
+        "sha256": "ddbd6e490eb9d2639a9ac0db7d472d8d4209bfac19ca50ee95f5e1d884e0189a",
+        "bytes": 25398
+      },
+      {
+        "asset": "assets/images/recipes/thumbs/batido-de-proteina-con-cafe-helado-y-leche-own.webp",
+        "sha256": "4430c8b0297eb137164dde56bdeb53de367efbdea8ea446ec2a0124f1bd3929e",
+        "bytes": 7494
+      }
+    ],
+    "method": "Built-in ImageGen",
+    "illustrative": true,
+    "review_status": "approved"
+  },
+  {
+    "id": "0a829cc0-567b-5c55-bae6-7f22030342a1",
+    "name": "Helado de fresa, yogur y proteína",
+    "asset": "assets/images/recipes/helado-de-fresa-yogur-y-proteina-own.webp",
+    "thumbnail": "assets/images/recipes/thumbs/helado-de-fresa-yogur-y-proteina-own.webp",
+    "prompt": "Use case: photorealistic-natural. One original professional food photograph for a premium fitness cookbook. Exact recipe: Helado de fresa, yogur y proteína. Ingredients ONLY: Fresa; Yogurt natural de leche descremada; Proteína aislada de suero de leche ISO WHEY 90. Preparation to depict: Congela las fresas al menos 4 horas. Procesa las fresas congeladas con el yogur y la proteína hasta que quede cremoso. Sirve al momento. Show the finished, cooked/assembled dish rather than a pile of raw ingredients. Make the named fruits, vegetables and nuts visually recognizable where appropriate; blended drinks have their natural blended color. No extra foods, herbs, sauces, garnishes or decorative ingredients. No substitutions. One appetizing serving, a complete plate/bowl or glass, entirely in frame and occupying 80 percent of the image. Dark charcoal neutral tabletop, natural warm side lighting, high-end editorial photography, realistic textures, 45-degree overhead angle, landscape 3:2. No text, logos, hands, people or collage. This is an illustrative serving, never label calories or claim weighed photographic accuracy.",
+    "source_image": "D:\\Manuel_Dongo\\Pictures\\portales-batidos\\work\\recipe-photo-replacement\\0a829cc0-567b-5c55-bae6-7f22030342a1.png",
+    "source_sha256": "41ab7e18ca0181b50c8ee22d731888ef0db174e820b13ae2cf9d16423e51a77e",
+    "outputs": [
+      {
+        "asset": "assets/images/recipes/helado-de-fresa-yogur-y-proteina-own.webp",
+        "sha256": "ac3d8bd0f0e9ff3689fc42074cb61f2118e32c5677f1d66bfdfc44ff69c0d3ca",
+        "bytes": 39574
+      },
+      {
+        "asset": "assets/images/recipes/thumbs/helado-de-fresa-yogur-y-proteina-own.webp",
+        "sha256": "e1d93546dbf90efeb51e069c1ff3a16a35360b3c4d13bd99e3b168a00deb5991",
+        "bytes": 10742
+      }
+    ],
+    "method": "Built-in ImageGen",
+    "illustrative": true,
+    "review_status": "approved"
+  },
+  {
+    "id": "0ae51114-5571-567f-848f-8cbee52b6855",
+    "name": "Batido completo de lúcuma, avena y nueces",
+    "asset": "assets/images/recipes/batido-completo-de-lucuma-avena-y-nueces-own.webp",
+    "thumbnail": "assets/images/recipes/thumbs/batido-completo-de-lucuma-avena-y-nueces-own.webp",
+    "prompt": "Use case: photorealistic-natural. One original professional food photograph for a premium fitness cookbook. Exact recipe: Batido completo de lúcuma, avena y nueces. Ingredients ONLY: Proteína aislada de suero de leche ISO WHEY 90; Avena, hojuela cruda; Lúcuma; Nuez; Leche fresca de vaca, descremada***. Preparation to depict: Vierte 300 ml de leche descremada en la licuadora. Agrega el resto de ingredientes; la proteína en polvo al final para que no se pegue. Licúa 30–45 s hasta que quede homogéneo. Toma al momento. Show the finished, cooked/assembled dish rather than a pile of raw ingredients. Make the named fruits, vegetables and nuts visually recognizable where appropriate; blended drinks have their natural blended color. No extra foods, herbs, sauces, garnishes or decorative ingredients. No substitutions. One appetizing serving, a complete plate/bowl or glass, entirely in frame and occupying 80 percent of the image. Dark charcoal neutral tabletop, natural warm side lighting, high-end editorial photography, realistic textures, 45-degree overhead angle, landscape 3:2. No text, logos, hands, people or collage. This is an illustrative serving, never label calories or claim weighed photographic accuracy.",
+    "source_image": "D:\\Manuel_Dongo\\Pictures\\portales-batidos\\work\\recipe-photo-replacement\\0ae51114-5571-567f-848f-8cbee52b6855.png",
+    "source_sha256": "5d261962f0c675c7ac5ddcf1de8ff14efa4e82555cfb1b240c0121ad23915ebd",
+    "outputs": [
+      {
+        "asset": "assets/images/recipes/batido-completo-de-lucuma-avena-y-nueces-own.webp",
+        "sha256": "75abf4e60952c3d68a361080f7574ced513274917bf2e8a99ea46013962935c1",
+        "bytes": 40990
+      },
+      {
+        "asset": "assets/images/recipes/thumbs/batido-completo-de-lucuma-avena-y-nueces-own.webp",
+        "sha256": "ca11938863e0f90176dbba0dab8f1ae17e4acb8b5dd3d4af1b0fa7c24c637c6e",
+        "bytes": 11454
+      }
+    ],
+    "method": "Built-in ImageGen",
+    "illustrative": true,
+    "review_status": "approved"
+  },
+  {
+    "id": "0ecf5ac4-b025-53c6-aeea-1b17a21ed147",
+    "name": "Batido vegetal de proteína con plátano",
+    "asset": "assets/images/recipes/batido-vegetal-de-proteina-con-platano-own.webp",
+    "thumbnail": "assets/images/recipes/thumbs/batido-vegetal-de-proteina-con-platano-own.webp",
+    "prompt": "Use case: photorealistic-natural. One original professional food photograph for a premium fitness cookbook. Exact recipe: Batido vegetal de proteína con plátano. Ingredients ONLY: Proteínas, (proteína de soya)*; Plátano de seda. Preparation to depict: Vierte 250–300 ml de agua fría en la licuadora (el agua no aporta nutrientes). Agrega el resto de ingredientes; la proteína en polvo al final para que no se pegue. Licúa 30–45 s hasta que quede homogéneo. Toma al momento. Show the finished, cooked/assembled dish rather than a pile of raw ingredients. Make the named fruits, vegetables and nuts visually recognizable where appropriate; blended drinks have their natural blended color. No extra foods, herbs, sauces, garnishes or decorative ingredients. No substitutions. One appetizing serving, a complete plate/bowl or glass, entirely in frame and occupying 80 percent of the image. Dark charcoal neutral tabletop, natural warm side lighting, high-end editorial photography, realistic textures, 45-degree overhead angle, landscape 3:2. No text, logos, hands, people or collage. This is an illustrative serving, never label calories or claim weighed photographic accuracy.",
+    "source_image": "D:\\Manuel_Dongo\\Pictures\\portales-batidos\\work\\recipe-photo-replacement\\0ecf5ac4-b025-53c6-aeea-1b17a21ed147.png",
+    "source_sha256": "d590062efa14b2e079b00bd460ebb1afc4f8f17fca96b8cf72aec09522c263bd",
+    "outputs": [
+      {
+        "asset": "assets/images/recipes/batido-vegetal-de-proteina-con-platano-own.webp",
+        "sha256": "90e51570e645ccfd9ae8f0e3da3b5b35195a01c9c9d06a27f43d4f9b213ace32",
+        "bytes": 24468
+      },
+      {
+        "asset": "assets/images/recipes/thumbs/batido-vegetal-de-proteina-con-platano-own.webp",
+        "sha256": "44a26609879a6156b8a79d1d8d0286139e88dfbfb939f3a789535a6c8d18fd2a",
+        "bytes": 7298
+      }
+    ],
+    "method": "Built-in ImageGen",
+    "illustrative": true,
+    "review_status": "approved"
+  },
+  {
+    "id": "0f23a161-8aa8-5059-b6cc-83a98bc0a917",
+    "name": "Batido completo de quinua, plátano y canela",
+    "asset": "assets/images/recipes/batido-completo-de-quinua-platano-y-canela-own.webp",
+    "thumbnail": "assets/images/recipes/thumbs/batido-completo-de-quinua-platano-y-canela-own.webp",
+    "prompt": "Use case: photorealistic-natural. One original professional food photograph for a premium fitness cookbook. Exact recipe: Batido completo de quinua, plátano y canela. Ingredients ONLY: Proteína aislada de suero de leche ISO WHEY 90; Quinua cocida; Plátano de seda; Almendra; Canela, molida*; Leche fresca de vaca, descremada***. Preparation to depict: Vierte 300 ml de leche descremada en la licuadora. Agrega el resto de ingredientes; la proteína en polvo al final para que no se pegue. Licúa 30–45 s hasta que quede homogéneo. Toma al momento. Show the finished, cooked/assembled dish rather than a pile of raw ingredients. Make the named fruits, vegetables and nuts visually recognizable where appropriate; blended drinks have their natural blended color. No extra foods, herbs, sauces, garnishes or decorative ingredients. No substitutions. One appetizing serving, a complete plate/bowl or glass, entirely in frame and occupying 80 percent of the image. Dark charcoal neutral tabletop, natural warm side lighting, high-end editorial photography, realistic textures, 45-degree overhead angle, landscape 3:2. No text, logos, hands, people or collage. This is an illustrative serving, never label calories or claim weighed photographic accuracy.",
+    "source_image": "D:\\Manuel_Dongo\\Pictures\\portales-batidos\\work\\recipe-photo-replacement\\0f23a161-8aa8-5059-b6cc-83a98bc0a917.png",
+    "source_sha256": "fb34260fb98c1899f2dcc2aeb0d5effb2c9c5a4b7e3bc804a93a815a58e432f6",
+    "outputs": [
+      {
+        "asset": "assets/images/recipes/batido-completo-de-quinua-platano-y-canela-own.webp",
+        "sha256": "f62ec28f513227e30365c9805de86e81fd1864741ce8c66a99c77f40b260c466",
+        "bytes": 41014
+      },
+      {
+        "asset": "assets/images/recipes/thumbs/batido-completo-de-quinua-platano-y-canela-own.webp",
+        "sha256": "f3582ca7202c29da735a1895fe722644f14421486ebc39c7a1b5b752303f1254",
+        "bytes": 10066
+      }
+    ],
+    "method": "Built-in ImageGen",
+    "illustrative": true,
+    "review_status": "approved"
+  },
+  {
+    "id": "104c582c-ea7d-57ef-b271-cec798d220cf",
+    "name": "Manzana asada con yogur proteico y canela",
+    "asset": "assets/images/recipes/manzana-asada-con-yogur-proteico-y-canela-own.webp",
+    "thumbnail": "assets/images/recipes/thumbs/manzana-asada-con-yogur-proteico-y-canela-own.webp",
+    "prompt": "Use case: photorealistic-natural. One original professional food photograph for a premium fitness cookbook. Exact recipe: Manzana asada con yogur proteico y canela. Ingredients ONLY: Manzana nacional; Yogurt natural de leche descremada; Proteína aislada de suero de leche ISO WHEY 90; Canela, molida*; Nuez. Preparation to depict: Precalienta el horno a 180 °C. Corta la manzana en mitades, retira el centro y espolvorea la mitad de la canela. Hornea 20–25 min, hasta que esté blanda. Mezcla el yogur con la proteína y el resto de la canela; sirve sobre la manzana con la nuez picada. Show the finished, cooked/assembled dish rather than a pile of raw ingredients. Make the named fruits, vegetables and nuts visually recognizable where appropriate; blended drinks have their natural blended color. No extra foods, herbs, sauces, garnishes or decorative ingredients. No substitutions. One appetizing serving, a complete plate/bowl or glass, entirely in frame and occupying 80 percent of the image. Dark charcoal neutral tabletop, natural warm side lighting, high-end editorial photography, realistic textures, 45-degree overhead angle, landscape 3:2. No text, logos, hands, people or collage. This is an illustrative serving, never label calories or claim weighed photographic accuracy.",
+    "source_image": "D:\\Manuel_Dongo\\Pictures\\portales-batidos\\work\\recipe-photo-replacement\\104c582c-ea7d-57ef-b271-cec798d220cf.png",
+    "source_sha256": "afb7c3595d466ad4077a84e70e63a6fcbb09c1a21af17a11caf861b2d71f97e3",
+    "outputs": [
+      {
+        "asset": "assets/images/recipes/manzana-asada-con-yogur-proteico-y-canela-own.webp",
+        "sha256": "96fa8f4f2d708de24fe543a49329d8ae8e1cf6cb09cbb0ee1b76b87893d78a3c",
+        "bytes": 38350
+      },
+      {
+        "asset": "assets/images/recipes/thumbs/manzana-asada-con-yogur-proteico-y-canela-own.webp",
+        "sha256": "f53670e90e6b97653de6117e36c4f347f86028798f4c42601596d6651913692f",
+        "bytes": 11002
+      }
+    ],
+    "method": "Built-in ImageGen",
+    "illustrative": true,
+    "review_status": "approved"
+  },
+  {
+    "id": "15c8fc97-c5d8-5ad4-9339-3cb0a3749695",
+    "name": "Batido completo de aguaymanto, avena y chía",
+    "asset": "assets/images/recipes/batido-completo-de-aguaymanto-avena-y-chia-own.webp",
+    "thumbnail": "assets/images/recipes/thumbs/batido-completo-de-aguaymanto-avena-y-chia-own.webp",
+    "prompt": "Use case: photorealistic-natural. One original professional food photograph for a premium fitness cookbook. Exact recipe: Batido completo de aguaymanto, avena y chía. Ingredients ONLY: Proteína aislada de suero de leche ISO WHEY 90; Avena, hojuela cruda; Aguaymanto; Chía, semilla de; Leche fresca de vaca, descremada***. Preparation to depict: Vierte 300 ml de leche descremada en la licuadora. Agrega el resto de ingredientes; la proteína en polvo al final para que no se pegue. Licúa 30–45 s hasta que quede homogéneo. Toma al momento. Show the finished, cooked/assembled dish rather than a pile of raw ingredients. Make the named fruits, vegetables and nuts visually recognizable where appropriate; blended drinks have their natural blended color. No extra foods, herbs, sauces, garnishes or decorative ingredients. No substitutions. One appetizing serving, a complete plate/bowl or glass, entirely in frame and occupying 80 percent of the image. Dark charcoal neutral tabletop, natural warm side lighting, high-end editorial photography, realistic textures, 45-degree overhead angle, landscape 3:2. No text, logos, hands, people or collage. This is an illustrative serving, never label calories or claim weighed photographic accuracy.",
+    "source_image": "D:\\Manuel_Dongo\\Pictures\\portales-batidos\\work\\recipe-photo-replacement\\15c8fc97-c5d8-5ad4-9339-3cb0a3749695.png",
+    "source_sha256": "610282f193175020a81641565fac67314ef5e4ed70d9ad5114e604374128feda",
+    "outputs": [
+      {
+        "asset": "assets/images/recipes/batido-completo-de-aguaymanto-avena-y-chia-own.webp",
+        "sha256": "0bff2ad8b52f4fe998585f5a098a8ca266728460e4c6e1e34c57caa40985e30c",
+        "bytes": 39440
+      },
+      {
+        "asset": "assets/images/recipes/thumbs/batido-completo-de-aguaymanto-avena-y-chia-own.webp",
+        "sha256": "d036a6bfac179eb498cb5bdad933ef4001a482bf6977e61f621f560aa541649f",
+        "bytes": 11490
+      }
+    ],
+    "method": "Built-in ImageGen",
+    "illustrative": true,
+    "review_status": "approved"
+  },
+  {
+    "id": "187b727e-54dc-55da-b1e0-fa44a6b9f733",
+    "name": "Muffins de plátano y proteína",
+    "asset": "assets/images/recipes/muffins-de-platano-y-proteina-own.webp",
+    "thumbnail": "assets/images/recipes/thumbs/muffins-de-platano-y-proteina-own.webp",
+    "prompt": "Use case: photorealistic-natural. One original professional food photograph for a premium fitness cookbook. Exact recipe: Muffins de plátano y proteína. Ingredients ONLY: Avena, hojuela cruda; Huevo de gallina entero, crudo; Proteína aislada de suero de leche ISO WHEY 90; Plátano de seda; Canela, molida*. Preparation to depict: Precalienta el horno a 180 °C. Licúa el plátano, el huevo, la avena, la proteína y la canela. Reparte en 2 moldes de muffin y hornea 18–22 min, hasta que un palillo salga limpio (1 muffin = 1 porción). Show the finished, cooked/assembled dish rather than a pile of raw ingredients. Make the named fruits, vegetables and nuts visually recognizable where appropriate; blended drinks have their natural blended color. No extra foods, herbs, sauces, garnishes or decorative ingredients. No substitutions. One appetizing serving, a complete plate/bowl or glass, entirely in frame and occupying 80 percent of the image. Dark charcoal neutral tabletop, natural warm side lighting, high-end editorial photography, realistic textures, 45-degree overhead angle, landscape 3:2. No text, logos, hands, people or collage. This is an illustrative serving, never label calories or claim weighed photographic accuracy.",
+    "source_image": "D:\\Manuel_Dongo\\Pictures\\portales-batidos\\work\\recipe-photo-replacement\\187b727e-54dc-55da-b1e0-fa44a6b9f733.png",
+    "source_sha256": "227ec838237de903c4b78c0c2b2c10177239802b75ded0dbd9d5dc010f8fbdca",
+    "outputs": [
+      {
+        "asset": "assets/images/recipes/muffins-de-platano-y-proteina-own.webp",
+        "sha256": "af4ee1cb9a199e4f1d4961cec621bd1e8e8216c715c30f7c52903415551df435",
+        "bytes": 43738
+      },
+      {
+        "asset": "assets/images/recipes/thumbs/muffins-de-platano-y-proteina-own.webp",
+        "sha256": "0184da06f792e57e107ed61f603cf2cc20845ce3c19414a7587e46ac63f08804",
+        "bytes": 11684
+      }
+    ],
+    "method": "Built-in ImageGen",
+    "illustrative": true,
+    "review_status": "approved"
+  },
+  {
+    "id": "206c60b6-793f-5470-9389-1f30d73c312a",
+    "name": "Batido de proteína con piña",
+    "asset": "assets/images/recipes/batido-de-proteina-con-pina-own.webp",
+    "thumbnail": "assets/images/recipes/thumbs/batido-de-proteina-con-pina-own.webp",
+    "prompt": "Use case: photorealistic-natural. One original professional food photograph for a premium fitness cookbook. Exact recipe: Batido de proteína con piña. Ingredients ONLY: Proteína aislada de suero de leche ISO WHEY 90; Piña. Preparation to depict: Vierte 250–300 ml de agua fría en la licuadora (el agua no aporta nutrientes). Agrega el resto de ingredientes; la proteína en polvo al final para que no se pegue. Licúa 30–45 s hasta que quede homogéneo. Toma al momento. Show the finished, cooked/assembled dish rather than a pile of raw ingredients. Make the named fruits, vegetables and nuts visually recognizable where appropriate; blended drinks have their natural blended color. No extra foods, herbs, sauces, garnishes or decorative ingredients. No substitutions. One appetizing serving, a complete plate/bowl or glass, entirely in frame and occupying 80 percent of the image. Dark charcoal neutral tabletop, natural warm side lighting, high-end editorial photography, realistic textures, 45-degree overhead angle, landscape 3:2. No text, logos, hands, people or collage. This is an illustrative serving, never label calories or claim weighed photographic accuracy.",
+    "source_image": "D:\\Manuel_Dongo\\Pictures\\portales-batidos\\work\\recipe-photo-replacement\\206c60b6-793f-5470-9389-1f30d73c312a.png",
+    "source_sha256": "1c797ffc97c1063201c037989932343dbf1c17f17cb2c6b0a7242d3223a2a31f",
+    "outputs": [
+      {
+        "asset": "assets/images/recipes/batido-de-proteina-con-pina-own.webp",
+        "sha256": "a4f29de4dc4d453c432b5528dbad6bc191794a8756a24e878b3ee9605fdd1efa",
+        "bytes": 22296
+      },
+      {
+        "asset": "assets/images/recipes/thumbs/batido-de-proteina-con-pina-own.webp",
+        "sha256": "9588c975345c1522204c566591b879e0ca038719f87261d536091380a5c41155",
+        "bytes": 7218
+      }
+    ],
+    "method": "Built-in ImageGen",
+    "illustrative": true,
+    "review_status": "approved"
+  },
+  {
+    "id": "20dea32f-3728-51b5-8cdb-70cdc5d3b80a",
+    "name": "Batido de proteína con mango",
+    "asset": "assets/images/recipes/batido-de-proteina-con-mango-own.webp",
+    "thumbnail": "assets/images/recipes/thumbs/batido-de-proteina-con-mango-own.webp",
+    "prompt": "Use case: photorealistic-natural. One original professional food photograph for a premium fitness cookbook. Exact recipe: Batido de proteína con mango. Ingredients ONLY: Proteína aislada de suero de leche ISO WHEY 90; Mango. Preparation to depict: Vierte 250–300 ml de agua fría en la licuadora (el agua no aporta nutrientes). Agrega el resto de ingredientes; la proteína en polvo al final para que no se pegue. Licúa 30–45 s hasta que quede homogéneo. Toma al momento. Show the finished, cooked/assembled dish rather than a pile of raw ingredients. Make the named fruits, vegetables and nuts visually recognizable where appropriate; blended drinks have their natural blended color. No extra foods, herbs, sauces, garnishes or decorative ingredients. No substitutions. One appetizing serving, a complete plate/bowl or glass, entirely in frame and occupying 80 percent of the image. Dark charcoal neutral tabletop, natural warm side lighting, high-end editorial photography, realistic textures, 45-degree overhead angle, landscape 3:2. No text, logos, hands, people or collage. This is an illustrative serving, never label calories or claim weighed photographic accuracy.",
+    "source_image": "D:\\Manuel_Dongo\\Pictures\\portales-batidos\\work\\recipe-photo-replacement\\20dea32f-3728-51b5-8cdb-70cdc5d3b80a.png",
+    "source_sha256": "36fc8f323557aff2adadbe4fa1ef465905aeee696bc48fced23390ec55e05317",
+    "outputs": [
+      {
+        "asset": "assets/images/recipes/batido-de-proteina-con-mango-own.webp",
+        "sha256": "13d7bc593a344e74e0d463ae3ad12cb27c36a571adf0104c3ba79549b18169cb",
+        "bytes": 21926
+      },
+      {
+        "asset": "assets/images/recipes/thumbs/batido-de-proteina-con-mango-own.webp",
+        "sha256": "a428e589fd7550ac193213b7a0f3dc03b7b5136f1dba38d2fe83c86c4503f369",
+        "bytes": 6980
+      }
+    ],
+    "method": "Built-in ImageGen",
+    "illustrative": true,
+    "review_status": "approved"
+  },
+  {
+    "id": "23577ff0-f745-5eb7-b445-c8663736adcc",
+    "name": "Bowl de kiwicha pop, yogur proteico y fresa",
+    "asset": "assets/images/recipes/bowl-de-kiwicha-pop-yogur-proteico-y-fresa-own.webp",
+    "thumbnail": "assets/images/recipes/thumbs/bowl-de-kiwicha-pop-yogur-proteico-y-fresa-own.webp",
+    "prompt": "Use case: photorealistic-natural. One original professional food photograph for a premium fitness cookbook. Exact recipe: Bowl de kiwicha pop, yogur proteico y fresa. Ingredients ONLY: Kiwicha pop de Huánuco (listo para consumo); Yogurt natural de leche descremada; Proteína aislada de suero de leche ISO WHEY 90; Fresa. Preparation to depict: Mezcla el yogur con la proteína hasta que quede liso. Sirve en un bowl y cubre con la kiwicha pop y la fresa picada. Come al momento, para que la kiwicha quede crocante. Show the finished, cooked/assembled dish rather than a pile of raw ingredients. Make the named fruits, vegetables and nuts visually recognizable where appropriate; blended drinks have their natural blended color. No extra foods, herbs, sauces, garnishes or decorative ingredients. No substitutions. One appetizing serving, a complete plate/bowl or glass, entirely in frame and occupying 80 percent of the image. Dark charcoal neutral tabletop, natural warm side lighting, high-end editorial photography, realistic textures, 45-degree overhead angle, landscape 3:2. No text, logos, hands, people or collage. This is an illustrative serving, never label calories or claim weighed photographic accuracy.",
+    "source_image": "D:\\Manuel_Dongo\\Pictures\\portales-batidos\\work\\recipe-photo-replacement\\23577ff0-f745-5eb7-b445-c8663736adcc.png",
+    "source_sha256": "48c509487bff910f028d2c393a309f1f95d4f4155edfb04f6bece74d5e2a2190",
+    "outputs": [
+      {
+        "asset": "assets/images/recipes/bowl-de-kiwicha-pop-yogur-proteico-y-fresa-own.webp",
+        "sha256": "4cb0b932dafdb13446f31d9a05e670b2b41066fffbe347f9d4c8e803b6025d8a",
+        "bytes": 39050
+      },
+      {
+        "asset": "assets/images/recipes/thumbs/bowl-de-kiwicha-pop-yogur-proteico-y-fresa-own.webp",
+        "sha256": "453bce5c8c71f949d0881eda5016bad389a27da9a0789d30a964bdf138c88c99",
+        "bytes": 10966
+      }
+    ],
+    "method": "Built-in ImageGen",
+    "illustrative": true,
+    "review_status": "approved"
+  },
+  {
+    "id": "243dafdd-a142-5168-a424-adbe418ce001",
+    "name": "Batido de proteína con cacao y leche",
+    "asset": "assets/images/recipes/batido-de-proteina-con-cacao-y-leche-own.webp",
+    "thumbnail": "assets/images/recipes/thumbs/batido-de-proteina-con-cacao-y-leche-own.webp",
+    "prompt": "Use case: photorealistic-natural. One original professional food photograph for a premium fitness cookbook. Exact recipe: Batido de proteína con cacao y leche. Ingredients ONLY: Proteína aislada de suero de leche ISO WHEY 90; Cocoa; Leche fresca de vaca, descremada***. Preparation to depict: Vierte 300 ml de leche descremada en la licuadora. Agrega el resto de ingredientes; la proteína en polvo al final para que no se pegue. Licúa 30–45 s hasta que quede homogéneo. Toma al momento. Show the finished, cooked/assembled dish rather than a pile of raw ingredients. Make the named fruits, vegetables and nuts visually recognizable where appropriate; blended drinks have their natural blended color. No extra foods, herbs, sauces, garnishes or decorative ingredients. No substitutions. One appetizing serving, a complete plate/bowl or glass, entirely in frame and occupying 80 percent of the image. Dark charcoal neutral tabletop, natural warm side lighting, high-end editorial photography, realistic textures, 45-degree overhead angle, landscape 3:2. No text, logos, hands, people or collage. This is an illustrative serving, never label calories or claim weighed photographic accuracy.",
+    "source_image": "D:\\Manuel_Dongo\\Pictures\\portales-batidos\\work\\recipe-photo-replacement\\243dafdd-a142-5168-a424-adbe418ce001.png",
+    "source_sha256": "a7401d96794143538ec5388d1ddbf63ebc7ac9dce28bec268dff29c4d5637174",
+    "outputs": [
+      {
+        "asset": "assets/images/recipes/batido-de-proteina-con-cacao-y-leche-own.webp",
+        "sha256": "ff14afe781ce622618ff1b5e0e2ae6948eaf33ae0c1a312831d9727400277f1c",
+        "bytes": 27966
+      },
+      {
+        "asset": "assets/images/recipes/thumbs/batido-de-proteina-con-cacao-y-leche-own.webp",
+        "sha256": "cae4c8e517d5c41a85ae50fec575ae4f02403789cf793a55c84886bc258005cc",
+        "bytes": 7638
+      }
+    ],
+    "method": "Built-in ImageGen",
+    "illustrative": true,
+    "review_status": "approved"
+  },
+  {
+    "id": "246166b9-ddbe-5cf5-940f-e5cd7deb6993",
+    "name": "Bowl de yogur con proteína y canela",
+    "asset": "assets/images/recipes/bowl-de-yogur-con-proteina-y-canela-own.webp",
+    "thumbnail": "assets/images/recipes/thumbs/bowl-de-yogur-con-proteina-y-canela-own.webp",
+    "prompt": "Use case: photorealistic-natural. One original professional food photograph for a premium fitness cookbook. Exact recipe: Bowl de yogur con proteína y canela. Ingredients ONLY: Proteína aislada de suero de leche ISO WHEY 90; Yogurt natural de leche descremada; Canela, molida*; Plátano de seda. Preparation to depict: Mezcla el yogur con la proteína y la canela hasta que quede liso. Sirve con el plátano en rodajas. Consume al momento o refrigera, tapado, hasta 24 horas. Show the finished, cooked/assembled dish rather than a pile of raw ingredients. Make the named fruits, vegetables and nuts visually recognizable where appropriate; blended drinks have their natural blended color. No extra foods, herbs, sauces, garnishes or decorative ingredients. No substitutions. One appetizing serving, a complete plate/bowl or glass, entirely in frame and occupying 80 percent of the image. Dark charcoal neutral tabletop, natural warm side lighting, high-end editorial photography, realistic textures, 45-degree overhead angle, landscape 3:2. No text, logos, hands, people or collage. This is an illustrative serving, never label calories or claim weighed photographic accuracy.",
+    "source_image": "D:\\Manuel_Dongo\\Pictures\\portales-batidos\\work\\recipe-photo-replacement\\246166b9-ddbe-5cf5-940f-e5cd7deb6993.png",
+    "source_sha256": "cb1cf297562e8a3dd7dc765ac1c37ef4c50977ae1b06b50f461a0750f0e80b77",
+    "outputs": [
+      {
+        "asset": "assets/images/recipes/bowl-de-yogur-con-proteina-y-canela-own.webp",
+        "sha256": "910b02fe422773704cf702bd3490cde7071d63022e9bbc51e3aed4114e50251b",
+        "bytes": 40258
+      },
+      {
+        "asset": "assets/images/recipes/thumbs/bowl-de-yogur-con-proteina-y-canela-own.webp",
+        "sha256": "88bf7ebe5585dcabbf130da178f64847ad1da5d98e9c4fc1124d16fa0db2f4a4",
+        "bytes": 11330
+      }
+    ],
+    "method": "Built-in ImageGen",
+    "illustrative": true,
+    "review_status": "approved"
+  },
+  {
+    "id": "32027bd4-f53a-5316-ba94-6392dd98c000",
+    "name": "Helado de plátano y cacao con proteína",
+    "asset": "assets/images/recipes/helado-de-platano-y-cacao-con-proteina-own.webp",
+    "thumbnail": "assets/images/recipes/thumbs/helado-de-platano-y-cacao-con-proteina-own.webp",
+    "prompt": "Use case: photorealistic-natural. One original professional food photograph for a premium fitness cookbook. Exact recipe: Helado de plátano y cacao con proteína. Ingredients ONLY: Plátano de seda; Proteína aislada de suero de leche ISO WHEY 90; Cocoa; Leche fresca de vaca, descremada***. Preparation to depict: Corta el plátano en rodajas y congélalo al menos 4 horas. Procesa el plátano congelado con la leche, la proteína y la cocoa hasta obtener textura de helado. Sirve al momento o congela 20 min más para que quede firme. Show the finished, cooked/assembled dish rather than a pile of raw ingredients. Make the named fruits, vegetables and nuts visually recognizable where appropriate; blended drinks have their natural blended color. No extra foods, herbs, sauces, garnishes or decorative ingredients. No substitutions. One appetizing serving, a complete plate/bowl or glass, entirely in frame and occupying 80 percent of the image. Dark charcoal neutral tabletop, natural warm side lighting, high-end editorial photography, realistic textures, 45-degree overhead angle, landscape 3:2. No text, logos, hands, people or collage. This is an illustrative serving, never label calories or claim weighed photographic accuracy.",
+    "source_image": "D:\\Manuel_Dongo\\Pictures\\portales-batidos\\work\\recipe-photo-replacement\\32027bd4-f53a-5316-ba94-6392dd98c000.png",
+    "source_sha256": "dd7cec4c31b28ed195f5fc64ff340425786bbea8093bc8a6f7e4dd73c1722ee2",
+    "outputs": [
+      {
+        "asset": "assets/images/recipes/helado-de-platano-y-cacao-con-proteina-own.webp",
+        "sha256": "ccc1186b182aed6ec146b6274f8c8685558905b4e32e4fb2f3fda1b35dbe8f03",
+        "bytes": 41318
+      },
+      {
+        "asset": "assets/images/recipes/thumbs/helado-de-platano-y-cacao-con-proteina-own.webp",
+        "sha256": "d241cca3082ef83789c01068552171f5ec52875619c80ebda461cff6ccd90383",
+        "bytes": 11992
+      }
+    ],
+    "method": "Built-in ImageGen",
+    "illustrative": true,
+    "review_status": "approved"
+  },
+  {
+    "id": "40979e64-ccef-531a-aa53-6d745486694a",
+    "name": "Mazamorra morada proteica",
+    "asset": "assets/images/recipes/mazamorra-morada-proteica-own.webp",
+    "thumbnail": "assets/images/recipes/thumbs/mazamorra-morada-proteica-own.webp",
+    "prompt": "Use case: photorealistic-natural. One original professional food photograph for a premium fitness cookbook. Exact recipe: Mazamorra morada proteica. Ingredients ONLY: Maíz morado, harina de (api); Piña; Manzana nacional; Proteína aislada de suero de leche ISO WHEY 90; Canela, molida*. Preparation to depict: Hierve 300 ml de agua con la canela; agrega la piña y la manzana picadas y cocina 5 min. Disuelve la harina de maíz morado en 100 ml de agua fría, agrégala y cocina 5 min removiendo hasta espesar. Retira del fuego, espera 3 min y mezcla la proteína. Sirve tibia o fría. Show the finished, cooked/assembled dish rather than a pile of raw ingredients. Make the named fruits, vegetables and nuts visually recognizable where appropriate; blended drinks have their natural blended color. No extra foods, herbs, sauces, garnishes or decorative ingredients. No substitutions. One appetizing serving, a complete plate/bowl or glass, entirely in frame and occupying 80 percent of the image. Dark charcoal neutral tabletop, natural warm side lighting, high-end editorial photography, realistic textures, 45-degree overhead angle, landscape 3:2. No text, logos, hands, people or collage. This is an illustrative serving, never label calories or claim weighed photographic accuracy.",
+    "source_image": "D:\\Manuel_Dongo\\Pictures\\portales-batidos\\work\\recipe-photo-replacement\\40979e64-ccef-531a-aa53-6d745486694a.png",
+    "source_sha256": "ec0af9d60dc45ccc7d3cce67567942fe5f1ade18b0276977b3538c4aa08993eb",
+    "outputs": [
+      {
+        "asset": "assets/images/recipes/mazamorra-morada-proteica-own.webp",
+        "sha256": "387e3c312fbef9c37f069ce1cc342d4b03b15bc3a411591827e81f30450de47f",
+        "bytes": 38434
+      },
+      {
+        "asset": "assets/images/recipes/thumbs/mazamorra-morada-proteica-own.webp",
+        "sha256": "b863db1eda3f61ad04f8e894a407d5976eae7e0283a0fb5c90f537e72a2435d0",
+        "bytes": 10730
+      }
+    ],
+    "method": "Built-in ImageGen",
+    "illustrative": true,
+    "review_status": "approved"
+  },
+  {
+    "id": "515c6603-e10d-5451-a63f-e2009fab6356",
+    "name": "Flan de leche proteico",
+    "asset": "assets/images/recipes/flan-de-leche-proteico-own.webp",
+    "thumbnail": "assets/images/recipes/thumbs/flan-de-leche-proteico-own.webp",
+    "prompt": "Use case: photorealistic-natural. One original professional food photograph for a premium fitness cookbook. Exact recipe: Flan de leche proteico. Ingredients ONLY: Huevo de gallina entero, crudo; Leche fresca de vaca, descremada***; Proteína aislada de suero de leche ISO WHEY 90; Canela, molida*. Preparation to depict: Precalienta el horno a 160 °C. Bate los huevos con la leche, la proteína y la canela sin hacer espuma. Vierte en moldes individuales y hornea a baño María 35–40 min, hasta que cuaje. Enfría y refrigera 2 horas. Show the finished, cooked/assembled dish rather than a pile of raw ingredients. Make the named fruits, vegetables and nuts visually recognizable where appropriate; blended drinks have their natural blended color. No extra foods, herbs, sauces, garnishes or decorative ingredients. No substitutions. One appetizing serving, a complete plate/bowl or glass, entirely in frame and occupying 80 percent of the image. Dark charcoal neutral tabletop, natural warm side lighting, high-end editorial photography, realistic textures, 45-degree overhead angle, landscape 3:2. No text, logos, hands, people or collage. This is an illustrative serving, never label calories or claim weighed photographic accuracy.",
+    "source_image": "D:\\Manuel_Dongo\\Pictures\\portales-batidos\\work\\recipe-photo-replacement\\515c6603-e10d-5451-a63f-e2009fab6356.png",
+    "source_sha256": "dea6b4a2a1b13a5773251f7a54b796bc387906f3a2b480fb9ca5d849eab0ee02",
+    "outputs": [
+      {
+        "asset": "assets/images/recipes/flan-de-leche-proteico-own.webp",
+        "sha256": "f4bf26d17bcc7b97b1fec3cccbfcc63252c90c575407b4d25eb075d7feebcd13",
+        "bytes": 35892
+      },
+      {
+        "asset": "assets/images/recipes/thumbs/flan-de-leche-proteico-own.webp",
+        "sha256": "9236d42717e3032aecace5fec754f20d66ac57d915c7ee34cc1f1d97ba492ed4",
+        "bytes": 10062
+      }
+    ],
+    "method": "Built-in ImageGen",
+    "illustrative": true,
+    "review_status": "approved"
+  },
+  {
+    "id": "617fec9c-18e7-56d2-a5f5-e3febe0dfa07",
+    "name": "Batido completo de piña, avena y coco",
+    "asset": "assets/images/recipes/batido-completo-de-pina-avena-y-coco-own.webp",
+    "thumbnail": "assets/images/recipes/thumbs/batido-completo-de-pina-avena-y-coco-own.webp",
+    "prompt": "Use case: photorealistic-natural. One original professional food photograph for a premium fitness cookbook. Exact recipe: Batido completo de piña, avena y coco. Ingredients ONLY: Proteína aislada de suero de leche ISO WHEY 90; Avena, hojuela cruda; Piña; Coco rallado; Leche fresca de vaca, descremada***. Preparation to depict: Vierte 300 ml de leche descremada en la licuadora. Agrega el resto de ingredientes; la proteína en polvo al final para que no se pegue. Licúa 30–45 s hasta que quede homogéneo. Toma al momento. Show the finished, cooked/assembled dish rather than a pile of raw ingredients. Make the named fruits, vegetables and nuts visually recognizable where appropriate; blended drinks have their natural blended color. No extra foods, herbs, sauces, garnishes or decorative ingredients. No substitutions. One appetizing serving, a complete plate/bowl or glass, entirely in frame and occupying 80 percent of the image. Dark charcoal neutral tabletop, natural warm side lighting, high-end editorial photography, realistic textures, 45-degree overhead angle, landscape 3:2. No text, logos, hands, people or collage. This is an illustrative serving, never label calories or claim weighed photographic accuracy.",
+    "source_image": "D:\\Manuel_Dongo\\Pictures\\portales-batidos\\work\\recipe-photo-replacement\\617fec9c-18e7-56d2-a5f5-e3febe0dfa07.png",
+    "source_sha256": "dd5dd675dc169c0c847da132388aa6529b9c67d95c3f36b532f962ccff76965e",
+    "outputs": [
+      {
+        "asset": "assets/images/recipes/batido-completo-de-pina-avena-y-coco-own.webp",
+        "sha256": "60d1507e5d8031b9a7d9bb1c03c3aa047cb1636135302d5af4414a4efa47f68f",
+        "bytes": 35606
+      },
+      {
+        "asset": "assets/images/recipes/thumbs/batido-completo-de-pina-avena-y-coco-own.webp",
+        "sha256": "9891bdfc24f7dc22aa05d484fe217ea342097eba0cf30b8194f5d3c37ae28452",
+        "bytes": 11420
+      }
+    ],
+    "method": "Built-in ImageGen",
+    "illustrative": true,
+    "review_status": "approved"
+  },
+  {
+    "id": "6c37f742-b0fe-5118-be86-bbfe1c005e6d",
+    "name": "Batido completo de plátano, cacao, avena y maní",
+    "asset": "assets/images/recipes/batido-completo-de-platano-cacao-avena-y-mani-own.webp",
+    "thumbnail": "assets/images/recipes/thumbs/batido-completo-de-platano-cacao-avena-y-mani-own.webp",
+    "prompt": "Use case: photorealistic-natural. One original professional food photograph for a premium fitness cookbook. Exact recipe: Batido completo de plátano, cacao, avena y maní. Ingredients ONLY: Proteína aislada de suero de leche ISO WHEY 90; Avena, hojuela cruda; Plátano de seda; Cocoa; Maní tostado, sin piel; Leche fresca de vaca, descremada***. Preparation to depict: Vierte 300 ml de leche descremada en la licuadora. Agrega el resto de ingredientes; la proteína en polvo al final para que no se pegue. Licúa 30–45 s hasta que quede homogéneo. Toma al momento. Show the finished, cooked/assembled dish rather than a pile of raw ingredients. Make the named fruits, vegetables and nuts visually recognizable where appropriate; blended drinks have their natural blended color. No extra foods, herbs, sauces, garnishes or decorative ingredients. No substitutions. One appetizing serving, a complete plate/bowl or glass, entirely in frame and occupying 80 percent of the image. Dark charcoal neutral tabletop, natural warm side lighting, high-end editorial photography, realistic textures, 45-degree overhead angle, landscape 3:2. No text, logos, hands, people or collage. This is an illustrative serving, never label calories or claim weighed photographic accuracy.",
+    "source_image": "D:\\Manuel_Dongo\\Pictures\\portales-batidos\\work\\recipe-photo-replacement\\6c37f742-b0fe-5118-be86-bbfe1c005e6d.png",
+    "source_sha256": "462b87a677b5fd427063ca2b1d9e185d6c3daa98725cab7f63f667ac78850129",
+    "outputs": [
+      {
+        "asset": "assets/images/recipes/batido-completo-de-platano-cacao-avena-y-mani-own.webp",
+        "sha256": "163757d9e1c11790851aeb2d388acf3aafdf19ba1fab3a54f38378963b48e445",
+        "bytes": 42254
+      },
+      {
+        "asset": "assets/images/recipes/thumbs/batido-completo-de-platano-cacao-avena-y-mani-own.webp",
+        "sha256": "3b4b7f3b3f0c7b43702ad97bde46cdb31808d1098120e4cc2fb0f16b9f09aff0",
+        "bytes": 11590
+      }
+    ],
+    "method": "Built-in ImageGen",
+    "illustrative": true,
+    "review_status": "approved"
+  },
+  {
+    "id": "71b62867-77e7-52d5-9bc0-2947b1e97dc9",
+    "name": "Batido vegetal de mango, quinua y almendras",
+    "asset": "assets/images/recipes/batido-vegetal-de-mango-quinua-y-almendras-own.webp",
+    "thumbnail": "assets/images/recipes/thumbs/batido-vegetal-de-mango-quinua-y-almendras-own.webp",
+    "prompt": "Use case: photorealistic-natural. One original professional food photograph for a premium fitness cookbook. Exact recipe: Batido vegetal de mango, quinua y almendras. Ingredients ONLY: Proteínas, (proteína de soya)*; Quinua cocida; Mango; Almendra; Frejol soya, bebida de, (\"leche\" de soya UHT). Preparation to depict: Vierte 250 ml de bebida de soya en la licuadora. Agrega el resto de ingredientes; la proteína en polvo al final para que no se pegue. Licúa 30–45 s hasta que quede homogéneo. Toma al momento. Show the finished, cooked/assembled dish rather than a pile of raw ingredients. Make the named fruits, vegetables and nuts visually recognizable where appropriate; blended drinks have their natural blended color. No extra foods, herbs, sauces, garnishes or decorative ingredients. No substitutions. One appetizing serving, a complete plate/bowl or glass, entirely in frame and occupying 80 percent of the image. Dark charcoal neutral tabletop, natural warm side lighting, high-end editorial photography, realistic textures, 45-degree overhead angle, landscape 3:2. No text, logos, hands, people or collage. This is an illustrative serving, never label calories or claim weighed photographic accuracy.",
+    "source_image": "D:\\Manuel_Dongo\\Pictures\\portales-batidos\\work\\recipe-photo-replacement\\71b62867-77e7-52d5-9bc0-2947b1e97dc9.png",
+    "source_sha256": "1bd20b516fa99a2db761c3867693c0caca1198e6e18f01774e97905c3449c8a5",
+    "outputs": [
+      {
+        "asset": "assets/images/recipes/batido-vegetal-de-mango-quinua-y-almendras-own.webp",
+        "sha256": "07a449e12b64dd30bd7e7f6f1936dc153ea1173fa6b27f2f4f5694eef23de68a",
+        "bytes": 31376
+      },
+      {
+        "asset": "assets/images/recipes/thumbs/batido-vegetal-de-mango-quinua-y-almendras-own.webp",
+        "sha256": "239a06ac72f47c4aedba61fa488b8d48de3f32a6b10d955ee9374f67c74e3862",
+        "bytes": 10394
+      }
+    ],
+    "method": "Built-in ImageGen",
+    "illustrative": true,
+    "review_status": "approved"
+  },
+  {
+    "id": "747f5140-3706-53e7-a015-d3746b106cc3",
+    "name": "Arroz con leche proteico",
+    "asset": "assets/images/recipes/arroz-con-leche-proteico-own.webp",
+    "thumbnail": "assets/images/recipes/thumbs/arroz-con-leche-proteico-own.webp",
+    "prompt": "Use case: photorealistic-natural. One original professional food photograph for a premium fitness cookbook. Exact recipe: Arroz con leche proteico. Ingredients ONLY: Arroz pilado o pulido cocido; Leche fresca de vaca, descremada***; Proteína aislada de suero de leche ISO WHEY 90; Canela, molida*. Preparation to depict: Calienta el arroz cocido con la leche y la canela a fuego bajo 8–10 min, removiendo, hasta que espese. Retira del fuego, espera 2 min y mezcla la proteína (sin hervirla). Sirve tibio o frío. Show the finished, cooked/assembled dish rather than a pile of raw ingredients. Make the named fruits, vegetables and nuts visually recognizable where appropriate; blended drinks have their natural blended color. No extra foods, herbs, sauces, garnishes or decorative ingredients. No substitutions. One appetizing serving, a complete plate/bowl or glass, entirely in frame and occupying 80 percent of the image. Dark charcoal neutral tabletop, natural warm side lighting, high-end editorial photography, realistic textures, 45-degree overhead angle, landscape 3:2. No text, logos, hands, people or collage. This is an illustrative serving, never label calories or claim weighed photographic accuracy.",
+    "source_image": "D:\\Manuel_Dongo\\Pictures\\portales-batidos\\work\\recipe-photo-replacement\\747f5140-3706-53e7-a015-d3746b106cc3.png",
+    "source_sha256": "8778bb62738f91c534a26aaf7903d9255e0fbf3b877eec2bc7bdfa0cf7e35cbd",
+    "outputs": [
+      {
+        "asset": "assets/images/recipes/arroz-con-leche-proteico-own.webp",
+        "sha256": "b9eed4f982b7935a21b0095c13dfc1fecd81c7714a80516628a2919979c505e7",
+        "bytes": 42024
+      },
+      {
+        "asset": "assets/images/recipes/thumbs/arroz-con-leche-proteico-own.webp",
+        "sha256": "fa446b6636803559050de4596e36f1899ace24582401fe0b323ab8baa7973fde",
+        "bytes": 9924
+      }
+    ],
+    "method": "Built-in ImageGen",
+    "illustrative": true,
+    "review_status": "approved"
+  },
+  {
+    "id": "80619141-6e5b-525a-9e2e-c800667aeead",
+    "name": "Barritas horneadas de avena y proteína",
+    "asset": "assets/images/recipes/barritas-horneadas-de-avena-y-proteina-own.webp",
+    "thumbnail": "assets/images/recipes/thumbs/barritas-horneadas-de-avena-y-proteina-own.webp",
+    "prompt": "Use case: photorealistic-natural. One original professional food photograph for a premium fitness cookbook. Exact recipe: Barritas horneadas de avena y proteína. Ingredients ONLY: Avena, hojuela cruda; Huevo de gallina, clara de; Proteína aislada de suero de leche ISO WHEY 90; Plátano de seda; Nuez. Preparation to depict: Precalienta el horno a 180 °C. Mezcla el plátano aplastado, las claras, la avena, la proteína y la nuez picada. Extiende en un molde pequeño, hornea 18–20 min, enfría y corta en 2 barritas (1 barrita = 1 porción). Show the finished, cooked/assembled dish rather than a pile of raw ingredients. Make the named fruits, vegetables and nuts visually recognizable where appropriate; blended drinks have their natural blended color. No extra foods, herbs, sauces, garnishes or decorative ingredients. No substitutions. One appetizing serving, a complete plate/bowl or glass, entirely in frame and occupying 80 percent of the image. Dark charcoal neutral tabletop, natural warm side lighting, high-end editorial photography, realistic textures, 45-degree overhead angle, landscape 3:2. No text, logos, hands, people or collage. This is an illustrative serving, never label calories or claim weighed photographic accuracy.",
+    "source_image": "D:\\Manuel_Dongo\\Pictures\\portales-batidos\\work\\recipe-photo-replacement\\80619141-6e5b-525a-9e2e-c800667aeead.png",
+    "source_sha256": "80f36ee83cf607dd56bedd0931d92d94fa209370a34ce6dc449cc0899a64a823",
+    "outputs": [
+      {
+        "asset": "assets/images/recipes/barritas-horneadas-de-avena-y-proteina-own.webp",
+        "sha256": "c6688639fb823e14babb22ad9a5cae2258da26a94d8cb0924ed6ddd775b75c51",
+        "bytes": 43266
+      },
+      {
+        "asset": "assets/images/recipes/thumbs/barritas-horneadas-de-avena-y-proteina-own.webp",
+        "sha256": "848df5749d9b5c1ab4e4ed573220ee99f2660976c0b21ca3b84568ab44e72add",
+        "bytes": 11746
+      }
+    ],
+    "method": "Built-in ImageGen",
+    "illustrative": true,
+    "review_status": "approved"
+  },
+  {
+    "id": "82aade7d-f758-5269-96b4-4fe16ad6a187",
+    "name": "Crepes de avena y proteína con plátano",
+    "asset": "assets/images/recipes/crepes-de-avena-y-proteina-con-platano-own.webp",
+    "thumbnail": "assets/images/recipes/thumbs/crepes-de-avena-y-proteina-con-platano-own.webp",
+    "prompt": "Use case: photorealistic-natural. One original professional food photograph for a premium fitness cookbook. Exact recipe: Crepes de avena y proteína con plátano. Ingredients ONLY: Avena, hojuela cruda; Huevo de gallina entero, crudo; Huevo de gallina, clara de; Proteína aislada de suero de leche ISO WHEY 90; Leche fresca de vaca, descremada***; Plátano de seda. Preparation to depict: Licúa la avena, el huevo, las claras, la leche y la proteína hasta obtener una mezcla líquida. Cocina capas finas en sartén antiadherente a fuego medio, 1 min por lado. Rellena con el plátano en rodajas. Show the finished, cooked/assembled dish rather than a pile of raw ingredients. Make the named fruits, vegetables and nuts visually recognizable where appropriate; blended drinks have their natural blended color. No extra foods, herbs, sauces, garnishes or decorative ingredients. No substitutions. One appetizing serving, a complete plate/bowl or glass, entirely in frame and occupying 80 percent of the image. Dark charcoal neutral tabletop, natural warm side lighting, high-end editorial photography, realistic textures, 45-degree overhead angle, landscape 3:2. No text, logos, hands, people or collage. This is an illustrative serving, never label calories or claim weighed photographic accuracy.",
+    "source_image": "D:\\Manuel_Dongo\\Pictures\\portales-batidos\\work\\recipe-photo-replacement\\82aade7d-f758-5269-96b4-4fe16ad6a187.png",
+    "source_sha256": "4e1633e38b31f32b8f6a65b263e074ab6875e9aafa1d8fa490ee463aa805ea9c",
+    "outputs": [
+      {
+        "asset": "assets/images/recipes/crepes-de-avena-y-proteina-con-platano-own.webp",
+        "sha256": "9b2cd1137ba04967dd38f88cb3af23f4d9a5e0a634bee610f037fb2b5b077952",
+        "bytes": 38338
+      },
+      {
+        "asset": "assets/images/recipes/thumbs/crepes-de-avena-y-proteina-con-platano-own.webp",
+        "sha256": "f14d8b6a6185befc81cee412d7c4b0ee38890b3b45536bd60a586742f566d84a",
+        "bytes": 11256
+      }
+    ],
+    "method": "Built-in ImageGen",
+    "illustrative": true,
+    "review_status": "approved"
+  },
+  {
+    "id": "83fa50e6-05fe-598a-99db-b7db0db73d76",
+    "name": "Panqueques de avena, huevo y proteína con fruta",
+    "asset": "assets/images/recipes/panqueques-de-avena-huevo-y-proteina-con-fruta-own.webp",
+    "thumbnail": "assets/images/recipes/thumbs/panqueques-de-avena-huevo-y-proteina-con-fruta-own.webp",
+    "prompt": "Use case: photorealistic-natural. One original professional food photograph for a premium fitness cookbook. Exact recipe: Panqueques de avena, huevo y proteína con fruta. Ingredients ONLY: Avena, hojuela cruda; Huevo de gallina entero, crudo; Huevo de gallina, clara de; Proteína aislada de suero de leche ISO WHEY 90; Plátano de seda; Fresa. Preparation to depict: Licúa la avena, el huevo, las claras y la proteína hasta obtener una mezcla espesa. Cocina porciones en sartén antiadherente a fuego medio, 1–2 min por lado, sin aceite. Sirve con el plátano y la fresa en trozos. Show the finished, cooked/assembled dish rather than a pile of raw ingredients. Make the named fruits, vegetables and nuts visually recognizable where appropriate; blended drinks have their natural blended color. No extra foods, herbs, sauces, garnishes or decorative ingredients. No substitutions. One appetizing serving, a complete plate/bowl or glass, entirely in frame and occupying 80 percent of the image. Dark charcoal neutral tabletop, natural warm side lighting, high-end editorial photography, realistic textures, 45-degree overhead angle, landscape 3:2. No text, logos, hands, people or collage. This is an illustrative serving, never label calories or claim weighed photographic accuracy.",
+    "source_image": "D:\\Manuel_Dongo\\Pictures\\portales-batidos\\work\\recipe-photo-replacement\\83fa50e6-05fe-598a-99db-b7db0db73d76.png",
+    "source_sha256": "7eab61a7ded1a6d4d874e54a9637129b17a68fa3da4ddd7a429cdb26cd5ba9d1",
+    "outputs": [
+      {
+        "asset": "assets/images/recipes/panqueques-de-avena-huevo-y-proteina-con-fruta-own.webp",
+        "sha256": "0244a9020bf7037276b60905680cb273d1e84e7842368547757edeb7291d60fb",
+        "bytes": 42914
+      },
+      {
+        "asset": "assets/images/recipes/thumbs/panqueques-de-avena-huevo-y-proteina-con-fruta-own.webp",
+        "sha256": "e5d515651d91d4d9048dd84a9211ed23c3ddc52f88442676f7434c3841684a57",
+        "bytes": 10742
+      }
+    ],
+    "method": "Built-in ImageGen",
+    "illustrative": true,
+    "review_status": "approved"
+  },
+  {
+    "id": "8730a270-4b12-5d71-a4ce-7700913fb643",
+    "name": "Batido verde de espinaca, plátano, avena y maní",
+    "asset": "assets/images/recipes/batido-verde-de-espinaca-platano-avena-y-mani-own.webp",
+    "thumbnail": "assets/images/recipes/thumbs/batido-verde-de-espinaca-platano-avena-y-mani-own.webp",
+    "prompt": "Use case: photorealistic-natural. One original professional food photograph for a premium fitness cookbook. Exact recipe: Batido verde de espinaca, plátano, avena y maní. Ingredients ONLY: Proteína aislada de suero de leche ISO WHEY 90; Avena, hojuela cruda; Plátano de seda; Espinaca, hojas sin tallo; Maní tostado, sin piel; Leche fresca de vaca, descremada***. Preparation to depict: Vierte 300 ml de leche descremada en la licuadora. Agrega el resto de ingredientes; la proteína en polvo al final para que no se pegue. Licúa 30–45 s hasta que quede homogéneo. Toma al momento. Show the finished, cooked/assembled dish rather than a pile of raw ingredients. Make the named fruits, vegetables and nuts visually recognizable where appropriate; blended drinks have their natural blended color. No extra foods, herbs, sauces, garnishes or decorative ingredients. No substitutions. One appetizing serving, a complete plate/bowl or glass, entirely in frame and occupying 80 percent of the image. Dark charcoal neutral tabletop, natural warm side lighting, high-end editorial photography, realistic textures, 45-degree overhead angle, landscape 3:2. No text, logos, hands, people or collage. This is an illustrative serving, never label calories or claim weighed photographic accuracy.",
+    "source_image": "D:\\Manuel_Dongo\\Pictures\\portales-batidos\\work\\recipe-photo-replacement\\8730a270-4b12-5d71-a4ce-7700913fb643.png",
+    "source_sha256": "9945b0699c8ce68e2779c9127eeae8980ad7716ad830096b150021fed71abc0c",
+    "outputs": [
+      {
+        "asset": "assets/images/recipes/batido-verde-de-espinaca-platano-avena-y-mani-own.webp",
+        "sha256": "dd0e69da85e5ba0ff0aadcdd4985911c4121c2f10eb40557277f85b66594e24a",
+        "bytes": 42820
+      },
+      {
+        "asset": "assets/images/recipes/thumbs/batido-verde-de-espinaca-platano-avena-y-mani-own.webp",
+        "sha256": "73925bfd275f925d5eb580d3014327245c0f377a622eabcab4e974fc57d5aec4",
+        "bytes": 10460
+      }
+    ],
+    "method": "Built-in ImageGen",
+    "illustrative": true,
+    "review_status": "approved"
+  },
+  {
+    "id": "8925e5a7-e211-5285-858a-6be07ccf5a7d",
+    "name": "Tostadas francesas proteicas con fresa",
+    "asset": "assets/images/recipes/tostadas-francesas-proteicas-con-fresa-own.webp",
+    "thumbnail": "assets/images/recipes/thumbs/tostadas-francesas-proteicas-con-fresa-own.webp",
+    "prompt": "Use case: photorealistic-natural. One original professional food photograph for a premium fitness cookbook. Exact recipe: Tostadas francesas proteicas con fresa. Ingredients ONLY: Pan de molde integral; Huevo de gallina entero, crudo; Leche fresca de vaca, descremada***; Proteína aislada de suero de leche ISO WHEY 90; Fresa. Preparation to depict: Bate el huevo con la leche y la proteína. Pasa el pan por la mezcla por ambos lados. Dora en sartén antiadherente a fuego medio 2 min por lado. Sirve con la fresa picada. Show the finished, cooked/assembled dish rather than a pile of raw ingredients. Make the named fruits, vegetables and nuts visually recognizable where appropriate; blended drinks have their natural blended color. No extra foods, herbs, sauces, garnishes or decorative ingredients. No substitutions. One appetizing serving, a complete plate/bowl or glass, entirely in frame and occupying 80 percent of the image. Dark charcoal neutral tabletop, natural warm side lighting, high-end editorial photography, realistic textures, 45-degree overhead angle, landscape 3:2. No text, logos, hands, people or collage. This is an illustrative serving, never label calories or claim weighed photographic accuracy.",
+    "source_image": "D:\\Manuel_Dongo\\Pictures\\portales-batidos\\work\\recipe-photo-replacement\\8925e5a7-e211-5285-858a-6be07ccf5a7d.png",
+    "source_sha256": "b1dcedc59cf1f247ad6ae19e745dd57bc9381a4b0c838f2cad0132f133a7da68",
+    "outputs": [
+      {
+        "asset": "assets/images/recipes/tostadas-francesas-proteicas-con-fresa-own.webp",
+        "sha256": "c1d86c13c9405b797b880d803c20301306badc1c2a8562d6183c66b4877d8ab0",
+        "bytes": 40218
+      },
+      {
+        "asset": "assets/images/recipes/thumbs/tostadas-francesas-proteicas-con-fresa-own.webp",
+        "sha256": "577d6a762ca77e373a303d4661171ecb72c9abfddd7c56e982d2b5718dddc32b",
+        "bytes": 10888
+      }
+    ],
+    "method": "Built-in ImageGen",
+    "illustrative": true,
+    "review_status": "approved"
+  },
+  {
+    "id": "89df27d6-b783-53d6-a429-091c688bc69f",
+    "name": "Batido de proteína con plátano",
+    "asset": "assets/images/recipes/batido-de-proteina-con-platano-own.webp",
+    "thumbnail": "assets/images/recipes/thumbs/batido-de-proteina-con-platano-own.webp",
+    "prompt": "Use case: photorealistic-natural. One original professional food photograph for a premium fitness cookbook. Exact recipe: Batido de proteína con plátano. Ingredients ONLY: Proteína aislada de suero de leche ISO WHEY 90; Plátano de seda. Preparation to depict: Vierte 250–300 ml de agua fría en la licuadora (el agua no aporta nutrientes). Agrega el resto de ingredientes; la proteína en polvo al final para que no se pegue. Licúa 30–45 s hasta que quede homogéneo. Toma al momento. Show the finished, cooked/assembled dish rather than a pile of raw ingredients. Make the named fruits, vegetables and nuts visually recognizable where appropriate; blended drinks have their natural blended color. No extra foods, herbs, sauces, garnishes or decorative ingredients. No substitutions. One appetizing serving, a complete plate/bowl or glass, entirely in frame and occupying 80 percent of the image. Dark charcoal neutral tabletop, natural warm side lighting, high-end editorial photography, realistic textures, 45-degree overhead angle, landscape 3:2. No text, logos, hands, people or collage. This is an illustrative serving, never label calories or claim weighed photographic accuracy.",
+    "source_image": "D:\\Manuel_Dongo\\Pictures\\portales-batidos\\work\\recipe-photo-replacement\\89df27d6-b783-53d6-a429-091c688bc69f.png",
+    "source_sha256": "65a41e8a2d9eff0dff940244b2de6610a21e10d6d3d5442439dfc20f49d00375",
+    "outputs": [
+      {
+        "asset": "assets/images/recipes/batido-de-proteina-con-platano-own.webp",
+        "sha256": "e633c8e4227bbca2e88a64106d5314ce3e348a1df9c27b64d94cc6c2cdcbd3cf",
+        "bytes": 26326
+      },
+      {
+        "asset": "assets/images/recipes/thumbs/batido-de-proteina-con-platano-own.webp",
+        "sha256": "13e5e11b0ba4a3d440842fd48f82e1f47a61cce9f0a11afe1baebb130a933670",
+        "bytes": 7278
+      }
+    ],
+    "method": "Built-in ImageGen",
+    "illustrative": true,
+    "review_status": "approved"
+  },
+  {
+    "id": "8a43fb56-58f3-54ed-910a-6451e2450598",
+    "name": "Batido completo de papaya, avena y linaza",
+    "asset": "assets/images/recipes/batido-completo-de-papaya-avena-y-linaza-own.webp",
+    "thumbnail": "assets/images/recipes/thumbs/batido-completo-de-papaya-avena-y-linaza-own.webp",
+    "prompt": "Use case: photorealistic-natural. One original professional food photograph for a premium fitness cookbook. Exact recipe: Batido completo de papaya, avena y linaza. Ingredients ONLY: Proteína aislada de suero de leche ISO WHEY 90; Avena, hojuela cruda; Papaya; Linaza, semilla de; Leche fresca de vaca, descremada***. Preparation to depict: Vierte 300 ml de leche descremada en la licuadora. Agrega el resto de ingredientes; la proteína en polvo al final para que no se pegue. Licúa 30–45 s hasta que quede homogéneo. Toma al momento. Show the finished, cooked/assembled dish rather than a pile of raw ingredients. Make the named fruits, vegetables and nuts visually recognizable where appropriate; blended drinks have their natural blended color. No extra foods, herbs, sauces, garnishes or decorative ingredients. No substitutions. One appetizing serving, a complete plate/bowl or glass, entirely in frame and occupying 80 percent of the image. Dark charcoal neutral tabletop, natural warm side lighting, high-end editorial photography, realistic textures, 45-degree overhead angle, landscape 3:2. No text, logos, hands, people or collage. This is an illustrative serving, never label calories or claim weighed photographic accuracy.",
+    "source_image": "D:\\Manuel_Dongo\\Pictures\\portales-batidos\\work\\recipe-photo-replacement\\8a43fb56-58f3-54ed-910a-6451e2450598.png",
+    "source_sha256": "5cb5059415ccffb5728282acb7c079fb3a085069d175b6e6d7c3799bd8f2148d",
+    "outputs": [
+      {
+        "asset": "assets/images/recipes/batido-completo-de-papaya-avena-y-linaza-own.webp",
+        "sha256": "99dca4e30f3c2cbd772fd795b5262907bdc87e4b329be340f7ed0c70bb78356f",
+        "bytes": 37898
+      },
+      {
+        "asset": "assets/images/recipes/thumbs/batido-completo-de-papaya-avena-y-linaza-own.webp",
+        "sha256": "41150dfb5d1af3bb5eb0971767a80b47b2d0739275533c3384c4a504af669cb2",
+        "bytes": 11704
+      }
+    ],
+    "method": "Built-in ImageGen",
+    "illustrative": true,
+    "review_status": "approved"
+  },
+  {
+    "id": "8a96bf16-fa74-5665-ac8e-a75fb5f7dbc1",
+    "name": "Panqueques de camote y proteína",
+    "asset": "assets/images/recipes/panqueques-de-camote-y-proteina-own.webp",
+    "thumbnail": "assets/images/recipes/thumbs/panqueques-de-camote-y-proteina-own.webp",
+    "prompt": "Use case: photorealistic-natural. One original professional food photograph for a premium fitness cookbook. Exact recipe: Panqueques de camote y proteína. Ingredients ONLY: Camote amarillo sin cáscara; Huevo de gallina entero, crudo; Proteína aislada de suero de leche ISO WHEY 90; Avena, hojuela cruda; Canela, molida*. Preparation to depict: Cocina el camote al vapor o sancochado hasta que esté blando y aplástalo. Mezcla con el huevo, la avena, la proteína y la canela. Cocina porciones en sartén antiadherente a fuego medio, 2 min por lado. Show the finished, cooked/assembled dish rather than a pile of raw ingredients. Make the named fruits, vegetables and nuts visually recognizable where appropriate; blended drinks have their natural blended color. No extra foods, herbs, sauces, garnishes or decorative ingredients. No substitutions. One appetizing serving, a complete plate/bowl or glass, entirely in frame and occupying 80 percent of the image. Dark charcoal neutral tabletop, natural warm side lighting, high-end editorial photography, realistic textures, 45-degree overhead angle, landscape 3:2. No text, logos, hands, people or collage. This is an illustrative serving, never label calories or claim weighed photographic accuracy.",
+    "source_image": "D:\\Manuel_Dongo\\Pictures\\portales-batidos\\work\\recipe-photo-replacement\\8a96bf16-fa74-5665-ac8e-a75fb5f7dbc1.png",
+    "source_sha256": "1130cde1818de53c6ddc6e80305e141740d503216ac738a1b47a41a68ae1f69f",
+    "outputs": [
+      {
+        "asset": "assets/images/recipes/panqueques-de-camote-y-proteina-own.webp",
+        "sha256": "498443866263dca0cd23982d34170f4b3eedf2d4b8012946839d354ab9dd45d3",
+        "bytes": 43722
+      },
+      {
+        "asset": "assets/images/recipes/thumbs/panqueques-de-camote-y-proteina-own.webp",
+        "sha256": "1ebe5db6fb9734e559c2b45fb8181f66650c121ecf654d7178012a8709515ee4",
+        "bytes": 11454
+      }
+    ],
+    "method": "Built-in ImageGen",
+    "illustrative": true,
+    "review_status": "approved"
+  },
+  {
+    "id": "8bc902fc-1293-5437-9472-5cad0b1eac54",
+    "name": "Mug cake de cacao y proteína",
+    "asset": "assets/images/recipes/mug-cake-de-cacao-y-proteina-own.webp",
+    "thumbnail": "assets/images/recipes/thumbs/mug-cake-de-cacao-y-proteina-own.webp",
+    "prompt": "Use case: photorealistic-natural. One original professional food photograph for a premium fitness cookbook. Exact recipe: Mug cake de cacao y proteína. Ingredients ONLY: Avena, hojuela cruda; Huevo de gallina entero, crudo; Proteína aislada de suero de leche ISO WHEY 90; Cocoa; Plátano de seda; Leche fresca de vaca, descremada***. Preparation to depict: Aplasta el plátano en una taza grande apta para microondas. Agrega el huevo, la leche, la avena, la cocoa y la proteína; mezcla hasta que no queden grumos. Cocina en microondas a potencia alta 70–90 s, hasta que el centro esté firme. Deja reposar 1 min. Show the finished, cooked/assembled dish rather than a pile of raw ingredients. Make the named fruits, vegetables and nuts visually recognizable where appropriate; blended drinks have their natural blended color. No extra foods, herbs, sauces, garnishes or decorative ingredients. No substitutions. One appetizing serving, a complete plate/bowl or glass, entirely in frame and occupying 80 percent of the image. Dark charcoal neutral tabletop, natural warm side lighting, high-end editorial photography, realistic textures, 45-degree overhead angle, landscape 3:2. No text, logos, hands, people or collage. This is an illustrative serving, never label calories or claim weighed photographic accuracy.",
+    "source_image": "D:\\Manuel_Dongo\\Pictures\\portales-batidos\\work\\recipe-photo-replacement\\8bc902fc-1293-5437-9472-5cad0b1eac54.png",
+    "source_sha256": "7da53c1b2af83ab284af6c80437ec3996e73fba224faad7a1d03419e51ed6687",
+    "outputs": [
+      {
+        "asset": "assets/images/recipes/mug-cake-de-cacao-y-proteina-own.webp",
+        "sha256": "4aa4add1524790440bb18b4bb2eb640ff96c197637e5521f6d018579e6ac44af",
+        "bytes": 42138
+      },
+      {
+        "asset": "assets/images/recipes/thumbs/mug-cake-de-cacao-y-proteina-own.webp",
+        "sha256": "e755c4fc609dd0e5c45a6db3a516b37889b3658daafaefc2050f3212d82d1693",
+        "bytes": 10930
+      }
+    ],
+    "method": "Built-in ImageGen",
+    "illustrative": true,
+    "review_status": "approved"
+  },
+  {
+    "id": "8c65fabd-1401-5ead-8c50-0ea0e1f7a326",
+    "name": "Batido vegetal de cacao, plátano y avena",
+    "asset": "assets/images/recipes/batido-vegetal-de-cacao-platano-y-avena-own.webp",
+    "thumbnail": "assets/images/recipes/thumbs/batido-vegetal-de-cacao-platano-y-avena-own.webp",
+    "prompt": "Use case: photorealistic-natural. One original professional food photograph for a premium fitness cookbook. Exact recipe: Batido vegetal de cacao, plátano y avena. Ingredients ONLY: Proteínas, (proteína de soya)*; Avena, hojuela cruda; Plátano de seda; Cocoa; Maní tostado, sin piel; Frejol soya, bebida de, (\"leche\" de soya UHT). Preparation to depict: Vierte 200 ml de bebida de soya en la licuadora. Agrega el resto de ingredientes; la proteína en polvo al final para que no se pegue. Licúa 30–45 s hasta que quede homogéneo. Toma al momento. Show the finished, cooked/assembled dish rather than a pile of raw ingredients. Make the named fruits, vegetables and nuts visually recognizable where appropriate; blended drinks have their natural blended color. No extra foods, herbs, sauces, garnishes or decorative ingredients. No substitutions. One appetizing serving, a complete plate/bowl or glass, entirely in frame and occupying 80 percent of the image. Dark charcoal neutral tabletop, natural warm side lighting, high-end editorial photography, realistic textures, 45-degree overhead angle, landscape 3:2. No text, logos, hands, people or collage. This is an illustrative serving, never label calories or claim weighed photographic accuracy.",
+    "source_image": "D:\\Manuel_Dongo\\Pictures\\portales-batidos\\work\\recipe-photo-replacement\\8c65fabd-1401-5ead-8c50-0ea0e1f7a326.png",
+    "source_sha256": "4d7a56b320814b605ca9fa2daa41cffa86f9c64284701d5fc58d57b5e6e17508",
+    "outputs": [
+      {
+        "asset": "assets/images/recipes/batido-vegetal-de-cacao-platano-y-avena-own.webp",
+        "sha256": "139c7784e83695fa1db6bc5ed9700cdba9af509a1598920dd1aa3bb43c53d9da",
+        "bytes": 38730
+      },
+      {
+        "asset": "assets/images/recipes/thumbs/batido-vegetal-de-cacao-platano-y-avena-own.webp",
+        "sha256": "bf6fad49511feac7e9b4706affff10bfc481490aa9d7949bfdf1ec5c4cd1c733",
+        "bytes": 11604
+      }
+    ],
+    "method": "Built-in ImageGen",
+    "illustrative": true,
+    "review_status": "approved"
+  },
+  {
+    "id": "8e6d41d1-abcf-50b8-89ab-c4620eb495cf",
+    "name": "Batido de proteína con fresa",
+    "asset": "assets/images/recipes/batido-de-proteina-con-fresa-own.webp",
+    "thumbnail": "assets/images/recipes/thumbs/batido-de-proteina-con-fresa-own.webp",
+    "prompt": "Use case: photorealistic-natural. One original professional food photograph for a premium fitness cookbook. Exact recipe: Batido de proteína con fresa. Ingredients ONLY: Proteína aislada de suero de leche ISO WHEY 90; Fresa. Preparation to depict: Vierte 250–300 ml de agua fría en la licuadora (el agua no aporta nutrientes). Agrega el resto de ingredientes; la proteína en polvo al final para que no se pegue. Licúa 30–45 s hasta que quede homogéneo. Toma al momento. Show the finished, cooked/assembled dish rather than a pile of raw ingredients. Make the named fruits, vegetables and nuts visually recognizable where appropriate; blended drinks have their natural blended color. No extra foods, herbs, sauces, garnishes or decorative ingredients. No substitutions. One appetizing serving, a complete plate/bowl or glass, entirely in frame and occupying 80 percent of the image. Dark charcoal neutral tabletop, natural warm side lighting, high-end editorial photography, realistic textures, 45-degree overhead angle, landscape 3:2. No text, logos, hands, people or collage. This is an illustrative serving, never label calories or claim weighed photographic accuracy.",
+    "source_image": "D:\\Manuel_Dongo\\Pictures\\portales-batidos\\work\\recipe-photo-replacement\\8e6d41d1-abcf-50b8-89ab-c4620eb495cf.png",
+    "source_sha256": "482470f24ca26f503826c217b1135e66ab55889c736b4290db8bd99e54752011",
+    "outputs": [
+      {
+        "asset": "assets/images/recipes/batido-de-proteina-con-fresa-own.webp",
+        "sha256": "2687c8a417fd488d42896a7d3887a7900ff76061846d0eb66489f34d1d442ecd",
+        "bytes": 26188
+      },
+      {
+        "asset": "assets/images/recipes/thumbs/batido-de-proteina-con-fresa-own.webp",
+        "sha256": "5c7532ebeb893488008323ed6575a95769083e1c20ba0ec446a7374c8a39ada1",
+        "bytes": 7710
+      }
+    ],
+    "method": "Built-in ImageGen",
+    "illustrative": true,
+    "review_status": "approved"
+  },
+  {
+    "id": "9940e967-8d99-5196-8df3-9feef41979d1",
+    "name": "Bolitas energéticas de avena, maní y cacao",
+    "asset": "assets/images/recipes/bolitas-energeticas-de-avena-mani-y-cacao-own.webp",
+    "thumbnail": "assets/images/recipes/thumbs/bolitas-energeticas-de-avena-mani-y-cacao-own.webp",
+    "prompt": "Use case: photorealistic-natural. One original professional food photograph for a premium fitness cookbook. Exact recipe: Bolitas energéticas de avena, maní y cacao. Ingredients ONLY: Avena, hojuela cruda; Maní tostado, sin piel; Proteína aislada de suero de leche ISO WHEY 90; Cocoa; Plátano de seda. Preparation to depict: Aplasta el plátano y mézclalo con la avena, el maní picado, la proteína y la cocoa hasta formar una masa. Forma 6 bolitas del mismo tamaño. Refrigera 30 min. Rinde 2 porciones de 3 bolitas. Show the finished, cooked/assembled dish rather than a pile of raw ingredients. Make the named fruits, vegetables and nuts visually recognizable where appropriate; blended drinks have their natural blended color. No extra foods, herbs, sauces, garnishes or decorative ingredients. No substitutions. One appetizing serving, a complete plate/bowl or glass, entirely in frame and occupying 80 percent of the image. Dark charcoal neutral tabletop, natural warm side lighting, high-end editorial photography, realistic textures, 45-degree overhead angle, landscape 3:2. No text, logos, hands, people or collage. This is an illustrative serving, never label calories or claim weighed photographic accuracy.",
+    "source_image": "D:\\Manuel_Dongo\\Pictures\\portales-batidos\\work\\recipe-photo-replacement\\9940e967-8d99-5196-8df3-9feef41979d1.png",
+    "source_sha256": "b3c47daaee079c6aac0e1c39e9345aab3a3c5823cfeae1c4cb5ee5ac5d238742",
+    "outputs": [
+      {
+        "asset": "assets/images/recipes/bolitas-energeticas-de-avena-mani-y-cacao-own.webp",
+        "sha256": "7d947d615fe4e7b917a55b4332234a81338742b4d7fb13d08d3b56c78f4b6829",
+        "bytes": 42298
+      },
+      {
+        "asset": "assets/images/recipes/thumbs/bolitas-energeticas-de-avena-mani-y-cacao-own.webp",
+        "sha256": "0f4fba1293a4be3733fc8f68d7f15fa79eeeca1ef52279c0abd81e42fb481692",
+        "bytes": 11446
+      }
+    ],
+    "method": "Built-in ImageGen",
+    "illustrative": true,
+    "review_status": "approved"
+  },
+  {
+    "id": "9fc1be40-85cc-5477-a369-8a558b063f60",
+    "name": "Cheesecake ligero en vaso con fresa",
+    "asset": "assets/images/recipes/cheesecake-ligero-en-vaso-con-fresa-own.webp",
+    "thumbnail": "assets/images/recipes/thumbs/cheesecake-ligero-en-vaso-con-fresa-own.webp",
+    "prompt": "Use case: photorealistic-natural. One original professional food photograph for a premium fitness cookbook. Exact recipe: Cheesecake ligero en vaso con fresa. Ingredients ONLY: Queso fresco, parcialmente descremado, reducido en grasa; Yogurt natural de leche descremada; Proteína aislada de suero de leche ISO WHEY 90; Avena, hojuela cruda; Fresa. Preparation to depict: Coloca la avena en el fondo de un vaso. Bate el queso fresco con el yogur y la proteína hasta que quede liso y viértelo sobre la avena. Cubre con la fresa picada y refrigera 30 min. Show the finished, cooked/assembled dish rather than a pile of raw ingredients. Make the named fruits, vegetables and nuts visually recognizable where appropriate; blended drinks have their natural blended color. No extra foods, herbs, sauces, garnishes or decorative ingredients. No substitutions. One appetizing serving, a complete plate/bowl or glass, entirely in frame and occupying 80 percent of the image. Dark charcoal neutral tabletop, natural warm side lighting, high-end editorial photography, realistic textures, 45-degree overhead angle, landscape 3:2. No text, logos, hands, people or collage. This is an illustrative serving, never label calories or claim weighed photographic accuracy.",
+    "source_image": "D:\\Manuel_Dongo\\Pictures\\portales-batidos\\work\\recipe-photo-replacement\\9fc1be40-85cc-5477-a369-8a558b063f60.png",
+    "source_sha256": "5aad50817955fa42119d6dce30e355885e68737ef16ea3701b9fe158f7bfb096",
+    "outputs": [
+      {
+        "asset": "assets/images/recipes/cheesecake-ligero-en-vaso-con-fresa-own.webp",
+        "sha256": "7b3d99c6743d17bac40e9a997c7ce97c618c99456f6b1545e03e080f1547846f",
+        "bytes": 29064
+      },
+      {
+        "asset": "assets/images/recipes/thumbs/cheesecake-ligero-en-vaso-con-fresa-own.webp",
+        "sha256": "571d80eaecfc8ee868f7f401e2afe47f909af9a47a1773a1971a67eb5c9af6f2",
+        "bytes": 9030
+      }
+    ],
+    "method": "Built-in ImageGen",
+    "illustrative": true,
+    "review_status": "approved"
+  },
+  {
+    "id": "9fdeb490-1cf2-54a8-b7e6-248607653433",
+    "name": "Batido de proteína con papaya",
+    "asset": "assets/images/recipes/batido-de-proteina-con-papaya-own.webp",
+    "thumbnail": "assets/images/recipes/thumbs/batido-de-proteina-con-papaya-own.webp",
+    "prompt": "Use case: photorealistic-natural. One original professional food photograph for a premium fitness cookbook. Exact recipe: Batido de proteína con papaya. Ingredients ONLY: Proteína aislada de suero de leche ISO WHEY 90; Papaya. Preparation to depict: Vierte 250–300 ml de agua fría en la licuadora (el agua no aporta nutrientes). Agrega el resto de ingredientes; la proteína en polvo al final para que no se pegue. Licúa 30–45 s hasta que quede homogéneo. Toma al momento. Show the finished, cooked/assembled dish rather than a pile of raw ingredients. Make the named fruits, vegetables and nuts visually recognizable where appropriate; blended drinks have their natural blended color. No extra foods, herbs, sauces, garnishes or decorative ingredients. No substitutions. One appetizing serving, a complete plate/bowl or glass, entirely in frame and occupying 80 percent of the image. Dark charcoal neutral tabletop, natural warm side lighting, high-end editorial photography, realistic textures, 45-degree overhead angle, landscape 3:2. No text, logos, hands, people or collage. This is an illustrative serving, never label calories or claim weighed photographic accuracy.",
+    "source_image": "D:\\Manuel_Dongo\\Pictures\\portales-batidos\\work\\recipe-photo-replacement\\9fdeb490-1cf2-54a8-b7e6-248607653433.png",
+    "source_sha256": "089e4819ccdccabd6fbe25315a4f10988608d6b1fef6048272294d678ebdf39b",
+    "outputs": [
+      {
+        "asset": "assets/images/recipes/batido-de-proteina-con-papaya-own.webp",
+        "sha256": "e2330c6073ba2e5b0bd41dd10296c54fd20987a74cb64ca9a30ea95f25b62323",
+        "bytes": 29488
+      },
+      {
+        "asset": "assets/images/recipes/thumbs/batido-de-proteina-con-papaya-own.webp",
+        "sha256": "bbe8be6b5a6ed829eb4aa858ba309927711266b10d4e116eeab3c962a5bcc897",
+        "bytes": 9442
+      }
+    ],
+    "method": "Built-in ImageGen",
+    "illustrative": true,
+    "review_status": "approved"
+  },
+  {
+    "id": "9ff9489d-7907-5d8a-afc5-c06adfaa1ac4",
+    "name": "Batido vegetal de proteína con fresa",
+    "asset": "assets/images/recipes/batido-vegetal-de-proteina-con-fresa-own.webp",
+    "thumbnail": "assets/images/recipes/thumbs/batido-vegetal-de-proteina-con-fresa-own.webp",
+    "prompt": "Use case: photorealistic-natural. One original professional food photograph for a premium fitness cookbook. Exact recipe: Batido vegetal de proteína con fresa. Ingredients ONLY: Proteínas, (proteína de soya)*; Fresa. Preparation to depict: Vierte 250–300 ml de agua fría en la licuadora (el agua no aporta nutrientes). Agrega el resto de ingredientes; la proteína en polvo al final para que no se pegue. Licúa 30–45 s hasta que quede homogéneo. Toma al momento. Show the finished, cooked/assembled dish rather than a pile of raw ingredients. Make the named fruits, vegetables and nuts visually recognizable where appropriate; blended drinks have their natural blended color. No extra foods, herbs, sauces, garnishes or decorative ingredients. No substitutions. One appetizing serving, a complete plate/bowl or glass, entirely in frame and occupying 80 percent of the image. Dark charcoal neutral tabletop, natural warm side lighting, high-end editorial photography, realistic textures, 45-degree overhead angle, landscape 3:2. No text, logos, hands, people or collage. This is an illustrative serving, never label calories or claim weighed photographic accuracy.",
+    "source_image": "D:\\Manuel_Dongo\\Pictures\\portales-batidos\\work\\recipe-photo-replacement\\9ff9489d-7907-5d8a-afc5-c06adfaa1ac4.png",
+    "source_sha256": "209f53c63c62d1332c5a35484688f55bc00cbfeb04ddeeae1ce559beefac3380",
+    "outputs": [
+      {
+        "asset": "assets/images/recipes/batido-vegetal-de-proteina-con-fresa-own.webp",
+        "sha256": "0ed2e4b4f5c52d5d338e0f714ab68cee8128bf90103e115491bea7b70fabe15f",
+        "bytes": 30246
+      },
+      {
+        "asset": "assets/images/recipes/thumbs/batido-vegetal-de-proteina-con-fresa-own.webp",
+        "sha256": "7422dc0879b23cc5a1eb1c7b597129c97814ca11981c725a433581431e488102",
+        "bytes": 9022
+      }
+    ],
+    "method": "Built-in ImageGen",
+    "illustrative": true,
+    "review_status": "approved"
+  },
+  {
+    "id": "a55579d1-04cb-5190-80cc-af7ae908a98d",
+    "name": "Batido completo de plátano, avena y maní",
+    "asset": "assets/images/recipes/batido-completo-de-platano-avena-y-mani-own.webp",
+    "thumbnail": "assets/images/recipes/thumbs/batido-completo-de-platano-avena-y-mani-own.webp",
+    "prompt": "Use case: photorealistic-natural. One original professional food photograph for a premium fitness cookbook. Exact recipe: Batido completo de plátano, avena y maní. Ingredients ONLY: Proteína aislada de suero de leche ISO WHEY 90; Avena, hojuela cruda; Plátano de seda; Maní tostado, sin piel; Leche fresca de vaca, descremada***. Preparation to depict: Vierte 300 ml de leche descremada en la licuadora. Agrega el resto de ingredientes; la proteína en polvo al final para que no se pegue. Licúa 30–45 s hasta que quede homogéneo. Toma al momento. Show the finished, cooked/assembled dish rather than a pile of raw ingredients. Make the named fruits, vegetables and nuts visually recognizable where appropriate; blended drinks have their natural blended color. No extra foods, herbs, sauces, garnishes or decorative ingredients. No substitutions. One appetizing serving, a complete plate/bowl or glass, entirely in frame and occupying 80 percent of the image. Dark charcoal neutral tabletop, natural warm side lighting, high-end editorial photography, realistic textures, 45-degree overhead angle, landscape 3:2. No text, logos, hands, people or collage. This is an illustrative serving, never label calories or claim weighed photographic accuracy.",
+    "source_image": "D:\\Manuel_Dongo\\Pictures\\portales-batidos\\work\\recipe-photo-replacement\\a55579d1-04cb-5190-80cc-af7ae908a98d.png",
+    "source_sha256": "e02ea737770f282f11cc2f05fee7f4a9320ea4fd7849f82dfdf3da81e5f892ff",
+    "outputs": [
+      {
+        "asset": "assets/images/recipes/batido-completo-de-platano-avena-y-mani-own.webp",
+        "sha256": "f0e22fbca903c90a9185710338422cd4593be338dd8edb6d81527b0f5d3df2f0",
+        "bytes": 35716
+      },
+      {
+        "asset": "assets/images/recipes/thumbs/batido-completo-de-platano-avena-y-mani-own.webp",
+        "sha256": "a1f5cad543026284282e5612810cc77b3c2e23c84acf80708e42e52b9a53b846",
+        "bytes": 11662
+      }
+    ],
+    "method": "Built-in ImageGen",
+    "illustrative": true,
+    "review_status": "approved"
+  },
+  {
+    "id": "a9aa1cc8-eedb-56ce-be84-0c53bbf1e9d9",
+    "name": "Mousse de yogur, cacao y proteína con fresas",
+    "asset": "assets/images/recipes/mousse-de-yogur-cacao-y-proteina-con-fresas-own.webp",
+    "thumbnail": "assets/images/recipes/thumbs/mousse-de-yogur-cacao-y-proteina-con-fresas-own.webp",
+    "prompt": "Use case: photorealistic-natural. One original professional food photograph for a premium fitness cookbook. Exact recipe: Mousse de yogur, cacao y proteína con fresas. Ingredients ONLY: Yogurt natural de leche descremada; Proteína aislada de suero de leche ISO WHEY 90; Cocoa; Fresa. Preparation to depict: Bate el yogur con la proteína y la cocoa hasta que quede cremoso. Refrigera 20 min para que tome cuerpo. Sirve con las fresas picadas. Show the finished, cooked/assembled dish rather than a pile of raw ingredients. Make the named fruits, vegetables and nuts visually recognizable where appropriate; blended drinks have their natural blended color. No extra foods, herbs, sauces, garnishes or decorative ingredients. No substitutions. One appetizing serving, a complete plate/bowl or glass, entirely in frame and occupying 80 percent of the image. Dark charcoal neutral tabletop, natural warm side lighting, high-end editorial photography, realistic textures, 45-degree overhead angle, landscape 3:2. No text, logos, hands, people or collage. This is an illustrative serving, never label calories or claim weighed photographic accuracy.",
+    "source_image": "D:\\Manuel_Dongo\\Pictures\\portales-batidos\\work\\recipe-photo-replacement\\a9aa1cc8-eedb-56ce-be84-0c53bbf1e9d9.png",
+    "source_sha256": "279b9cc0473fde38286c435975e3c3716805aa3d2e0127707ce1cbb6510f434a",
+    "outputs": [
+      {
+        "asset": "assets/images/recipes/mousse-de-yogur-cacao-y-proteina-con-fresas-own.webp",
+        "sha256": "bdf1cbcad466cb9771c1fab5b79585fd2c99d385c73a6cdaa4e65c7eff3e1200",
+        "bytes": 36040
+      },
+      {
+        "asset": "assets/images/recipes/thumbs/mousse-de-yogur-cacao-y-proteina-con-fresas-own.webp",
+        "sha256": "7735c186ddd2dab3b9cc32b52007da27eaca673a75fadca892cd8c425ebc7194",
+        "bytes": 10894
+      }
+    ],
+    "method": "Built-in ImageGen",
+    "illustrative": true,
+    "review_status": "approved"
+  },
+  {
+    "id": "b3ec090a-bdff-574f-afbc-32b0ce8a8986",
+    "name": "Batido completo de durazno, avena y almendras",
+    "asset": "assets/images/recipes/batido-completo-de-durazno-avena-y-almendras-own.webp",
+    "thumbnail": "assets/images/recipes/thumbs/batido-completo-de-durazno-avena-y-almendras-own.webp",
+    "prompt": "Use case: photorealistic-natural. One original professional food photograph for a premium fitness cookbook. Exact recipe: Batido completo de durazno, avena y almendras. Ingredients ONLY: Proteína aislada de suero de leche ISO WHEY 90; Avena, hojuela cruda; Durazno-Melocotón; Almendra; Leche fresca de vaca, descremada***. Preparation to depict: Vierte 300 ml de leche descremada en la licuadora. Agrega el resto de ingredientes; la proteína en polvo al final para que no se pegue. Licúa 30–45 s hasta que quede homogéneo. Toma al momento. Show the finished, cooked/assembled dish rather than a pile of raw ingredients. Make the named fruits, vegetables and nuts visually recognizable where appropriate; blended drinks have their natural blended color. No extra foods, herbs, sauces, garnishes or decorative ingredients. No substitutions. One appetizing serving, a complete plate/bowl or glass, entirely in frame and occupying 80 percent of the image. Dark charcoal neutral tabletop, natural warm side lighting, high-end editorial photography, realistic textures, 45-degree overhead angle, landscape 3:2. No text, logos, hands, people or collage. This is an illustrative serving, never label calories or claim weighed photographic accuracy.",
+    "source_image": "D:\\Manuel_Dongo\\Pictures\\portales-batidos\\work\\recipe-photo-replacement\\b3ec090a-bdff-574f-afbc-32b0ce8a8986.png",
+    "source_sha256": "f0fd3bc442f0fa1489719bfed736b46446fbf382bf083a0b9d7d75dc50bede13",
+    "outputs": [
+      {
+        "asset": "assets/images/recipes/batido-completo-de-durazno-avena-y-almendras-own.webp",
+        "sha256": "92ce902672b9ef05dd37329574d469bfd48a0862417bdae6c27c3b1d34e65ffc",
+        "bytes": 41658
+      },
+      {
+        "asset": "assets/images/recipes/thumbs/batido-completo-de-durazno-avena-y-almendras-own.webp",
+        "sha256": "cee06be591c451110131273d560f7e95d912932e11d246aee28d429b93b7134c",
+        "bytes": 10458
+      }
+    ],
+    "method": "Built-in ImageGen",
+    "illustrative": true,
+    "review_status": "approved"
+  },
+  {
+    "id": "b76924e7-41ff-5e37-9df7-0ad486975d42",
+    "name": "Quinua con leche, proteína, canela y manzana",
+    "asset": "assets/images/recipes/quinua-con-leche-proteina-canela-y-manzana-own.webp",
+    "thumbnail": "assets/images/recipes/thumbs/quinua-con-leche-proteina-canela-y-manzana-own.webp",
+    "prompt": "Use case: photorealistic-natural. One original professional food photograph for a premium fitness cookbook. Exact recipe: Quinua con leche, proteína, canela y manzana. Ingredients ONLY: Quinua cocida; Leche fresca de vaca, descremada***; Proteína aislada de suero de leche ISO WHEY 90; Manzana nacional; Canela, molida*. Preparation to depict: Calienta la quinua cocida con la leche y la canela 3–4 min. Retira del fuego, espera 1 min y mezcla la proteína (sin hervirla). Sirve con la manzana picada. Show the finished, cooked/assembled dish rather than a pile of raw ingredients. Make the named fruits, vegetables and nuts visually recognizable where appropriate; blended drinks have their natural blended color. No extra foods, herbs, sauces, garnishes or decorative ingredients. No substitutions. One appetizing serving, a complete plate/bowl or glass, entirely in frame and occupying 80 percent of the image. Dark charcoal neutral tabletop, natural warm side lighting, high-end editorial photography, realistic textures, 45-degree overhead angle, landscape 3:2. No text, logos, hands, people or collage. This is an illustrative serving, never label calories or claim weighed photographic accuracy.",
+    "source_image": "D:\\Manuel_Dongo\\Pictures\\portales-batidos\\work\\recipe-photo-replacement\\b76924e7-41ff-5e37-9df7-0ad486975d42.png",
+    "source_sha256": "f4e45d6a7d35d9cd1f61b137432896bb760cd1cdc4f3a46b2f26c8b633772d5c",
+    "outputs": [
+      {
+        "asset": "assets/images/recipes/quinua-con-leche-proteina-canela-y-manzana-own.webp",
+        "sha256": "8f8a90f0fb8e2cefc01d84e3ec9930bbf3bfdb28a0547beba131dfc808675595",
+        "bytes": 39964
+      },
+      {
+        "asset": "assets/images/recipes/thumbs/quinua-con-leche-proteina-canela-y-manzana-own.webp",
+        "sha256": "4566f3aac1dd32613ad16244f05c0e51011337aebb1c2769e1802bd8fbd89464",
+        "bytes": 11556
+      }
+    ],
+    "method": "Built-in ImageGen",
+    "illustrative": true,
+    "review_status": "approved"
+  },
+  {
+    "id": "b9fbfc96-e9b5-5f95-af81-d1986c268096",
+    "name": "Bowl de yogur con proteína, avena y papaya",
+    "asset": "assets/images/recipes/bowl-de-yogur-con-proteina-avena-y-papaya-own.webp",
+    "thumbnail": "assets/images/recipes/thumbs/bowl-de-yogur-con-proteina-avena-y-papaya-own.webp",
+    "prompt": "Use case: photorealistic-natural. One original professional food photograph for a premium fitness cookbook. Exact recipe: Bowl de yogur con proteína, avena y papaya. Ingredients ONLY: Yogurt natural de leche descremada; Proteína aislada de suero de leche ISO WHEY 90; Avena, hojuela cruda; Papaya; Linaza, semilla de. Preparation to depict: Mezcla el yogur con la proteína hasta que quede liso. Agrega la avena y deja reposar 5 min. Cubre con la papaya en cubos y la linaza. Show the finished, cooked/assembled dish rather than a pile of raw ingredients. Make the named fruits, vegetables and nuts visually recognizable where appropriate; blended drinks have their natural blended color. No extra foods, herbs, sauces, garnishes or decorative ingredients. No substitutions. One appetizing serving, a complete plate/bowl or glass, entirely in frame and occupying 80 percent of the image. Dark charcoal neutral tabletop, natural warm side lighting, high-end editorial photography, realistic textures, 45-degree overhead angle, landscape 3:2. No text, logos, hands, people or collage. This is an illustrative serving, never label calories or claim weighed photographic accuracy.",
+    "source_image": "D:\\Manuel_Dongo\\Pictures\\portales-batidos\\work\\recipe-photo-replacement\\b9fbfc96-e9b5-5f95-af81-d1986c268096.png",
+    "source_sha256": "1da050ed2419f35a9dbfcd9695d4913e4425903668a67a2c154f859e3706bc2f",
+    "outputs": [
+      {
+        "asset": "assets/images/recipes/bowl-de-yogur-con-proteina-avena-y-papaya-own.webp",
+        "sha256": "ae8658e6508d173874dd49676462c890f3b88060052e429ee30341f72bdb0d9e",
+        "bytes": 39322
+      },
+      {
+        "asset": "assets/images/recipes/thumbs/bowl-de-yogur-con-proteina-avena-y-papaya-own.webp",
+        "sha256": "0e4dcccde0d812e0d9db7ab96412128c3d40becc3a7aa129630d4c0b769f228e",
+        "bytes": 11368
+      }
+    ],
+    "method": "Built-in ImageGen",
+    "illustrative": true,
+    "review_status": "approved"
+  },
+  {
+    "id": "be14a2e1-f0fa-5645-91b1-9fccc68efee9",
+    "name": "Batido completo de fresa, avena y chía",
+    "asset": "assets/images/recipes/batido-completo-de-fresa-avena-y-chia-own.webp",
+    "thumbnail": "assets/images/recipes/thumbs/batido-completo-de-fresa-avena-y-chia-own.webp",
+    "prompt": "Use case: photorealistic-natural. One original professional food photograph for a premium fitness cookbook. Exact recipe: Batido completo de fresa, avena y chía. Ingredients ONLY: Proteína aislada de suero de leche ISO WHEY 90; Avena, hojuela cruda; Fresa; Chía, semilla de; Leche fresca de vaca, descremada***. Preparation to depict: Vierte 300 ml de leche descremada en la licuadora. Agrega el resto de ingredientes; la proteína en polvo al final para que no se pegue. Licúa 30–45 s hasta que quede homogéneo. Toma al momento. Show the finished, cooked/assembled dish rather than a pile of raw ingredients. Make the named fruits, vegetables and nuts visually recognizable where appropriate; blended drinks have their natural blended color. No extra foods, herbs, sauces, garnishes or decorative ingredients. No substitutions. One appetizing serving, a complete plate/bowl or glass, entirely in frame and occupying 80 percent of the image. Dark charcoal neutral tabletop, natural warm side lighting, high-end editorial photography, realistic textures, 45-degree overhead angle, landscape 3:2. No text, logos, hands, people or collage. This is an illustrative serving, never label calories or claim weighed photographic accuracy.",
+    "source_image": "D:\\Manuel_Dongo\\Pictures\\portales-batidos\\work\\recipe-photo-replacement\\be14a2e1-f0fa-5645-91b1-9fccc68efee9.png",
+    "source_sha256": "dad6b71b34dfb191dfadc409b6959ac6eed04db6a8d6bddf7afae331877ca301",
+    "outputs": [
+      {
+        "asset": "assets/images/recipes/batido-completo-de-fresa-avena-y-chia-own.webp",
+        "sha256": "e2fcfa4b8e5321672411b3d1063eeb7ba0fac8aeb0ee6789805ce6ea597648a6",
+        "bytes": 39786
+      },
+      {
+        "asset": "assets/images/recipes/thumbs/batido-completo-de-fresa-avena-y-chia-own.webp",
+        "sha256": "78dab85777f6bc6e3bad8318772a2468e532b48e2d3e66957d0c8d0b95714051",
+        "bytes": 11632
+      }
+    ],
+    "method": "Built-in ImageGen",
+    "illustrative": true,
+    "review_status": "approved"
+  },
+  {
+    "id": "c069dac2-9516-5593-bcd1-f9493d31219a",
+    "name": "Batido completo de mango, avena y almendras",
+    "asset": "assets/images/recipes/batido-completo-de-mango-avena-y-almendras-own.webp",
+    "thumbnail": "assets/images/recipes/thumbs/batido-completo-de-mango-avena-y-almendras-own.webp",
+    "prompt": "Use case: photorealistic-natural. One original professional food photograph for a premium fitness cookbook. Exact recipe: Batido completo de mango, avena y almendras. Ingredients ONLY: Proteína aislada de suero de leche ISO WHEY 90; Avena, hojuela cruda; Mango; Almendra; Leche fresca de vaca, descremada***. Preparation to depict: Vierte 300 ml de leche descremada en la licuadora. Agrega el resto de ingredientes; la proteína en polvo al final para que no se pegue. Licúa 30–45 s hasta que quede homogéneo. Toma al momento. Show the finished, cooked/assembled dish rather than a pile of raw ingredients. Make the named fruits, vegetables and nuts visually recognizable where appropriate; blended drinks have their natural blended color. No extra foods, herbs, sauces, garnishes or decorative ingredients. No substitutions. One appetizing serving, a complete plate/bowl or glass, entirely in frame and occupying 80 percent of the image. Dark charcoal neutral tabletop, natural warm side lighting, high-end editorial photography, realistic textures, 45-degree overhead angle, landscape 3:2. No text, logos, hands, people or collage. This is an illustrative serving, never label calories or claim weighed photographic accuracy.",
+    "source_image": "D:\\Manuel_Dongo\\Pictures\\portales-batidos\\work\\recipe-photo-replacement\\c069dac2-9516-5593-bcd1-f9493d31219a.png",
+    "source_sha256": "a4879e958ac909172c5e6599efd338ed6a0d698218cee91127e72fd0196ee312",
+    "outputs": [
+      {
+        "asset": "assets/images/recipes/batido-completo-de-mango-avena-y-almendras-own.webp",
+        "sha256": "f044b7485438e6831d3072c27af4fbe1919f4f80ff1bf3a8bfa207b8359249d0",
+        "bytes": 39310
+      },
+      {
+        "asset": "assets/images/recipes/thumbs/batido-completo-de-mango-avena-y-almendras-own.webp",
+        "sha256": "b62ab824dd8b0848bdad4751d3a683ec9dc92ba8a5bbc857ee667bc9570a9150",
+        "bytes": 11346
+      }
+    ],
+    "method": "Built-in ImageGen",
+    "illustrative": true,
+    "review_status": "approved"
+  },
+  {
+    "id": "c1f9a33c-4619-58e7-bdd8-87482a33c28e",
+    "name": "Batido de proteína con leche",
+    "asset": "assets/images/recipes/batido-de-proteina-con-leche-own.webp",
+    "thumbnail": "assets/images/recipes/thumbs/batido-de-proteina-con-leche-own.webp",
+    "prompt": "Use case: photorealistic-natural. One original professional food photograph for a premium fitness cookbook. Exact recipe: Batido de proteína con leche. Ingredients ONLY: Proteína aislada de suero de leche ISO WHEY 90; Leche fresca de vaca, descremada***. Preparation to depict: Vierte 300 ml de leche descremada en la licuadora. Agrega el resto de ingredientes; la proteína en polvo al final para que no se pegue. Licúa 30–45 s hasta que quede homogéneo. Toma al momento. Show the finished, cooked/assembled dish rather than a pile of raw ingredients. Make the named fruits, vegetables and nuts visually recognizable where appropriate; blended drinks have their natural blended color. No extra foods, herbs, sauces, garnishes or decorative ingredients. No substitutions. One appetizing serving, a complete plate/bowl or glass, entirely in frame and occupying 80 percent of the image. Dark charcoal neutral tabletop, natural warm side lighting, high-end editorial photography, realistic textures, 45-degree overhead angle, landscape 3:2. No text, logos, hands, people or collage. This is an illustrative serving, never label calories or claim weighed photographic accuracy.",
+    "source_image": "D:\\Manuel_Dongo\\Pictures\\portales-batidos\\work\\recipe-photo-replacement\\c1f9a33c-4619-58e7-bdd8-87482a33c28e.png",
+    "source_sha256": "163163652593eef6c1413ea89a7e68fbebba8ad3a3ac66ee1128394bd8b00d79",
+    "outputs": [
+      {
+        "asset": "assets/images/recipes/batido-de-proteina-con-leche-own.webp",
+        "sha256": "6b1e2ed8d6214920ef4300e27d42ad52a714508c123c21e6ad644db47e7b6c67",
+        "bytes": 20828
+      },
+      {
+        "asset": "assets/images/recipes/thumbs/batido-de-proteina-con-leche-own.webp",
+        "sha256": "fb655665d66f21fdcfefbca1397de8c8b079a2f9d993bc699c6ead288961e8b1",
+        "bytes": 5652
+      }
+    ],
+    "method": "Built-in ImageGen",
+    "illustrative": true,
+    "review_status": "approved"
+  },
+  {
+    "id": "cb9cacdd-772e-5b84-83b2-fca60fa07cd5",
+    "name": "Avena horneada proteica de manzana",
+    "asset": "assets/images/recipes/avena-horneada-proteica-de-manzana-own.webp",
+    "thumbnail": "assets/images/recipes/thumbs/avena-horneada-proteica-de-manzana-own.webp",
+    "prompt": "Use case: photorealistic-natural. One original professional food photograph for a premium fitness cookbook. Exact recipe: Avena horneada proteica de manzana. Ingredients ONLY: Avena, hojuela cruda; Huevo de gallina entero, crudo; Leche fresca de vaca, descremada***; Proteína aislada de suero de leche ISO WHEY 90; Manzana nacional; Canela, molida*. Preparation to depict: Precalienta el horno a 180 °C. Mezcla la avena, el huevo, la leche, la proteína, la canela y la mitad de la manzana picada. Vierte en un molde pequeño, cubre con el resto de la manzana y hornea 25 min. Show the finished, cooked/assembled dish rather than a pile of raw ingredients. Make the named fruits, vegetables and nuts visually recognizable where appropriate; blended drinks have their natural blended color. No extra foods, herbs, sauces, garnishes or decorative ingredients. No substitutions. One appetizing serving, a complete plate/bowl or glass, entirely in frame and occupying 80 percent of the image. Dark charcoal neutral tabletop, natural warm side lighting, high-end editorial photography, realistic textures, 45-degree overhead angle, landscape 3:2. No text, logos, hands, people or collage. This is an illustrative serving, never label calories or claim weighed photographic accuracy.",
+    "source_image": "D:\\Manuel_Dongo\\Pictures\\portales-batidos\\work\\recipe-photo-replacement\\cb9cacdd-772e-5b84-83b2-fca60fa07cd5.png",
+    "source_sha256": "308b734a23cdf799e8486399a6b96fb95df15b54c81c156b67f9c6b1859cb7aa",
+    "outputs": [
+      {
+        "asset": "assets/images/recipes/avena-horneada-proteica-de-manzana-own.webp",
+        "sha256": "67955557d5e1143ee23db0387ce41c9ba2121a007ec92f99589fdde971177eec",
+        "bytes": 44874
+      },
+      {
+        "asset": "assets/images/recipes/thumbs/avena-horneada-proteica-de-manzana-own.webp",
+        "sha256": "d43f44618623f84c3d956b7475c953a1c6d6659f64ac85291dacde509e513f99",
+        "bytes": 10676
+      }
+    ],
+    "method": "Built-in ImageGen",
+    "illustrative": true,
+    "review_status": "approved"
+  },
+  {
+    "id": "cdbebbd2-05af-57c5-b494-c5a2cdd16fb7",
+    "name": "Batido completo de café, plátano y avena",
+    "asset": "assets/images/recipes/batido-completo-de-cafe-platano-y-avena-own.webp",
+    "thumbnail": "assets/images/recipes/thumbs/batido-completo-de-cafe-platano-y-avena-own.webp",
+    "prompt": "Use case: photorealistic-natural. One original professional food photograph for a premium fitness cookbook. Exact recipe: Batido completo de café, plátano y avena. Ingredients ONLY: Proteína aislada de suero de leche ISO WHEY 90; Avena, hojuela cruda; Plátano de seda; Café sin azúcar; Almendra; Leche fresca de vaca, descremada***. Preparation to depict: Vierte 120 ml de café sin azúcar en la licuadora. Agrega el resto de ingredientes; la proteína en polvo al final para que no se pegue. Licúa 30–45 s hasta que quede homogéneo. Toma al momento. Show the finished, cooked/assembled dish rather than a pile of raw ingredients. Make the named fruits, vegetables and nuts visually recognizable where appropriate; blended drinks have their natural blended color. No extra foods, herbs, sauces, garnishes or decorative ingredients. No substitutions. One appetizing serving, a complete plate/bowl or glass, entirely in frame and occupying 80 percent of the image. Dark charcoal neutral tabletop, natural warm side lighting, high-end editorial photography, realistic textures, 45-degree overhead angle, landscape 3:2. No text, logos, hands, people or collage. This is an illustrative serving, never label calories or claim weighed photographic accuracy.",
+    "source_image": "D:\\Manuel_Dongo\\Pictures\\portales-batidos\\work\\recipe-photo-replacement\\cdbebbd2-05af-57c5-b494-c5a2cdd16fb7.png",
+    "source_sha256": "b061522a3132bba11845f08d2b2af1dab816a5e1b118f556e8d5ce67d40d83a7",
+    "outputs": [
+      {
+        "asset": "assets/images/recipes/batido-completo-de-cafe-platano-y-avena-own.webp",
+        "sha256": "ab85047092cafc7391c42ffddb650fd60e8476e4053605c04d96a2785eb42c9f",
+        "bytes": 37846
+      },
+      {
+        "asset": "assets/images/recipes/thumbs/batido-completo-de-cafe-platano-y-avena-own.webp",
+        "sha256": "c0e6a822ce3003689012fcfa2955e086a60193571f5c40de623082614683993d",
+        "bytes": 10894
+      }
+    ],
+    "method": "Built-in ImageGen",
+    "illustrative": true,
+    "review_status": "approved"
+  },
+  {
+    "id": "d6166da4-4014-5718-8a24-3a6a42bdebd9",
+    "name": "Pudín de chía proteico con mango",
+    "asset": "assets/images/recipes/pudin-de-chia-proteico-con-mango-own.webp",
+    "thumbnail": "assets/images/recipes/thumbs/pudin-de-chia-proteico-con-mango-own.webp",
+    "prompt": "Use case: photorealistic-natural. One original professional food photograph for a premium fitness cookbook. Exact recipe: Pudín de chía proteico con mango. Ingredients ONLY: Chía, semilla de; Leche fresca de vaca, descremada***; Proteína aislada de suero de leche ISO WHEY 90; Mango. Preparation to depict: Mezcla la leche con la proteína hasta disolver. Agrega la chía, mezcla y refrigera al menos 3 horas (o toda la noche), removiendo una vez a los 15 min. Sirve con el mango en cubos. Show the finished, cooked/assembled dish rather than a pile of raw ingredients. Make the named fruits, vegetables and nuts visually recognizable where appropriate; blended drinks have their natural blended color. No extra foods, herbs, sauces, garnishes or decorative ingredients. No substitutions. One appetizing serving, a complete plate/bowl or glass, entirely in frame and occupying 80 percent of the image. Dark charcoal neutral tabletop, natural warm side lighting, high-end editorial photography, realistic textures, 45-degree overhead angle, landscape 3:2. No text, logos, hands, people or collage. This is an illustrative serving, never label calories or claim weighed photographic accuracy.",
+    "source_image": "D:\\Manuel_Dongo\\Pictures\\portales-batidos\\work\\recipe-photo-replacement\\d6166da4-4014-5718-8a24-3a6a42bdebd9.png",
+    "source_sha256": "57c67ce54d8381d24d3aca31873523d8a331b6b965c5088c5bd21f788fbe3d5c",
+    "outputs": [
+      {
+        "asset": "assets/images/recipes/pudin-de-chia-proteico-con-mango-own.webp",
+        "sha256": "1066bf852993d21c951d5e20de7779cbfc498d4232e2d9ac9c13d193b1c8ec4e",
+        "bytes": 30988
+      },
+      {
+        "asset": "assets/images/recipes/thumbs/pudin-de-chia-proteico-con-mango-own.webp",
+        "sha256": "e84448f255a72ebf8813f42c166bf9fd6a117159a5ed269a24f9a33cd988805e",
+        "bytes": 9972
+      }
+    ],
+    "method": "Built-in ImageGen",
+    "illustrative": true,
+    "review_status": "approved"
+  },
+  {
+    "id": "da8acf7a-d188-50db-94a3-dbd4623aabb8",
+    "name": "Batido completo de manzana, canela, avena y nueces",
+    "asset": "assets/images/recipes/batido-completo-de-manzana-canela-avena-y-nueces-own.webp",
+    "thumbnail": "assets/images/recipes/thumbs/batido-completo-de-manzana-canela-avena-y-nueces-own.webp",
+    "prompt": "Use case: photorealistic-natural. One original professional food photograph for a premium fitness cookbook. Exact recipe: Batido completo de manzana, canela, avena y nueces. Ingredients ONLY: Proteína aislada de suero de leche ISO WHEY 90; Avena, hojuela cruda; Manzana nacional; Nuez; Canela, molida*; Leche fresca de vaca, descremada***. Preparation to depict: Vierte 300 ml de leche descremada en la licuadora. Agrega el resto de ingredientes; la proteína en polvo al final para que no se pegue. Licúa 30–45 s hasta que quede homogéneo. Toma al momento. Show the finished, cooked/assembled dish rather than a pile of raw ingredients. Make the named fruits, vegetables and nuts visually recognizable where appropriate; blended drinks have their natural blended color. No extra foods, herbs, sauces, garnishes or decorative ingredients. No substitutions. One appetizing serving, a complete plate/bowl or glass, entirely in frame and occupying 80 percent of the image. Dark charcoal neutral tabletop, natural warm side lighting, high-end editorial photography, realistic textures, 45-degree overhead angle, landscape 3:2. No text, logos, hands, people or collage. This is an illustrative serving, never label calories or claim weighed photographic accuracy.",
+    "source_image": "D:\\Manuel_Dongo\\Pictures\\portales-batidos\\work\\recipe-photo-replacement\\da8acf7a-d188-50db-94a3-dbd4623aabb8.png",
+    "source_sha256": "9055d787d7ea63bc93b20b27e786206eeefcf6797c469b5e51147c2c7957f7a9",
+    "outputs": [
+      {
+        "asset": "assets/images/recipes/batido-completo-de-manzana-canela-avena-y-nueces-own.webp",
+        "sha256": "c8c42360808c49384ca09d5cba7d2ac8f1bc673680afd20be17fdd4e48c9113f",
+        "bytes": 39854
+      },
+      {
+        "asset": "assets/images/recipes/thumbs/batido-completo-de-manzana-canela-avena-y-nueces-own.webp",
+        "sha256": "d15fd7cd2f67b99211194a4f202a0701ce648a4cd12a2f8fcbd26ed760c2d703",
+        "bytes": 11490
+      }
+    ],
+    "method": "Built-in ImageGen",
+    "illustrative": true,
+    "review_status": "approved"
+  },
+  {
+    "id": "dd8421ea-0b82-54cd-b0eb-f65435c51212",
+    "name": "Batido vegetal de fresa, avena y chía",
+    "asset": "assets/images/recipes/batido-vegetal-de-fresa-avena-y-chia-own.webp",
+    "thumbnail": "assets/images/recipes/thumbs/batido-vegetal-de-fresa-avena-y-chia-own.webp",
+    "prompt": "Use case: photorealistic-natural. One original professional food photograph for a premium fitness cookbook. Exact recipe: Batido vegetal de fresa, avena y chía. Ingredients ONLY: Proteínas, (proteína de soya)*; Avena, hojuela cruda; Fresa; Chía, semilla de; Frejol soya, bebida de, (\"leche\" de soya UHT). Preparation to depict: Vierte 250 ml de bebida de soya en la licuadora. Agrega el resto de ingredientes; la proteína en polvo al final para que no se pegue. Licúa 30–45 s hasta que quede homogéneo. Toma al momento. Show the finished, cooked/assembled dish rather than a pile of raw ingredients. Make the named fruits, vegetables and nuts visually recognizable where appropriate; blended drinks have their natural blended color. No extra foods, herbs, sauces, garnishes or decorative ingredients. No substitutions. One appetizing serving, a complete plate/bowl or glass, entirely in frame and occupying 80 percent of the image. Dark charcoal neutral tabletop, natural warm side lighting, high-end editorial photography, realistic textures, 45-degree overhead angle, landscape 3:2. No text, logos, hands, people or collage. This is an illustrative serving, never label calories or claim weighed photographic accuracy.",
+    "source_image": "D:\\Manuel_Dongo\\Pictures\\portales-batidos\\work\\recipe-photo-replacement\\dd8421ea-0b82-54cd-b0eb-f65435c51212.png",
+    "source_sha256": "9e02e4d53cd0784aef405aaa46a45ecbfebbe3239b7ebfaa6904e02fa8d73df8",
+    "outputs": [
+      {
+        "asset": "assets/images/recipes/batido-vegetal-de-fresa-avena-y-chia-own.webp",
+        "sha256": "47e4214b8c9d34e8c1da4275a09237940f000c1279e7a0c7023a7525bc3ee2fd",
+        "bytes": 38158
+      },
+      {
+        "asset": "assets/images/recipes/thumbs/batido-vegetal-de-fresa-avena-y-chia-own.webp",
+        "sha256": "cd61714eec8a36cc13938643937128697d05d16fcb2599fcc47de0186f285103",
+        "bytes": 11630
+      }
+    ],
+    "method": "Built-in ImageGen",
+    "illustrative": true,
+    "review_status": "approved"
+  },
+  {
+    "id": "e764089b-ff34-550d-9935-4ebd68d7b137",
+    "name": "Avena cocida proteica con plátano",
+    "asset": "assets/images/recipes/avena-cocida-proteica-con-platano-own.webp",
+    "thumbnail": "assets/images/recipes/thumbs/avena-cocida-proteica-con-platano-own.webp",
+    "prompt": "Use case: photorealistic-natural. One original professional food photograph for a premium fitness cookbook. Exact recipe: Avena cocida proteica con plátano. Ingredients ONLY: Avena, hojuela cruda; Leche fresca de vaca, descremada***; Proteína aislada de suero de leche ISO WHEY 90; Plátano de seda; Canela, molida*. Preparation to depict: Cocina la avena en la leche a fuego bajo 5 min, removiendo. Retira del fuego, espera 1 min y mezcla la proteína hasta disolver (sin hervirla). Sirve con el plátano en rodajas y la canela. Show the finished, cooked/assembled dish rather than a pile of raw ingredients. Make the named fruits, vegetables and nuts visually recognizable where appropriate; blended drinks have their natural blended color. No extra foods, herbs, sauces, garnishes or decorative ingredients. No substitutions. One appetizing serving, a complete plate/bowl or glass, entirely in frame and occupying 80 percent of the image. Dark charcoal neutral tabletop, natural warm side lighting, high-end editorial photography, realistic textures, 45-degree overhead angle, landscape 3:2. No text, logos, hands, people or collage. This is an illustrative serving, never label calories or claim weighed photographic accuracy.",
+    "source_image": "D:\\Manuel_Dongo\\Pictures\\portales-batidos\\work\\recipe-photo-replacement\\e764089b-ff34-550d-9935-4ebd68d7b137.png",
+    "source_sha256": "75e4f512cf96d773d63187972bdf4fa760dc12b68502957ed3c4e89526151478",
+    "outputs": [
+      {
+        "asset": "assets/images/recipes/avena-cocida-proteica-con-platano-own.webp",
+        "sha256": "267cf21411fd5731692f65d904cb875646219a91adecb61d6b199f96f9542fff",
+        "bytes": 39922
+      },
+      {
+        "asset": "assets/images/recipes/thumbs/avena-cocida-proteica-con-platano-own.webp",
+        "sha256": "8d99ff93c77a4837f72b88db0f1727334c393bc2d880b5e7b83c1e83befd2011",
+        "bytes": 10770
+      }
+    ],
+    "method": "Built-in ImageGen",
+    "illustrative": true,
+    "review_status": "approved"
+  },
+  {
+    "id": "e8a6c195-eead-5c03-aa16-bd8c15cd2394",
+    "name": "Batido completo de plátano, palta y avena",
+    "asset": "assets/images/recipes/batido-completo-de-platano-palta-y-avena-own.webp",
+    "thumbnail": "assets/images/recipes/thumbs/batido-completo-de-platano-palta-y-avena-own.webp",
+    "prompt": "Use case: photorealistic-natural. One original professional food photograph for a premium fitness cookbook. Exact recipe: Batido completo de plátano, palta y avena. Ingredients ONLY: Proteína aislada de suero de leche ISO WHEY 90; Avena, hojuela cruda; Plátano de seda; Palta; Leche fresca de vaca, descremada***. Preparation to depict: Vierte 300 ml de leche descremada en la licuadora. Agrega el resto de ingredientes; la proteína en polvo al final para que no se pegue. Licúa 30–45 s hasta que quede homogéneo. Toma al momento. Show the finished, cooked/assembled dish rather than a pile of raw ingredients. Make the named fruits, vegetables and nuts visually recognizable where appropriate; blended drinks have their natural blended color. No extra foods, herbs, sauces, garnishes or decorative ingredients. No substitutions. One appetizing serving, a complete plate/bowl or glass, entirely in frame and occupying 80 percent of the image. Dark charcoal neutral tabletop, natural warm side lighting, high-end editorial photography, realistic textures, 45-degree overhead angle, landscape 3:2. No text, logos, hands, people or collage. This is an illustrative serving, never label calories or claim weighed photographic accuracy.",
+    "source_image": "D:\\Manuel_Dongo\\Pictures\\portales-batidos\\work\\recipe-photo-replacement\\e8a6c195-eead-5c03-aa16-bd8c15cd2394.png",
+    "source_sha256": "de1eb8d2fd12eb24381ec885b4898099452c19f94f627227b1569ba137aaa3e2",
+    "outputs": [
+      {
+        "asset": "assets/images/recipes/batido-completo-de-platano-palta-y-avena-own.webp",
+        "sha256": "67c89c1eb0f879f5dfef888f34c6f1a99f64b5c33c3abedc4e930197e95157fc",
+        "bytes": 32198
+      },
+      {
+        "asset": "assets/images/recipes/thumbs/batido-completo-de-platano-palta-y-avena-own.webp",
+        "sha256": "cd8c6ba0f37dfa132f5447b1abc99e5555fc77e52d8a317ccfb26e7e5389f3e9",
+        "bytes": 10542
+      }
+    ],
+    "method": "Built-in ImageGen",
+    "illustrative": true,
+    "review_status": "approved"
+  },
+  {
+    "id": "fe09385b-d248-5b77-89da-5557fd7c2ae2",
+    "name": "Crema de lúcuma con proteína",
+    "asset": "assets/images/recipes/crema-de-lucuma-con-proteina-own.webp",
+    "thumbnail": "assets/images/recipes/thumbs/crema-de-lucuma-con-proteina-own.webp",
+    "prompt": "Use case: photorealistic-natural. One original professional food photograph for a premium fitness cookbook. Exact recipe: Crema de lúcuma con proteína. Ingredients ONLY: Lúcuma; Yogurt natural de leche descremada; Proteína aislada de suero de leche ISO WHEY 90. Preparation to depict: Licúa la lúcuma con el yogur hasta que quede liso. Agrega la proteína y mezcla 10 s más. Refrigera 15 min y sirve. Show the finished, cooked/assembled dish rather than a pile of raw ingredients. Make the named fruits, vegetables and nuts visually recognizable where appropriate; blended drinks have their natural blended color. No extra foods, herbs, sauces, garnishes or decorative ingredients. No substitutions. One appetizing serving, a complete plate/bowl or glass, entirely in frame and occupying 80 percent of the image. Dark charcoal neutral tabletop, natural warm side lighting, high-end editorial photography, realistic textures, 45-degree overhead angle, landscape 3:2. No text, logos, hands, people or collage. This is an illustrative serving, never label calories or claim weighed photographic accuracy.",
+    "source_image": "D:\\Manuel_Dongo\\Pictures\\portales-batidos\\work\\recipe-photo-replacement\\fe09385b-d248-5b77-89da-5557fd7c2ae2.png",
+    "source_sha256": "697cce6e782980476df6692772fd26e4fdc7e0668dc31b5b623d3518a4c023a4",
+    "outputs": [
+      {
+        "asset": "assets/images/recipes/crema-de-lucuma-con-proteina-own.webp",
+        "sha256": "b3d4f7738db51264f872ccbde74c8aedf89b68a80e0d3615527d7bd7b0540904",
+        "bytes": 32186
+      },
+      {
+        "asset": "assets/images/recipes/thumbs/crema-de-lucuma-con-proteina-own.webp",
+        "sha256": "5713025247d1b6373e69c123a54ac640e4d86679b7fe9839cee76b6f5b2739bf",
+        "bytes": 10218
+      }
+    ],
+    "method": "Built-in ImageGen",
+    "illustrative": true,
+    "review_status": "approved"
+  },
+  {
+    "id": "ffc9b001-898e-53b6-b876-14dbcd7816de",
+    "name": "Galletas de avena, manzana y proteína",
+    "asset": "assets/images/recipes/galletas-de-avena-manzana-y-proteina-own.webp",
+    "thumbnail": "assets/images/recipes/thumbs/galletas-de-avena-manzana-y-proteina-own.webp",
+    "prompt": "Use case: photorealistic-natural. One original professional food photograph for a premium fitness cookbook. Exact recipe: Galletas de avena, manzana y proteína. Ingredients ONLY: Avena, hojuela cruda; Proteína aislada de suero de leche ISO WHEY 90; Huevo de gallina, clara de; Manzana nacional; Canela, molida*. Preparation to depict: Precalienta el horno a 180 °C. Mezcla la avena, la proteína, la clara, la manzana rallada y la canela. Forma 3 galletas planas sobre papel de horno y hornea 12–15 min. Show the finished, cooked/assembled dish rather than a pile of raw ingredients. Make the named fruits, vegetables and nuts visually recognizable where appropriate; blended drinks have their natural blended color. No extra foods, herbs, sauces, garnishes or decorative ingredients. No substitutions. One appetizing serving, a complete plate/bowl or glass, entirely in frame and occupying 80 percent of the image. Dark charcoal neutral tabletop, natural warm side lighting, high-end editorial photography, realistic textures, 45-degree overhead angle, landscape 3:2. No text, logos, hands, people or collage. This is an illustrative serving, never label calories or claim weighed photographic accuracy.",
+    "source_image": "D:\\Manuel_Dongo\\Pictures\\portales-batidos\\work\\recipe-photo-replacement\\ffc9b001-898e-53b6-b876-14dbcd7816de.png",
+    "source_sha256": "84d31874482d268af49c33f9d1835109cc51dbf26fd0c88821ba257f2d21ee05",
+    "outputs": [
+      {
+        "asset": "assets/images/recipes/galletas-de-avena-manzana-y-proteina-own.webp",
+        "sha256": "b2a579d7e5f04fe4d3dff6a2fe1a9921d5eddfbbe377fa3ea1c964421f809167",
+        "bytes": 42498
+      },
+      {
+        "asset": "assets/images/recipes/thumbs/galletas-de-avena-manzana-y-proteina-own.webp",
+        "sha256": "1299ff8077b5fccfdc69f05093d02f9313547134ff395355e220bf0bea2bc234",
+        "bytes": 11676
+      }
+    ],
+    "method": "Built-in ImageGen",
+    "illustrative": true,
+    "review_status": "approved"
   }
 ]

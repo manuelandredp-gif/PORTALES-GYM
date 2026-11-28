@@ -4,8 +4,8 @@ create extension if not exists pgtap;
 select plan(1);
 
 do $$ begin
- if (select count(*) from recipe_nutrients where gym_id is null and nutrients_complete)<>1200 then
-   raise exception 'No hay 1200 recetas compartidas con nutrientes completos';end if;
+ if (select count(*) from recipe_nutrients where gym_id is null and nutrients_complete)<>1255 then
+   raise exception 'No hay 1255 recetas compartidas con nutrientes completos';end if;
  if exists(select 1 from recipe_ingredients i join food_library f on f.id=i.food_id
    where not f.ingredient_reviewed or f.preparation_state='Según denominación original') then
    raise exception 'Ingrediente sin revisión o sin estado de pesado';end if;
@@ -34,17 +34,24 @@ select complete_onboarding(auth.uid(),'{"workflow_version":2,"goal":"mantener","
 do $$
 declare page jsonb; row jsonb; ids uuid[]:='{}'; n int;
 begin
- for n in 0..23 loop
+ for n in 0..24 loop
    page:=recipe_catalog_page(p_page=>n,p_size=>50);
-   if (page->>'total')::int<>1200 or jsonb_array_length(page->'recipes')<>50 then
+   if (page->>'total')::int<>1255 or jsonb_array_length(page->'recipes')<>50 then
      raise exception 'Paginación incompleta en página %',n;end if;
    for row in select * from jsonb_array_elements(page->'recipes') loop
      if (row->>'id')::uuid=any(ids) then raise exception 'Receta duplicada entre páginas';end if;
      ids:=array_append(ids,(row->>'id')::uuid);
    end loop;
  end loop;
- if cardinality(ids)<>1200 or jsonb_array_length(recipe_catalog_page(p_page=>24,p_size=>50)->'recipes')<>0 then
-   raise exception 'No termina después de 1200 fichas';end if;
+ page:=recipe_catalog_page(p_page=>25,p_size=>50);
+ if (page->>'total')::int<>1255 or jsonb_array_length(page->'recipes')<>5 then
+   raise exception 'Página final incompleta';end if;
+ for row in select * from jsonb_array_elements(page->'recipes') loop
+   if (row->>'id')::uuid=any(ids) then raise exception 'Receta duplicada en página final';end if;
+   ids:=array_append(ids,(row->>'id')::uuid);
+ end loop;
+ if cardinality(ids)<>1255 or jsonb_array_length(recipe_catalog_page(p_page=>26,p_size=>50)->'recipes')<>0 then
+   raise exception 'No termina después de 1255 fichas';end if;
  if not exists(select 1 from recommend_recipes(auth.uid(),'almuerzo') n
     where n.instructions_source like 'Preparación original Portales Gym; pesos%') then
    raise exception 'Las recetas nuevas no participan en las recomendaciones';end if;
@@ -53,6 +60,6 @@ begin
    where not f.vegan or f.allergens && array['mani','nueces','gluten','leche','huevo','pescado','desconocido']) then
    raise exception 'Una receta nueva elude dieta o alérgenos';end if;
 end $$;
-select pass('1200 fichas paginadas, nutrientes/estados revisados y recomendaciones con dieta/alérgenos');
+select pass('1255 fichas paginadas, nutrientes/estados revisados y recomendaciones con dieta/alérgenos');
 select * from finish();
 rollback;

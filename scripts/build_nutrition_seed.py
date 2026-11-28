@@ -10,6 +10,19 @@ from nutrition_recipe_catalog_1200 import expand_reviewed
 ROOT = Path(__file__).resolve().parents[1]
 DEST = ROOT / 'supabase/seed/nutrition'
 NAMESPACE = uuid.UUID('30c91d0c-c8cb-4f6a-aa36-d465735a045b')
+
+# Hecho declarado por el fabricante, separado de la tabla INS para no atribuirle
+# al INS un suplemento comercial. La ficha técnica documenta la etiqueta usada.
+SUPPLEMENT_FOODS = [{
+    'source_code': 'ISO-WHEY-90',
+    'name': 'Proteína aislada de suero de leche ISO WHEY 90',
+    'food_group': 'SUPLEMENTOS',
+    'kcal_per_100g': 370.0, 'protein_per_100g': 80.0,
+    'carbs_per_100g': 6.7, 'fat_per_100g': 1.2, 'fiber_per_100g': 0.0,
+    'source_name': 'Etiqueta ISO WHEY 90 (Universe Nutrition)',
+    'source_url': 'https://simple.ripley.com.pe/proteina-universe-nutrition-iso-whey-90-11-kg-vainilla-pmp20000022123',
+    'retrieved_at': '2026-11-23',
+}]
 def uid(key): return str(uuid.uuid5(NAMESPACE, key))
 def sql(value):
     if value is None: return 'null'
@@ -26,22 +39,49 @@ def classify(food):
     group = food['food_group'].casefold()
     name = food['name'].casefold()
     allergens=[]
+    # El INS marca productos vegetales como bebida/"leche" o "queso" de soya.
+    # Esas comillas describen la forma culinaria, no un lácteo ni sus alérgenos.
+    plant_soy = bool(re.search(r'(?:bebida|"leche"|"queso").*soya|soya.*(?:bebida|"leche"|"queso")', name))
     for pattern,tag in [(r'trigo|cebada|centeno|avena|pan |fideo','gluten'),
         (r'leche|queso|yogur|crema de leche','leche'),(r'huevo','huevo'),
         (r'maní|mani','mani'),(r'nuez|nuec|almendra|castaña','nueces'),(r'soya|soya|tofu','soya'),
         (r'pescado|atún|sardina|anchoveta','pescado'),(r'camarón|langostino|concha|marisco','mariscos')]:
-        if re.search(pattern,name): allergens.append(tag)
+        if re.search(pattern,name) and not (tag == 'leche' and plant_soy): allergens.append(tag)
     animal=any(x in group for x in ['carne','pescado','marisco'])
+    dairy=not plant_soy and any(x in group or x in name for x in ['leche','lácte','queso','yogur','crema de leche'])
     if 'pescado' in group or 'marisco' in group:
         allergens.extend(['pescado','mariscos'])
-    vegan=not animal and not any(x in group for x in ['huevo','leche','lácte'])
+    vegan=not animal and not dairy and 'huevo' not in group
     # Mezclas/procesados: el nombre no prueba su composición ni trazas.
     if any(x in name for x in ['envasad','fortificad','fortiticad','sabor','barra de','galleta','dulce','embutid']):
         allergens.append('desconocido')
     return sorted(set(allergens)),vegan,not animal
 
+def supplement_recipes():
+    """Recetas con suplemento: gramos, porciones y preparación salen de la ficha."""
+    sheet=(ROOT/'docs/recetas_batidos_proteina.md').read_text(encoding='utf-8')
+    groups={'A':(['almuerzo','cena'],['requiere_suplemento','batido_reemplazo']),
+        'B':(['snack'],['requiere_suplemento']),'C':(['desayuno'],['requiere_suplemento']),
+        'D':(['snack'],['requiere_suplemento','postre']),'E':(['desayuno'],['requiere_suplemento'])}
+    also_breakfast={20,25,26,36,37,44,46,47}
+    minutes={31:10,32:10,33:15,34:10,35:10,37:10,38:30,39:10,40:10,41:15,42:20,43:50,44:40,45:40,
+        46:30,47:30,48:25,49:20,50:35,51:10,52:30,53:35,55:15}
+    result=[]
+    for section in re.split(r'^## (?=[A-E]\))',sheet,flags=re.M)[1:]:
+      types,tags=groups[section[0]]
+      for block in re.split(r'^### ',section,flags=re.M)[1:]:
+        number,name=re.match(r'(\d+)\. (.+)',block).groups()
+        number=int(number)
+        batch=re.search(r'rinde (\d+) porciones',block)
+        result.append(dict(name=name,types=types+(['desayuno'] if number in also_breakfast else []),
+            items=[(code,int(grams)) for grams,code in re.findall(r'\| (\d+) (?:g|ml) \| `([^`]+)`',block)],
+            instructions=re.findall(r'^\d+\. (.+)$',block.split('Preparación:')[1],flags=re.M),
+            minutes=minutes.get(number,5),tags=tags,servings=int(batch[1]) if batch else 1))
+    assert len(result) == 55
+    return result
+
 def main():
-    foods=json.loads((DEST/'ins_foods.json').read_text(encoding='utf-8'))
+    foods=json.loads((DEST/'ins_foods.json').read_text(encoding='utf-8')) + SUPPLEMENT_FOODS
     by_code={f['source_code']:f for f in foods}
     statements=['-- Datos públicos INS por 100 g; no convertir desconocidos (-1) en cero.','begin;']
     for f in foods:
@@ -52,7 +92,7 @@ def main():
         statements.append('insert into public.food_library(id,source_code,name,food_group,kcal,protein_g,carbs_g,fat_g,fiber_g,source_name,source_url,retrieved_at,allergens,vegan,vegetarian) values('+','.join(sql(v) for v in values)+','+array(allergies)+','+sql(vegan)+','+sql(vegetarian)+') on conflict(source_code) do update set name=excluded.name,food_group=excluded.food_group,kcal=excluded.kcal,protein_g=excluded.protein_g,carbs_g=excluded.carbs_g,fat_g=excluded.fat_g,fiber_g=excluded.fiber_g,source_name=excluded.source_name,source_url=excluded.source_url,retrieved_at=excluded.retrieved_at,allergens=excluded.allergens,vegan=excluded.vegan,vegetarian=excluded.vegetarian;')
 
     recipes=[]
-    def recipe(name,types,items,instructions,minutes=15,tags=()):
+    def recipe(name,types,items,instructions,minutes=15,tags=(),servings=1):
         merged = {}
         for code, grams in items:
             merged[code] = merged.get(code, 0) + grams
@@ -60,7 +100,7 @@ def main():
         for code,grams in items:
             assert code in by_code and grams>0,(name,code)
             assert all(by_code[code][key] is not None for key in ['kcal_per_100g','protein_per_100g','carbs_per_100g','fat_per_100g']),(name,code,'nutriente desconocido')
-        recipes.append(dict(slug=slug(name),name=name,meal_types=types,servings=1,minutes=minutes,
+        recipes.append(dict(slug=slug(name),name=name,meal_types=types,servings=servings,minutes=minutes,
             ingredients=[dict(source_code=c,grams=g,name=by_code[c]['name']) for c,g in items],
             instructions=instructions,tags=list(tags)))
 
@@ -131,6 +171,10 @@ def main():
     expand_reviewed(recipe, recipes, by_code)
     assert len(recipes) == 1200
     assert len({r['slug'] for r in recipes}) == 1200
+    for supplement in supplement_recipes():
+      recipe(**supplement)
+    assert len(recipes) == 1255
+    assert len({r['slug'] for r in recipes}) == 1255
     reviewed = sorted({i['source_code'] for r in recipes for i in r['ingredients']})
     for code in reviewed:
       f = by_code[code]
@@ -153,7 +197,7 @@ def main():
       text=' '.join(r['instructions']).casefold()
       light_preparation=any(word in text for word in
         ('sopa','crema','tortilla','ensalada','rollito'))
-      if ('cena' in r['meal_types'] and total_grams > 0 and
+      if ('cena' in r['meal_types'] and 'requiere_suplemento' not in r['tags'] and total_grams > 0 and
           Decimal(str(r['nutrition_per_serving']['kcal'])) / total_grams <= Decimal('1.45') and
           light_preparation):
         r['tags']=sorted(set(r['tags']) | {'cena_ligera'})
@@ -176,6 +220,6 @@ def main():
     statements.append('commit;')
     (DEST/'catalog.sql').write_text('\n'.join(statements)+'\n',encoding='utf-8')
     (DEST/'recipes.json').write_text(json.dumps(recipes,ensure_ascii=False,indent=2),encoding='utf-8')
-    print(f'{len(foods)} alimentos INS; {len(recipes)} recetas originales, nutrientes comprobados por suma ponderada.')
+    print(f'{len(foods)} alimentos (INS + suplemento documentado); {len(recipes)} recetas originales, nutrientes comprobados por suma ponderada.')
 
 if __name__=='__main__': main()

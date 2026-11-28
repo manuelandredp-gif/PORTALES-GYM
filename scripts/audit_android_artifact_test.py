@@ -431,7 +431,7 @@ class AuditTest(unittest.TestCase):
         self.assert_fails(self.run_json(self.fx.args())[1], 'MEDIA_VIDEOS')
 
     def test_source_count_mismatch_fails(self):
-        expect = audit.Expectations(recipe_images=1200, machine_videos=6, machine_thumbs=6)
+        expect = audit.Expectations(recipe_images=1255, machine_videos=6, machine_thumbs=6)
         out, err = io.StringIO(), io.StringIO()
         code = audit.main(self.fx.args('--json'), FakeRunner(), expect, {}, out, err)
         data = json.loads(out.getvalue())
