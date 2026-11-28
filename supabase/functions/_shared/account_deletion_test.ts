@@ -5,6 +5,7 @@ import {
   deleteMemberAccount,
   listTree,
   PortError,
+  resumePendingDeletions,
   StorageLimitError,
   type DeletionPorts,
   type SweepLimits,
@@ -158,4 +159,24 @@ test('un reintento con el perfil ya eliminado no vuelve a borrar el usuario', as
   const outcome = await deleteMemberAccount(member, ok, ports(storage, {begin: async () => ({gymId: gym, profileRemoved: true})}));
   assert.equal(outcome.status, 200);
   assert.ok(!storage.calls.includes('deleteUser'));
+});
+
+test('reanuda bajas interrumpidas: solo las viejas y un fallo no detiene las demás', async () => {
+  const storage = fakeStorage({'progress-photos': [`${gym}/${member}/a.png`, `${gym}/${other}/b.png`]});
+  let cutoff: Date | undefined;
+  const finished: string[] = [];
+  const base = ports(storage, {
+    deleteUser: async (id) => { if (id === member) throw new Error('auth caído'); },
+    finish: async (id) => { finished.push(id); },
+  });
+  const now = new Date('2026-11-28T12:00:00Z');
+  const summary = await resumePendingDeletions({
+    ...base,
+    pending: async (olderThan, limit) => { cutoff = olderThan; assert.equal(limit, 20); return [member, other]; },
+  }, now, small);
+  assert.equal(cutoff?.toISOString(), '2026-11-28T11:45:00.000Z');
+  assert.deepEqual(summary, {pending: 2, completed: 1, failed: 1});
+  assert.deepEqual(finished, [other]);
+  // Las fotos de ambos se borraron aunque a uno le falló Auth: el reintento solo repite lo que falta.
+  assert.deepEqual(storage.files['progress-photos'], []);
 });

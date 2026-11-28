@@ -160,6 +160,18 @@ export async function deleteMemberAccount(
   ) {
     return {status: 400, body: {error: `Escribe ${DELETION_CONFIRMATION} para confirmar la eliminación`}};
   }
+  return completeDeletion(memberId, ports, limits);
+}
+
+/**
+ * Pasos 1–4 sin pedir la confirmación: los usa la baja del socio y la
+ * reanudación de bajas interrumpidas. Cada paso es idempotente.
+ */
+export async function completeDeletion(
+  memberId: string,
+  ports: DeletionPorts,
+  limits: SweepLimits = DEFAULT_LIMITS,
+): Promise<DeletionOutcome> {
   let begun: {gymId: string; profileRemoved: boolean};
   try {
     begun = await ports.begin(memberId);
@@ -194,4 +206,36 @@ export async function deleteMemberAccount(
     // El usuario ya no existe; solo queda pendiente cerrar el registro operativo.
   }
   return {status: 200, body: {deleted: true, photos_removed: photosRemoved}};
+}
+
+export interface ResumePorts extends DeletionPorts {
+  /** Socios con baja `en_proceso` pedida antes de [olderThan], como mucho [limit]. */
+  pending(olderThan: Date, limit: number): Promise<string[]>;
+}
+
+/** Margen para no pisar una baja que el socio está reintentando en ese momento. */
+export const RESUME_AFTER_MINUTES = 15;
+export const RESUME_BATCH = 20;
+
+/**
+ * Termina las bajas que quedaron a medias (el socio cerró la app tras un
+ * error). Una a una; un fallo no detiene las demás y se reintenta en la
+ * siguiente ejecución programada.
+ */
+export async function resumePendingDeletions(
+  ports: ResumePorts,
+  now: Date = new Date(),
+  limits: SweepLimits = DEFAULT_LIMITS,
+): Promise<{pending: number; completed: number; failed: number}> {
+  const cutoff = new Date(now.getTime() - RESUME_AFTER_MINUTES * 60_000);
+  const ids = await ports.pending(cutoff, RESUME_BATCH);
+  let completed = 0;
+  for (const id of ids) {
+    try {
+      if ((await completeDeletion(id, ports, limits)).status === 200) completed++;
+    } catch {
+      // Se reintenta en la próxima ejecución.
+    }
+  }
+  return {pending: ids.length, completed, failed: ids.length - completed};
 }

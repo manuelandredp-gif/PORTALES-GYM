@@ -42,6 +42,11 @@ El proyecto actual (`qvfj…`) es de **desarrollo**: así está registrado en `r
    ```
 
 5. Crea el gimnasio, el plan de membresía y el primer usuario `owner` (ver `release/BETA_LOCAL.md`).
+   Programa también la tarea que termina las eliminaciones de cuenta interrumpidas (el socio cerró la app tras
+   un error): en el panel de Supabase, **Integrations → Cron → Create job**, cada hora (`0 * * * *`), tipo
+   *Supabase Edge Function* `eliminar-cuenta`, método POST, cuerpo `{"action":"resume"}` y cabecera
+   `Authorization: Bearer <service_role key>`. Responde cuántas terminó (`completed`) y cuántas siguen
+   pendientes (`failed`).
 6. Antes de `db push`, revisa qué está aplicado con `npx supabase migration list`. Las migraciones nuevas van de
    `20261123000100` a `20261128400000`; si el servidor ya tiene alguna posterior, `db push` las rechaza y hay que
    usar `--include-all`.
@@ -130,8 +135,6 @@ La segunda línea empieza por el cuestionario inicial.
 
 - Regenerar 4 fotos de batidos: la 13 y la 18 no muestran alérgenos de su receta (almendra y maní), la 48 debe
   tener 3 galletas y en la 34 falta la linaza.
-- Si falla la eliminación de una cuenta a mitad de camino, nadie la completa automáticamente. Falta una tarea
-  programada que la termine.
 - Fotos de recetas desde Supabase Storage (con caché en el teléfono) para bajar el peso de la app; ver §11.
 
 ## 10. Código de entrada en recepción (recomendado)
