@@ -71,6 +71,20 @@ class SupabaseNutritionRepository
   }
 
   @override
+  Future<NutritionPlan?> cachedPlan() async {
+    final uid = _uid;
+    if (uid.isEmpty) return null;
+    try {
+      final cached = await database.read(_scopeFor(uid), 'nutrition');
+      if (_uid != uid || cached == null || cached['empty'] == true) return null;
+      if (gymId != null && cached['gym_id'] != gymId) return null;
+      return NutritionPlan.fromJson(cached);
+    } catch (_) {
+      return null;
+    }
+  }
+
+  @override
   Future<Result<void>> generatePlan() => _write('generate_recipe_plan', {});
   @override
   Future<Result<void>> substitute(String mealId, String recipeId) => _write(

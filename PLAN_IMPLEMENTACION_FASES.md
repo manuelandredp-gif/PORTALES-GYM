@@ -602,6 +602,24 @@ Hecho en esta auditoría: [x] entitlements de push y `remote-notification` en iO
 - [x] Guía breve de instalación y recorrido de pruebas en `release/PRUEBA_APK_2026_11_18.md`.
 - [ ] Prueba del usuario en un teléfono físico.
 
+
+### Distribución de entrenamiento y récords — 23/11/2026
+
+- [x] Récords personales solo con series de trabajo; recálculo de récords existentes (`20261123000100`, prueba `personal_records_test.sql`).
+- [x] Principiantes y retorno: máximo 4 días de fuerza; días extra de movilidad y recuperación.
+- [x] Objetivo músculo (no cauteloso): segundo ejercicio de empuje en días de Torso y Empuje (~10 series semanales de pecho).
+- [x] Ejercicios por sesión según tiempo (30→5, 45→6, 60→7, 75→8) con tope de 24 series por día.
+- [x] Grasa y salud: indicación de 150 min semanales de cardio en el resumen (`20261123000200`, prueba `training_distribution_test.sql`). 30 suites PGlite en verde.
+- [ ] Aplicar ambas migraciones en Supabase y validar con el entrenador.
+- [ ] Evaluar método 3/7 y superseries antagonistas como técnicas opcionales (requiere descanso por serie en la app).
+
+### Velocidad de Comidas — 23/11/2026
+
+- [x] La semana guardada se valida con 4 búsquedas de recetas (una por tipo de comida) en vez de 28; mismas condiciones de validez y 4–7× más rápido en PGlite (`20261123000300`, prueba `weekly_nutrition_cache_test.sql`). 31 suites PGlite en verde.
+- [x] La app muestra al instante el plan guardado en el teléfono y lo actualiza por detrás; si el servidor falla, conserva el visible (`cachedPlan`, prueba `nutrition_cached_plan_test.dart`).
+- [ ] Ejecutar `scripts/verificar.ps1` (este entorno no tiene Flutter) y aplicar la migración en Supabase.
+- [ ] Medir la apertura real en un teléfono físico contra Supabase.
+
 ### Variedad de comidas — 23/11/2026
 
 - [x] Hechos de proteína/carbohidrato principal por familia de alimento INS (vista materializada que se refresca antes de armar la semana) y selector semanal v3 (`20261123200000`, `20261123200001`).

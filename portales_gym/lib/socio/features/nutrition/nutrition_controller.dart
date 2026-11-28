@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../core/models/nutrition.dart';
@@ -29,10 +31,27 @@ class NutritionState {
 class NutritionController extends AsyncNotifier<NutritionState> {
   @override
   Future<NutritionState> build() async {
-    ref.watch(identidadSesionProvider);
-    final result = await ref.watch(nutritionRepositoryProvider).loadPlan();
+    // Esperar la sesión evita cargar dos veces al abrir (cargando → lista).
+    await ref.watch(identidadSesionProvider.future);
+    final repository = ref.watch(nutritionRepositoryProvider);
+    final cached = await repository.cachedPlan();
+    if (cached != null) {
+      // Muestra al instante lo guardado y lo actualiza desde el servidor.
+      unawaited(Future(_refresh));
+      return NutritionState(plan: cached);
+    }
+    final result = await repository.loadPlan();
     if (result.falloOnull != null) throw result.falloOnull!;
     return NutritionState(plan: result.valorOnull);
+  }
+
+  /// Actualización en segundo plano: si falla, se conserva el plan visible.
+  Future<void> _refresh() async {
+    final result = await ref.read(nutritionRepositoryProvider).loadPlan();
+    if (!ref.mounted || !result.esExito) return;
+    final current = state.value;
+    if (current == null || current.busy) return;
+    state = AsyncData(NutritionState(plan: result.valorOnull));
   }
 
   Future<void> generate() async {

@@ -3,6 +3,10 @@ import '../models/nutrition.dart';
 
 abstract interface class NutritionRepository {
   Future<Result<NutritionPlan?>> loadPlan();
+
+  /// Último plan guardado en el teléfono, sin usar la red; null si no hay.
+  /// Cada cambio de plan, despensa, peso o cuestionario lo borra.
+  Future<NutritionPlan?> cachedPlan();
   Future<Result<void>> generatePlan();
   Future<Result<List<Recipe>>> recommendations(String mealType);
   Future<Result<List<Recipe>>> catalog();
