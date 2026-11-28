@@ -132,10 +132,12 @@ export async function sendFcm(options: SendOptions): Promise<SendOutcome> {
   if (res.status === 429 || code === 'QUOTA_EXCEEDED') return {outcome: 'retry', error: 'quota', retryAfterSeconds};
   if (res.status === 503 || code === 'UNAVAILABLE') return {outcome: 'retry', error: 'unavailable', retryAfterSeconds};
   if (res.status >= 500) return {outcome: 'retry', error: 'internal', retryAfterSeconds};
-  // Permanentes: no se retira el token (un 400/403/404 puede ser de configuración).
+  // Permanentes: no se retira el token (un 400/404 puede ser de configuración).
   if (code === 'SENDER_ID_MISMATCH') return {outcome: 'failed', error: 'sender_mismatch'};
+  // Otro 403 suele ser configuración (permiso o API desactivada): se reintenta en una hora con un
+  // token nuevo para dar tiempo a corregirla, en vez de dar por fallido todo el lote.
+  if (res.status === 403) return {outcome: 'retry', error: 'forbidden', retryAfterSeconds: 3600, authExpired: true};
   if (res.status === 400) return {outcome: 'failed', error: 'invalid_argument'};
-  if (res.status === 403) return {outcome: 'failed', error: 'forbidden'};
   if (res.status === 404) return {outcome: 'failed', error: 'not_found'};
   return {outcome: 'failed', error: 'unknown'};
 }

@@ -106,13 +106,13 @@ flutter build appbundle ... -P kotlin.compiler.execution.strategy=in-process -P 
 ## 7. Notificaciones push (opcional, no bloquea)
 
 Requieren un proyecto de Firebase, `google-services.json` en `android/app/` (ignorado por Git) y los secretos de la
-cuenta de servicio en la función `enviar-push`. Hasta entonces la app funciona sin push. Antes de activarlas:
+cuenta de servicio en la función `enviar-push`. Hasta entonces la app funciona sin push.
 
-- Clasificar los 403 de Firebase como reintento en `_shared/fcm_send.ts`. Hoy una mala configuración marca como
-  fallidos todos los envíos del lote.
-- Borrar el token del servidor antes de cerrar sesión. Hoy solo se invalida en el teléfono.
-- Correr las pruebas de funciones con Deno, que no está instalado en esta PC:
-  `deno test supabase/functions/_shared`.
+- Si Firebase responde 403 por configuración (permiso o API desactivada), los envíos se reintentan cada hora
+  (hasta 5 veces) en vez de perderse: hay unas horas para corregirlo.
+- Al cerrar sesión, la app borra primero el token del servidor.
+- Pruebas de las funciones (Node 24, sin Deno):
+  `node --experimental-strip-types --test supabase/functions/_shared/*_test.ts`.
 
 ## 8. Probar sin contraseña: modo demo
 

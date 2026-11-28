@@ -160,6 +160,9 @@ test('FCM: endpoint fijo y clasificación de UNREGISTERED, 429, 5xx, 401 y perma
   assert.deepEqual((await classify(401, fcmError('UNAUTHENTICATED'))).outcome, {outcome: 'retry', error: 'auth', authExpired: true});
   assert.deepEqual((await classify(400, fcmError('INVALID_ARGUMENT', 'INVALID_ARGUMENT'))).outcome, {outcome: 'failed', error: 'invalid_argument'});
   assert.deepEqual((await classify(403, fcmError('PERMISSION_DENIED', 'SENDER_ID_MISMATCH'))).outcome, {outcome: 'failed', error: 'sender_mismatch'});
+  // 403 de configuración: reintento espaciado con token nuevo, no fallo permanente.
+  assert.deepEqual((await classify(403, fcmError('PERMISSION_DENIED'))).outcome,
+    {outcome: 'retry', error: 'forbidden', retryAfterSeconds: 3600, authExpired: true});
   // 404 sin UNREGISTERED (p. ej. proyecto mal configurado) no retira tokens.
   assert.deepEqual((await classify(404, fcmError('NOT_FOUND'))).outcome, {outcome: 'failed', error: 'not_found'});
   assert.equal(parseRetryAfter('99999'), 3600);

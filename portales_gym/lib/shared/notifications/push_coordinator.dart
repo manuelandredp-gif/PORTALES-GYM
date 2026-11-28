@@ -14,7 +14,8 @@ class PushCoordinator {
     required this.currentUser,
     required this.installation,
     required this.platform,
-  }) {
+    DateTime Function()? now,
+  }) : now = now ?? DateTime.now {
     _refresh = device.refreshed.listen((_) {
       unawaited(synchronize());
     });
@@ -24,12 +25,25 @@ class PushCoordinator {
   final String? Function() currentUser;
   final Future<String> Function() installation;
   final String platform;
+  final DateTime Function() now;
+
+  /// Última cuenta registrada con éxito y cuándo: al volver a la app no se
+  /// repiten las 3–4 consultas si nada cambió en las últimas horas.
+  String? _registeredFor;
+  DateTime? _registeredAt;
+  static const _fresh = Duration(hours: 12);
   late final StreamSubscription<String> _refresh;
   Future<void> _tail = Future.value();
   String? _owner;
   bool _disposed = false;
 
-  Future<PushStatus> synchronize({bool requestPermission = false}) {
+  /// [onlyIfStale]: al volver a la app; omite la red si esta cuenta ya quedó
+  /// registrada hace menos de 12 h. Token nuevo, cambio de cuenta o de
+  /// preferencias siempre sincronizan (no usan esta opción).
+  Future<PushStatus> synchronize({
+    bool requestPermission = false,
+    bool onlyIfStale = false,
+  }) {
     final captured = currentUser();
     final result = Completer<PushStatus>();
     _tail = _tail.then((_) async {
@@ -37,8 +51,25 @@ class PushCoordinator {
         result.complete(PushStatus.off);
         return;
       }
+      final at = _registeredAt;
+      if (onlyIfStale &&
+          !requestPermission &&
+          captured != null &&
+          captured == _registeredFor &&
+          at != null &&
+          now().difference(at) < _fresh) {
+        result.complete(PushStatus.registered);
+        return;
+      }
       try {
-        result.complete(await _synchronize(captured, requestPermission));
+        final status = await _synchronize(captured, requestPermission);
+        if (status == PushStatus.registered) {
+          _registeredFor = captured;
+          _registeredAt = now();
+        } else if (status != PushStatus.retry) {
+          _registeredFor = null;
+        }
+        result.complete(status);
       } catch (_) {
         result.complete(PushStatus.retry);
       }
@@ -95,6 +126,28 @@ class PushCoordinator {
     return _same(user) && result.esExito
         ? PushStatus.registered
         : PushStatus.retry;
+  }
+
+  /// Antes de cerrar sesión: borra el token de esta cuenta en el servidor
+  /// mientras la sesión todavía es válida (después el servidor lo rechaza) e
+  /// invalida el del teléfono. Si falla, el cierre de sesión sigue igual.
+  Future<void> releaseBeforeSignOut() {
+    final done = Completer<void>();
+    _tail = _tail.then((_) async {
+      try {
+        final user = currentUser();
+        _registeredFor = null;
+        if (_disposed || !device.configured || user == null) return;
+        await device.reset();
+        _owner = null;
+        await repository.unregister(user, await installation());
+      } catch (_) {
+        // El servidor descarta tokens inválidos; no se bloquea el cierre.
+      } finally {
+        done.complete();
+      }
+    });
+    return done.future;
   }
 
   Future<void> dispose() async {

@@ -5,6 +5,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../../data/feature_providers.dart';
 import '../../../data/providers.dart';
 import '../../../design_system/design_system.dart';
+import '../auth/member_sign_out.dart';
 
 class AccessLoadingScreen extends ConsumerWidget {
   const AccessLoadingScreen({super.key});
@@ -62,8 +63,7 @@ class AccessLoadingScreen extends ConsumerWidget {
                         ),
                         const SizedBox(height: 12),
                         TextButton(
-                          onPressed: () =>
-                              ref.read(authRepositoryProvider).cerrarSesion(),
+                          onPressed: () => signOutMember(ref),
                           child: const Text('Cerrar sesión'),
                         ),
                         TextButton(
@@ -174,9 +174,7 @@ class _HealthConsentScreenState extends ConsumerState<HealthConsentScreen> {
             ),
             const SizedBox(height: 8),
             TextButton(
-              onPressed: _busy
-                  ? null
-                  : () => ref.read(authRepositoryProvider).cerrarSesion(),
+              onPressed: _busy ? null : () => signOutMember(ref),
               child: const Text(
                 'Salir sin aceptar',
                 textAlign: TextAlign.center,
@@ -362,8 +360,7 @@ class MembershipExpiredScreen extends ConsumerWidget {
               const SizedBox(width: 10),
               Expanded(
                 child: OutlinedButton.icon(
-                  onPressed: () =>
-                      ref.read(authRepositoryProvider).cerrarSesion(),
+                  onPressed: () => signOutMember(ref),
                   icon: const Icon(Icons.logout),
                   label: const Text('Cerrar sesión'),
                 ),

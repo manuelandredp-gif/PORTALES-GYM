@@ -31,7 +31,7 @@ class _PushLifecycleState extends ConsumerState<PushLifecycle>
   void _synchronize() {
     if (!mounted) return;
     if (!ref.read(pushDeviceProvider).configured) return;
-    unawaited(ref.read(pushCoordinatorProvider).synchronize());
+    unawaited(ref.read(pushCoordinatorProvider).synchronize(onlyIfStale: true));
   }
 
   void _receive(Map<String, dynamic> data, {required bool opened}) {

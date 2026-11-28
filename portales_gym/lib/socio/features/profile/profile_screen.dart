@@ -8,8 +8,8 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../core/models/member_context.dart';
 import '../../../data/feature_providers.dart';
-import '../../../data/providers.dart';
 import '../../../design_system/design_system.dart';
+import '../auth/member_sign_out.dart';
 
 class ProfileScreen extends ConsumerWidget {
   const ProfileScreen({super.key});
@@ -58,7 +58,7 @@ class _ProfileFormState extends ConsumerState<ProfileForm> {
 
   Future<void> _logout() async {
     setState(() => _busy = true);
-    final result = await ref.read(authRepositoryProvider).cerrarSesion();
+    final result = await signOutMember(ref);
     if (!mounted) return;
     setState(() {
       _busy = false;
