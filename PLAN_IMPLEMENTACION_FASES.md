@@ -643,7 +643,7 @@ Hecho en esta auditoría: [x] entitlements de push y `remote-notification` en iO
 - [x] Bugs con prueba (`20261127000100`, `20261128200000`, `review_fixes_test.sql`, `retention_and_qr_test.sql`): la despensa ya no esconde la rutina; renovar antes de vencer no corta el acceso; reprogramar para hoy funciona de noche; el peso se guarda aunque el plan no se rehaga; no se sugieren suplementos; "Mis récords" muestra el ejercicio; riesgo de socios nuevos; QR únicos por gimnasio; texto `ENTRADA-<slug>`; "Comenzar otra sesión" en el detalle del ejercicio; mensajes de membresía vencida; un entrenamiento rechazado no bloquea la cola; orden de Inicio por cuenta.
 - [x] Lentitud: alternativas de comida de 12 en 12; repositorios que no recargan todas las pestañas; zonas horarias una vez; Recetario con lo guardado primero y 3 consultas en vez de 26; con datos guardados se esperan 3–4 s en vez de 8–12; historial de 90 días.
 - [x] Límites: 100 altas por hora por empleado, 120 consultas QR por minuto por IP y mensaje real del alta en el panel.
-- [ ] Aplicar en Supabase las migraciones desde `20261123000100` (`supabase db push`) y desplegar la función `alta-socio`.
+- [x] Migraciones de noviembre unidas en `20261123000100_mejoras_noviembre.sql` y aplicadas en Supabase (28/11). Falta desplegar `alta-socio` y `eliminar-cuenta`.
 - [ ] Prueba con sesión iniciada en un teléfono real.
 
 ### Preparación para producción — 28/11/2026

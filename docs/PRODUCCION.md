@@ -47,12 +47,10 @@ El proyecto actual (`qvfj…`) es de **desarrollo**: así está registrado en `r
    *Supabase Edge Function* `eliminar-cuenta`, método POST, cuerpo `{"action":"resume"}` y cabecera
    `Authorization: Bearer <service_role key>`. Responde cuántas terminó (`completed`) y cuántas siguen
    pendientes (`failed`).
-6. Antes de `db push`, revisa qué está aplicado con `npx supabase migration list`. Las migraciones nuevas van de
-   `20261123000100` a `20261128400000`; si el servidor ya tiene alguna posterior, `db push` las rechaza y hay que
-   usar `--include-all`.
-7. **Desarrollo también necesita las migraciones nuevas**, desde `20261123000100`. Sin ellas, la app de prueba
-   no muestra los batidos ni las correcciones del servidor. Usa el mismo `npx supabase db push` con el proyecto
-   de desarrollo enlazado.
+6. Antes de `db push`, revisa qué está aplicado con `npx supabase migration list --remote` y prueba con
+   `npx supabase db push --remote --dry-run`. Las mejoras de noviembre son una sola migración,
+   `20261123000100_mejoras_noviembre.sql` (antes 13 archivos; mismo resultado, comprobado).
+7. El proyecto actual (`qvfj…`) ya tiene todas las migraciones, incluida la de noviembre (aplicada el 28/11/2026).
 
 ## 3. Clave de firma de Android (dueño, una sola vez)
 
