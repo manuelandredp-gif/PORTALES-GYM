@@ -106,6 +106,8 @@ class PreviewNutritionRepository implements NutritionRepository {
   Future<Result<NutritionPlan?>> loadPlan() async =>
       Exito(empty ? null : previewPlan);
   @override
+  Future<NutritionPlan?> cachedPlan() async => null;
+  @override
   Future<Result<void>> generatePlan() async => const Exito(null);
   @override
   Future<Result<List<Recipe>>> recommendations(String mealType) async =>

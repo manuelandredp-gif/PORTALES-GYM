@@ -67,6 +67,8 @@ class _Nutrition implements NutritionRepository {
   @override
   Future<Result<NutritionPlan?>> loadPlan() async => const Exito(null);
   @override
+  Future<NutritionPlan?> cachedPlan() async => null;
+  @override
   Future<Result<List<Recipe>>> recommendations(String mealType) async =>
       const Exito([]);
   @override

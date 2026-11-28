@@ -17,6 +17,10 @@ Parte de una **maqueta web** ya aprobada por la gerencia (`Maqueta MVP del appli
 
 ## 2. Estado actual
 
+23/11, Comidas más rápida: `weekly_nutrition_cache_valid` (4 búsquedas en vez de 28 al abrir) y `weekly_nutrition_version()` para invalidar semanas; la app muestra primero el plan guardado (`NutritionRepository.cachedPlan`) y refresca en segundo plano. Migración `20261123000300`, sin aplicar en Supabase.
+
+23/11, entrenamiento: récords solo con series de trabajo (calentamiento excluido, récords recalculados). Motor con tope de 4 días de fuerza para principiantes/retorno, segundo empuje para músculo intermedio, ejercicios según tiempo (5–8, máx. 24 series/día) e indicación de 150 min de cardio para grasa/salud. Migraciones `20261123000100` y `20261123000200`, aún sin aplicar en Supabase. Sin IA externa.
+
 18/11, rutina de prueba corregida: el usuario veía ejercicios de pared porque Diego todavía tenía activa la plantilla antigua «Base adaptada a tus días», con contexto vacío y ejercicios `base-*`. Se regeneró únicamente su propuesta mediante `generate_personalized_routine`, con sus respuestas vigentes (principiante, objetivo salud, cinco días, sin limitaciones declaradas). Se verificó política `equipment-personalized-v1`, reparto Empuje/Tirón/Pierna/Torso/Pierna, tracciones en polea, mancuernas y máquinas confirmadas, y ausencia de los ejercicios de pared/activación de la plantilla antigua. Se conservaron las rutinas anteriores inactivas y el historial; no se cambiaron respuestas ni se inventó estado físico. El cliente puede refrescar con «Actualizar propuesta con mis datos»; no requiere otra APK.
 
 18/11, acceso de prueba: tras el aviso del usuario se comprobó que la membresía de Diego Mamani (`diego@portales.test`) había terminado el 11/11. Se amplió únicamente esa membresía de prueba hasta el 18/12/2026, sin cobro, conservando identidad, fecha inicial, plan y demás datos. Estado `activa` y fechas válidas verificados en el servidor; operación registrada en `audit_log`. Para recargar la pantalla: «Ya renové: comprobar». No requiere otra APK.
