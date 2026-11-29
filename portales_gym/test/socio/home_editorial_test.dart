@@ -6,7 +6,7 @@ import 'package:portales_gym/core/models/member_context.dart';
 import 'package:portales_gym/data/feature_providers.dart';
 import 'package:portales_gym/design_system/design_system.dart';
 import 'package:portales_gym/socio/features/home/presentation/home_screen.dart';
-import 'package:portales_gym/socio/features/home/presentation/home_feature_card.dart';
+import 'package:portales_gym/socio/features/home/presentation/home_weekly_goal.dart';
 import 'package:portales_gym/socio/features/notices/notices_controller.dart';
 import 'package:portales_gym/socio/features/training/training_providers.dart';
 
@@ -24,7 +24,7 @@ class _Notices extends MyNoticesController {
 void main() {
   setUpAll(loadPreviewFonts);
   for (final scale in [1.0, 2.0]) {
-    testWidgets('editorial home all destinations and menu at scale $scale', (
+    testWidgets('inicio: cada acceso lleva a su sección a escala $scale', (
       tester,
     ) async {
       tester.view.physicalSize = const Size(320, 740);
@@ -35,7 +35,7 @@ void main() {
       final router = GoRouter(
         routes: [
           GoRoute(path: '/', builder: (_, _) => const HomeScreen()),
-          for (final d in homeDestinations)
+          for (final d in [...homeMainAccesses, ...homeShortcuts])
             GoRoute(
               path: d.route,
               builder: (_, _) => Scaffold(body: Text('Destino ${d.route}')),
@@ -60,6 +60,9 @@ void main() {
               ),
             ),
             workoutSyncProvider.overrideWith((ref) {}),
+            homeWeeklyGoalProvider.overrideWith(
+              (ref) async => (done: 3, goal: 5),
+            ),
             myNoticesProvider.overrideWith(_Notices.new),
           ],
           child: MaterialApp.router(
@@ -69,10 +72,11 @@ void main() {
         ),
       );
       await tester.pumpAndSettle();
-      expect(find.text('PORTALES GYM'), findsOneWidget);
-      expect(find.text('Bienvenido'), findsOneWidget);
-      expect(find.text('Ana'), findsOneWidget);
-      for (final d in homeDestinations) {
+      expect(find.text('Portales Gym'), findsOneWidget);
+      expect(find.textContaining('Ana', findRichText: true), findsOneWidget);
+      expect(find.text('3/5 entrenamientos'), findsOneWidget);
+      expect(find.text('60%'), findsOneWidget);
+      for (final d in [...homeMainAccesses, ...homeShortcuts]) {
         await tester.scrollUntilVisible(find.text(d.title), 200);
         await tester.ensureVisible(find.text(d.title));
         await tester.pumpAndSettle();
@@ -82,10 +86,6 @@ void main() {
         router.go('/');
         await tester.pumpAndSettle();
       }
-      await tester.ensureVisible(find.byTooltip('Abrir menú'));
-      await tester.tap(find.byTooltip('Abrir menú'));
-      await tester.pumpAndSettle();
-      expect(find.text('Tu Portales Gym'), findsOneWidget);
       expect(tester.takeException(), isNull);
     });
   }
@@ -108,6 +108,9 @@ void main() {
             ),
           ),
           workoutSyncProvider.overrideWith((ref) {}),
+          homeWeeklyGoalProvider.overrideWith(
+            (ref) async => (done: 3, goal: 5),
+          ),
           myNoticesProvider.overrideWith(_Notices.new),
         ],
         child: MaterialApp(

@@ -3,13 +3,17 @@ import 'package:flutter/material.dart';
 import 'mobile_style.dart';
 
 abstract final class TemaSocio {
-  static const _carbon = Color(0xFF071116);
-  static const _steel = Color(0xFF14232C);
-  static const _mist = Color(0xFFB9C6CC);
-  static const _chalk = Color(0xFFF5F0E4);
-  static const _gold = Color(0xFFFFD51A);
-  static const _error = Color(0xFFFFB5AB);
-  static const _line = Color(0xFF40525C);
+  // Paleta del rediseño (fondo, tarjeta, tarjeta alternativa, borde, amarillo, textos).
+  static const _carbon = Color(0xFF080D10);
+  static const _carbonAlt = Color(0xFF0D151A);
+  static const _steel = Color(0xFF111F26);
+  static const _steelAlt = Color(0xFF15232A);
+  static const _mist = Color(0xFFAEBBC2);
+  static const _chalk = Color(0xFFF5F3EB);
+  static const _gold = Color(0xFFFFD21A);
+  static const _goldDeep = Color(0xFFEAB900);
+  static const _error = Color(0xFFF06B62);
+  static const _line = Color(0xFF344750);
   static final _dark = _build(false);
   static final _light = _build(true);
   static ThemeData get oscuro => _dark;
@@ -23,7 +27,7 @@ abstract final class TemaSocio {
       brightness: light ? Brightness.light : Brightness.dark,
       primary: light ? _carbon : _gold,
       onPrimary: light ? _chalk : _carbon,
-      secondary: light ? _steel : _gold,
+      secondary: light ? _steel : _goldDeep,
       onSecondary: light ? _chalk : _carbon,
       error: light ? const Color(0xFF9D241F) : _error,
       onError: light ? _chalk : _carbon,
@@ -33,13 +37,16 @@ abstract final class TemaSocio {
       outline: light ? const Color(0xFF68747A) : _line,
       outlineVariant: light ? const Color(0xFFD3CEC2) : _line,
       surfaceContainerLowest: background,
-      surfaceContainerLow: surface,
+      surfaceContainerLow: light ? surface : _carbonAlt,
       surfaceContainer: surface,
-      surfaceContainerHigh: surface,
-      surfaceContainerHighest: surface,
+      surfaceContainerHigh: light ? surface : _steelAlt,
+      surfaceContainerHighest: light ? surface : _steelAlt,
       surfaceTint: Colors.transparent,
       errorContainer: light ? const Color(0xFFFFDAD5) : const Color(0xFF4D2527),
-      onErrorContainer: light ? const Color(0xFF61110D) : _error,
+      // Sobre el fondo de error, el rojo de la paleta queda bajo 4.5:1; este rosa sí cumple.
+      onErrorContainer: light
+          ? const Color(0xFF61110D)
+          : const Color(0xFFFFB5AB),
     );
     TextStyle display(double size) => TextStyle(
       fontFamily: 'Inter',

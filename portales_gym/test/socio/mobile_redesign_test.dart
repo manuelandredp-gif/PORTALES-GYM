@@ -360,7 +360,7 @@ void main() {
     'tarjeta de inicio abre rutinas y el menú rápido muestra comidas',
     (tester) async {
       final router = await _mount(tester, '/inicio');
-      await tester.tap(find.text('Rutinas'));
+      await tester.tap(find.text('Entrenamiento'));
       await tester.pumpAndSettle();
       expect(router.routeInformationProvider.value.uri.path, '/rutinas');
       await tester.tap(find.byTooltip('Más opciones'));
@@ -381,8 +381,8 @@ void main() {
     tester,
   ) async {
     await _mount(tester, '/inicio', empty: true);
-    expect(find.text('Bienvenido'), findsOneWidget);
-    expect(find.text('Rutinas'), findsOneWidget);
+    expect(find.text('Tu progreso, nuestra motivación.'), findsOneWidget);
+    expect(find.text('Entrenamiento'), findsOneWidget);
     expect(find.textContaining('Plan activo'), findsNothing);
     expect(find.textContaining('kcal'), findsNothing);
     await captureLayoutPreview(tester, 'movil-inicio-sin-plan');

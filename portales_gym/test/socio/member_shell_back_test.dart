@@ -68,7 +68,7 @@ void main() {
     addTearDown(tester.view.reset);
     addTearDown(tester.platformDispatcher.clearTextScaleFactorTestValue);
     for (final (path, label) in const [
-      ('/logros', 'Logros'),
+      ('/progreso', 'Progreso'),
       ('/rutinas', 'Entreno'),
       ('/perfil', 'Perfil'),
     ]) {
