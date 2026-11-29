@@ -22,7 +22,8 @@ class MemberShell extends ConsumerWidget {
     final noAppBar =
         ownAppBar ||
         index == MemberBranch.comidas ||
-        index == MemberBranch.inicio;
+        index == MemberBranch.inicio ||
+        index == MemberBranch.entreno;
     // En Android, "atrás" desde otra pestaña vuelve a Inicio; solo desde Inicio
     // sale de la app (antes cerraba la app desde Comidas, Perfil, etc.).
     return PopScope(

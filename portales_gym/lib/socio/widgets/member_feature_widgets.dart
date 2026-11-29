@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 
-const memberGold = Color(0xFFFFD51A);
-const memberGreen = Color(0xFF16C47F);
+const memberGold = Color(0xFFFFD21A);
+const memberGreen = Color(0xFF16C784);
 
 class MemberFeatureHero extends StatelessWidget {
   const MemberFeatureHero({

@@ -13,6 +13,8 @@ import '../../widgets/member_feature_widgets.dart';
 import 'training_error_state.dart';
 import 'training_providers.dart';
 import 'training_plan_review_panel.dart';
+import 'training_today_tab.dart';
+import '../../widgets/member_tabs.dart';
 
 class RoutinesScreen extends ConsumerStatefulWidget {
   const RoutinesScreen({super.key});
@@ -22,6 +24,7 @@ class RoutinesScreen extends ConsumerStatefulWidget {
 
 class _RoutinesScreenState extends ConsumerState<RoutinesScreen> {
   bool _busy = false;
+  int _tab = 0;
   String? _error;
   Future<void> _generate() async {
     setState(() => _busy = true);
@@ -38,20 +41,23 @@ class _RoutinesScreenState extends ConsumerState<RoutinesScreen> {
   Widget build(BuildContext context) {
     ref.watch(workoutSyncProvider);
     final preferences = ref.watch(memberPlanPreferencesProvider);
+    final member = ref.watch(memberContextProvider).value;
+    final weekday = gymToday(
+      ref.watch(clockProvider),
+      timezone: member?.gymTimezone ?? 'America/Lima',
+    ).weekday;
     return ColoredBox(
-      color: const Color(0xFF080F13),
+      color: Theme.of(context).colorScheme.surfaceContainerLowest,
       child: MobilePage(
         children: [
-          MemberFeatureHero(
-            leading: 'Tu\n',
-            accent: 'plan semanal',
-            description: 'Entrenamiento y recuperación según tus días y nivel.',
-            image: GymImages.athlete(
-              ref.watch(memberContextProvider).value?.sex,
-            ),
-            imageAlignment: Alignment.topRight,
-          ),
+          const _TrainingHeader(),
           const SizedBox(height: 14),
+          MemberTabs(
+            labels: const ['Plan del día', 'Rutinas', 'Ejercicios'],
+            selected: _tab,
+            onSelected: (i) => setState(() => _tab = i),
+          ),
+          const SizedBox(height: 16),
           if (_error != null)
             Padding(
               padding: const EdgeInsets.only(bottom: 12),
@@ -60,8 +66,6 @@ class _RoutinesScreenState extends ConsumerState<RoutinesScreen> {
                 style: TextStyle(color: Theme.of(context).colorScheme.error),
               ),
             ),
-          const _ExerciseLibraryAccess(),
-          const SizedBox(height: 14),
           ref
               .watch(routineProvider)
               .when(
@@ -70,7 +74,10 @@ class _RoutinesScreenState extends ConsumerState<RoutinesScreen> {
                   error: error,
                   onRetry: () => ref.invalidate(routineProvider),
                 ),
-                data: (routine) => routine == null
+                // La biblioteca se ve aunque aún no haya rutina.
+                data: (routine) => _tab == 2
+                    ? RoutineExercisesTab(routine: routine)
+                    : routine == null
                     ? Column(
                         crossAxisAlignment: CrossAxisAlignment.stretch,
                         children: [
@@ -88,6 +95,12 @@ class _RoutinesScreenState extends ConsumerState<RoutinesScreen> {
                             ),
                           ),
                         ],
+                      )
+                    : _tab == 0
+                    ? TodayTrainingTab(
+                        routine: routine,
+                        preferences: preferences.value,
+                        weekday: weekday,
                       )
                     : Column(
                         crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -177,42 +190,54 @@ class _RoutinesScreenState extends ConsumerState<RoutinesScreen> {
                       ),
               ),
           const SizedBox(height: 18),
-          MemberShortcutPair(
-            first: MemberShortcut(
-              icon: Icons.emoji_events_outlined,
-              title: 'Mis récords',
-              detail: 'Tus mejores marcas en cada ejercicio.',
-              accent: true,
-              onTap: () => context.push('/records'),
+          if (_tab == 1)
+            MemberShortcutPair(
+              first: MemberShortcut(
+                icon: Icons.emoji_events_outlined,
+                title: 'Mis récords',
+                detail: 'Tus mejores marcas en cada ejercicio.',
+                accent: true,
+                onTap: () => context.push('/records'),
+              ),
+              second: MemberShortcut(
+                icon: Icons.trending_up,
+                title: 'Mi progreso',
+                detail: 'Rachas, logros y sesiones completadas.',
+                onTap: () => context.go('/progreso'),
+              ),
             ),
-            second: MemberShortcut(
-              icon: Icons.trending_up,
-              title: 'Mi progreso',
-              detail: 'Rachas, logros y sesiones completadas.',
-              onTap: () => context.go('/progreso'),
-            ),
-          ),
         ],
       ),
     );
   }
 }
 
-class _ExerciseLibraryAccess extends StatelessWidget {
-  const _ExerciseLibraryAccess();
-
+class _TrainingHeader extends StatelessWidget {
+  const _TrainingHeader();
   @override
-  Widget build(BuildContext context) => Card(
-    margin: EdgeInsets.zero,
-    child: ListTile(
-      contentPadding: const EdgeInsets.all(16),
-      leading: const Icon(Icons.menu_book_outlined, color: memberGold),
-      title: const Text('Biblioteca de ejercicios'),
-      subtitle: const Text('26 guías · músculos, equipo y técnica'),
-      trailing: const Icon(Icons.chevron_right),
-      onTap: () => context.push('/ejercicios'),
-    ),
-  );
+  Widget build(BuildContext context) {
+    final colors = Theme.of(context).colorScheme;
+    return Row(
+      children: [
+        Expanded(
+          child: Text(
+            'Entrenamiento',
+            style: Theme.of(context).textTheme.headlineMedium,
+          ),
+        ),
+        IconButton(
+          tooltip: 'Calendario y reprogramar',
+          onPressed: () => context.push('/rutinas/calendario'),
+          icon: Icon(Icons.event_note_outlined, color: colors.onSurface),
+        ),
+        IconButton(
+          tooltip: 'Escanear una máquina',
+          onPressed: () => context.push('/escanear'),
+          icon: Icon(Icons.qr_code_scanner_rounded, color: colors.onSurface),
+        ),
+      ],
+    );
+  }
 }
 
 class TrainingPlanSummary extends StatelessWidget {
@@ -359,15 +384,7 @@ class TrainingWeekCard extends StatelessWidget {
       TrainingFocus.upper || TrainingFocus.full => 'upper',
       _ => null,
     };
-    final subtitle = switch (slot.focus) {
-      TrainingFocus.push => 'Pecho, hombros y tríceps.',
-      TrainingFocus.pull => 'Espalda, deltoides posteriores y bíceps.',
-      TrainingFocus.legs => 'Piernas, glúteos y pantorrillas.',
-      TrainingFocus.upper => 'Pecho, espalda, hombros y brazos.',
-      TrainingFocus.full => 'Trabajo de cuerpo completo.',
-      TrainingFocus.mobility => 'Recuperación y movimiento suave.',
-      TrainingFocus.rest => 'Recupera energía para la próxima semana.',
-    };
+    final subtitle = trainingFocusDescription(slot.focus);
     final large = MediaQuery.textScalerOf(context).scale(12) > 18;
     return Material(
       color: Colors.transparent,

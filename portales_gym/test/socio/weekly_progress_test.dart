@@ -164,6 +164,11 @@ void main() {
             );
           }
           expect(tester.takeException(), isNull);
+          if (training) {
+            // La semana vive en la pestaña "Rutinas".
+            await tester.tap(find.text('Rutinas'));
+            await tester.pumpAndSettle();
+          }
           final target = training ? find.text('Empuje') : find.text('Meta');
           await tester.scrollUntilVisible(
             target,

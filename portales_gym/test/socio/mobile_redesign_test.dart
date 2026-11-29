@@ -234,6 +234,8 @@ void main() {
   for (final empty in [false, true]) {
     testWidgets('biblioteca accesible con plan vacío=$empty', (tester) async {
       await _mount(tester, '/rutinas', empty: empty);
+      await tester.tap(find.text('Ejercicios'));
+      await tester.pumpAndSettle();
       final library = find.text('Biblioteca de ejercicios');
       await tester.scrollUntilVisible(
         library,
