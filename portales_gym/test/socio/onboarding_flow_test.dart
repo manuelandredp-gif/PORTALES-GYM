@@ -79,8 +79,13 @@ class _Nutrition implements NutritionRepository {
   Future<Result<Recipe>> recipe(String id) async =>
       const Fallo(DatosInvalidos('Receta no disponible'));
   @override
-  Future<Result<void>> substitute(String mealId, String recipeId) async =>
-      Result.ok();
+  Future<Result<void>> substitute({
+    required String planId,
+    required String mealId,
+    required String currentRecipeId,
+    required String recipeId,
+    required DateTime date,
+  }) async => Result.ok();
 }
 
 OnboardingDraft _draft() => OnboardingDraft(

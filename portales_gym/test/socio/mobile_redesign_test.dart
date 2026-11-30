@@ -46,6 +46,7 @@ Future<GoRouter> _mount(
   String path, {
   double scale = 1,
   bool empty = false,
+  bool extrasFail = false,
   String? sex = 'femenino',
   OnboardingDraft? draft,
 }) async {
@@ -115,7 +116,10 @@ Future<GoRouter> _mount(
       ),
       GoRoute(
         path: '/nutricion/comida/meal-preview',
-        builder: (_, _) => const MealDetailScreen(mealId: 'meal-preview'),
+        builder: (_, state) => MealDetailScreen(
+          mealId: 'meal-preview',
+          date: DateTime.tryParse(state.uri.queryParameters['date'] ?? ''),
+        ),
       ),
       GoRoute(path: '/records', builder: (_, _) => const RecordsScreen()),
       GoRoute(
@@ -137,6 +141,10 @@ Future<GoRouter> _mount(
   await tester.pumpWidget(
     ProviderScope(
       overrides: [
+        if (extrasFail)
+          mealExtrasProvider('2026-10-12').overrideWith(
+            (_) async => throw StateError('fallo sintético de extras'),
+          ),
         pantryFoodsProvider.overrideWith(
           (ref) async => const [
             {
@@ -304,10 +312,13 @@ void main() {
     tester,
   ) async {
     await _mount(tester, '/nutricion');
-    expect(find.text('Plan del 13 de Oct'), findsOneWidget);
+    expect(find.textContaining('Semana actual'), findsOneWidget);
     await tester.tap(find.widgetWithText(FilledButton, '14'));
     await tester.pumpAndSettle();
-    expect(find.text('Plan del 14 de Oct'), findsOneWidget);
+    expect(
+      tester.widget<Text>(find.textContaining('Semana actual')).data,
+      contains('14'),
+    );
     expect(find.text('520'), findsOneWidget);
     final meal = find.text('Pollo con arroz y verduras', skipOffstage: false);
     await tester.ensureVisible(meal);
@@ -318,6 +329,40 @@ void main() {
     expect(find.text('Ingredientes'), findsOneWidget);
     await tester.pumpWidget(const SizedBox.shrink());
   });
+  testWidgets('el fallo de extras deja el plan y la receta navegables', (
+    tester,
+  ) async {
+    await _mount(tester, '/nutricion', extrasFail: true);
+    expect(find.text('Reintentar extras'), findsOneWidget);
+    final meal = find.text('Pollo con arroz y verduras', skipOffstage: false);
+    await tester.scrollUntilVisible(
+      meal,
+      200,
+      scrollable: find.byType(Scrollable).first,
+    );
+    await tester.pumpAndSettle();
+    await tester.tap(meal);
+    await tester.pumpAndSettle();
+    expect(find.text('Ingredientes'), findsOneWidget);
+    final extras = find.text('Ingredientes extra', skipOffstage: false);
+    await tester.ensureVisible(extras);
+    await tester.pumpAndSettle();
+    await tester.tap(extras);
+    await tester.pumpAndSettle();
+    expect(find.text('Reintentar extras'), findsOneWidget);
+    expect(tester.takeException(), isNull);
+    await tester.pumpWidget(const SizedBox.shrink());
+  });
+
+  testWidgets('un enlace de otra semana no abre el editor de recetas', (
+    tester,
+  ) async {
+    await _mount(tester, '/nutricion/comida/meal-preview?date=2026-10-06');
+    expect(find.textContaining('fuera de la semana actual'), findsOneWidget);
+    expect(find.text('Cambiar receta del plan vigente'), findsNothing);
+    await tester.pumpWidget(const SizedBox.shrink());
+  });
+
   testWidgets(
     'QR del perfil contiene identificación real y no una credencial de acceso',
     (tester) async {

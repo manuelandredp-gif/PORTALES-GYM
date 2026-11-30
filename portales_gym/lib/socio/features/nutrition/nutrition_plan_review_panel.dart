@@ -46,8 +46,8 @@ class NutritionPlanReviewPanel extends StatelessWidget {
                 ],
               ),
             ),
-          const Text(
-            'Coincidir en calorías no garantiza coincidir en proteína, carbohidratos o grasas. La selección de recetas busca aproximarse a esas metas.',
+          Text(
+            'Carbohidratos totales del menú: ${plan.actualCarbs.toStringAsFixed(1)} g. La meta energética usa carbohidratos disponibles y el catálogo todavía no ofrece ese dato para todas las recetas.',
           ),
           const SizedBox(height: 8),
           const Text(

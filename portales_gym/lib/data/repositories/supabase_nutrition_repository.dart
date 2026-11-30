@@ -87,10 +87,19 @@ class SupabaseNutritionRepository
   @override
   Future<Result<void>> generatePlan() => _write('generate_recipe_plan', {});
   @override
-  Future<Result<void>> substitute(String mealId, String recipeId) => _write(
-    mealId.contains(':') ? 'substitute_weekly_recipe' : 'substitute_recipe',
-    {'p_meal': mealId, 'p_recipe': recipeId},
-  );
+  Future<Result<void>> substitute({
+    required String planId,
+    required String mealId,
+    required String currentRecipeId,
+    required String recipeId,
+    required DateTime date,
+  }) => _write('substitute_current_plan_recipe', {
+    'p_plan': planId,
+    'p_meal': mealId,
+    'p_current_recipe': currentRecipeId,
+    'p_recipe': recipeId,
+    'p_date': nutritionDateKey(date),
+  });
   @override
   Future<Result<void>> _write(String rpc, Map<String, Object?> params) async {
     final uid = _uid;

@@ -52,7 +52,12 @@ void main() {
       final result = NutritionPlanReview(plan(200, extra: true));
       expect(result.nutrients[0].planned, closeTo(288.3, 1e-9));
       expect(result.nutrients[1].planned, 20);
-      expect(result.nutrients[3].planned, closeTo(11.98, 1e-9));
+      expect(result.nutrients[2].planned, closeTo(11.98, 1e-9));
+      expect(result.nutrients.map((row) => row.label), [
+        'Energía',
+        'Proteína',
+        'Grasas',
+      ]);
       expect(result.outsideEnergyTolerance, isTrue);
     },
   );

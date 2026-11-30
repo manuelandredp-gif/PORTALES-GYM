@@ -120,8 +120,13 @@ class PreviewNutritionRepository implements NutritionRepository {
   @override
   Future<Result<Recipe>> recipe(String id) async => Exito(previewRecipe);
   @override
-  Future<Result<void>> substitute(String mealId, String recipeId) async =>
-      const Exito(null);
+  Future<Result<void>> substitute({
+    required String planId,
+    required String mealId,
+    required String currentRecipeId,
+    required String recipeId,
+    required DateTime date,
+  }) async => const Exito(null);
 }
 
 /// Catálogo fijo para pruebas de pantallas que leen recipeCatalogProvider.

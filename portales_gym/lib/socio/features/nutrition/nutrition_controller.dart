@@ -75,13 +75,24 @@ class NutritionController extends AsyncNotifier<NutritionState> {
     }
   }
 
-  Future<void> substitute(String meal, String recipe) async {
+  Future<void> substitute(
+    String planId,
+    PlannedMeal meal,
+    Recipe recipe,
+    DateTime date,
+  ) async {
     final current = state.value;
-    if (current == null || current.busy) return;
+    if (current == null || current.plan == null || current.busy) return;
     state = AsyncData(NutritionState(plan: current.plan, busy: true));
     final result = await ref
         .read(nutritionRepositoryProvider)
-        .substitute(meal, recipe);
+        .substitute(
+          planId: planId,
+          mealId: meal.id,
+          currentRecipeId: meal.recipe.id,
+          recipeId: recipe.id,
+          date: date,
+        );
     if (!ref.mounted) return;
     if (result.esExito) {
       await _reload();

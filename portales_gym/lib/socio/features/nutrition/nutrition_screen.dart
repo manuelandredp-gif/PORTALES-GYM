@@ -36,23 +36,6 @@ class NutritionScreen extends ConsumerStatefulWidget {
 
 class _NutritionScreenState extends ConsumerState<NutritionScreen> {
   DateTime? _selectedDate;
-  DateTime get _date =>
-      _selectedDate ??
-      gymToday(
-        ref.read(clockProvider),
-        timezone:
-            ref.read(memberContextProvider).value?.gymTimezone ??
-            'America/Lima',
-      );
-  Future<void> _chooseDate() async {
-    final date = await showDatePicker(
-      context: context,
-      initialDate: _date,
-      firstDate: DateTime(2000),
-      lastDate: DateTime(2100),
-    );
-    if (date != null && mounted) setState(() => _selectedDate = date);
-  }
 
   @override
   Widget build(BuildContext context) => NutritionTheme(
@@ -93,19 +76,21 @@ class _NutritionScreenState extends ConsumerState<NutritionScreen> {
               ],
             ),
             data: (state) {
-              final selectedDate = _date;
+              final today = gymToday(
+                ref.read(clockProvider),
+                timezone:
+                    ref.watch(memberContextProvider).value?.gymTimezone ??
+                    'America/Lima',
+              );
+              final selection = _selectedDate;
+              final selectedDate =
+                  selection != null && isCurrentNutritionWeek(selection, today)
+                  ? selection
+                  : today;
               final start = nutritionDateKey(nutritionWeekStart(selectedDate));
               final additions = state.plan == null
                   ? null
                   : ref.watch(mealExtrasProvider(start));
-              if (additions?.isLoading == true) {
-                return const Center(child: CircularProgressIndicator());
-              }
-              if (additions?.hasError == true) {
-                return _ExtrasLoadError(
-                  onRetry: () => ref.invalidate(mealExtrasProvider(start)),
-                );
-              }
               final plan = state.plan == null
                   ? null
                   : personalPlanForDate(
@@ -140,7 +125,9 @@ class _NutritionScreenState extends ConsumerState<NutritionScreen> {
                     },
                   ),
                   const SizedBox(height: 14),
-                  _DateButton(date: selectedDate, onTap: _chooseDate),
+                  Text(
+                    'Semana actual · ${MaterialLocalizations.of(context).formatShortDate(selectedDate)}',
+                  ),
                   const SizedBox(height: 12),
                   _PlanWeek(
                     selected: selectedDate,
@@ -162,23 +149,19 @@ class _NutritionScreenState extends ConsumerState<NutritionScreen> {
                       detail: 'Prepara tu plan con recetas compatibles con tus preferencias y alergias.',
                     ),
                   if (plan != null) ...[
+                    if (additions?.isLoading == true)
+                      const LinearProgressIndicator(),
+                    if (additions?.hasError == true)
+                      _ExtrasLoadError(
+                        onRetry: () =>
+                            ref.invalidate(mealExtrasProvider(start)),
+                      ),
                     NutritionTotals(plan: plan),
                     NutritionPlanReviewPanel(plan: plan),
                     const SizedBox(height: 20),
-                    Wrap(
-                      alignment: WrapAlignment.spaceBetween,
-                      crossAxisAlignment: WrapCrossAlignment.center,
-                      spacing: 18,
-                      children: [
-                        Text(
-                          'Tus comidas',
-                          style: Theme.of(context).textTheme.titleLarge,
-                        ),
-                        TextButton(
-                          onPressed: () => context.push('/recetas'),
-                          child: const Text('Ver todas →'),
-                        ),
-                      ],
+                    Text(
+                      'Tus comidas',
+                      style: Theme.of(context).textTheme.titleLarge,
                     ),
                     const SizedBox(height: 16),
                     for (final meal in plan.meals)
@@ -350,70 +333,6 @@ class _PlanWeek extends StatelessWidget {
   }
 }
 
-/// Botón con el día elegido; abre el calendario.
-class _DateButton extends StatelessWidget {
-  const _DateButton({required this.date, required this.onTap});
-  final DateTime date;
-  final VoidCallback onTap;
-  @override
-  Widget build(BuildContext context) {
-    final theme = Theme.of(context);
-    const months = [
-      'Ene',
-      'Feb',
-      'Mar',
-      'Abr',
-      'May',
-      'Jun',
-      'Jul',
-      'Ago',
-      'Sep',
-      'Oct',
-      'Nov',
-      'Dic',
-    ];
-    return Semantics(
-      button: true,
-      label: 'Elegir día del plan',
-      child: Material(
-        color: theme.colorScheme.surface,
-        shape: RoundedRectangleBorder(
-          borderRadius: BorderRadius.circular(16),
-          side: BorderSide(color: theme.colorScheme.outlineVariant),
-        ),
-        child: InkWell(
-          borderRadius: BorderRadius.circular(16),
-          onTap: onTap,
-          child: ConstrainedBox(
-            constraints: const BoxConstraints(minHeight: 48),
-            child: Padding(
-              padding: const EdgeInsets.symmetric(horizontal: 14),
-              child: Row(
-                children: [
-                  Icon(
-                    Icons.calendar_month_outlined,
-                    size: 20,
-                    color: theme.colorScheme.primary,
-                  ),
-                  const SizedBox(width: 10),
-                  Expanded(
-                    child: Text(
-                      'Plan del ${date.day} de ${months[date.month - 1]}',
-                      style: theme.textTheme.bodyMedium,
-                    ),
-                  ),
-                  const Icon(Icons.chevron_right),
-                ],
-              ),
-            ),
-          ),
-        ),
-      ),
-    );
-  }
-}
-
-/// Comida del plan en fila compacta: foto, tipo, nombre, kcal y minutos.
 class _MealRow extends StatelessWidget {
   const _MealRow({
     required this.meal,
@@ -519,9 +438,8 @@ class _NutritionNumbers extends StatelessWidget {
                 target: plan.targetProtein,
               ),
               _MacroBar(
-                label: 'Carbohidratos',
+                label: 'Carbohidratos totales',
                 value: plan.actualCarbs,
-                target: plan.targetCarbs,
               ),
               _MacroBar(
                 label: 'Grasas',
@@ -616,13 +534,10 @@ class _PlanEnergy extends StatelessWidget {
 }
 
 class _MacroBar extends StatelessWidget {
-  const _MacroBar({
-    required this.label,
-    required this.value,
-    required this.target,
-  });
+  const _MacroBar({required this.label, required this.value, this.target});
   final String label;
-  final double value, target;
+  final double value;
+  final double? target;
   @override
   Widget build(BuildContext context) => Padding(
     padding: const EdgeInsets.only(bottom: 10),
@@ -639,18 +554,20 @@ class _MacroBar extends StatelessWidget {
             ),
           ],
         ),
-        const SizedBox(height: 6),
-        LinearProgressIndicator(
-          minHeight: 6,
-          borderRadius: BorderRadius.circular(3),
-          color: label == 'Proteína'
-              ? const Color(0xFF16C784)
-              : label == 'Grasas'
-              ? const Color(0xFFFF9F43)
-              : Theme.of(context).colorScheme.primary,
-          value: target > 0 ? (value / target).clamp(0, 1) : 0,
-          backgroundColor: Theme.of(context).colorScheme.outlineVariant,
-        ),
+        if (target case final goal? when goal > 0) ...[
+          const SizedBox(height: 6),
+          LinearProgressIndicator(
+            minHeight: 6,
+            borderRadius: BorderRadius.circular(3),
+            color: label == 'Proteína'
+                ? const Color(0xFF16C784)
+                : label == 'Grasas'
+                ? const Color(0xFFFF9F43)
+                : Theme.of(context).colorScheme.primary,
+            value: (value / goal).clamp(0, 1),
+            backgroundColor: Theme.of(context).colorScheme.outlineVariant,
+          ),
+        ],
       ],
     ),
   );
@@ -662,14 +579,22 @@ class MealDetailScreen extends ConsumerWidget {
   final DateTime? date;
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    final selectedDate =
-        date ??
-        gymToday(
-          ref.read(clockProvider),
-          timezone:
-              ref.read(memberContextProvider).value?.gymTimezone ??
-              'America/Lima',
-        );
+    final today = gymToday(
+      ref.read(clockProvider),
+      timezone:
+          ref.read(memberContextProvider).value?.gymTimezone ?? 'America/Lima',
+    );
+    final selectedDate = date ?? today;
+    if (!isCurrentNutritionWeek(selectedDate, today)) {
+      return Scaffold(
+        appBar: AppBar(title: const Text('Tu comida')),
+        body: const Center(
+          child: Text(
+            'Esta fecha está fuera de la semana actual. Abre Comidas para consultar el plan vigente.',
+          ),
+        ),
+      );
+    }
     final start = nutritionDateKey(nutritionWeekStart(selectedDate));
     return NutritionTheme(
       child: Builder(
@@ -683,14 +608,6 @@ class MealDetailScreen extends ConsumerWidget {
                     const Center(child: Text('No se pudo cargar la comida.')),
                 data: (value) {
                   final additions = ref.watch(mealExtrasProvider(start));
-                  if (additions.isLoading) {
-                    return const Center(child: CircularProgressIndicator());
-                  }
-                  if (additions.hasError) {
-                    return _ExtrasLoadError(
-                      onRetry: () => ref.invalidate(mealExtrasProvider(start)),
-                    );
-                  }
                   final plan = value.plan == null
                       ? null
                       : personalPlanForDate(
@@ -735,55 +652,68 @@ class MealDetailScreen extends ConsumerWidget {
                           ),
                           leading: const Icon(Icons.add_circle_outline),
                           children: [
-                            MealExtrasEditor(
-                              key: ValueKey(
-                                '${plan!.id}:$mealId:${nutritionDateKey(selectedDate)}',
-                              ),
-                              meal: meal,
-                              otherMealsKcal: plan.actualKcal - meal.kcal,
-                              targetKcal: plan.targetKcal,
-                              onReload: () {
-                                ref.invalidate(nutritionControllerProvider);
-                                ref.invalidate(mealExtrasProvider(start));
-                              },
-                              onSave: (extras) async {
-                                final uid = ref
-                                    .read(identidadSesionProvider)
-                                    .value;
-                                final repo = ref.read(
-                                  nutritionExtrasRepositoryProvider,
-                                );
-                                if (uid == null || repo == null) {
-                                  return const Fallo(SesionNecesaria());
-                                }
-                                final result = await repo.saveMealExtras(
-                                  planId: plan.id,
-                                  date: nutritionDateKey(selectedDate),
-                                  mealId: mealId,
-                                  recipeId: meal.recipe.id,
-                                  extras: extras,
-                                );
-                                if (!context.mounted) {
-                                  return const Fallo(SesionNecesaria());
-                                }
-                                if (ref.read(identidadSesionProvider).value !=
-                                    uid) {
-                                  return const Fallo(SesionNecesaria());
-                                }
-                                if (result.esExito) {
+                            if (additions.isLoading)
+                              const LinearProgressIndicator(),
+                            if (additions.hasError)
+                              _ExtrasLoadError(
+                                onRetry: () =>
+                                    ref.invalidate(mealExtrasProvider(start)),
+                              )
+                            else if (additions.hasValue)
+                              MealExtrasEditor(
+                                key: ValueKey(
+                                  '${plan!.id}:$mealId:${nutritionDateKey(selectedDate)}',
+                                ),
+                                meal: meal,
+                                otherMealsKcal: plan.actualKcal - meal.kcal,
+                                targetKcal: plan.targetKcal,
+                                onReload: () {
+                                  ref.invalidate(nutritionControllerProvider);
                                   ref.invalidate(mealExtrasProvider(start));
-                                }
-                                return result;
-                              },
-                            ),
+                                },
+                                onSave: (extras) async {
+                                  final uid = ref
+                                      .read(identidadSesionProvider)
+                                      .value;
+                                  final repo = ref.read(
+                                    nutritionExtrasRepositoryProvider,
+                                  );
+                                  if (uid == null || repo == null) {
+                                    return const Fallo(SesionNecesaria());
+                                  }
+                                  final result = await repo.saveMealExtras(
+                                    planId: plan.id,
+                                    date: nutritionDateKey(selectedDate),
+                                    mealId: mealId,
+                                    recipeId: meal.recipe.id,
+                                    extras: extras,
+                                  );
+                                  if (!context.mounted) {
+                                    return const Fallo(SesionNecesaria());
+                                  }
+                                  if (ref.read(identidadSesionProvider).value !=
+                                      uid) {
+                                    return const Fallo(SesionNecesaria());
+                                  }
+                                  if (result.esExito) {
+                                    ref.invalidate(mealExtrasProvider(start));
+                                  }
+                                  return result;
+                                },
+                              ),
                           ],
                         ),
                       ),
                       const SizedBox(height: 20),
                       if (value.message != null) Text(value.message!),
                       Text(
-                        'Sustituir por una receta compatible',
+                        'Cambiar receta del plan vigente',
                         style: Theme.of(context).textTheme.titleLarge,
+                      ),
+                      Text(
+                        (plan?.week.isNotEmpty ?? false)
+                            ? 'El cambio se guarda en la plantilla para este día de la semana.'
+                            : 'El cambio se aplica a la plantilla que usas cada día.',
                       ),
                       ref
                           .watch(recipeRecommendationsProvider(meal.type))
@@ -804,7 +734,12 @@ class MealDetailScreen extends ConsumerWidget {
                                             nutritionControllerProvider
                                                 .notifier,
                                           )
-                                          .substitute(mealId, recipe.id),
+                                          .substitute(
+                                            value.plan!.id,
+                                            meal,
+                                            recipe,
+                                            selectedDate,
+                                          ),
                                     ),
                             ),
                           ),
@@ -893,14 +828,16 @@ class _ExtrasLoadError extends StatelessWidget {
   const _ExtrasLoadError({required this.onRetry});
   final VoidCallback onRetry;
   @override
-  Widget build(BuildContext context) => NutritionPage(
-    children: [
-      const MobileHeading(
-        title: 'Tus ingredientes extra',
-        description: 'No pudimos comprobar los añadidos de esta semana.',
-      ),
-      FilledButton(onPressed: onRetry, child: const Text('Reintentar')),
-    ],
+  Widget build(BuildContext context) => NutritionPanel(
+    child: Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        const Text(
+          'Mostramos la receta base. No pudimos cargar tus ingredientes extra.',
+        ),
+        TextButton(onPressed: onRetry, child: const Text('Reintentar extras')),
+      ],
+    ),
   );
 }
 

@@ -23,12 +23,6 @@ class NutritionPlanReview {
           plan.actualProtein,
           plan.targetProtein,
         ),
-        NutrientComparison(
-          'Carbohidratos',
-          'g',
-          plan.actualCarbs,
-          plan.targetCarbs,
-        ),
         NutrientComparison('Grasas', 'g', plan.actualFat, plan.targetFat),
       ]);
   final List<NutrientComparison> nutrients;

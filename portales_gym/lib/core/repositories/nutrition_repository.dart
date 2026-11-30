@@ -14,5 +14,11 @@ abstract interface class NutritionRepository {
   /// Último catálogo guardado en el teléfono, sin usar la red; null si no hay.
   Future<List<Recipe>?> cachedCatalog();
   Future<Result<Recipe>> recipe(String id);
-  Future<Result<void>> substitute(String mealId, String recipeId);
+  Future<Result<void>> substitute({
+    required String planId,
+    required String mealId,
+    required String currentRecipeId,
+    required String recipeId,
+    required DateTime date,
+  });
 }

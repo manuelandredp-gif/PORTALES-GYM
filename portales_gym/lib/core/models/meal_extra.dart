@@ -104,3 +104,6 @@ String nutritionDateKey(DateTime date) =>
     '${date.year.toString().padLeft(4, '0')}-${date.month.toString().padLeft(2, '0')}-${date.day.toString().padLeft(2, '0')}';
 DateTime nutritionWeekStart(DateTime date) =>
     DateTime(date.year, date.month, date.day - (date.weekday - 1));
+
+bool isCurrentNutritionWeek(DateTime date, DateTime today) =>
+    nutritionWeekStart(date) == nutritionWeekStart(today);
