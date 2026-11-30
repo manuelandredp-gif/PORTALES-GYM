@@ -1,7 +1,29 @@
 # Plan de mejoras activo
 
-Actualizado: 2026-11-18. Este plan ordena trabajo local; no autoriza
-despliegues, migraciones remotas ni publicación en tiendas.
+Actualizado el 30/11/2026. Registro de trabajo local y requisitos de publicación.
+
+## 0. Correcciones de la auditoría del 30/11/2026
+
+| Área | Corrección y criterio de aceptación | Estado |
+|---|---|---|
+| Progresión de cargas | Solo se sugiere al cerrar la sesión, tras dos sesiones terminadas y completas, con repeticiones objetivo, esfuerzo fácil, misma carga e incremento registrado para el equipo. Máximo 10 % por sugerencia. La ficha y la sesión usan las repeticiones prescritas. | Probada en local. Falta verificar y cargar los incrementos del equipo de cada sede en `training_metadata.weight_increment_kg`. |
+| Metas calóricas | Mantenimiento y otros objetivos neutrales usan el gasto estimado. Si el piso lo supera, la app solicita revisión. Pérdida de grasa admite un déficit reducido. Músculo requiere revisión si el piso supera el superávit calculado. La app también retira de la vista los planes guardados con un conflicto detectable. | Probada con perfiles sintéticos en Dart y SQL local. |
+| Sustitución de receta | La app abre la semana vigente. El servidor verifica fecha de la sede, día, plan activo y receta mostrada antes de sustituir. | Probada en SQL local. Las sustituciones editan la plantilla vigente. Los clientes anteriores conservan sus RPC durante la transición. El cliente actualizado depende de la nueva migración. |
+| Recetas y extras | El catálogo muestra carbohidratos totales sin usarlos para comparar con la meta energética. La comparación relativa entre días usa totales en ambos lados. Un fallo de extras mantiene visibles las recetas y ofrece reintentar. | Probada con datos sintéticos. Queda pendiente incorporar carbohidratos disponibles con procedencia y cobertura verificadas. |
+| Baja y publicación | Los borradores describen la baja de membresías dentro de la app. Se verificaron la baja sintética, la matriz RLS local y el preflight. | Parcial por dependencias externas de publicación. |
+| Cuestionario y navegación | Once pantallas para nuevos socios. La propuesta usa días, experiencia, estado y tiempo. Se conservan las alertas de salud y alergias. Los borradores anteriores mantienen su recorrido. Comidas tiene acceso directo y las acciones rápidas están en Hoy. | Implementada. Falta validar con principiantes y en dispositivos físicos. |
+
+### Requisitos de publicación pendientes
+
+| Requisito | Comprobación |
+|---|---|
+| Configuración del candidato | Preflight encuentra `portales_gym/config/beta.json` o `prod.json` para la pista y entorno correspondientes. |
+| Identificadores y cuentas | Titular aprueba los identificadores, confirma el tipo de cuenta Google Play y verifica Apple Developer Program. |
+| Firma | Configurar y verificar clave de subida Android y firma iOS en Codemagic. |
+| Páginas legales | Completar y revisar los borradores, resolver el tratamiento de registros administrativos externos y registrar las URLs HTTPS verificadas. |
+| Candidato instalable | Probar cámara, sesión, sincronización y permisos por rol en teléfonos físicos. Verificar el target y el tamaño de descarga del AAB. |
+
+`node scripts/release_preflight.mjs --track production --platform all` informó ocho bloqueos. La pista beta Android informó seis. Las pruebas usan perfiles ficticios, bases en memoria y respuestas HTTP simuladas.
 
 ## 1. Entrenamiento y progreso
 
