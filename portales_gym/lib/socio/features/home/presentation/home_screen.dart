@@ -98,6 +98,14 @@ List<HomeAccess> orderedAccesses(List<HomeAccess> items, List<String> order) =>
 void openHomeAccess(BuildContext context, HomeAccess access) =>
     access.branch ? context.go(access.route) : context.push(access.route);
 
+/// Foto de fondo de cada acceso principal (a la derecha de la tarjeta).
+const _accessImages = <String, String>{
+  'routines': 'assets/images/home-routines.webp',
+  'nutrition': 'assets/images/home-meals.webp',
+  'progress': 'assets/images/home-progress.webp',
+  'programs': 'assets/images/home-achievements.webp',
+};
+
 class HomeScreen extends ConsumerWidget {
   const HomeScreen({super.key});
   @override
@@ -135,7 +143,35 @@ class HomeScreen extends ConsumerWidget {
             photo: GymImages.athlete(member?.sex),
             onTap: () => context.go('/rutinas'),
           ),
-          const HomeSectionTitle('Tu progreso'),
+          for (var i = 0; i < main.length; i += 2) ...[
+            IntrinsicHeight(
+              child: Row(
+                crossAxisAlignment: CrossAxisAlignment.stretch,
+                children: [
+                  for (final (j, access) in main.skip(i).take(2).indexed) ...[
+                    if (j > 0) const SizedBox(width: 10),
+                    Expanded(
+                      child: HomeAccessCard(
+                        icon: access.icon,
+                        title: access.title,
+                        description: access.description,
+                        image: _accessImages[access.id],
+                        onTap: () => openHomeAccess(context, access),
+                      ),
+                    ),
+                  ],
+                ],
+              ),
+            ),
+            const SizedBox(height: 10),
+          ],
+          HomeSectionTitle(
+            'Tu progreso',
+            action: TextButton(
+              onPressed: () => context.go('/progreso'),
+              child: const Text('Ver detalles'),
+            ),
+          ),
           IntrinsicHeight(
             child: Row(
               crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -171,34 +207,6 @@ class HomeScreen extends ConsumerWidget {
               ],
             ),
           ),
-          HomeSectionTitle(
-            'Accesos',
-            action: TextButton(
-              onPressed: () => context.push('/inicio/personalizar'),
-              child: const Text('Personalizar'),
-            ),
-          ),
-          for (var i = 0; i < main.length; i += 2) ...[
-            IntrinsicHeight(
-              child: Row(
-                crossAxisAlignment: CrossAxisAlignment.stretch,
-                children: [
-                  for (final (j, access) in main.skip(i).take(2).indexed) ...[
-                    if (j > 0) const SizedBox(width: 10),
-                    Expanded(
-                      child: HomeAccessCard(
-                        icon: access.icon,
-                        title: access.title,
-                        description: access.description,
-                        onTap: () => openHomeAccess(context, access),
-                      ),
-                    ),
-                  ],
-                ],
-              ),
-            ),
-            const SizedBox(height: 10),
-          ],
           const SizedBox(height: 4),
           Row(
             crossAxisAlignment: CrossAxisAlignment.start,
@@ -218,6 +226,13 @@ class HomeScreen extends ConsumerWidget {
                 ),
               ],
             ],
+          ),
+          Align(
+            alignment: AlignmentDirectional.centerEnd,
+            child: TextButton(
+              onPressed: () => context.push('/inicio/personalizar'),
+              child: const Text('Personalizar inicio'),
+            ),
           ),
         ],
       ),

@@ -208,24 +208,76 @@ class HomeAccessCard extends StatelessWidget {
     required this.title,
     required this.description,
     required this.onTap,
+    this.image,
   });
   final IconData icon;
   final String title, description;
+  final String? image;
   final VoidCallback onTap;
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
+    final colors = theme.colorScheme;
     return HomeTile(
       label: '$title. $description',
       onTap: onTap,
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
+      padding: EdgeInsets.zero,
+      child: Stack(
         children: [
-          Icon(icon, color: theme.colorScheme.primary, size: 30),
-          const SizedBox(height: 12),
-          Text(title, style: theme.textTheme.titleMedium),
-          const SizedBox(height: 2),
-          Text(description, style: theme.textTheme.bodySmall),
+          if (image != null)
+            Positioned.fill(
+              child: Align(
+                alignment: AlignmentDirectional.centerEnd,
+                child: FractionallySizedBox(
+                  widthFactor: .6,
+                  heightFactor: 1,
+                  child: Image.asset(
+                    image!,
+                    fit: BoxFit.cover,
+                    alignment: Alignment.centerRight,
+                    cacheWidth: 360,
+                    excludeFromSemantics: true,
+                  ),
+                ),
+              ),
+            ),
+          if (image != null)
+            Positioned.fill(
+              child: DecoratedBox(
+                decoration: BoxDecoration(
+                  gradient: LinearGradient(
+                    begin: AlignmentDirectional.centerStart,
+                    end: AlignmentDirectional.centerEnd,
+                    colors: [
+                      colors.surface,
+                      colors.surface,
+                      Colors.transparent,
+                    ],
+                    stops: const [0, .45, 1],
+                  ),
+                ),
+              ),
+            ),
+          Padding(
+            padding: const EdgeInsets.all(14),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Row(
+                  children: [
+                    Icon(icon, color: colors.primary, size: 30),
+                    const Spacer(),
+                    const Icon(Icons.chevron_right, size: 20),
+                  ],
+                ),
+                const SizedBox(height: 8),
+                Text(
+                  title,
+                  style: theme.textTheme.titleMedium?.copyWith(fontSize: 16),
+                ),
+              ],
+            ),
+          ),
         ],
       ),
     );
