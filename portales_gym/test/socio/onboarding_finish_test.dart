@@ -15,6 +15,7 @@ OnboardingDraft _completo() => OnboardingDraft(
     'focus_zones': ['pecho', 'espalda'],
     'diet_mode': 'omnivora',
     'allergies_confirmed': true,
+    'has_limitations': 'false',
   },
 );
 

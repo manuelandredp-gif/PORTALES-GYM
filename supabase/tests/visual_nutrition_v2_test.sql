@@ -27,8 +27,8 @@ begin
  perform complete_onboarding(auth.uid(),answers);
  t:=nutrition_targets(auth.uid());
  if (t->>'kcal')::numeric<>1947.5 or (t->>'bmr')::numeric<>1780 or
-   (t->>'protein_g')::numeric<>169 or (t->>'fat_g')::numeric<>63.375 or
-   (t->>'carbs_g')::numeric<>175.28125 then raise exception 'Desacuerdo con cálculo Dart/manual %',t;end if;
+   (t->>'protein_g')::numeric<>169 or abs((t->>'fat_g')::numeric-54.0972222)>1e-6 or
+   abs((t->>'carbs_g')::numeric-196.15625)>1e-6 then raise exception 'Desacuerdo con cálculo Dart/manual %',t;end if;
  perform generate_recipe_plan(auth.uid());p:=get_weekly_nutrition(auth.uid());
  if jsonb_array_length(p->'week')<>7 then raise exception 'No hay siete días';end if;
  for day_row in select * from jsonb_array_elements(p->'week') loop

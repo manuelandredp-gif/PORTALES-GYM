@@ -38,7 +38,7 @@ void main() {
       expect(plan.kcal, 1948);
       expect(plan.kcal, lessThan(2100));
       expect(plan.p, (84.5 * 2.0).round()); // 169 g
-      expect(plan.g, (84.5 * 0.75).round()); // 63 g
+      expect(plan.g, (1947.5 * .25 / 9).round()); // 54 g: 25 % de la energía
       expect(plan.c, greaterThan(0));
     });
 
@@ -53,7 +53,7 @@ void main() {
       );
       expect(plan.kcal, 2041);
       expect(plan.p, (61 * 1.8).round()); // 110 g
-      expect(plan.g, (61 * 0.75).round()); // 46 g
+      expect(plan.g, (2041.4375 * .25 / 9).round()); // 57 g: 25 % de la energía
     });
 
     test('lanza error con entradas biológicas inválidas', () {

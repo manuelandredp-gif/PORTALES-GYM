@@ -118,6 +118,14 @@ class OnboardingDraft {
               )
           ? null
           : 'Selecciona zonas válidas.',
+    7 => switch (text('has_limitations')) {
+      'false' => null,
+      'true' =>
+        text('limitations').trim().isEmpty
+            ? 'Cuéntanos brevemente la lesión o el dolor.'
+            : null,
+      _ => 'Indica si tienes alguna lesión o dolor.',
+    },
     8 =>
       const ['omnivora', 'vegetariana', 'vegana'].contains(text('diet_mode'))
           ? null

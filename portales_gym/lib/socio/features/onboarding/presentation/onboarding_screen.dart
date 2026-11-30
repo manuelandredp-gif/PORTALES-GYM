@@ -6,6 +6,7 @@ import 'package:go_router/go_router.dart';
 
 import '../../../../data/feature_providers.dart';
 import '../../../../design_system/design_system.dart';
+import '../../auth/member_sign_out.dart';
 import '../application/onboarding_controller.dart';
 import 'onboarding_fields.dart';
 import 'onboarding_visuals.dart';
@@ -31,7 +32,9 @@ class OnboardingScreen extends ConsumerWidget {
           ),
           IconButton(
             tooltip: 'Continuar después',
-            onPressed: current?.saving == true ? null : () => context.go('/'),
+            onPressed: current?.saving == true
+                ? null
+                : () => _leave(context, ref),
             icon: const Icon(Icons.close),
           ),
         ],
@@ -104,6 +107,35 @@ class OnboardingScreen extends ConsumerWidget {
           ? null
           : _QuestionActions(current: current, editing: editing),
     );
+  }
+
+  /// Editando desde el perfil vuelve atrás. La primera vez no hay app sin
+  /// cuestionario (la redirección lo exige): se ofrece guardar y cerrar sesión.
+  Future<void> _leave(BuildContext context, WidgetRef ref) async {
+    if (editing) {
+      context.canPop() ? context.pop() : context.go('/perfil');
+      return;
+    }
+    final signOut = await showDialog<bool>(
+      context: context,
+      builder: (dialog) => AlertDialog(
+        title: const Text('Tu avance está guardado'),
+        content: const Text(
+          'Para usar la app necesitas terminar el cuestionario. Puedes cerrar sesión y continuar donde quedaste cuando vuelvas a entrar.',
+        ),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.pop(dialog, true),
+            child: const Text('Cerrar sesión'),
+          ),
+          FilledButton(
+            onPressed: () => Navigator.pop(dialog, false),
+            child: const Text('Seguir respondiendo'),
+          ),
+        ],
+      ),
+    );
+    if (signOut == true) await signOutMember(ref);
   }
 }
 

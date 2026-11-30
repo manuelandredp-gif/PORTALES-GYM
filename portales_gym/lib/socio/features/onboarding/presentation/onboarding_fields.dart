@@ -104,14 +104,28 @@ class OnboardingFields extends StatelessWidget {
     ),
     7 => Column(
       children: [
-        AnswerField(
-          field: 'limitations',
-          label: 'Lesiones o dolor',
-          helper: 'Opcional. Cuéntanos cualquier limitación para entrenar.',
+        const Text(
+          '¿Tienes alguna lesión o dolor que limite tu entrenamiento?',
+        ),
+        const SizedBox(height: 8),
+        // Respuesta explícita: escribir "ninguna" ya no bloquea la rutina.
+        Choices(
+          field: 'has_limitations',
+          values: const {'false': 'No', 'true': 'Sí'},
           draft: draft,
           onChange: onChange,
-          lines: 3,
         ),
+        if (draft.text('has_limitations') == 'true') ...[
+          const SizedBox(height: 12),
+          AnswerField(
+            field: 'limitations',
+            label: '¿Qué te pasa?',
+            helper: 'Por ejemplo: dolor de rodilla al bajar escaleras. Tu entrenador lo revisará antes de darte una rutina.',
+            draft: draft,
+            onChange: onChange,
+            lines: 3,
+          ),
+        ],
         SwitchListTile(
           title: const Text('Necesito revisión profesional'),
           subtitle: const Text(

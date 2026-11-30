@@ -103,7 +103,7 @@ class QuestionHero extends StatelessWidget {
             ),
             const SizedBox(width: 12),
             Text(
-              'PASO ${step + 1} / 14',
+              'PASO $current / $total',
               style: Theme.of(context).textTheme.labelMedium
                   ?.copyWith(color: Theme.of(context).colorScheme.primary),
             ),
@@ -111,7 +111,7 @@ class QuestionHero extends StatelessWidget {
         ),
         const SizedBox(height: 18),
         Semantics(
-          label: 'Paso ${step + 1} de 14',
+          label: 'Paso $current de $total',
           child: ExcludeSemantics(
             child: Row(
               children: [

@@ -1,3 +1,5 @@
+import 'dart:math' as math;
+
 /// Exact Mifflin-St Jeor arithmetic; rounding occurs only for display.
 class NutritionEstimate {
   const NutritionEstimate(
@@ -70,6 +72,14 @@ abstract final class NutritionCalculator {
         maleFloor < 1800) {
       return null;
     }
+    // Igual que nutrition_targets (20261130000100): bajo peso o déficit con IMC < 20
+    // van a revisión profesional, sin estimación.
+    final bmi = weightKg / ((heightCm / 100) * (heightCm / 100));
+    if (bmi < 18.5 ||
+        (age >= 65 && bmi < 22) ||
+        (goal == 'grasa' && bmi < 20)) {
+      return null;
+    }
     final bmr =
         10 * weightKg +
         6.25 * heightCm -
@@ -85,10 +95,15 @@ abstract final class NutritionCalculator {
         };
     final floor = sex == 'masculino' ? maleFloor : femaleFloor;
     final kcal = raw < floor ? floor : raw;
-    final protein = weightKg * (goal == 'grasa' ? 2 : 1.8);
-    final fat = weightKg * .75;
+    // Con IMC ≥ 30, proteína y grasa sobre el peso ajustado (IMC 25 + 40 % del exceso).
+    final healthy = 25 * (heightCm / 100) * (heightCm / 100);
+    final reference = bmi >= 30
+        ? healthy + .4 * (weightKg - healthy)
+        : weightKg;
+    final protein = reference * (goal == 'grasa' ? 2 : 1.8);
+    final fat = math.max(reference * .6, kcal * .25 / 9);
     final carbs = (kcal - protein * 4 - fat * 9) / 4;
-    if (bmr <= 0 || carbs < 0) return null;
+    if (bmr <= 0 || carbs < 130) return null;
     final conflictsWithGoal = switch (goal) {
       'grasa' => kcal >= expenditure,
       _ => kcal > raw,
