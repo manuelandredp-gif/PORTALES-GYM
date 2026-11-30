@@ -38,6 +38,8 @@ class ExerciseDetailScreen extends ConsumerWidget {
       key: ValueKey((
         ref.watch(identidadSesionProvider).value,
         ref.watch(trainingRepositoryProvider),
+        dayId,
+        exerciseId,
       )),
       dayId: dayId,
       exerciseId: exerciseId,
@@ -66,7 +68,7 @@ class _ExerciseDetailContentState
   DateTime? _restUntil;
   int _restSeconds = 0;
   final _weight = TextEditingController(text: '0');
-  final _reps = TextEditingController(text: '10');
+  String? _repsText;
   String _rpe = 'Justo';
   bool _isWarmup = false;
 
@@ -79,7 +81,6 @@ class _ExerciseDetailContentState
   @override
   void dispose() {
     _weight.dispose();
-    _reps.dispose();
     super.dispose();
   }
 
@@ -105,13 +106,21 @@ class _ExerciseDetailContentState
     });
   }
 
-  Future<void> _startNew() => _save(
-    WorkoutLog(
-      id: const Uuid().v4(),
-      dayId: widget.dayId,
-      startedAt: ref.read(clockProvider).now(),
-    ),
-  );
+  Future<void> _startNew() {
+    setState(() {
+      _repsText = null;
+      _weight.text = '0';
+      _rpe = 'Justo';
+      _isWarmup = false;
+    });
+    return _save(
+      WorkoutLog(
+        id: const Uuid().v4(),
+        dayId: widget.dayId,
+        startedAt: ref.read(clockProvider).now(),
+      ),
+    );
+  }
 
   Future<void> _save(WorkoutLog next) async {
     final result = await ref.read(trainingRepositoryProvider).saveWorkout(next);
@@ -127,7 +136,7 @@ class _ExerciseDetailContentState
     if (_busy || _loading || _loadFailed) return;
     final parsed = WorkoutSetEntry.parse(
       weightText: _weight.text,
-      repsText: _reps.text,
+      repsText: _repsText ?? item.reps.toString(),
       effort: _rpe,
     );
     if (!parsed.esExito) {
@@ -515,8 +524,13 @@ class _ExerciseDetailContentState
                               ),
                               const SizedBox(width: 12),
                               Expanded(
-                                child: TextField(
-                                  controller: _reps,
+                                child: TextFormField(
+                                  key: ValueKey((
+                                    item.exerciseId,
+                                    _workout?.finishedAt,
+                                  )),
+                                  initialValue: item.reps.toString(),
+                                  onChanged: (text) => _repsText = text,
                                   keyboardType: TextInputType.number,
                                   decoration: const InputDecoration(
                                     labelText: 'Repeticiones',

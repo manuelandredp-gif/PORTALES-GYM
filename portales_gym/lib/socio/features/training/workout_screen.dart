@@ -31,6 +31,8 @@ class WorkoutScreen extends ConsumerWidget {
     key: ValueKey((
       ref.watch(identidadSesionProvider).value,
       ref.watch(trainingRepositoryProvider),
+      dayId,
+      exerciseId,
     )),
     dayId: dayId,
     exerciseId: exerciseId,
@@ -50,12 +52,11 @@ class _WorkoutScreenState extends ConsumerState<_WorkoutContent> {
   WorkoutLog? _workout;
   bool _busy = false, _loading = true, _loadFailed = false;
   String? _error;
-  String? _progressionMessage;
   List<String> _sessionRecommendations = const [];
   DateTime? _restUntil;
   int _restSeconds = 0;
-  final _weight = TextEditingController(text: '0'),
-      _reps = TextEditingController(text: '10');
+  final _weight = TextEditingController(text: '0');
+  String? _repsText;
   final _sessionNotes = TextEditingController();
   final _adjustmentReason = TextEditingController();
   String? _exercise;
@@ -78,7 +79,6 @@ class _WorkoutScreenState extends ConsumerState<_WorkoutContent> {
   @override
   void dispose() {
     _weight.dispose();
-    _reps.dispose();
     _sessionNotes.dispose();
     _adjustmentReason.dispose();
     super.dispose();
@@ -135,9 +135,11 @@ class _WorkoutScreenState extends ConsumerState<_WorkoutContent> {
 
   Future<void> _record(TrainingDay day) async {
     if (_busy || _loading || _loadFailed) return;
+    final exercise = _selected(day);
+    final item = day.items.firstWhere((i) => i.exerciseId == exercise);
     final parsed = WorkoutSetEntry.parse(
       weightText: _weight.text,
-      repsText: _reps.text,
+      repsText: _repsText ?? item.reps.toString(),
       effort: _rpe,
     );
     if (!parsed.esExito) {
@@ -145,7 +147,6 @@ class _WorkoutScreenState extends ConsumerState<_WorkoutContent> {
       return;
     }
     final entry = parsed.valorOnull!;
-    final exercise = _selected(day);
     setState(() => _busy = true);
     final loaded = await ref
         .read(trainingRepositoryProvider)
@@ -188,61 +189,11 @@ class _WorkoutScreenState extends ConsumerState<_WorkoutContent> {
     final next = appended.valorOnull!;
     await _save(next, alreadyBusy: true);
     if (mounted && _workout == next) {
-      final item = day.items.firstWhere((x) => x.exerciseId == exercise);
-      final completed = next.sets
-          .where(
-            (set) =>
-                set['exercise_id'] == exercise && set['set_kind'] != 'warmup',
-          )
-          .map(
-            (set) => SerieRegistrada(
-              done: true,
-              rpe: set['rpe'] is String ? set['rpe'] as String : null,
-            ),
-          )
-          .toList();
       setState(() {
         _restSeconds = item.restSeconds;
         _restUntil = now.add(Duration(seconds: item.restSeconds));
-        _progressionMessage =
-            !_isWarmup && entry.weight > 0 && completed.length >= item.sets
-            ? ProgressiveOverloadService.evaluateProgression(
-                currentKg: entry.weight,
-                sets: completed,
-              ).recommendationText
-            : null;
       });
     }
-  }
-
-  List<String> _recommendations(TrainingDay day, WorkoutLog workout) {
-    final messages = <String>[];
-    for (final item in day.items) {
-      final sets = workout.sets
-          .where(
-            (set) =>
-                set['exercise_id'] == item.exerciseId &&
-                set['set_kind'] != 'warmup',
-          )
-          .toList();
-      if (sets.length < item.sets) continue;
-      final currentKg = double.tryParse(sets.last['weight_kg'].toString()) ?? 0;
-      if (currentKg <= 0) continue;
-      final result = ProgressiveOverloadService.evaluateProgression(
-        currentKg: currentKg,
-        sets: [
-          for (final set in sets)
-            SerieRegistrada(
-              done: true,
-              rpe: set['rpe'] is String ? set['rpe'] as String : null,
-            ),
-        ],
-      );
-      if (result.recommendationText.isNotEmpty) {
-        messages.add('${item.name}: ${result.recommendationText}');
-      }
-    }
-    return List.unmodifiable(messages);
   }
 
   Future<void> _finish(TrainingDay day) async {
@@ -278,7 +229,20 @@ class _WorkoutScreenState extends ConsumerState<_WorkoutContent> {
           adjustmentReason: _adjustmentReason.text.trim(),
         )
         .finish(ref.read(clockProvider).now());
-    final recommendations = _recommendations(day, finished);
+    final history = ref.read(workoutHistoryProvider).value ?? const [];
+    final recommendations = <String>[];
+    for (final item in day.items) {
+      final next = ProgressiveOverloadService.nextWeight(
+        item: item,
+        current: finished,
+        history: history,
+      );
+      if (next != null) {
+        recommendations.add(
+          '${item.name}: prueba ${next.toString().replaceAll(RegExp(r"\.0$"), "")} kg en la próxima sesión.',
+        );
+      }
+    }
     await _save(finished, alreadyBusy: true);
     if (mounted && _workout?.finishedAt != null) {
       setState(() => _sessionRecommendations = recommendations);
@@ -287,7 +251,13 @@ class _WorkoutScreenState extends ConsumerState<_WorkoutContent> {
 
   Future<void> _start(TrainingDay day) async {
     if (_busy) return;
-    setState(() => _sessionRecommendations = const []);
+    setState(() {
+      _sessionRecommendations = const [];
+      _repsText = null;
+      _weight.text = '0';
+      _rpe = 'Justo';
+      _isWarmup = false;
+    });
     await _save(
       WorkoutLog(
         id: const Uuid().v4(),
@@ -345,6 +315,9 @@ class _WorkoutScreenState extends ConsumerState<_WorkoutContent> {
               }
               final finished = _workout?.finishedAt != null;
 
+              if (day.items.any((item) => item.weightIncrementKg != null)) {
+                ref.watch(workoutHistoryProvider);
+              }
               final setCount = _workout?.sets.length ?? 0;
 
               return MobilePage(
@@ -405,21 +378,6 @@ class _WorkoutScreenState extends ConsumerState<_WorkoutContent> {
                         ),
                       ),
                     ),
-                  if (_progressionMessage != null) ...[
-                    const SizedBox(height: 12),
-                    MobileFeaturePanel(
-                      calm: true,
-                      child: Row(
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        children: [
-                          const Icon(Icons.trending_up_outlined),
-                          const SizedBox(width: 12),
-                          Expanded(child: Text(_progressionMessage!)),
-                        ],
-                      ),
-                    ),
-                  ],
-
                   const SizedBox(height: 12),
                   Align(
                     alignment: Alignment.centerLeft,
@@ -507,8 +465,14 @@ class _WorkoutScreenState extends ConsumerState<_WorkoutContent> {
                                   .toList(),
                               onChanged: _busy
                                   ? null
-                                  : (value) =>
-                                        setState(() => _exercise = value),
+                                  : (value) => setState(() {
+                                      if (value == _selected(day)) return;
+                                      _exercise = value;
+                                      _repsText = null;
+                                      _weight.text = '0';
+                                      _rpe = 'Justo';
+                                      _isWarmup = false;
+                                    }),
                             ),
                             const SizedBox(height: 14),
                             Row(
@@ -530,8 +494,19 @@ class _WorkoutScreenState extends ConsumerState<_WorkoutContent> {
                                 ),
                                 const SizedBox(width: 12),
                                 Expanded(
-                                  child: TextField(
-                                    controller: _reps,
+                                  child: TextFormField(
+                                    key: ValueKey((
+                                      _selected(day),
+                                      _workout?.finishedAt,
+                                    )),
+                                    initialValue: day.items
+                                        .firstWhere(
+                                          (item) =>
+                                              item.exerciseId == _selected(day),
+                                        )
+                                        .reps
+                                        .toString(),
+                                    onChanged: (text) => _repsText = text,
                                     keyboardType: TextInputType.number,
                                     decoration: const InputDecoration(
                                       labelText: 'Repeticiones',

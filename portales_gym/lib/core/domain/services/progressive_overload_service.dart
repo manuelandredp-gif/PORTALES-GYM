@@ -1,111 +1,89 @@
-/// Acción recomendada tras evaluar las series registradas.
-enum ProgresionAccion { ninguna, aumentar, mantener }
+import '../../models/training.dart';
 
-/// Una serie registrada: si se completó y su esfuerzo percibido (RPE).
-class SerieRegistrada {
-  const SerieRegistrada({required this.done, this.rpe});
-
-  /// `true` si la serie se marcó como completada.
-  final bool done;
-
-  /// Esfuerzo percibido: `'Fácil'`, `'Justo'` o `'Al límite'`; `null` si no se marcó.
-  final String? rpe;
-}
-
-/// Resultado de la evaluación de sobrecarga progresiva.
-class ProgresionResultado {
-  const ProgresionResultado({
-    required this.recommendationText,
-    required this.nextWeightKg,
-    required this.action,
-  });
-
-  /// Texto para mostrar al socio (vacío si no hay recomendación).
-  final String recommendationText;
-
-  /// Peso sugerido para la próxima sesión, en kg (múltiplos de 0.5).
-  final double nextWeightKg;
-
-  /// Qué hacer con la carga.
-  final ProgresionAccion action;
-}
-
-/// Prescribe la progresión de carga según las series y el RPE registrados.
-///
-/// Portado de `src/domain/services/progressiveoverloadservice.js`, conservando
-/// los pasos (mín. 2.5 kg) y el redondeo a múltiplos de 0.5 kg.
 abstract final class ProgressiveOverloadService {
   static const effortOptions = {'Fácil', 'Justo', 'Al límite'};
-  static double _aMedioKilo(double kg) => (kg * 2).round() / 2;
 
-  /// Formatea un peso como lo hace el MVP (JS): sin `.0` cuando es entero.
-  static String _num(double v) =>
-      v == v.roundToDouble() ? v.toInt().toString() : v.toString();
-
-  /// Evalúa las series completadas de un ejercicio y recomienda el próximo peso.
-  static ProgresionResultado evaluateProgression({
-    required double currentKg,
-    List<SerieRegistrada> sets = const [],
+  /// Requires two completed, comparable sessions and a verified equipment step.
+  static double? nextWeight({
+    required TrainingItem item,
+    required WorkoutLog current,
+    required List<Map<String, dynamic>> history,
   }) {
-    // Corrección respecto al MVP: además de NaN, se descartan valores no finitos
-    // (Infinity rompía el redondeo a 0.5) y negativos (un peso < 0 no tiene
-    // sentido). Cualquiera de esos casos se trata como 0.
-    final validKg = (currentKg.isFinite && currentKg > 0) ? currentKg : 0.0;
-    final completedSets = sets.where((s) => s.done).toList();
-
-    if (completedSets.isEmpty) {
-      final paso = validKg * 0.04;
-      final suggested = _aMedioKilo(validKg + (paso < 2.5 ? 2.5 : paso));
-      return ProgresionResultado(
-        recommendationText: '',
-        nextWeightKg: suggested,
-        action: ProgresionAccion.ninguna,
-      );
+    final step = item.weightIncrementKg;
+    if (step == null ||
+        !step.isFinite ||
+        step < .001 ||
+        current.finishedAt == null ||
+        item.sets < 1 ||
+        item.reps < 1) {
+      return null;
     }
 
-    // Una serie antigua o dañada sin un esfuerzo reconocible no es evidencia
-    // suficiente para subir la carga. Es más seguro pedir que se registre de
-    // nuevo que asumir que fue fácil.
-    if (completedSets.any((s) => !effortOptions.contains(s.rpe))) {
-      return ProgresionResultado(
-        recommendationText:
-            'Registra el esfuerzo de cada serie antes de cambiar la carga.',
-        nextWeightKg: validKg,
-        action: ProgresionAccion.ninguna,
-      );
+    final sets = _workSets(item, current.sets);
+    final weight = sets.firstOrNull?['weight_kg'];
+    final kg = weight is num ? weight.toDouble() : null;
+    if (kg == null ||
+        !kg.isFinite ||
+        kg <= 0 ||
+        step > kg * .10 ||
+        kg + step > 1000 ||
+        !_metPrescription(item, sets, kg)) {
+      return null;
     }
 
-    // Todas "Fácil" → sobrecarga progresiva.
-    if (completedSets.every((s) => s.rpe == 'Fácil')) {
-      final crudo = validKg * 0.05;
-      final step = crudo < 2.5 ? 2.5 : crudo;
-      final next = _aMedioKilo(validKg + step);
-      return ProgresionResultado(
-        recommendationText:
-            'Marcaste todas las series como fáciles. La próxima sesión sube a ${_num(next)} kg.',
-        nextWeightKg: next,
-        action: ProgresionAccion.aumentar,
+    // Find the latest completed encounter with this exercise. Missing, mixed
+    // or unsuccessful work in that encounter cannot be skipped for older data.
+    DateTime? latestAt;
+    List<Map<String, Object?>>? latestSets;
+    for (final row in history) {
+      final started = DateTime.tryParse('${row['started_at']}');
+      final finished = DateTime.tryParse('${row['finished_at']}');
+      final rawSets = row['sets'];
+      if (row['id'] == current.id ||
+          started == null ||
+          !started.isBefore(current.startedAt) ||
+          finished == null ||
+          !finished.isAfter(started) ||
+          finished.isAfter(current.startedAt) ||
+          (latestAt != null && !started.isAfter(latestAt)) ||
+          rawSets is! List) {
+        continue;
+      }
+      final previous = _workSets(
+        item,
+        rawSets.whereType<Map<String, Object?>>(),
       );
+      if (previous.isEmpty) continue;
+      latestAt = started;
+      latestSets = previous;
     }
 
-    // Alguna "Al límite" → mantener y buscar una repetición más.
-    if (completedSets.any((s) => s.rpe == 'Al límite')) {
-      return ProgresionResultado(
-        recommendationText:
-            'Llegaste al límite. Mantén ${_num(validKg)} kg la próxima y busca una repetición más antes de subir.',
-        nextWeightKg: validKg,
-        action: ProgresionAccion.mantener,
-      );
-    }
-
-    // Incremento estándar.
-    final crudo = validKg * 0.025;
-    final next = _aMedioKilo(validKg + (crudo < 2.5 ? 2.5 : crudo));
-    return ProgresionResultado(
-      recommendationText:
-          'Buen ritmo constante. Próximo objetivo: ${_num(next)} kg.',
-      nextWeightKg: next,
-      action: ProgresionAccion.aumentar,
-    );
+    return latestSets != null && _metPrescription(item, latestSets, kg)
+        ? double.parse((kg + step).toStringAsFixed(3))
+        : null;
   }
+
+  static List<Map<String, Object?>> _workSets(
+    TrainingItem item,
+    Iterable<Map<String, Object?>> sets,
+  ) => sets
+      .where(
+        (s) => s['exercise_id'] == item.exerciseId && s['set_kind'] != 'warmup',
+      )
+      .toList();
+
+  static bool _metPrescription(
+    TrainingItem item,
+    List<Map<String, Object?>> sets,
+    double kg,
+  ) =>
+      sets.length == item.sets &&
+      sets.every(
+        (s) =>
+            s['set_kind'] == 'work' &&
+            s['weight_kg'] == kg &&
+            s['reps'] is int &&
+            (s['reps'] as int) >= item.reps &&
+            s['rpe'] == 'Fácil',
+      );
 }

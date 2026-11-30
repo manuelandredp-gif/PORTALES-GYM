@@ -8,6 +8,7 @@ class TrainingItem {
     required this.restSeconds,
     required this.instructions,
     this.weight = 0,
+    this.weightIncrementKg,
     this.zone = '',
     this.sourceId = '',
     this.equipment = '',
@@ -21,9 +22,12 @@ class TrainingItem {
   final String equipment, pattern, libraryId, notes;
   final int sets, reps, restSeconds;
   final double weight;
+  final double? weightIncrementKg;
   final List<String> primaryMuscles, secondaryMuscles;
   factory TrainingItem.fromJson(Map<String, dynamic> json) {
     final exercise = json['exercises'] as Map<String, dynamic>;
+    final metadata = exercise['training_metadata'];
+    final increment = metadata is Map ? metadata['weight_increment_kg'] : null;
     return TrainingItem(
       id: json['id'],
       exerciseId: json['exercise_id'],
@@ -32,6 +36,7 @@ class TrainingItem {
       sets: (json['sets'] as num?)?.toInt() ?? 2,
       reps: (json['reps'] as num?)?.toInt() ?? 10,
       restSeconds: (json['rest_seconds'] as num?)?.toInt() ?? 90,
+      weightIncrementKg: increment is num ? increment.toDouble() : null,
       weight: (json['target_weight_kg'] as num?)?.toDouble() ?? 0,
       zone: exercise['zone'] ?? '',
       sourceId: exercise['source_id'] ?? '',

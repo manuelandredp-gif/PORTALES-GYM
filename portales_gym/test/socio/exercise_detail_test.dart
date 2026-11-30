@@ -23,7 +23,7 @@ const _items = [
     exerciseId: 'a',
     name: 'Ejercicio A',
     sets: 3,
-    reps: 10,
+    reps: 12,
     restSeconds: 90,
     instructions: 'Movimiento controlado.',
   ),
@@ -212,6 +212,7 @@ void main() {
       await _saveSet(tester);
       expect(repository.workout!.id, id);
       expect(repository.workout!.sets.map((s) => s['set_number']), [1, 2]);
+      expect(repository.workout!.sets.map((s) => s['reps']), [12, 12]);
       expect(repository.workout!.sets.map((s) => s['rpe']), [
         'Al límite',
         'Fácil',
