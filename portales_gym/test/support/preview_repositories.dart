@@ -82,6 +82,12 @@ class PreviewTrainingRepository implements TrainingRepository {
   }
 
   @override
+  Future<Result<void>> discardWorkout(WorkoutLog value) async {
+    workout = null;
+    return const Exito(null);
+  }
+
+  @override
   Future<int> pendingCount() async => 0;
   @override
   Future<void> synchronize() async {}

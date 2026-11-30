@@ -144,6 +144,40 @@ class WorkoutLog {
     adjustmentReason: adjustmentReason,
     sets: [...sets, set],
   );
+  WorkoutLog _withSets(List<Map<String, Object?>> next) => WorkoutLog(
+    id: id,
+    dayId: dayId,
+    startedAt: startedAt,
+    finishedAt: finishedAt,
+    sessionEffort: sessionEffort,
+    notes: notes,
+    adjustmentReason: adjustmentReason,
+    sets: next,
+  );
+
+  /// Corrige una serie conservando su id, ejercicio, número y hora.
+  WorkoutLog replaceSet(String setId, Map<String, Object?> changes) =>
+      _withSets([
+        for (final s in sets) s['id'] == setId ? {...s, ...changes} : s,
+      ]);
+
+  /// Borra una serie y renumera las de su ejercicio (1, 2, 3…).
+  WorkoutLog removeSet(String setId) {
+    final counts = <Object?, int>{};
+    return _withSets([
+      for (final s in sets)
+        if (s['id'] != setId)
+          {
+            ...s,
+            'set_number': counts.update(
+              s['exercise_id'],
+              (n) => n + 1,
+              ifAbsent: () => 1,
+            ),
+          },
+    ]);
+  }
+
   WorkoutLog withReflection({
     String? sessionEffort,
     String? notes,

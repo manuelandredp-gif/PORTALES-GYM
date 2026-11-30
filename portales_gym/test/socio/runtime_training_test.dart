@@ -122,6 +122,96 @@ void main() {
       },
     );
   }
+  testWidgets('corrige, borra y abandona series de la sesión en curso', (
+    tester,
+  ) async {
+    tester.view.physicalSize = const Size(360, 1600);
+    tester.view.devicePixelRatio = 1;
+    addTearDown(tester.view.reset);
+    Map<String, Object?> set(String id, int number) => {
+      'id': id,
+      'exercise_id': 'exercise-preview',
+      'set_number': number,
+      'weight_kg': 10,
+      'reps': 10,
+      'rpe': 'Justo',
+      'set_kind': 'work',
+    };
+    final repo = _Repository()
+      ..workout = WorkoutLog(
+        id: 'open',
+        dayId: 'day-preview',
+        startedAt: DateTime.utc(2026),
+        sets: [set('a', 1), set('b', 2)],
+      );
+    await tester.pumpWidget(
+      ProviderScope(
+        overrides: [
+          identidadSesionProvider.overrideWith((_) => Stream.value('a')),
+          trainingRepositoryProvider.overrideWithValue(repo),
+          routineProvider.overrideWith((_) async => previewRoutine),
+          workoutSyncProvider.overrideWith((_) {}),
+        ],
+        child: MaterialApp(
+          theme: TemaSocio.oscuro,
+          home: const WorkoutScreen(dayId: 'day-preview'),
+        ),
+      ),
+    );
+    await tester.pumpAndSettle();
+    // El peso se precarga con la última serie, no con "0".
+    expect(find.text('Última vez: 10 kg × 10'), findsOneWidget);
+
+    Future<void> openMenu(int index) async {
+      await tester.scrollUntilVisible(
+        find.text('Comprobar sincronización'),
+        300,
+        scrollable: find.byType(Scrollable).first,
+      );
+      final menu = find.byTooltip('Opciones de la serie').at(index);
+      await tester.ensureVisible(menu);
+      await tester.tap(menu);
+      await tester.pumpAndSettle();
+    }
+
+    // La lista muestra la más reciente primero: índice 1 = serie 'a'.
+    await openMenu(1);
+    await tester.tap(find.text('Corregir'));
+    await tester.pumpAndSettle();
+    await tester.enterText(
+      find
+          .descendant(
+            of: find.byType(AlertDialog),
+            matching: find.byType(TextField),
+          )
+          .first,
+      '12,5',
+    );
+    await tester.tap(find.text('Guardar cambios'));
+    await tester.pumpAndSettle();
+    expect(repo.workout!.sets.first['weight_kg'], 12.5);
+
+    await openMenu(1);
+    await tester.tap(find.text('Borrar').last);
+    await tester.pumpAndSettle();
+    await tester.tap(find.widgetWithText(FilledButton, 'Borrar'));
+    await tester.pumpAndSettle();
+    expect(repo.workout!.sets.map((s) => (s['id'], s['set_number'])), [
+      ('b', 1),
+    ]);
+
+    await tester.ensureVisible(find.text('Abandonar sesión'));
+    await tester.tap(find.text('Abandonar sesión'));
+    await tester.pumpAndSettle();
+    expect(
+      find.textContaining('Se borrarán la serie registrada'),
+      findsOneWidget,
+    );
+    await tester.tap(find.widgetWithText(FilledButton, 'Abandonar'));
+    await tester.pumpAndSettle();
+    expect(repo.workout, isNull);
+  });
+
   testWidgets(
     'foreground queue retries never overlap and disposal prevents new jobs',
     (tester) async {

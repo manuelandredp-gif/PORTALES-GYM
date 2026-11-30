@@ -390,6 +390,32 @@ void main() {
     await tester.pumpWidget(const SizedBox.shrink());
   });
 
+  testWidgets('Actualizar mi plan pide confirmación antes de reemplazarlo', (
+    tester,
+  ) async {
+    final nutrition = _CountingNutrition();
+    await _mount(tester, '/nutricion', nutrition: nutrition);
+    final update = find.text('Actualizar mi plan');
+    // El botón queda bajo la barra inferior; se desplaza hasta lo que sigue.
+    await tester.scrollUntilVisible(
+      find.text('Explorar recetas'),
+      200,
+      scrollable: find.byType(Scrollable).first,
+    );
+    await tester.tap(update);
+    await tester.pumpAndSettle();
+    expect(find.text('¿Actualizar tu plan?'), findsOneWidget);
+    await tester.tap(find.text('Cancelar'));
+    await tester.pumpAndSettle();
+    expect(nutrition.generations, 0);
+    await tester.tap(update);
+    await tester.pumpAndSettle();
+    await tester.tap(find.widgetWithText(FilledButton, 'Actualizar'));
+    await tester.pumpAndSettle();
+    expect(nutrition.generations, 1);
+    await tester.pumpWidget(const SizedBox.shrink());
+  });
+
   testWidgets('el fallo de extras deja el plan y la receta navegables', (
     tester,
   ) async {
@@ -760,4 +786,13 @@ void main() {
     expect(scope.read(onboardingControllerProvider).value!.draft.step, 4);
     expect(tester.takeException(), isNull);
   });
+}
+
+class _CountingNutrition extends PreviewNutritionRepository {
+  int generations = 0;
+  @override
+  Future<Result<void>> generatePlan() async {
+    generations++;
+    return const Exito(null);
+  }
 }

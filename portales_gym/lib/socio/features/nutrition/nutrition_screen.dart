@@ -184,11 +184,20 @@ class _NutritionScreenState extends ConsumerState<NutritionScreen> {
                   FilledButton.icon(
                     onPressed: state.busy
                         ? null
-                        : () => unawaited(
-                            ref
+                        : () async {
+                            if (plan != null &&
+                                !await _confirm(
+                                  context,
+                                  title: '¿Actualizar tu plan?',
+                                  body: 'Prepararemos un plan nuevo con tus datos actuales. Reemplazará al plan vigente, incluidas las recetas que cambiaste.',
+                                  action: 'Actualizar',
+                                )) {
+                              return;
+                            }
+                            await ref
                                 .read(nutritionControllerProvider.notifier)
-                                .generate(),
-                          ),
+                                .generate();
+                          },
                     icon: const Icon(Icons.restaurant_menu),
                     label: Text(
                       state.busy
@@ -548,8 +557,17 @@ class MealDetailScreen extends ConsumerWidget {
                                   .toList(),
                               onSelect: value.busy
                                   ? null
-                                  : (recipe) => unawaited(
-                                      ref
+                                  : (recipe) async {
+                                      if (!await _confirm(
+                                        context,
+                                        title: '¿Cambiar a ${recipe.name}?',
+                                        body:
+                                            'Reemplazará a ${meal.recipe.name} en tu plan.',
+                                        action: 'Cambiar',
+                                      )) {
+                                        return;
+                                      }
+                                      await ref
                                           .read(
                                             nutritionControllerProvider
                                                 .notifier,
@@ -559,8 +577,8 @@ class MealDetailScreen extends ConsumerWidget {
                                             meal,
                                             recipe,
                                             selectedDate,
-                                          ),
-                                    ),
+                                          );
+                                    },
                             ),
                           ),
                     ],
@@ -576,6 +594,31 @@ class MealDetailScreen extends ConsumerWidget {
 /// Muestra las alternativas por partes: el servidor puede devolver cientos y
 /// construirlas todas a la vez congela la pantalla. Las recetas con
 /// suplemento, opcionales, van en su propio grupo para que no queden al final.
+Future<bool> _confirm(
+  BuildContext context, {
+  required String title,
+  required String body,
+  required String action,
+}) async =>
+    await showDialog<bool>(
+      context: context,
+      builder: (dialog) => AlertDialog(
+        title: Text(title),
+        content: Text(body),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.pop(dialog, false),
+            child: const Text('Cancelar'),
+          ),
+          FilledButton(
+            onPressed: () => Navigator.pop(dialog, true),
+            child: Text(action),
+          ),
+        ],
+      ),
+    ) ==
+    true;
+
 class _Substitutes extends StatefulWidget {
   const _Substitutes({required this.recipes, required this.onSelect});
   final List<Recipe> recipes;

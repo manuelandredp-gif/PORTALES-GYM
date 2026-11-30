@@ -46,6 +46,8 @@ class _Training implements TrainingRepository {
   @override
   Future<Result<void>> saveWorkout(WorkoutLog workout) async => Result.ok();
   @override
+  Future<Result<void>> discardWorkout(WorkoutLog workout) async => Result.ok();
+  @override
   Future<int> pendingCount() async => 0;
   @override
   Future<void> synchronize() async {}

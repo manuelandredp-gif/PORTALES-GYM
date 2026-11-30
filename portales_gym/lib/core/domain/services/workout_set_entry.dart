@@ -34,6 +34,23 @@ class WorkoutSetEntry {
     return Exito(WorkoutSetEntry._(weight, reps, effort));
   }
 
+  /// Corrige peso, repeticiones y esfuerzo de una serie de una sesión abierta.
+  Result<WorkoutLog> replace({
+    required WorkoutLog workout,
+    required String setId,
+  }) {
+    if (workout.finishedAt != null) {
+      return const Fallo(DatosInvalidos('Esta sesión ya terminó.'));
+    }
+    return Exito(
+      workout.replaceSet(setId, {
+        'weight_kg': weight,
+        'reps': reps,
+        'rpe': effort,
+      }),
+    );
+  }
+
   Result<WorkoutLog> append({
     required WorkoutLog workout,
     required String exerciseId,

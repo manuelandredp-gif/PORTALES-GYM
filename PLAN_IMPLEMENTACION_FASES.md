@@ -671,3 +671,12 @@ Hecho en esta auditoría: [x] entitlements de push y `remote-notification` en iO
 ### Rediseño UI/UX — Fase 6: Logros
 
 - [x] Pantalla de Logros renovada: bloque de nivel derivado de insignias reales, cuadrícula accesible de 3 columnas y hoja de detalle con condición y fecha cuando existe; se conserva `refresh_my_achievements` como única fuente de estado.
+
+### Auditoría 30/11/2026 — correcciones inmediatas (`docs/AUDITORIA_2026-11-30.md`)
+
+- [x] Nutrición segura (`20261130000100`): IMC bajo pide revisión; obesidad con peso ajustado; grasa ≥ 25 % de la energía; carbohidratos ≥ 130 g.
+- [x] Lesiones con "Sí/No" (`20261130000200`), contador "Paso X de Y" real y salida del cuestionario.
+- [x] Progresión: salto por equipo (mancuerna 2, barra/cable 2,5, máquina 5 kg), sube tras una sesión completa sin "Al límite", baja ~10 % tras dos sesiones con repeticiones faltantes; el peso se precarga con la última serie ("Última vez: X kg × Y").
+- [x] Corregir o borrar series y abandonar la sesión en curso (`20261130000300_workout_edits.sql`, `workout_edits_test.sql`): los récords se recalculan; una sesión terminada no cambia.
+- [x] Confirmación antes de "Actualizar mi plan" y antes de cambiar una receta.
+- [ ] (tú) Aplicar en Supabase `20261129000100…300` y `20261130000100…300`.

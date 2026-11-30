@@ -11,6 +11,8 @@ import '../../../design_system/design_system.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:uuid/uuid.dart';
 
+import '../../../core/errors/failure.dart';
+import '../../../core/errors/result.dart';
 import '../../../core/models/training.dart';
 import '../../../core/domain/services/progressive_overload_service.dart';
 import '../../../data/feature_providers.dart';
@@ -19,6 +21,7 @@ import 'training_providers.dart';
 import 'training_screens.dart';
 import 'training_tools.dart';
 import 'training_error_state.dart';
+import 'workout_set_edit_dialog.dart';
 import '../progress/progress_overview_providers.dart';
 
 class WorkoutScreen extends ConsumerWidget {
@@ -88,6 +91,27 @@ class _WorkoutScreenState extends ConsumerState<_WorkoutContent> {
   void initState() {
     super.initState();
     unawaited(_load());
+    // Precarga el último peso usado en vez de "0" cuando llega el historial.
+    ref.listenManual(workoutHistoryProvider, (_, next) {
+      final day = dayById(ref.read(routineProvider).value, widget.dayId);
+      if (next.hasValue && _weight.text == '0' && day != null) {
+        if (day.items.isNotEmpty) _prefillWeight(_selected(day));
+      }
+    }, fireImmediately: true);
+  }
+
+  ({double kg, int reps})? _lastSet(String exerciseId) =>
+      ProgressiveOverloadService.lastSet(
+        exerciseId,
+        _workout?.sets ?? const [],
+        ref.read(workoutHistoryProvider).value ?? const [],
+      );
+
+  static String _kg(double kg) => kg.toString().replaceAll(RegExp(r'\.0$'), '');
+
+  void _prefillWeight(String exerciseId) {
+    final last = _lastSet(exerciseId);
+    _weight.text = last == null ? '0' : _kg(last.kg);
   }
 
   @override
@@ -266,25 +290,19 @@ class _WorkoutScreenState extends ConsumerState<_WorkoutContent> {
           adjustmentReason: _adjustmentReason.text.trim(),
         )
         .finish(ref.read(clockProvider).now());
-    final comparableItems = day.items.where(
-      (item) => item.weightIncrementKg != null,
-    );
-    final history = comparableItems.isEmpty
-        ? const <Map<String, dynamic>>[]
-        : ref.read(workoutHistoryProvider).value ?? const [];
-    final recommendations = <String>[];
-    for (final item in comparableItems) {
-      final next = ProgressiveOverloadService.nextWeight(
-        item: item,
-        current: finished,
-        history: history,
-      );
-      if (next != null) {
-        recommendations.add(
-          '${item.name}: prueba ${next.toString().replaceAll(RegExp(r"\.0$"), "")} kg en la próxima sesión.',
-        );
-      }
-    }
+    final history = ref.read(workoutHistoryProvider).value ?? const [];
+    final recommendations = <String>[
+      for (final item in day.items)
+        if (ProgressiveOverloadService.next(
+              item: item,
+              current: finished,
+              history: history,
+            )
+            case final next?)
+          next.lower
+              ? '${item.name}: baja a ${_kg(next.kg)} kg en la próxima sesión; te faltaron repeticiones dos veces seguidas.'
+              : '${item.name}: prueba ${_kg(next.kg)} kg en la próxima sesión.',
+    ];
     await _save(finished, alreadyBusy: true);
     if (mounted && _workout?.finishedAt != null) {
       setState(() => _sessionRecommendations = recommendations);
@@ -296,7 +314,7 @@ class _WorkoutScreenState extends ConsumerState<_WorkoutContent> {
     setState(() {
       _sessionRecommendations = const [];
       _repsText = null;
-      _weight.text = '0';
+      _prefillWeight(_selected(day));
       _rpe = 'Justo';
       _isWarmup = false;
     });
@@ -307,6 +325,122 @@ class _WorkoutScreenState extends ConsumerState<_WorkoutContent> {
         startedAt: ref.read(clockProvider).now(),
       ),
     );
+  }
+
+  Future<bool> _confirm(String title, String body, String action) async =>
+      await showDialog<bool>(
+        context: context,
+        builder: (dialog) => AlertDialog(
+          title: Text(title),
+          content: Text(body),
+          actions: [
+            TextButton(
+              onPressed: () => Navigator.pop(dialog, false),
+              child: const Text('Cancelar'),
+            ),
+            FilledButton(
+              onPressed: () => Navigator.pop(dialog, true),
+              child: Text(action),
+            ),
+          ],
+        ),
+      ) ==
+      true;
+
+  /// Aplica [change] sobre la sesión guardada más reciente (otra pantalla pudo
+  /// agregarle series) y la guarda.
+  Future<void> _change(
+    Result<WorkoutLog> Function(WorkoutLog current) change,
+  ) async {
+    if (_busy || _loadFailed) return;
+    setState(() => _busy = true);
+    final loaded = await ref
+        .read(trainingRepositoryProvider)
+        .loadWorkout(widget.dayId);
+    if (!mounted) return;
+    final current = loaded.valorOnull;
+    final next = current == null ? null : change(current);
+    if (next == null || !next.esExito) {
+      setState(() {
+        _busy = false;
+        if (current != null) _workout = current;
+        _error =
+            next?.falloOnull?.mensaje ??
+            loaded.falloOnull?.mensaje ??
+            'No se pudo recuperar tu sesión.';
+      });
+      return;
+    }
+    await _save(next.valorOnull!, alreadyBusy: true);
+  }
+
+  Future<void> _editSet(Map<String, Object?> set) async {
+    final edit = await showDialog<WorkoutSetEdit>(
+      context: context,
+      builder: (_) => WorkoutSetEditDialog(set: set),
+    );
+    if (edit == null || !mounted) return;
+    final parsed = WorkoutSetEntry.parse(
+      weightText: edit.weight,
+      repsText: edit.reps,
+      effort: edit.effort,
+    );
+    if (!parsed.esExito) {
+      setState(() => _error = parsed.falloOnull!.mensaje);
+      return;
+    }
+    await _change(
+      (current) =>
+          parsed.valorOnull!.replace(workout: current, setId: '${set['id']}'),
+    );
+  }
+
+  Future<void> _deleteSet(Map<String, Object?> set) async {
+    if (!await _confirm(
+          '¿Borrar esta serie?',
+          'Se quitará de tu sesión.',
+          'Borrar',
+        ) ||
+        !mounted) {
+      return;
+    }
+    await _change(
+      (current) => current.finishedAt != null
+          ? const Fallo(DatosInvalidos('Esta sesión ya terminó.'))
+          : Exito(current.removeSet('${set['id']}')),
+    );
+  }
+
+  Future<void> _abandon() async {
+    final workout = _workout;
+    if (workout == null || _busy) return;
+    final count = workout.sets.length;
+    if (!await _confirm(
+          '¿Abandonar la sesión?',
+          count == 0
+              ? 'No se guardará esta sesión.'
+              : 'Se borrarán ${count == 1 ? 'la serie registrada' : 'las $count series registradas'}. No se puede deshacer.',
+          'Abandonar',
+        ) ||
+        !mounted) {
+      return;
+    }
+    setState(() => _busy = true);
+    final result = await ref
+        .read(trainingRepositoryProvider)
+        .discardWorkout(workout);
+    if (!mounted) return;
+    setState(() {
+      _busy = false;
+      _error = result.falloOnull?.mensaje;
+      if (result.esExito) {
+        _workout = null;
+        _restUntil = null;
+      }
+    });
+    if (!result.esExito) return;
+    ref.invalidate(workoutForDayProvider(workout.dayId));
+    await Navigator.of(context).maybePop();
   }
 
   @override
@@ -357,9 +491,8 @@ class _WorkoutScreenState extends ConsumerState<_WorkoutContent> {
               }
               final finished = _workout?.finishedAt != null;
 
-              if (day.items.any((item) => item.weightIncrementKg != null)) {
-                ref.watch(workoutHistoryProvider);
-              }
+              ref.watch(workoutHistoryProvider);
+              final last = _lastSet(_selected(day));
               final setCount = _workout?.sets.length ?? 0;
 
               return MobilePage(
@@ -511,7 +644,7 @@ class _WorkoutScreenState extends ConsumerState<_WorkoutContent> {
                                       if (value == _selected(day)) return;
                                       _exercise = value;
                                       _repsText = null;
-                                      _weight.text = '0';
+                                      if (value != null) _prefillWeight(value);
                                       _rpe = 'Justo';
                                       _isWarmup = false;
                                     }),
@@ -526,9 +659,12 @@ class _WorkoutScreenState extends ConsumerState<_WorkoutContent> {
                                         const TextInputType.numberWithOptions(
                                           decimal: true,
                                         ),
-                                    decoration: const InputDecoration(
+                                    decoration: InputDecoration(
                                       labelText: 'Peso (kg)',
-                                      prefixIcon: Icon(
+                                      helperText: last == null
+                                          ? null
+                                          : 'Última vez: ${_kg(last.kg)} kg × ${last.reps}',
+                                      prefixIcon: const Icon(
                                         Icons.monitor_weight_outlined,
                                       ),
                                     ),
@@ -619,6 +755,11 @@ class _WorkoutScreenState extends ConsumerState<_WorkoutContent> {
                                 icon: const Icon(Icons.check),
                                 label: const Text('Terminar sesión'),
                               ),
+                              TextButton.icon(
+                                onPressed: _busy ? null : _abandon,
+                                icon: const Icon(Icons.delete_outline),
+                                label: const Text('Abandonar sesión'),
+                              ),
                               const SizedBox(height: 8),
                               WorkoutEffortField(
                                 key: const ValueKey('workout-session-effort'),
@@ -688,6 +829,24 @@ class _WorkoutScreenState extends ConsumerState<_WorkoutContent> {
                           subtitle: Text(
                             '${s['set_kind'] == 'warmup' ? 'Aproximación · ' : ''}${s['weight_kg']} kg · ${s['reps']} rep · ${s['rpe'] ?? 'Esfuerzo no registrado'}',
                           ),
+                          trailing: finished
+                              ? null
+                              : PopupMenuButton<bool>(
+                                  tooltip: 'Opciones de la serie',
+                                  enabled: !_busy,
+                                  onSelected: (edit) =>
+                                      edit ? _editSet(s) : _deleteSet(s),
+                                  itemBuilder: (_) => const [
+                                    PopupMenuItem(
+                                      value: true,
+                                      child: Text('Corregir'),
+                                    ),
+                                    PopupMenuItem(
+                                      value: false,
+                                      child: Text('Borrar'),
+                                    ),
+                                  ],
+                                ),
                         ),
                       ),
                   ],

@@ -207,6 +207,23 @@ class SupabaseTrainingRepository implements TrainingRepository {
   }
 
   @override
+  Future<Result<void>> discardWorkout(WorkoutLog workout) async {
+    final uid = _uid;
+    if (uid.isEmpty) return const Fallo(SesionNecesaria());
+    try {
+      // Mismo id en la cola: reemplaza la foto pendiente de la sesión.
+      await database.discard(_scope(uid), workout.id, 'workout', {
+        'p_member': uid,
+        'p_session': {'id': workout.id, 'discarded': true},
+      }, cacheKey: 'workout:${workout.dayId}');
+      unawaited(synchronize());
+      return _uid == uid ? Result.ok() : const Fallo(SesionNecesaria());
+    } catch (_) {
+      return const Fallo(NoSePudoGuardar());
+    }
+  }
+
+  @override
   Future<int> pendingCount() async {
     final uid = _uid;
     if (uid.isEmpty) return 0;

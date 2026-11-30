@@ -69,6 +69,21 @@ class LocalDatabase extends GeneratedDatabase {
     }
   });
 
+  /// Encola [payload] y borra la copia local [cacheKey] en una sola transacción.
+  Future<void> discard(
+    String scope,
+    String id,
+    String kind,
+    Map<String, Object?> payload, {
+    required String cacheKey,
+  }) => transaction(() async {
+    await enqueue(scope, id, kind, payload);
+    await customStatement('DELETE FROM cache WHERE scope=? AND key=?', [
+      scope,
+      cacheKey,
+    ]);
+  });
+
   Future<List<PendingWrite>> pending(String scope) async {
     final rows = await customSelect(
       'SELECT id,kind,payload FROM outbox WHERE scope=? ORDER BY rowid',
