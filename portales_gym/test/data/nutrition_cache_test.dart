@@ -59,6 +59,42 @@ void main() {
     expect((await repo.loadPlan()).valorOnull?.targetKcal, 1500);
   });
 
+  test('la sustitución envía fecha, plan y receta visible al RPC', () async {
+    final requests = <http.Request>[];
+    final client = SupabaseClient(
+      'https://example.test',
+      'test-key',
+      authOptions: const AuthClientOptions(autoRefreshToken: false),
+      httpClient: MockClient((request) async {
+        requests.add(request);
+        return http.Response('', 204, request: request);
+      }),
+    );
+    addTearDown(client.dispose);
+    await session(client, 'member-a');
+    final db = LocalDatabase(NativeDatabase.memory());
+    addTearDown(db.close);
+    final repo = SupabaseNutritionRepository(client, db);
+    final result = await repo.substitute(
+      planId: 'plan-a',
+      mealId: '1:1',
+      currentRecipeId: 'old',
+      recipeId: 'new',
+      date: DateTime(2026, 11, 30),
+    );
+    final request = requests.single;
+    expect(request.url.pathSegments.last, 'substitute_current_plan_recipe');
+    expect(jsonDecode(request.body), {
+      'p_member': 'member-a',
+      'p_plan': 'plan-a',
+      'p_meal': '1:1',
+      'p_current_recipe': 'old',
+      'p_recipe': 'new',
+      'p_date': '2026-11-30',
+    });
+    expect(result.esExito, isTrue, reason: result.falloOnull?.mensaje);
+  });
+
   test(
     'catalog and detail recover offline, but reject authorization failure',
     () async {
