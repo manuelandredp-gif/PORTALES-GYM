@@ -56,17 +56,20 @@ class SupabaseNutritionRepository
       if (gymId != null && json['gym_id'] != gymId) {
         return const Fallo(SesionNecesaria());
       }
-      await database.write(_scopeFor(uid), 'nutrition', json);
-      return Exito(NutritionPlan.fromJson(json));
+      final plan = _readPlan(json);
+      await database.write(
+        _scopeFor(uid),
+        'nutrition',
+        plan == null ? {'empty': true} : json,
+      );
+      return Exito(plan);
     } on PostgrestException catch (error) {
       return Fallo(_failure(error));
     } catch (_) {
       final cached = await database.read(_scopeFor(uid), 'nutrition');
       if (_uid != uid) return const Fallo(SesionNecesaria());
       if (cached == null) return const Fallo(SinConexion());
-      return Exito(
-        cached['empty'] == true ? null : NutritionPlan.fromJson(cached),
-      );
+      return Exito(_readPlan(cached));
     }
   }
 
@@ -76,12 +79,26 @@ class SupabaseNutritionRepository
     if (uid.isEmpty) return null;
     try {
       final cached = await database.read(_scopeFor(uid), 'nutrition');
-      if (_uid != uid || cached == null || cached['empty'] == true) return null;
-      if (gymId != null && cached['gym_id'] != gymId) return null;
-      return NutritionPlan.fromJson(cached);
+      if (_uid != uid || cached == null) return null;
+      return _readPlan(cached);
     } catch (_) {
       return null;
     }
+  }
+
+  NutritionPlan? _readPlan(Map<String, dynamic> json) {
+    if (json['empty'] == true || (gymId != null && json['gym_id'] != gymId)) {
+      return null;
+    }
+    final calculation = json['calculation'];
+    if (calculation is Map && calculation['floor_applied'] == true) {
+      final expenditure = calculation['tdee'];
+      final target = json['kcal_target'];
+      if (expenditure is num && target is num && target >= expenditure) {
+        return null;
+      }
+    }
+    return NutritionPlan.fromJson(json);
   }
 
   @override

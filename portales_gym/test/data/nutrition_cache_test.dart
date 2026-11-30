@@ -25,6 +25,40 @@ Future<void> session(SupabaseClient client, String id) =>
       }),
     );
 void main() {
+  test('un plan antiguo incompatible tampoco se ofrece sin conexión', () async {
+    final client = SupabaseClient(
+      'https://example.test',
+      'test-key',
+      authOptions: const AuthClientOptions(autoRefreshToken: false),
+      httpClient: MockClient(
+        (_) async => throw http.ClientException('offline'),
+      ),
+    );
+    addTearDown(client.dispose);
+    await session(client, 'member-a');
+    final db = LocalDatabase(NativeDatabase.memory());
+    addTearDown(db.close);
+    final repo = SupabaseNutritionRepository(client, db, gymId: 'gym-a');
+    final fixture = {
+      'id': 'old',
+      'gym_id': 'gym-a',
+      'kcal_target': 1500,
+      'calculation': {'tdee': 1269.3, 'floor_applied': true},
+    };
+    await db.write('member-a:gym-a', 'nutrition', fixture);
+    expect(await repo.cachedPlan(), isNull);
+    final offline = await repo.loadPlan();
+    expect(offline.esExito, isTrue);
+    expect(offline.valorOnull, isNull);
+
+    await db.write('member-a:gym-a', 'nutrition', {
+      ...fixture,
+      'calculation': {'tdee': 1741.8, 'floor_applied': true},
+    });
+    expect((await repo.cachedPlan())?.targetKcal, 1500);
+    expect((await repo.loadPlan()).valorOnull?.targetKcal, 1500);
+  });
+
   test(
     'catalog and detail recover offline, but reject authorization failure',
     () async {
