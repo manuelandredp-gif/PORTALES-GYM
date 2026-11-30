@@ -216,3 +216,13 @@ test('server-only credentials never enter a mobile release config or report', ()
     rmSync(root, { recursive: true, force: true });
   }
 });
+
+
+test('el punto de entrada acepta la ruta relativa documentada', () => {
+  const cli = spawnSync(process.execPath, ['scripts/release_preflight.mjs', '--help'], {
+    cwd: repoRoot,
+    encoding: 'utf8',
+  });
+  assert.equal(cli.status, 0);
+  assert.match(cli.stdout, /Uso: node scripts\/release_preflight\.mjs/);
+});
