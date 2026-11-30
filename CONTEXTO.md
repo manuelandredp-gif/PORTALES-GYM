@@ -131,7 +131,7 @@ APP Portales Gym/                      ← repositorio Git (rama main)
 | `lib/socio/socio_app.dart` | Tema + pantalla de arranque **provisional**; "Entrar" lleva al login |
 | `lib/socio/features/auth/` | Login real: pantallas (login, recuperar/nueva clave), `auth_controller`; `member_sign_out` (libera el push y cierra sesión) |
 | `lib/socio/features/home/` | Inicio fotográfico negro/amarillo con ocho accesos reales, menú y avisos sin leer; respeta áreas seguras y letra al 200 % |
-| `lib/socio/member_shell.dart` | Menú inferior: Inicio · Logros · **+** · Entreno · Perfil. El **+** abre Registrar entrada, Mi constancia, Comidas y Mi progreso |
+| `lib/socio/member_shell.dart` | Menú inferior: Inicio · Logros · **+** · Entreno · Perfil. El **+** abre el centro Registrar para entrenamiento, peso, medidas, foto de progreso, comida y check-in; reutiliza formularios y repositorios existentes |
 | `lib/socio/features/achievements/` | 80 logros (dificultad 1..80). El servidor calcula y desbloquea con `refresh_my_achievements`; la app solo lee |
 | `lib/admin/admin_app.dart` | Raíz del panel + "gate" (conexión → sesión → rol decide qué mostrar) |
 | `lib/admin/admin_shell.dart` | Menú lateral + barra superior (rol y "salir"); navegación por estado |

@@ -495,6 +495,11 @@ Las fases completas siguen abiertas. Ver ENTREGA_INTEGRACION_LOCAL_2026_11_02.tx
 - [x] Meta persistida con controles de usuario/gimnasio y respuestas conservadas; cifras offline identificadas, errores recuperables y texto al 200 %.
 - [ ] Comprobar estas vistas e instalación en teléfono físico con datos reales del gimnasio.
 
+### Rediseño visual — Fase 9 Registrar (29/11/2026)
+
+- [x] El botón central **+** abre un centro Registrar accesible con entrenamiento, peso, medidas, foto de progreso y comida, más el check-in existente.
+- [x] Cada acción reutiliza el flujo real ya disponible; foto conserva la fecha del día y no se agregan tablas, migraciones ni dependencias.
+
 ### Fluidez y protección de sesiones — 10/11/2026
 - [x] Índice de búsqueda reutilizable por catálogo, conserva filtros y orden diverso; búsqueda de 200 ms con borrado inmediato, contador y limpieza de filtros.
 - [x] Descanso aislado: el tick no reconstruye fotos, vídeo, campos ni series. Anillo según duración real, pausa en rutas ocultas/segundo plano y recuperación por fecha límite.

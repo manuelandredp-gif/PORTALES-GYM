@@ -359,7 +359,7 @@ void main() {
     },
   );
   testWidgets(
-    'tarjeta de inicio abre rutinas y el menú rápido muestra comidas',
+    'tarjeta de inicio abre rutinas y el botón sumar muestra Registrar',
     (tester) async {
       final router = await _mount(tester, '/inicio');
       await tester.tap(find.text('Entrenamiento'));
@@ -372,7 +372,7 @@ void main() {
       expect(
         find.descendant(
           of: find.byType(BottomSheet),
-          matching: find.text('Comidas'),
+          matching: find.text('Registrar'),
         ),
         findsOneWidget,
       );
