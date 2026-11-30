@@ -60,6 +60,87 @@ void main() {
     expect(find.text('Hoy toca recuperar'), findsNothing);
   });
 
+  testWidgets('cada ejercicio asignado muestra una imagen contextual', (
+    tester,
+  ) async {
+    final day = TrainingDay(
+      id: 'visual-day',
+      name: 'Rutina visual',
+      index: 1,
+      items: const [
+        TrainingItem(
+          id: 'push',
+          exerciseId: 'push',
+          name: 'Press de banca con barra',
+          sets: 4,
+          reps: 10,
+          restSeconds: 90,
+          instructions: '',
+          zone: 'Pecho',
+        ),
+        TrainingItem(
+          id: 'pull',
+          exerciseId: 'pull',
+          name: 'Remo sentado con cable',
+          sets: 3,
+          reps: 12,
+          restSeconds: 90,
+          instructions: '',
+          zone: 'Espalda',
+        ),
+        TrainingItem(
+          id: 'legs',
+          exerciseId: 'legs',
+          name: 'Sentadilla goblet',
+          sets: 3,
+          reps: 12,
+          restSeconds: 90,
+          instructions: '',
+          zone: 'Piernas',
+        ),
+      ],
+    );
+    tester.view.physicalSize = const Size(390, 844);
+    tester.view.devicePixelRatio = 1;
+    addTearDown(tester.view.resetPhysicalSize);
+    addTearDown(tester.view.resetDevicePixelRatio);
+    await loadPreviewFonts();
+    await tester.pumpWidget(
+      MaterialApp(
+        theme: TemaSocio.oscuro,
+        home: Scaffold(
+          body: SingleChildScrollView(
+            child: RepaintBoundary(
+              key: const ValueKey('preview'),
+              child: TodayTrainingTab(
+                routine: TrainingRoutine(
+                  id: 'visual-routine',
+                  title: 'Rutina visual',
+                  source: 'coach',
+                  days: [day],
+                ),
+                preferences: null,
+                weekday: 1,
+              ),
+            ),
+          ),
+        ),
+      ),
+    );
+    await tester.pumpAndSettle();
+    await tester.runAsync(() async {
+      final context = tester.element(find.byType(TodayTrainingTab));
+      await Future.wait([
+        for (final image in tester.widgetList<Image>(find.byType(Image)))
+          precacheImage(image.image, context),
+      ]);
+    });
+    await tester.pumpAndSettle();
+    expect(find.byType(Image), findsNWidgets(4));
+    expect(tester.takeException(), isNull);
+    await captureLayoutPreview(tester, 'entrenamiento-ejercicios-visuales');
+  });
+
   testWidgets('plan del día muestra imagen, métricas y acción', (tester) async {
     final slot = training.first;
     tester.view.physicalSize = const Size(390, 844);

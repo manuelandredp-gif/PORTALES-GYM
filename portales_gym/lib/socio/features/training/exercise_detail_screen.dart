@@ -15,6 +15,7 @@ import '../../../design_system/design_system.dart';
 import '../machines/machine_animation.dart';
 import '../machines/machine_usage_guide.dart';
 import 'exercise_machine_linker.dart';
+import 'exercise_visuals.dart';
 import 'training_providers.dart';
 import 'training_screens.dart';
 import 'training_error_state.dart';
@@ -219,7 +220,8 @@ class _ExerciseDetailContentState
               }
 
               final link = ExerciseMachineLinker.link(item);
-              final hasPhoto = link != null && !link.provisional;
+              final visual = ExerciseVisualResolver.forItem(item);
+              final hasMachinePhoto = visual.isVerifiedMachinePhoto;
               final canRecord = !_loadFailed;
               final guide = link?.exerciseSlug != null
                   ? MachineUsageGuide.byExercise[link!.exerciseSlug]
@@ -245,37 +247,35 @@ class _ExerciseDetailContentState
               return CustomScrollView(
                 slivers: [
                   SliverAppBar(
-                    expandedHeight: hasPhoto ? 300 : 0,
+                    expandedHeight: 300,
                     pinned: true,
-                    flexibleSpace: hasPhoto
-                        ? FlexibleSpaceBar(
-                            background: Stack(
-                              fit: StackFit.expand,
-                              children: [
-                                Image.asset(
-                                  link.photoAsset,
-                                  fit: BoxFit.contain,
-                                  excludeFromSemantics: true,
-                                  cacheWidth: 720,
-                                ),
-                                DecoratedBox(
-                                  decoration: BoxDecoration(
-                                    gradient: LinearGradient(
-                                      begin: Alignment.topCenter,
-                                      end: Alignment.bottomCenter,
-                                      colors: [
-                                        Colors.black.withValues(alpha: .7),
-                                        Colors.transparent,
-                                        Colors.black.withValues(alpha: .82),
-                                      ],
-                                      stops: const [0, .4, 1],
-                                    ),
-                                  ),
-                                ),
-                              ],
+                    flexibleSpace: FlexibleSpaceBar(
+                      background: Stack(
+                        fit: StackFit.expand,
+                        children: [
+                          Image.asset(
+                            visual.asset,
+                            fit: BoxFit.cover,
+                            excludeFromSemantics: true,
+                            cacheWidth: 720,
+                          ),
+                          DecoratedBox(
+                            decoration: BoxDecoration(
+                              gradient: LinearGradient(
+                                begin: Alignment.topCenter,
+                                end: Alignment.bottomCenter,
+                                colors: [
+                                  Colors.black.withValues(alpha: .7),
+                                  Colors.transparent,
+                                  Colors.black.withValues(alpha: .82),
+                                ],
+                                stops: const [0, .4, 1],
+                              ),
                             ),
-                          )
-                        : null,
+                          ),
+                        ],
+                      ),
+                    ),
                     title: Text(
                       item.name,
                       style: const TextStyle(fontSize: 16),
@@ -608,7 +608,7 @@ class _ExerciseDetailContentState
                           for (final s in mySets.reversed) _SetRow(set: s),
                         ],
 
-                        if (hasPhoto) ...[
+                        if (hasMachinePhoto && link != null) ...[
                           const SizedBox(height: 16),
                           Text(
                             link.machineName,

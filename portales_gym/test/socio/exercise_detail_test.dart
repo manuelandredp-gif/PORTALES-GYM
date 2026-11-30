@@ -242,6 +242,11 @@ void main() {
     await tester.pumpAndSettle();
     expect(repository.workout!.id, isNot('semana-pasada'));
     expect(repository.workout!.finishedAt, isNull);
+    await tester.scrollUntilVisible(
+      find.text('Guardar serie'),
+      200,
+      scrollable: find.byType(Scrollable).first,
+    );
     expect(find.text('Guardar serie'), findsOneWidget);
     await tester.pumpWidget(const SizedBox.shrink());
   });

@@ -6,7 +6,7 @@ import '../../../core/models/onboarding_draft.dart';
 import '../../../core/models/training.dart';
 import '../../../core/models/training_week.dart';
 import '../../../design_system/design_system.dart';
-import 'exercise_machine_linker.dart';
+import 'exercise_visuals.dart';
 
 /// "Plan del día": la sesión que toca hoy según tu semana, o el descanso.
 class TodayTrainingTab extends StatelessWidget {
@@ -305,8 +305,7 @@ class ExerciseRow extends StatelessWidget {
     final theme = Theme.of(context);
     final colors = theme.colorScheme;
     final largeText = MediaQuery.textScalerOf(context).scale(16) > 24;
-    final link = ExerciseMachineLinker.link(item);
-    final photo = link != null && !link.provisional ? link.photoAsset : null;
+    final visual = ExerciseVisualResolver.forItem(item);
     return Semantics(
       button: true,
       label: '${item.name}. ${item.sets} series de ${item.reps} repeticiones',
@@ -330,13 +329,13 @@ class ExerciseRow extends StatelessWidget {
             child: largeText
                 ? _LargeExerciseRow(
                     item: item,
-                    photo: photo,
+                    visual: visual,
                     colors: colors,
                     theme: theme,
                   )
                 : _CompactExerciseRow(
                     item: item,
-                    photo: photo,
+                    visual: visual,
                     colors: colors,
                     theme: theme,
                   ),
@@ -350,19 +349,19 @@ class ExerciseRow extends StatelessWidget {
 class _CompactExerciseRow extends StatelessWidget {
   const _CompactExerciseRow({
     required this.item,
-    required this.photo,
+    required this.visual,
     required this.colors,
     required this.theme,
   });
   final TrainingItem item;
-  final String? photo;
+  final ExerciseVisual visual;
   final ColorScheme colors;
   final ThemeData theme;
 
   @override
   Widget build(BuildContext context) => Row(
     children: [
-      _ExerciseThumbnail(photo: photo, colors: colors),
+      _ExerciseThumbnail(visual: visual, colors: colors),
       const SizedBox(width: 12),
       Expanded(
         child: Column(
@@ -385,12 +384,12 @@ class _CompactExerciseRow extends StatelessWidget {
 class _LargeExerciseRow extends StatelessWidget {
   const _LargeExerciseRow({
     required this.item,
-    required this.photo,
+    required this.visual,
     required this.colors,
     required this.theme,
   });
   final TrainingItem item;
-  final String? photo;
+  final ExerciseVisual visual;
   final ColorScheme colors;
   final ThemeData theme;
 
@@ -401,7 +400,7 @@ class _LargeExerciseRow extends StatelessWidget {
       Row(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          _ExerciseThumbnail(photo: photo, colors: colors),
+          _ExerciseThumbnail(visual: visual, colors: colors),
           const SizedBox(width: 12),
           Expanded(child: Text(item.name, style: theme.textTheme.titleSmall)),
           Icon(Icons.chevron_right, color: colors.onSurfaceVariant),
@@ -417,8 +416,8 @@ class _LargeExerciseRow extends StatelessWidget {
 }
 
 class _ExerciseThumbnail extends StatelessWidget {
-  const _ExerciseThumbnail({required this.photo, required this.colors});
-  final String? photo;
+  const _ExerciseThumbnail({required this.visual, required this.colors});
+  final ExerciseVisual visual;
   final ColorScheme colors;
 
   @override
@@ -426,17 +425,16 @@ class _ExerciseThumbnail extends StatelessWidget {
     borderRadius: BorderRadius.circular(12),
     child: SizedBox.square(
       dimension: 56,
-      child: photo != null
-          ? Image.asset(
-              photo!,
-              fit: BoxFit.cover,
-              cacheWidth: 168,
-              excludeFromSemantics: true,
-            )
-          : ColoredBox(
-              color: colors.surfaceContainerHigh,
-              child: Icon(Icons.fitness_center, color: colors.primary),
-            ),
+      child: Image.asset(
+        visual.asset,
+        fit: BoxFit.cover,
+        cacheWidth: 168,
+        excludeFromSemantics: true,
+        errorBuilder: (_, _, _) => ColoredBox(
+          color: colors.surfaceContainerHigh,
+          child: Icon(Icons.fitness_center, color: colors.primary),
+        ),
+      ),
     ),
   );
 }

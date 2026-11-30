@@ -6,6 +6,7 @@ import '../../../core/models/training.dart';
 import 'training_providers.dart';
 import 'training_error_state.dart';
 import 'exercise_machine_linker.dart';
+import 'exercise_visuals.dart';
 import '../../../design_system/design_system.dart';
 
 export 'weekly_training_screen.dart' show RoutinesScreen;
@@ -121,9 +122,10 @@ class _EditorialExerciseCard extends StatelessWidget {
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
     final link = ExerciseMachineLinker.link(item);
+    final visual = ExerciseVisualResolver.forItem(item);
     final tokens = MobileStyle.of(context);
     final textScale = MediaQuery.textScalerOf(context).scale(16);
-    final showPhoto = link != null && !link.provisional && textScale <= 24;
+    final showPhoto = textScale <= 24;
 
     final muscles = <String>[
       ...item.primaryMuscles,
@@ -157,7 +159,7 @@ class _EditorialExerciseCard extends StatelessWidget {
                   fit: StackFit.expand,
                   children: [
                     Image.asset(
-                      link.photoAsset,
+                      visual.asset,
                       fit: BoxFit.contain,
                       excludeFromSemantics: true,
                       cacheWidth: 480,
@@ -194,7 +196,7 @@ class _EditorialExerciseCard extends StatelessWidget {
                         ),
                       ),
                     ),
-                    if (link.videoAsset != null)
+                    if (link?.videoAsset != null)
                       Positioned(
                         right: 14,
                         top: 10,

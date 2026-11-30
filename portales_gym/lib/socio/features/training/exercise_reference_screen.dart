@@ -4,6 +4,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../../shared/privacy/privacy_screen.dart';
 import '../machines/machine_animation.dart';
 import 'mvp_example_catalog.dart';
+import 'exercise_visuals.dart';
 
 class ExerciseReferenceScreen extends StatelessWidget {
   const ExerciseReferenceScreen({super.key, required this.exerciseId});
@@ -12,6 +13,14 @@ class ExerciseReferenceScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final exercise = MvpExampleCatalog.byId(exerciseId);
+    final visual = exercise == null
+        ? null
+        : ExerciseVisualResolver.forMetadata(
+            name: exercise.name,
+            zone: exercise.zone,
+            equipment: exercise.equipment,
+            libraryId: exercise.id,
+          );
     return Scaffold(
       appBar: AppBar(title: const Text('Guía del ejercicio')),
       body: exercise == null
@@ -26,6 +35,17 @@ class ExerciseReferenceScreen extends StatelessWidget {
                   ),
                   const SizedBox(height: 8),
                   Text('${exercise.zone} · ${exercise.equipment}'),
+                  const SizedBox(height: 12),
+                  ClipRRect(
+                    borderRadius: BorderRadius.circular(20),
+                    child: Image.asset(
+                      visual!.asset,
+                      height: 220,
+                      width: double.infinity,
+                      fit: BoxFit.cover,
+                      semanticLabel: visual.semanticLabel,
+                    ),
+                  ),
                   const SizedBox(height: 12),
                   if (exercise.id == 'machine-shoulder-press') ...[
                     ClipRRect(
