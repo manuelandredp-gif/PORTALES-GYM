@@ -1,7 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:portales_gym/core/models/achievement.dart';
 import 'package:portales_gym/design_system/design_system.dart';
 import 'package:portales_gym/socio/features/achievements/achievement_provider.dart';
 import 'package:portales_gym/socio/features/achievements/achievements_screen.dart';
