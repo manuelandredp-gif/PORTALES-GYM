@@ -662,3 +662,7 @@ Hecho en esta auditoría: [x] entitlements de push y `remote-notification` en iO
 - [x] Catálogo cargado en Supabase (1255 recetas, 55 con batido) y avisos del asesor corregidos (`20261128500000`: search_path en 7 funciones, 9 reglas sin recalcular por fila).
 - [x] Peso: fotos de recetas a 480 px (de 51,5 a 19,4 MB); APK arm64 de 92 a 60 MB, todo sin internet.
 - [x] Eliminaciones de cuenta a medias: `eliminar-cuenta` con `{action:'resume'}` (solo service_role) las termina; falta programarla en Supabase (ver `docs/PRODUCCION.md` §2.5).
+
+### Rediseño UI/UX — Fase 6: Logros
+
+- [x] Pantalla de Logros renovada: bloque de nivel derivado de insignias reales, cuadrícula accesible de 3 columnas y hoja de detalle con condición y fecha cuando existe; se conserva `refresh_my_achievements` como única fuente de estado.

@@ -4,6 +4,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../../core/errors/failure.dart';
 import '../../../core/models/achievement.dart';
 import '../../../design_system/design_system.dart';
+import '../../widgets/member_tabs.dart';
 import 'achievement_provider.dart';
 
 class AchievementsScreen extends ConsumerWidget {
@@ -13,7 +14,7 @@ class AchievementsScreen extends ConsumerWidget {
     backgroundColor: Colors.transparent,
     appBar: AppBar(
       backgroundColor: Colors.transparent,
-      title: const Text('Mis logros'),
+      title: const Text('Logros'),
       actions: const [AppBarBadge(icon: Icons.emoji_events)],
     ),
     body: ref
@@ -59,81 +60,61 @@ class AchievementsContent extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) => MobilePage(
     children: [
-      GymHero(
-        title: 'Cada paso cuenta.',
-        accent: 'cuenta.',
-        compact: true,
-        eyebrow: 'TUS LOGROS · ${data.totalUnlocked}/${data.totalAvailable}',
-        description: 'Desbloquea logros con tu esfuerzo. Cada visita, cada serie, cada récord suma.',
+      const MobileHeading(
+        title: 'Logros',
+        description: 'Tus metas también cuentan.',
       ),
-      AchievementSummaryCard(
-        data: data,
-        onTap: () => showCategorySummary(
-          context,
-          data,
-          (category) => ref
-              .read(achievementsProvider.notifier)
-              .filterByCategory(category),
-        ),
+      AchievementSummaryCard(data: data),
+      const SizedBox(height: 16),
+      Text('Insignias', style: Theme.of(context).textTheme.titleLarge),
+      const SizedBox(height: 8),
+      MemberTabs(
+        labels: const ['Todas', 'Entreno', 'Constancia', 'Más'],
+        selected: _tabFor(data.selectedCategory),
+        onSelected: (tab) => ref
+            .read(achievementsProvider.notifier)
+            .filterByCategory(_categoryFor(tab)),
       ),
       const SizedBox(height: 16),
-      AchievementCategoryFilter(
-        selected: data.selectedCategory,
-        onChanged: (category) =>
-            ref.read(achievementsProvider.notifier).filterByCategory(category),
-      ),
-      const SizedBox(height: 16),
-      ...data.filtered.map(
-        (progress) => Padding(
-          padding: const EdgeInsets.only(bottom: 10),
-          child: AchievementTile(progress: progress),
+      AchievementBadgeGrid(progress: data.filtered),
+      if (data.filtered.isEmpty)
+        const Padding(
+          padding: EdgeInsets.symmetric(vertical: 24),
+          child: Text('No hay insignias en esta categoría.'),
         ),
-      ),
       const SizedBox(height: 20),
     ],
   );
 }
 
 class AchievementSummaryCard extends StatelessWidget {
-  const AchievementSummaryCard({super.key, required this.data, this.onTap});
+  const AchievementSummaryCard({super.key, required this.data});
   final AchievementsState data;
-  final VoidCallback? onTap;
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
+    final level = _AchievementLevel.fromUnlocked(data.totalUnlocked);
     final radius = BorderRadius.circular(MobileStyle.of(context).featureRadius);
-    return Semantics(
-      button: onTap != null,
-      hint: onTap == null ? null : 'Ver progreso por categoría',
-      child: Material(
-        color: Colors.transparent,
+    return DecoratedBox(
+      decoration: BoxDecoration(
         borderRadius: radius,
-        clipBehavior: Clip.antiAlias,
-        child: InkWell(
-          onTap: onTap,
-          child: Ink(
-            decoration: BoxDecoration(
-              borderRadius: radius,
-              border: Border.all(
-                color: theme.colorScheme.primary.withValues(alpha: .65),
-              ),
-              gradient: LinearGradient(
-                begin: AlignmentDirectional.topStart,
-                end: AlignmentDirectional.bottomEnd,
-                colors: [
-                  theme.colorScheme.primary.withValues(alpha: .22),
-                  theme.colorScheme.surface.withValues(alpha: .97),
-                ],
-              ),
-            ),
-            child: _summary(context),
-          ),
+        border: Border.all(
+          color: theme.colorScheme.primary.withValues(alpha: .65),
+        ),
+        gradient: LinearGradient(
+          begin: AlignmentDirectional.topStart,
+          end: AlignmentDirectional.bottomEnd,
+          colors: [
+            theme.colorScheme.primary.withValues(alpha: .22),
+            theme.colorScheme.surface.withValues(alpha: .97),
+          ],
         ),
       ),
+      child: _summary(context, level),
     );
   }
 
-  Widget _summary(BuildContext context) {
+  Widget _summary(BuildContext context, _AchievementLevel level) {
     final theme = Theme.of(context);
     return Padding(
       padding: const EdgeInsets.all(24),
@@ -143,58 +124,197 @@ class AchievementSummaryCard extends StatelessWidget {
           Row(
             children: [
               Icon(
-                Icons.emoji_events,
-                size: 36,
+                Icons.emoji_events_rounded,
+                size: 44,
                 color: theme.colorScheme.primary,
               ),
               const SizedBox(width: 12),
               Expanded(
-                child: Text(
-                  'PROGRESO GENERAL',
-                  style: theme.textTheme.labelSmall?.copyWith(
-                    letterSpacing: 1.8,
-                    color: theme.colorScheme.primary,
-                  ),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(
+                      'NIVEL ${level.number}',
+                      style: theme.textTheme.labelSmall?.copyWith(
+                        letterSpacing: 1.8,
+                        color: theme.colorScheme.primary,
+                      ),
+                    ),
+                    Text(level.name, style: theme.textTheme.titleLarge),
+                  ],
                 ),
-              ),
-              if (onTap != null)
-                Icon(
-                  Icons.chevron_right,
-                  color: theme.colorScheme.onSurfaceVariant,
-                ),
-            ],
-          ),
-          const SizedBox(height: 12),
-          Wrap(
-            crossAxisAlignment: WrapCrossAlignment.center,
-            spacing: 14,
-            children: [
-              Text(
-                '${data.totalUnlocked}',
-                style: theme.textTheme.displayLarge?.copyWith(
-                  fontSize: 60,
-                  color: theme.colorScheme.primary,
-                ),
-              ),
-              Text(
-                data.totalUnlocked == 1
-                    ? 'logro desbloqueado'
-                    : 'logros desbloqueados',
-                style: theme.textTheme.titleMedium,
               ),
             ],
           ),
-          const SizedBox(height: 12),
-          AchievementBar(value: data.overallProgress, height: 10),
+          const SizedBox(height: 16),
+          Text(
+            '${level.xp} / ${level.nextXp} XP',
+            style: theme.textTheme.titleMedium,
+          ),
+          const SizedBox(height: 8),
+          AchievementBar(value: level.progress, height: 10),
           const SizedBox(height: 10),
           Text(
-            '${(data.overallProgress * 100).toStringAsFixed(0)} % completado',
+            '${data.totalUnlocked} de ${data.totalAvailable} insignias desbloqueadas',
             style: theme.textTheme.bodySmall,
           ),
         ],
       ),
     );
   }
+}
+
+class _AchievementLevel {
+  const _AchievementLevel(this.number, this.name, this.xp, this.nextXp);
+  final int number, xp, nextXp;
+  final String name;
+
+  double get progress => (xp % 500) / 500;
+
+  // El servidor no tiene nivel ni XP: solo se deriva para la presentación.
+  // Cada insignia desbloqueada vale 100 XP y cada 500 XP sube un nivel.
+  factory _AchievementLevel.fromUnlocked(int unlocked) {
+    final xp = unlocked * 100;
+    final number = xp ~/ 500 + 1;
+    final name = switch (number) {
+      1 => 'En camino',
+      2 => 'Constante',
+      3 => 'Comprometido',
+      4 => 'Imparable',
+      _ => 'Leyenda Portales',
+    };
+    return _AchievementLevel(number, name, xp, number * 500);
+  }
+}
+
+int _tabFor(AchievementCategory? category) => switch (category) {
+  null => 0,
+  AchievementCategory.entrenamiento || AchievementCategory.fuerza => 1,
+  AchievementCategory.asistencia || AchievementCategory.constancia => 2,
+  _ => 3,
+};
+
+AchievementCategory? _categoryFor(int tab) => switch (tab) {
+  0 => null,
+  1 => AchievementCategory.entrenamiento,
+  2 => AchievementCategory.constancia,
+  _ => AchievementCategory.nutricion,
+};
+
+class AchievementBadgeGrid extends StatelessWidget {
+  const AchievementBadgeGrid({super.key, required this.progress});
+  final List<AchievementProgress> progress;
+
+  @override
+  Widget build(BuildContext context) => LayoutBuilder(
+    builder: (context, constraints) {
+      final largeText = MediaQuery.textScalerOf(context).scale(14) > 20;
+      return GridView.builder(
+        shrinkWrap: true,
+        physics: const NeverScrollableScrollPhysics(),
+        gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
+          crossAxisCount: 3,
+          mainAxisSpacing: 10,
+          crossAxisSpacing: 10,
+          mainAxisExtent: largeText ? 190 : 158,
+        ),
+        itemCount: progress.length,
+        itemBuilder: (_, index) => AchievementBadge(progress: progress[index]),
+      );
+    },
+  );
+}
+
+class AchievementBadge extends StatelessWidget {
+  const AchievementBadge({super.key, required this.progress});
+  final AchievementProgress progress;
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    final achievement = progress.achievement;
+    final unlocked = progress.unlocked;
+    final inProgress = !unlocked && progress.safeCurrent > 0;
+    final status = unlocked
+        ? 'Desbloqueada'
+        : inProgress
+        ? 'En progreso, ${progress.progressLabel}'
+        : 'Bloqueada';
+    final icon = unlocked
+        ? achievementIcon(achievement.icon)
+        : inProgress
+        ? achievementIcon(achievement.icon)
+        : Icons.lock_outline_rounded;
+    final color = unlocked
+        ? theme.colorScheme.primary
+        : inProgress
+        ? theme.colorScheme.secondary
+        : theme.colorScheme.onSurfaceVariant;
+    return Semantics(
+      button: true,
+      label: '${achievement.title}. $status.',
+      hint: 'Ver detalle de la insignia',
+      child: Material(
+        color: theme.colorScheme.surface,
+        borderRadius: BorderRadius.circular(16),
+        child: InkWell(
+          borderRadius: BorderRadius.circular(16),
+          onTap: () => showAchievementDetail(context, progress),
+          child: Padding(
+            padding: const EdgeInsets.all(10),
+            child: Column(
+              mainAxisAlignment: MainAxisAlignment.center,
+              children: [
+                Icon(icon, color: color, size: 34),
+                const SizedBox(height: 7),
+                Text(
+                  achievement.title,
+                  maxLines: 2,
+                  overflow: TextOverflow.ellipsis,
+                  textAlign: TextAlign.center,
+                  style: theme.textTheme.labelMedium?.copyWith(
+                    fontWeight: FontWeight.w800,
+                  ),
+                ),
+                const SizedBox(height: 7),
+                if (unlocked)
+                  const _BadgeStatus(icon: Icons.check_circle, text: 'Lista')
+                else if (inProgress) ...[
+                  AchievementBar(value: progress.progress, height: 5),
+                  const SizedBox(height: 4),
+                  Text(
+                    progress.progressLabel,
+                    style: theme.textTheme.labelSmall,
+                  ),
+                ] else
+                  const _BadgeStatus(
+                    icon: Icons.lock_outline,
+                    text: 'Bloqueada',
+                  ),
+              ],
+            ),
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+class _BadgeStatus extends StatelessWidget {
+  const _BadgeStatus({required this.icon, required this.text});
+  final IconData icon;
+  final String text;
+  @override
+  Widget build(BuildContext context) => Row(
+    mainAxisSize: MainAxisSize.min,
+    children: [
+      Icon(icon, size: 14),
+      const SizedBox(width: 3),
+      Flexible(
+        child: Text(text, style: Theme.of(context).textTheme.labelSmall),
+      ),
+    ],
+  );
 }
 
 Future<void> showCategorySummary(
@@ -553,9 +673,33 @@ Future<void> showAchievementDetail(
               textAlign: TextAlign.center,
               style: theme.textTheme.bodyMedium,
             ),
+            const SizedBox(height: 16),
+            Align(
+              alignment: Alignment.centerLeft,
+              child: Text('Condición', style: theme.textTheme.labelLarge),
+            ),
+            const SizedBox(height: 4),
+            Align(
+              alignment: Alignment.centerLeft,
+              child: Text(
+                'Meta registrada: ${achievement.threshold} ${achievement.metric}.',
+                style: theme.textTheme.bodySmall,
+              ),
+            ),
             const SizedBox(height: 20),
             if (progress.unlocked)
-              const Center(child: AchievementUnlockedLabel())
+              Column(
+                children: [
+                  const Center(child: AchievementUnlockedLabel()),
+                  if (progress.unlockedAt case final date?) ...[
+                    const SizedBox(height: 8),
+                    Text(
+                      'Desbloqueada el ${MaterialLocalizations.of(context).formatMediumDate(date.toLocal())}',
+                      style: theme.textTheme.bodySmall,
+                    ),
+                  ],
+                ],
+              )
             else ...[
               AchievementBar(value: progress.progress, height: 8),
               const SizedBox(height: 8),
