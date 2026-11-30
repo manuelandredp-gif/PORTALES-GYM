@@ -229,9 +229,14 @@ class _WorkoutScreenState extends ConsumerState<_WorkoutContent> {
           adjustmentReason: _adjustmentReason.text.trim(),
         )
         .finish(ref.read(clockProvider).now());
-    final history = ref.read(workoutHistoryProvider).value ?? const [];
+    final comparableItems = day.items.where(
+      (item) => item.weightIncrementKg != null,
+    );
+    final history = comparableItems.isEmpty
+        ? const <Map<String, dynamic>>[]
+        : ref.read(workoutHistoryProvider).value ?? const [];
     final recommendations = <String>[];
-    for (final item in day.items) {
+    for (final item in comparableItems) {
       final next = ProgressiveOverloadService.nextWeight(
         item: item,
         current: finished,
