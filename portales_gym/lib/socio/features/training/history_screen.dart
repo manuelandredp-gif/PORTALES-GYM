@@ -7,6 +7,7 @@ import '../../../core/models/attendance_history.dart';
 import '../../../core/models/workout_summary.dart';
 import '../../../design_system/design_system.dart';
 import '../../widgets/member_feature_widgets.dart';
+import '../../widgets/member_tabs.dart';
 import '../attendance/attendance_controller.dart';
 import '../nutrition/nutrition_extras.dart';
 import '../progress/measurements_panel.dart';
@@ -30,7 +31,7 @@ class _HistoryScreenState extends ConsumerState<HistoryScreen> {
     final attendance = ref.watch(attendanceControllerProvider);
     final workouts = ref.watch(workoutSummaryProvider);
     final overview = _OverviewTab(
-      attendance: attendance.value,
+      attendance: attendance.value?.history,
       summary: workouts.value,
       onRetryStats: workouts.hasError || attendance.hasError
           ? () {
@@ -49,16 +50,16 @@ class _HistoryScreenState extends ConsumerState<HistoryScreen> {
       color: const Color(0xFF080F13),
       child: MobilePage(
         children: [
-          const MemberFeatureHero(
-            leading: 'Tu ',
-            accent: 'progreso',
-            description: 'Todo lo que has logrado, en un solo lugar.',
-            image: 'assets/images/home-routines.webp',
-          ),
-          const SizedBox(height: 14),
-          _ProgressTabs(
-            selected: _tab,
-            onSelected: (value) => setState(() => _tab = value),
+          const SizedBox(height: 8),
+          Text('Progreso', style: Theme.of(context).textTheme.headlineSmall),
+          const SizedBox(height: 12),
+          Semantics(
+            label: 'Secciones de progreso',
+            child: MemberTabs(
+              labels: const ['Resumen', 'Peso', 'Medidas', 'Fotos'],
+              selected: _tab,
+              onSelected: (value) => setState(() => _tab = value),
+            ),
           ),
           const SizedBox(height: 16),
           AnimatedSwitcher(
@@ -77,68 +78,6 @@ class _HistoryScreenState extends ConsumerState<HistoryScreen> {
       ),
     );
   }
-}
-
-class _ProgressTabs extends StatelessWidget {
-  const _ProgressTabs({required this.selected, required this.onSelected});
-  final int selected;
-  final ValueChanged<int> onSelected;
-
-  @override
-  Widget build(BuildContext context) => Semantics(
-    label: 'Secciones de progreso',
-    child: DecoratedBox(
-      decoration: BoxDecoration(
-        color: const Color(0xFF111F26),
-        borderRadius: BorderRadius.circular(16),
-        border: Border.all(color: const Color(0xFF344750)),
-      ),
-      child: Row(
-        children: [
-          for (final (index, label) in [
-            'Resumen',
-            'Peso',
-            'Medidas',
-            'Fotos',
-          ].indexed)
-            Expanded(
-              child: Semantics(
-                button: true,
-                selected: selected == index,
-                label: label,
-                child: InkWell(
-                  borderRadius: BorderRadius.circular(14),
-                  onTap: () => onSelected(index),
-                  child: AnimatedContainer(
-                    duration: const Duration(milliseconds: 180),
-                    margin: const EdgeInsets.all(3),
-                    padding: const EdgeInsets.symmetric(
-                      vertical: 8,
-                      horizontal: 4,
-                    ),
-                    decoration: BoxDecoration(
-                      color: selected == index ? memberGold : Colors.transparent,
-                      borderRadius: BorderRadius.circular(11),
-                    ),
-                    child: Text(
-                      label,
-                      textAlign: TextAlign.center,
-                      maxLines: 1,
-                      overflow: TextOverflow.ellipsis,
-                      style: TextStyle(
-                        fontSize: 12,
-                        fontWeight: FontWeight.w700,
-                        color: selected == index ? Colors.black : const Color(0xFFD1D9DD),
-                      ),
-                    ),
-                  ),
-                ),
-              ),
-            ),
-        ],
-      ),
-    ),
-  );
 }
 
 class _WeightTab extends StatelessWidget {
@@ -234,9 +173,10 @@ class _OverviewTab extends StatelessWidget {
           ),
         ],
       ),
-      attendance == null
-          ? const LinearProgressIndicator()
-          : AttendanceWeekStrip(history: attendance!),
+      if (attendance != null)
+        AttendanceWeekStrip(history: attendance!)
+      else if (onRetryStats == null)
+        const LinearProgressIndicator(),
       const SizedBox(height: 18),
       MemberShortcutPair(
         first: MemberShortcut(
