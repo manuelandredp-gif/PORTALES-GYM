@@ -5,6 +5,8 @@ import 'package:portales_gym/core/models/training_week.dart';
 import 'package:portales_gym/design_system/design_system.dart';
 import 'package:portales_gym/socio/features/training/training_today_tab.dart';
 
+import '../support/layout_previews.dart';
+
 TrainingDay _day(String id, String name) => TrainingDay(
   id: id,
   name: name,
@@ -56,6 +58,63 @@ void main() {
     expect(find.text('Comenzar entrenamiento'), findsOneWidget);
     expect(find.text('4 series · 10 reps'), findsOneWidget);
     expect(find.text('Hoy toca recuperar'), findsNothing);
+  });
+
+  testWidgets('plan del día muestra imagen, métricas y acción', (tester) async {
+    final slot = training.first;
+    tester.view.physicalSize = const Size(390, 844);
+    tester.view.devicePixelRatio = 1;
+    addTearDown(tester.view.resetPhysicalSize);
+    addTearDown(tester.view.resetDevicePixelRatio);
+    await loadPreviewFonts();
+    await tester.pumpWidget(
+      MaterialApp(
+        theme: TemaSocio.oscuro,
+        home: Scaffold(
+          body: RepaintBoundary(
+            key: const ValueKey('preview'),
+            child: TodayWorkoutCard(day: slot.day!, focus: slot.focus),
+          ),
+        ),
+      ),
+    );
+    await tester.pumpAndSettle();
+    expect(find.text('Hoy: ${slot.day!.name}'), findsOneWidget);
+    expect(find.text('1 ejercicios'), findsOneWidget);
+    expect(find.text('Comenzar entrenamiento'), findsOneWidget);
+    expect(tester.takeException(), isNull);
+    await captureLayoutPreview(tester, 'entrenamiento-plan-normal');
+  });
+
+  testWidgets('plan del día mantiene el CTA y la información a texto 200 %', (
+    tester,
+  ) async {
+    final slot = training.first;
+    tester.view.physicalSize = const Size(390, 844);
+    tester.view.devicePixelRatio = 1;
+    addTearDown(tester.view.resetPhysicalSize);
+    addTearDown(tester.view.resetDevicePixelRatio);
+    await loadPreviewFonts();
+    await tester.pumpWidget(
+      MaterialApp(
+        theme: TemaSocio.oscuro,
+        home: MediaQuery(
+          data: const MediaQueryData(textScaler: TextScaler.linear(2)),
+          child: Scaffold(
+            body: SingleChildScrollView(
+              child: RepaintBoundary(
+                key: const ValueKey('preview'),
+                child: TodayWorkoutCard(day: slot.day!, focus: slot.focus),
+              ),
+            ),
+          ),
+        ),
+      ),
+    );
+    expect(find.text('Hoy: ${slot.day!.name}'), findsOneWidget);
+    expect(find.text('Comenzar entrenamiento'), findsOneWidget);
+    expect(tester.takeException(), isNull);
+    await captureLayoutPreview(tester, 'entrenamiento-plan-del-dia');
   });
 
   testWidgets(

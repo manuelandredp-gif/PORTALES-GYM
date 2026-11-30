@@ -93,38 +93,108 @@ class TodayWorkoutCard extends StatelessWidget {
     final theme = Theme.of(context);
     final colors = theme.colorScheme;
     final minutes = estimatedSessionMinutes(day);
+    final largeText = MediaQuery.textScalerOf(context).scale(16) > 24;
     final photo = focus == TrainingFocus.legs
         ? GymImages.workoutLower
         : GymImages.workoutUpper;
-    return Material(
-      color: colors.surface,
-      shape: RoundedRectangleBorder(
-        borderRadius: BorderRadius.circular(MobileStyle.of(context).cardRadius),
-        side: BorderSide(color: colors.outlineVariant),
+    return Semantics(
+      container: true,
+      label: '$heading: ${day.name}',
+      child: Material(
+        color: colors.surface,
+        shape: RoundedRectangleBorder(
+          borderRadius: BorderRadius.circular(
+            MobileStyle.of(context).cardRadius,
+          ),
+          side: BorderSide(color: colors.outlineVariant),
+        ),
+        clipBehavior: Clip.antiAlias,
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            _WorkoutHero(
+              heading: heading,
+              name: day.name,
+              focus: focus,
+              photo: photo,
+              largeText: largeText,
+            ),
+            Padding(
+              padding: const EdgeInsets.all(16),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.stretch,
+                children: [
+                  _WorkoutFacts(
+                    exerciseCount: day.items.length,
+                    minutes: minutes,
+                  ),
+                  const SizedBox(height: 16),
+                  Semantics(
+                    button: true,
+                    label: 'Comenzar entrenamiento ${day.name}',
+                    child: FilledButton(
+                      onPressed: () =>
+                          context.push('/rutinas/sesion/${day.id}'),
+                      child: const Row(
+                        mainAxisAlignment: MainAxisAlignment.center,
+                        children: [
+                          Icon(Icons.play_arrow_rounded),
+                          SizedBox(width: 8),
+                          Expanded(
+                            child: Text(
+                              'Comenzar entrenamiento',
+                              textAlign: TextAlign.center,
+                            ),
+                          ),
+                        ],
+                      ),
+                    ),
+                  ),
+                ],
+              ),
+            ),
+          ],
+        ),
       ),
-      clipBehavior: Clip.antiAlias,
+    );
+  }
+}
+
+class _WorkoutHero extends StatelessWidget {
+  const _WorkoutHero({
+    required this.heading,
+    required this.name,
+    required this.focus,
+    required this.photo,
+    required this.largeText,
+  });
+  final String heading, name, photo;
+  final TrainingFocus focus;
+  final bool largeText;
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    final title = '$heading: $name';
+    final description = trainingFocusDescription(focus);
+    final content = Padding(
+      padding: const EdgeInsets.all(18),
       child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        mainAxisAlignment: MainAxisAlignment.end,
+        children: [
+          Text(title, style: theme.textTheme.headlineSmall),
+          const SizedBox(height: 4),
+          Text(description, style: theme.textTheme.bodyMedium),
+        ],
+      ),
+    );
+    if (largeText) {
+      return Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
-          Padding(
-            padding: const EdgeInsets.fromLTRB(16, 16, 16, 12),
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Text(
-                  '$heading: ${day.name}',
-                  style: theme.textTheme.headlineSmall,
-                ),
-                const SizedBox(height: 4),
-                Text(
-                  trainingFocusDescription(focus),
-                  style: theme.textTheme.bodySmall,
-                ),
-              ],
-            ),
-          ),
           SizedBox(
-            height: 160,
+            height: 156,
             child: Image.asset(
               photo,
               fit: BoxFit.cover,
@@ -133,43 +203,81 @@ class TodayWorkoutCard extends StatelessWidget {
               errorBuilder: (_, _, _) => const SizedBox.shrink(),
             ),
           ),
-          Padding(
-            padding: const EdgeInsets.all(16),
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.stretch,
-              children: [
-                FilledButton.icon(
-                  onPressed: () => context.push('/rutinas/sesion/${day.id}'),
-                  icon: const Icon(Icons.play_arrow_rounded),
-                  label: const Text('Comenzar entrenamiento'),
-                ),
-                const SizedBox(height: 12),
-                Wrap(
-                  alignment: WrapAlignment.spaceAround,
-                  spacing: 16,
-                  runSpacing: 6,
-                  children: [
-                    _Fact(
-                      icon: Icons.fitness_center,
-                      text: '${day.items.length} ejercicios',
-                    ),
-                    if (minutes != null)
-                      _Fact(icon: Icons.schedule, text: '≈ $minutes min'),
-                  ],
-                ),
-              ],
+          content,
+        ],
+      );
+    }
+    return SizedBox(
+      height: 220,
+      child: Stack(
+        fit: StackFit.expand,
+        children: [
+          Image.asset(
+            photo,
+            fit: BoxFit.cover,
+            cacheWidth: 900,
+            excludeFromSemantics: true,
+            errorBuilder: (_, _, _) => const SizedBox.shrink(),
+          ),
+          DecoratedBox(
+            decoration: BoxDecoration(
+              gradient: LinearGradient(
+                begin: Alignment.topCenter,
+                end: Alignment.bottomCenter,
+                colors: [
+                  Colors.black.withValues(alpha: .12),
+                  Colors.black.withValues(alpha: .86),
+                ],
+              ),
             ),
           ),
+          content,
         ],
       ),
     );
   }
 }
 
+class _WorkoutFacts extends StatelessWidget {
+  const _WorkoutFacts({required this.exerciseCount, required this.minutes});
+  final int exerciseCount;
+  final int? minutes;
+
+  @override
+  Widget build(BuildContext context) {
+    final facts = [
+      _Fact(icon: Icons.fitness_center, text: '$exerciseCount ejercicios'),
+      if (minutes != null) _Fact(icon: Icons.schedule, text: '≈ $minutes min'),
+    ];
+    final largeText = MediaQuery.textScalerOf(context).scale(16) > 24;
+    if (!largeText) {
+      return Wrap(spacing: 20, runSpacing: 10, children: facts);
+    }
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        for (var i = 0; i < facts.length; i++) ...[
+          _Fact(
+            icon: i == 0 ? Icons.fitness_center : Icons.schedule,
+            text: i == 0 ? '$exerciseCount ejercicios' : '≈ $minutes min',
+            expandText: true,
+          ),
+          if (i < facts.length - 1) const SizedBox(height: 8),
+        ],
+      ],
+    );
+  }
+}
+
 class _Fact extends StatelessWidget {
-  const _Fact({required this.icon, required this.text});
+  const _Fact({
+    required this.icon,
+    required this.text,
+    this.expandText = false,
+  });
   final IconData icon;
   final String text;
+  final bool expandText;
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
@@ -178,7 +286,10 @@ class _Fact extends StatelessWidget {
       children: [
         Icon(icon, size: 18, color: theme.colorScheme.onSurfaceVariant),
         const SizedBox(width: 6),
-        Text(text, style: theme.textTheme.bodyMedium),
+        if (expandText)
+          Expanded(child: Text(text, style: theme.textTheme.bodyMedium))
+        else
+          Text(text, style: theme.textTheme.bodyMedium),
       ],
     );
   }
@@ -193,6 +304,7 @@ class ExerciseRow extends StatelessWidget {
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
     final colors = theme.colorScheme;
+    final largeText = MediaQuery.textScalerOf(context).scale(16) > 24;
     final link = ExerciseMachineLinker.link(item);
     final photo = link != null && !link.provisional ? link.photoAsset : null;
     return Semantics(
@@ -215,50 +327,118 @@ class ExerciseRow extends StatelessWidget {
           ),
           child: Padding(
             padding: const EdgeInsets.all(10),
-            child: Row(
-              children: [
-                ClipRRect(
-                  borderRadius: BorderRadius.circular(12),
-                  child: SizedBox.square(
-                    dimension: 56,
-                    child: photo != null
-                        ? Image.asset(
-                            photo,
-                            fit: BoxFit.cover,
-                            cacheWidth: 168,
-                            excludeFromSemantics: true,
-                          )
-                        : ColoredBox(
-                            color: colors.surfaceContainerHigh,
-                            child: Icon(
-                              Icons.fitness_center,
-                              color: colors.primary,
-                            ),
-                          ),
+            child: largeText
+                ? _LargeExerciseRow(
+                    item: item,
+                    photo: photo,
+                    colors: colors,
+                    theme: theme,
+                  )
+                : _CompactExerciseRow(
+                    item: item,
+                    photo: photo,
+                    colors: colors,
+                    theme: theme,
                   ),
-                ),
-                const SizedBox(width: 12),
-                Expanded(
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      Text(item.name, style: theme.textTheme.titleSmall),
-                      const SizedBox(height: 2),
-                      Text(
-                        '${item.sets} series · ${item.reps} reps',
-                        style: theme.textTheme.bodySmall,
-                      ),
-                    ],
-                  ),
-                ),
-                Icon(Icons.chevron_right, color: colors.onSurfaceVariant),
-              ],
-            ),
           ),
         ),
       ),
     );
   }
+}
+
+class _CompactExerciseRow extends StatelessWidget {
+  const _CompactExerciseRow({
+    required this.item,
+    required this.photo,
+    required this.colors,
+    required this.theme,
+  });
+  final TrainingItem item;
+  final String? photo;
+  final ColorScheme colors;
+  final ThemeData theme;
+
+  @override
+  Widget build(BuildContext context) => Row(
+    children: [
+      _ExerciseThumbnail(photo: photo, colors: colors),
+      const SizedBox(width: 12),
+      Expanded(
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Text(item.name, style: theme.textTheme.titleSmall),
+            const SizedBox(height: 2),
+            Text(
+              '${item.sets} series · ${item.reps} reps',
+              style: theme.textTheme.bodySmall,
+            ),
+          ],
+        ),
+      ),
+      Icon(Icons.chevron_right, color: colors.onSurfaceVariant),
+    ],
+  );
+}
+
+class _LargeExerciseRow extends StatelessWidget {
+  const _LargeExerciseRow({
+    required this.item,
+    required this.photo,
+    required this.colors,
+    required this.theme,
+  });
+  final TrainingItem item;
+  final String? photo;
+  final ColorScheme colors;
+  final ThemeData theme;
+
+  @override
+  Widget build(BuildContext context) => Column(
+    crossAxisAlignment: CrossAxisAlignment.start,
+    children: [
+      Row(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          _ExerciseThumbnail(photo: photo, colors: colors),
+          const SizedBox(width: 12),
+          Expanded(child: Text(item.name, style: theme.textTheme.titleSmall)),
+          Icon(Icons.chevron_right, color: colors.onSurfaceVariant),
+        ],
+      ),
+      const SizedBox(height: 8),
+      Text(
+        '${item.sets} series · ${item.reps} reps',
+        style: theme.textTheme.bodySmall,
+      ),
+    ],
+  );
+}
+
+class _ExerciseThumbnail extends StatelessWidget {
+  const _ExerciseThumbnail({required this.photo, required this.colors});
+  final String? photo;
+  final ColorScheme colors;
+
+  @override
+  Widget build(BuildContext context) => ClipRRect(
+    borderRadius: BorderRadius.circular(12),
+    child: SizedBox.square(
+      dimension: 56,
+      child: photo != null
+          ? Image.asset(
+              photo!,
+              fit: BoxFit.cover,
+              cacheWidth: 168,
+              excludeFromSemantics: true,
+            )
+          : ColoredBox(
+              color: colors.surfaceContainerHigh,
+              child: Icon(Icons.fitness_center, color: colors.primary),
+            ),
+    ),
+  );
 }
 
 class _RestToday extends StatelessWidget {
