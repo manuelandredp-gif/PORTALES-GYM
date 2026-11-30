@@ -16,6 +16,8 @@ import '../../../core/errors/failure.dart';
 
 import 'dart:async';
 
+import '../../widgets/member_tabs.dart';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
@@ -117,30 +119,10 @@ class _NutritionScreenState extends ConsumerState<NutritionScreen> {
                   Row(
                     children: [
                       Expanded(
-                        child: Column(
-                          crossAxisAlignment: CrossAxisAlignment.start,
-                          children: [
-                            Text(
-                              ref.watch(memberContextProvider).value?.gymName ??
-                                  'Portales Gym',
-                              style: Theme.of(context).textTheme.labelSmall,
-                            ),
-                            Text(
-                              'Tu alimentación',
-                              style: Theme.of(context).textTheme.titleLarge,
-                            ),
-                          ],
+                        child: Text(
+                          'Alimentación',
+                          style: Theme.of(context).textTheme.headlineSmall,
                         ),
-                      ),
-                      Icon(
-                        Icons.auto_awesome,
-                        color: Theme.of(context).colorScheme.primary,
-                        size: 20,
-                      ),
-                      IconButton(
-                        onPressed: _chooseDate,
-                        tooltip: 'Elegir día del plan',
-                        icon: const Icon(Icons.calendar_month_outlined),
                       ),
                       IconButton(
                         onPressed: () => context.push('/despensa'),
@@ -149,10 +131,16 @@ class _NutritionScreenState extends ConsumerState<NutritionScreen> {
                       ),
                     ],
                   ),
-                  Text(
-                    '${state.plan?.week.isNotEmpty == true ? 'Plan semanal' : 'Vista del plan vigente'} · ${selectedDate.day}/${selectedDate.month}/${selectedDate.year}',
-                    style: Theme.of(context).textTheme.bodySmall,
+                  const SizedBox(height: 8),
+                  MemberTabs(
+                    labels: const ['Plan de comidas', 'Recetas'],
+                    selected: 0,
+                    onSelected: (i) {
+                      if (i == 1) context.push('/recetas');
+                    },
                   ),
+                  const SizedBox(height: 14),
+                  _DateButton(date: selectedDate, onTap: _chooseDate),
                   const SizedBox(height: 12),
                   _PlanWeek(
                     selected: selectedDate,
@@ -196,14 +184,12 @@ class _NutritionScreenState extends ConsumerState<NutritionScreen> {
                     for (final meal in plan.meals)
                       Column(
                         children: [
-                          RecipePhotoCard(
-                            recipe: meal.recipe,
-                            detail:
-                                '${meal.kcal.round()} kcal · ${meal.recipe.minutes} min · Ver receta',
-                            caption:
+                          _MealRow(
+                            meal: meal,
+                            label:
                                 day?['training'] == true && meal.type == 'snack'
-                                ? 'Recuperación después de entrenar · ${day?['slot']}'
-                                : '${_mealName(meal.type)} · Foto ilustrativa',
+                                ? 'Recuperación · ${day?['slot']}'
+                                : _mealName(meal.type),
                             onTap: () => context.push(
                               '/nutricion/comida/${meal.id}?date=${nutritionDateKey(selectedDate)}',
                             ),
@@ -359,6 +345,140 @@ class _PlanWeek extends StatelessWidget {
             },
           );
         },
+      ),
+    );
+  }
+}
+
+/// Botón con el día elegido; abre el calendario.
+class _DateButton extends StatelessWidget {
+  const _DateButton({required this.date, required this.onTap});
+  final DateTime date;
+  final VoidCallback onTap;
+  @override
+  Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    const months = [
+      'Ene',
+      'Feb',
+      'Mar',
+      'Abr',
+      'May',
+      'Jun',
+      'Jul',
+      'Ago',
+      'Sep',
+      'Oct',
+      'Nov',
+      'Dic',
+    ];
+    return Semantics(
+      button: true,
+      label: 'Elegir día del plan',
+      child: Material(
+        color: theme.colorScheme.surface,
+        shape: RoundedRectangleBorder(
+          borderRadius: BorderRadius.circular(16),
+          side: BorderSide(color: theme.colorScheme.outlineVariant),
+        ),
+        child: InkWell(
+          borderRadius: BorderRadius.circular(16),
+          onTap: onTap,
+          child: ConstrainedBox(
+            constraints: const BoxConstraints(minHeight: 48),
+            child: Padding(
+              padding: const EdgeInsets.symmetric(horizontal: 14),
+              child: Row(
+                children: [
+                  Icon(
+                    Icons.calendar_month_outlined,
+                    size: 20,
+                    color: theme.colorScheme.primary,
+                  ),
+                  const SizedBox(width: 10),
+                  Expanded(
+                    child: Text(
+                      'Plan del ${date.day} de ${months[date.month - 1]}',
+                      style: theme.textTheme.bodyMedium,
+                    ),
+                  ),
+                  const Icon(Icons.chevron_right),
+                ],
+              ),
+            ),
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+/// Comida del plan en fila compacta: foto, tipo, nombre, kcal y minutos.
+class _MealRow extends StatelessWidget {
+  const _MealRow({
+    required this.meal,
+    required this.label,
+    required this.onTap,
+  });
+  final PlannedMeal meal;
+  final String label;
+  final VoidCallback onTap;
+  @override
+  Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    return Material(
+      color: theme.colorScheme.surface,
+      clipBehavior: Clip.antiAlias,
+      shape: RoundedRectangleBorder(
+        borderRadius: BorderRadius.circular(20),
+        side: BorderSide(color: theme.colorScheme.outlineVariant),
+      ),
+      child: InkWell(
+        onTap: onTap,
+        child: IntrinsicHeight(
+          child: Row(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              SizedBox(
+                width: 112,
+                child: RecipePhoto(recipe: meal.recipe, height: 112),
+              ),
+              Expanded(
+                child: Padding(
+                  padding: const EdgeInsets.all(14),
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    mainAxisAlignment: MainAxisAlignment.center,
+                    children: [
+                      Text(
+                        label,
+                        style: theme.textTheme.labelLarge?.copyWith(
+                          color: theme.colorScheme.primary,
+                          fontWeight: FontWeight.w800,
+                        ),
+                      ),
+                      const SizedBox(height: 4),
+                      Text(
+                        meal.recipe.name,
+                        maxLines: 3,
+                        style: theme.textTheme.bodyMedium,
+                      ),
+                      const SizedBox(height: 6),
+                      Text(
+                        '${meal.kcal.round()} kcal · ${meal.recipe.minutes} min',
+                        style: theme.textTheme.bodySmall,
+                      ),
+                    ],
+                  ),
+                ),
+              ),
+              const Padding(
+                padding: EdgeInsets.only(right: 8),
+                child: Icon(Icons.chevron_right),
+              ),
+            ],
+          ),
+        ),
       ),
     );
   }
@@ -521,10 +641,12 @@ class _MacroBar extends StatelessWidget {
         ),
         const SizedBox(height: 6),
         LinearProgressIndicator(
+          minHeight: 6,
+          borderRadius: BorderRadius.circular(3),
           color: label == 'Proteína'
-              ? MobileStyle.of(context).proteinColor
+              ? const Color(0xFF16C784)
               : label == 'Grasas'
-              ? MobileStyle.of(context).fatColor
+              ? const Color(0xFFFF9F43)
               : Theme.of(context).colorScheme.primary,
           value: target > 0 ? (value / target).clamp(0, 1) : 0,
           backgroundColor: Theme.of(context).colorScheme.outlineVariant,

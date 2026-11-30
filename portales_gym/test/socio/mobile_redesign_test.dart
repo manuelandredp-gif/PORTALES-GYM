@@ -304,12 +304,12 @@ void main() {
     tester,
   ) async {
     await _mount(tester, '/nutricion');
-    expect(find.text('Vista del plan vigente · 13/10/2026'), findsOneWidget);
+    expect(find.text('Plan del 13 de Oct'), findsOneWidget);
     await tester.tap(find.widgetWithText(FilledButton, '14'));
     await tester.pumpAndSettle();
-    expect(find.text('Vista del plan vigente · 14/10/2026'), findsOneWidget);
+    expect(find.text('Plan del 14 de Oct'), findsOneWidget);
     expect(find.text('520'), findsOneWidget);
-    final meal = find.text('Pollo con arroz y verduras');
+    final meal = find.text('Pollo con arroz y verduras', skipOffstage: false);
     await tester.ensureVisible(meal);
     await tester.pumpAndSettle();
     await tester.tap(meal);

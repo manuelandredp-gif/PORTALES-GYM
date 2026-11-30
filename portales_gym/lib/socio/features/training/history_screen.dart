@@ -15,12 +15,36 @@ import '../progress/progress_overview_providers.dart';
 import '../progress/weight_overview_panel.dart';
 import 'training_providers.dart';
 
-class HistoryScreen extends ConsumerWidget {
+class HistoryScreen extends ConsumerStatefulWidget {
   const HistoryScreen({super.key});
+
   @override
-  Widget build(BuildContext context, WidgetRef ref) {
+  ConsumerState<HistoryScreen> createState() => _HistoryScreenState();
+}
+
+class _HistoryScreenState extends ConsumerState<HistoryScreen> {
+  var _tab = 0;
+
+  @override
+  Widget build(BuildContext context) {
     final attendance = ref.watch(attendanceControllerProvider);
     final workouts = ref.watch(workoutSummaryProvider);
+    final overview = _OverviewTab(
+      attendance: attendance.value,
+      summary: workouts.value,
+      onRetryStats: workouts.hasError || attendance.hasError
+          ? () {
+              ref.invalidate(workoutSummaryProvider);
+              ref.invalidate(attendanceControllerProvider);
+            }
+          : null,
+      onRefresh: () {
+        ref.invalidate(workoutSummaryProvider);
+        ref.invalidate(attendanceControllerProvider);
+        ref.invalidate(weightHistoryProvider);
+        ref.invalidate(workoutHistoryProvider);
+      },
+    );
     return ColoredBox(
       color: const Color(0xFF080F13),
       child: MobilePage(
@@ -32,111 +56,21 @@ class HistoryScreen extends ConsumerWidget {
             image: 'assets/images/home-routines.webp',
           ),
           const SizedBox(height: 14),
-          ProgressStats(
-            streak: attendance.value?.streak,
-            summary: workouts.value,
-          ),
-          if (workouts.hasError || attendance.hasError)
-            TextButton.icon(
-              onPressed: () {
-                ref.invalidate(workoutSummaryProvider);
-                ref.invalidate(attendanceControllerProvider);
-              },
-              icon: const Icon(Icons.refresh),
-              label: const Text('Reintentar estadísticas'),
-            ),
-          if (workouts.value?.fromCache == true)
-            const Padding(
-              padding: EdgeInsets.only(top: 8),
-              child: Text(
-                'Sesiones guardadas en este dispositivo. Actualiza al recuperar conexión.',
-                style: TextStyle(fontSize: 12, color: Color(0xFFBEC8CE)),
-              ),
-            ),
-          const SizedBox(height: 14),
-          const WeightOverviewPanel(),
-          const SizedBox(height: 14),
-          MemberShortcutPair(
-            first: MemberShortcut(
-              icon: Icons.straighten,
-              title: 'Registrar medidas',
-              onTap: () => showMemberPanel(
-                context,
-                'Tus medidas',
-                const MeasurementsPanel(),
-              ),
-            ),
-            second: MemberShortcut(
-              icon: Icons.camera_alt_outlined,
-              title: 'Fotos privadas',
-              onTap: () => showMemberPanel(
-                context,
-                'Fotos privadas',
-                const ProgressPhotosPanel(),
-              ),
-            ),
-          ),
-          const SizedBox(height: 18),
-          Row(
-            children: [
-              const Icon(Icons.calendar_month_outlined, color: memberGold),
-              const SizedBox(width: 8),
-              const Expanded(
-                child: Text(
-                  'Tu constancia',
-                  style: TextStyle(fontSize: 21, fontWeight: FontWeight.w700),
-                ),
-              ),
-              IconButton(
-                tooltip: 'Ver calendario',
-                onPressed: () => context.push('/asistencia'),
-                icon: const Icon(Icons.chevron_right),
-              ),
-            ],
-          ),
-          attendance.when(
-            loading: () => const LinearProgressIndicator(),
-            error: (_, _) => const Text('No se pudo consultar tu asistencia.'),
-            data: (value) => AttendanceWeekStrip(history: value.history),
-          ),
-          const SizedBox(height: 18),
-          MemberShortcutPair(
-            first: MemberShortcut(
-              icon: Icons.emoji_events_outlined,
-              title: 'Mis logros',
-              detail: 'Desbloquea logros entrenando con constancia.',
-              accent: true,
-              onTap: () => context.go('/logros'),
-            ),
-            second: MemberShortcut(
-              icon: Icons.signal_cellular_alt,
-              title: 'Mis récords',
-              detail: 'Tus mejores marcas en cada ejercicio.',
-              onTap: () => context.push('/records'),
-            ),
+          _ProgressTabs(
+            selected: _tab,
+            onSelected: (value) => setState(() => _tab = value),
           ),
           const SizedBox(height: 16),
-          MemberShortcut(
-            icon: Icons.history,
-            title: 'Sesiones recientes',
-            detail: 'Consulta tus últimos entrenamientos registrados.',
-            onTap: () => showMemberPanel(
-              context,
-              'Sesiones recientes',
-              const WorkoutHistoryList(),
-            ),
-          ),
-          Align(
-            alignment: AlignmentDirectional.centerEnd,
-            child: TextButton.icon(
-              onPressed: () {
-                ref.invalidate(workoutSummaryProvider);
-                ref.invalidate(attendanceControllerProvider);
-                ref.invalidate(weightHistoryProvider);
-                ref.invalidate(workoutHistoryProvider);
+          AnimatedSwitcher(
+            duration: const Duration(milliseconds: 220),
+            child: KeyedSubtree(
+              key: ValueKey(_tab),
+              child: switch (_tab) {
+                0 => overview,
+                1 => const _WeightTab(),
+                2 => const MeasurementsPanel(),
+                _ => const ProgressPhotosPanel(),
               },
-              icon: const Icon(Icons.refresh, size: 18),
-              label: const Text('Actualizar progreso'),
             ),
           ),
         ],
@@ -145,9 +79,210 @@ class HistoryScreen extends ConsumerWidget {
   }
 }
 
+class _ProgressTabs extends StatelessWidget {
+  const _ProgressTabs({required this.selected, required this.onSelected});
+  final int selected;
+  final ValueChanged<int> onSelected;
+
+  @override
+  Widget build(BuildContext context) => Semantics(
+    label: 'Secciones de progreso',
+    child: DecoratedBox(
+      decoration: BoxDecoration(
+        color: const Color(0xFF111F26),
+        borderRadius: BorderRadius.circular(16),
+        border: Border.all(color: const Color(0xFF344750)),
+      ),
+      child: Row(
+        children: [
+          for (final (index, label) in [
+            'Resumen',
+            'Peso',
+            'Medidas',
+            'Fotos',
+          ].indexed)
+            Expanded(
+              child: Semantics(
+                button: true,
+                selected: selected == index,
+                label: label,
+                child: InkWell(
+                  borderRadius: BorderRadius.circular(14),
+                  onTap: () => onSelected(index),
+                  child: AnimatedContainer(
+                    duration: const Duration(milliseconds: 180),
+                    margin: const EdgeInsets.all(3),
+                    padding: const EdgeInsets.symmetric(
+                      vertical: 8,
+                      horizontal: 4,
+                    ),
+                    decoration: BoxDecoration(
+                      color: selected == index ? memberGold : Colors.transparent,
+                      borderRadius: BorderRadius.circular(11),
+                    ),
+                    child: Text(
+                      label,
+                      textAlign: TextAlign.center,
+                      maxLines: 1,
+                      overflow: TextOverflow.ellipsis,
+                      style: TextStyle(
+                        fontSize: 12,
+                        fontWeight: FontWeight.w700,
+                        color: selected == index ? Colors.black : const Color(0xFFD1D9DD),
+                      ),
+                    ),
+                  ),
+                ),
+              ),
+            ),
+        ],
+      ),
+    ),
+  );
+}
+
+class _WeightTab extends StatelessWidget {
+  const _WeightTab();
+  @override
+  Widget build(BuildContext context) => const Column(
+    crossAxisAlignment: CrossAxisAlignment.stretch,
+    children: [
+      Text(
+        'Evolución de peso',
+        style: TextStyle(fontSize: 22, fontWeight: FontWeight.w800),
+      ),
+      SizedBox(height: 5),
+      Text(
+        'Consulta tu tendencia y registra cada cambio con fecha real.',
+        style: TextStyle(color: Color(0xFFBEC8CE)),
+      ),
+      SizedBox(height: 12),
+      WeightOverviewPanel(),
+    ],
+  );
+}
+
+class _OverviewTab extends StatelessWidget {
+  const _OverviewTab({
+    required this.attendance,
+    required this.summary,
+    required this.onRetryStats,
+    required this.onRefresh,
+  });
+  final AttendanceHistory? attendance;
+  final WorkoutSummary? summary;
+  final VoidCallback? onRetryStats;
+  final VoidCallback onRefresh;
+
+  @override
+  Widget build(BuildContext context) => Column(
+    crossAxisAlignment: CrossAxisAlignment.stretch,
+    children: [
+      ProgressStats(attendance: attendance, summary: summary),
+      if (onRetryStats != null)
+        TextButton.icon(
+          onPressed: onRetryStats,
+          icon: const Icon(Icons.refresh),
+          label: const Text('Reintentar estadísticas'),
+        ),
+      if (summary?.fromCache == true)
+        const Padding(
+          padding: EdgeInsets.only(top: 8),
+          child: Text(
+            'Sesiones guardadas en este dispositivo. Actualiza al recuperar conexión.',
+            style: TextStyle(fontSize: 12, color: Color(0xFFBEC8CE)),
+          ),
+        ),
+      const SizedBox(height: 14),
+      const WeightOverviewPanel(),
+      const SizedBox(height: 14),
+      MemberShortcutPair(
+        first: MemberShortcut(
+          icon: Icons.straighten,
+          title: 'Registrar medidas',
+          onTap: () => showMemberPanel(
+            context,
+            'Tus medidas',
+            const MeasurementsPanel(),
+          ),
+        ),
+        second: MemberShortcut(
+          icon: Icons.camera_alt_outlined,
+          title: 'Fotos privadas',
+          onTap: () => showMemberPanel(
+            context,
+            'Fotos privadas',
+            const ProgressPhotosPanel(),
+          ),
+        ),
+      ),
+      const SizedBox(height: 18),
+      Row(
+        children: [
+          const Icon(Icons.calendar_month_outlined, color: memberGold),
+          const SizedBox(width: 8),
+          const Expanded(
+            child: Text(
+              'Tu constancia',
+              style: TextStyle(fontSize: 21, fontWeight: FontWeight.w700),
+            ),
+          ),
+          IconButton(
+            tooltip: 'Ver calendario',
+            onPressed: () => context.push('/asistencia'),
+            icon: const Icon(Icons.chevron_right),
+          ),
+        ],
+      ),
+      attendance == null
+          ? const LinearProgressIndicator()
+          : AttendanceWeekStrip(history: attendance!),
+      const SizedBox(height: 18),
+      MemberShortcutPair(
+        first: MemberShortcut(
+          icon: Icons.emoji_events_outlined,
+          title: 'Mis logros',
+          detail: 'Desbloquea logros entrenando con constancia.',
+          accent: true,
+          onTap: () => context.go('/logros'),
+        ),
+        second: MemberShortcut(
+          icon: Icons.signal_cellular_alt,
+          title: 'Mis récords',
+          detail: 'Tus mejores marcas en cada ejercicio.',
+          onTap: () => context.push('/records'),
+        ),
+      ),
+      const SizedBox(height: 16),
+      MemberShortcut(
+        icon: Icons.history,
+        title: 'Sesiones recientes',
+        detail: 'Consulta tus últimos entrenamientos registrados.',
+        onTap: () => showMemberPanel(
+          context,
+          'Sesiones recientes',
+          const WorkoutHistoryList(),
+        ),
+      ),
+      Align(
+        alignment: AlignmentDirectional.centerEnd,
+        child: TextButton.icon(
+          onPressed: onRefresh,
+          icon: const Icon(Icons.refresh, size: 18),
+          label: const Text('Actualizar progreso'),
+        ),
+      ),
+    ],
+  );
+}
+
 class ProgressStats extends StatelessWidget {
-  const ProgressStats({super.key, required this.streak, required this.summary});
-  final int? streak;
+  const ProgressStats({
+    super.key,
+    required this.attendance,
+    required this.summary,
+  });
+  final AttendanceHistory? attendance;
   final WorkoutSummary? summary;
   @override
   Widget build(BuildContext context) => LayoutBuilder(
@@ -155,7 +290,7 @@ class ProgressStats extends StatelessWidget {
       final cards = [
         _StatCard(
           icon: Icons.local_fire_department_rounded,
-          value: streak?.toString() ?? '—',
+          value: attendance?.currentStreak.toString() ?? '—',
           label: 'Racha',
           detail: 'días seguidos',
           accent: true,
@@ -167,10 +302,12 @@ class ProgressStats extends StatelessWidget {
           detail: 'este mes',
         ),
         _StatCard(
-          icon: Icons.check_circle_outline,
-          value: summary?.total.toString() ?? '—',
-          label: 'Entrenos',
-          detail: 'completados',
+          icon: Icons.insights_rounded,
+          value: attendance == null
+              ? '—'
+              : '${_weeklyConsistency(attendance!)}%',
+          label: 'Constancia',
+          detail: 'esta semana',
           green: true,
         ),
       ];
@@ -196,6 +333,11 @@ class ProgressStats extends StatelessWidget {
             );
     },
   );
+}
+
+int _weeklyConsistency(AttendanceHistory history) {
+  final elapsed = history.today.weekday.clamp(1, 7);
+  return ((history.visitsThisWeek / elapsed) * 100).round();
 }
 
 class _StatCard extends StatelessWidget {
