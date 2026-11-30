@@ -410,6 +410,8 @@ void main() {
       await tester.tap(find.text('Entrenamiento'));
       await tester.pumpAndSettle();
       expect(router.routeInformationProvider.value.uri.path, '/rutinas');
+      await tester.tap(find.bySemanticsLabel('Hoy'));
+      await tester.pumpAndSettle();
       await tester.tap(find.byTooltip('Más opciones'));
       // El panel puede conservar su animación mientras el shell de navegación
       // cambia de pestaña; basta un frame para comprobar sus acciones.

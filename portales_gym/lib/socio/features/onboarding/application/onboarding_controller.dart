@@ -51,6 +51,12 @@ class OnboardingController extends AsyncNotifier<OnboardingState> {
     if (result.falloOnull != null) throw result.falloOnull!;
     var draft = result.valorOnull!;
     if (editing) {
+      if (draft.simplified) {
+        draft = OnboardingDraft(
+          step: draft.step,
+          answers: draft.serverAnswers,
+        ).change('simplified_onboarding', false);
+      }
       final repo = ref.read(nutritionRepositoryProvider);
       if (repo is NutritionExtrasRepository) {
         final weights = await (repo as NutritionExtrasRepository).weights();
@@ -71,7 +77,8 @@ class OnboardingController extends AsyncNotifier<OnboardingState> {
     } else if (draft.answers.isEmpty) {
       draft = draft
           .change('workflow_version', 2)
-          .change('pantry_strict', true)
+          .change('simplified_onboarding', true)
+          .change('pantry_strict', false)
           .change('activity_choice_required', true);
     }
     return OnboardingState(draft: draft);
@@ -116,9 +123,7 @@ class OnboardingController extends AsyncNotifier<OnboardingState> {
       state = AsyncData(OnboardingState(draft: current.draft, error: error));
       return;
     }
-    final draft = current.draft.atStep(
-      (current.draft.step + delta).clamp(0, 12),
-    );
+    final draft = current.draft.atStep(current.draft.adjacentStep(delta));
     state = AsyncData(OnboardingState(draft: current.draft, saving: true));
     final result = await ref.read(memberRepositoryProvider).saveDraft(draft);
     if (!_vigente(gen)) return;

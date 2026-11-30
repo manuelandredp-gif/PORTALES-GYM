@@ -4,6 +4,7 @@ import 'package:go_router/go_router.dart';
 
 import '../../../../data/feature_providers.dart';
 import '../../../../design_system/design_system.dart';
+import '../../../member_shell.dart' show QuickActionsButton;
 import '../../attendance/attendance_controller.dart';
 import '../../notices/notices_controller.dart';
 import '../../progress/progress_overview_providers.dart';
@@ -318,6 +319,7 @@ class _HomeHeader extends StatelessWidget {
             style: Theme.of(context).textTheme.titleMedium,
           ),
         ),
+        const QuickActionsButton(),
         IconButton(
           tooltip: unread > 0 ? 'Avisos: $unread sin leer' : 'Avisos',
           onPressed: () => context.push('/avisos'),
@@ -339,6 +341,10 @@ class _HomeHeader extends StatelessWidget {
               customBorder: const CircleBorder(),
               onTap: () => context.go('/perfil'),
               child: Container(
+                constraints: const BoxConstraints.tightFor(
+                  width: 48,
+                  height: 48,
+                ),
                 padding: const EdgeInsets.all(2),
                 decoration: BoxDecoration(
                   shape: BoxShape.circle,

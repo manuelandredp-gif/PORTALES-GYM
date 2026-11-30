@@ -79,11 +79,18 @@ const questionCopy = <QuestionCopy>[
 ];
 
 class QuestionHero extends StatelessWidget {
-  const QuestionHero({super.key, required this.step});
-  final int step;
+  const QuestionHero({
+    super.key,
+    required this.step,
+    this.position,
+    this.total = 14,
+  });
+  final int step, total;
+  final int? position;
   @override
   Widget build(BuildContext context) {
     final copy = questionCopy[step];
+    final current = position ?? step + 1;
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
@@ -108,13 +115,13 @@ class QuestionHero extends StatelessWidget {
           child: ExcludeSemantics(
             child: Row(
               children: [
-                for (var index = 0; index < 14; index++)
+                for (var index = 0; index < total; index++)
                   Expanded(
                     child: Padding(
                       padding: const EdgeInsetsDirectional.only(end: 3),
                       child: DecoratedBox(
                         decoration: BoxDecoration(
-                          color: index <= step
+                          color: index < current
                               ? Theme.of(context).colorScheme.primary
                               : Theme.of(context).colorScheme.outlineVariant,
                           borderRadius: BorderRadius.circular(3),

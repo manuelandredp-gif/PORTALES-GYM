@@ -140,6 +140,10 @@ class DraftSummary extends StatelessWidget {
         Text(
           'Estado actual: ${OnboardingDraft.trainingStatuses[draft.text('training_status')] ?? 'Por revisar'}',
         ),
+      if (draft.simplified)
+        Text(
+          'Propuesta de entrenamiento: ${const {"full_body": "Cuerpo completo", "upper_lower": "Torso y piernas", "ppl": "Empuje, tirón y piernas"}[draft.suggestedTrainingMode]}.',
+        ),
       if (draft.text('session_minutes').isNotEmpty)
         Text('Tiempo por sesión: ${draft.text('session_minutes')} minutos'),
       Text(

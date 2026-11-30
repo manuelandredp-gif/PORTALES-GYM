@@ -49,7 +49,7 @@ void main() {
       ),
     );
     await tester.pumpAndSettle();
-    router.go('/nutricion');
+    await tester.tap(find.bySemanticsLabel('Comidas'));
     await tester.pumpAndSettle();
     expect(find.text('pantalla /nutricion'), findsOneWidget);
 
@@ -68,6 +68,8 @@ void main() {
     addTearDown(tester.view.reset);
     addTearDown(tester.platformDispatcher.clearTextScaleFactorTestValue);
     for (final (path, label) in const [
+      ('/inicio', 'Hoy'),
+      ('/nutricion', 'Comidas'),
       ('/progreso', 'Progreso'),
       ('/rutinas', 'Entreno'),
       ('/perfil', 'Perfil'),

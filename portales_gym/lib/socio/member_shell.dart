@@ -105,7 +105,7 @@ class MemberNavigation extends StatelessWidget {
                   MemberBranch.inicio,
                   Icons.home_outlined,
                   Icons.home,
-                  'Inicio',
+                  'Hoy',
                 ),
                 item(
                   MemberBranch.entreno,
@@ -113,9 +113,11 @@ class MemberNavigation extends StatelessWidget {
                   Icons.fitness_center,
                   'Entreno',
                 ),
-                SizedBox(
-                  width: 80,
-                  child: Center(child: QuickActionsButton(onGo: _go)),
+                item(
+                  MemberBranch.comidas,
+                  Icons.restaurant_outlined,
+                  Icons.restaurant,
+                  'Comidas',
                 ),
                 item(
                   MemberBranch.progreso,
@@ -190,8 +192,7 @@ class MemberNavItem extends StatelessWidget {
 }
 
 class QuickActionsButton extends StatelessWidget {
-  const QuickActionsButton({super.key, required this.onGo});
-  final ValueChanged<int> onGo;
+  const QuickActionsButton({super.key});
   @override
   Widget build(BuildContext context) {
     final colors = Theme.of(context).colorScheme;
@@ -236,7 +237,7 @@ class QuickActionsButton extends StatelessWidget {
         'Foto de progreso',
         const ProgressPhotosPanel(),
       ),
-      onFood: () => _closeThen(sheet, () => onGo(MemberBranch.comidas)),
+      onFood: () => _closeThen(sheet, () => context.go('/nutricion')),
       onCheckIn: () => _closeThen(sheet, () => context.push('/escanear')),
     ),
   );

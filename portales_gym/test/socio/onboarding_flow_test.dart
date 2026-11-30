@@ -106,6 +106,44 @@ OnboardingDraft _draft() => OnboardingDraft(
 );
 
 void main() {
+  test(
+    'formulario breve salta decisiones técnicas y conserva alertas de salud',
+    () {
+      final draft = _draft().change('simplified_onboarding', true);
+      expect(draft.visibleSteps, hasLength(11));
+      expect(draft.atStep(2).adjacentStep(1), 4);
+      expect(draft.atStep(4).adjacentStep(-1), 2);
+      expect(draft.atStep(5).adjacentStep(1), 7);
+      expect(draft.atStep(8).adjacentStep(1), 10);
+      expect(
+        draft.change('allergies_confirmed', false).validateAll(),
+        'Confirma tus alergias o indica que no tienes.',
+      );
+      expect(
+        draft.change('days_per_week', 3).serverAnswers['train_mode'],
+        'full_body',
+      );
+      expect(draft.serverAnswers['focus_zones'], hasLength(6));
+      final fourDays = draft.change('days_per_week', 4);
+      expect(fourDays.serverAnswers['train_mode'], 'upper_lower');
+      final experienced = draft
+          .change('days_per_week', 5)
+          .change('level', 'intermedio')
+          .change('training_status', 'consistent')
+          .change('session_minutes', 60);
+      expect(experienced.serverAnswers['train_mode'], 'ppl');
+      expect(
+        experienced.change('session_minutes', 30).serverAnswers['train_mode'],
+        'upper_lower',
+      );
+      expect(
+        experienced.change('level', 'principiante').serverAnswers['train_mode'],
+        'upper_lower',
+      );
+      expect(_draft().atStep(2).adjacentStep(1), 3);
+    },
+  );
+
   for (final fail in [false, true]) {
     test(
       'finalizar controller: RPC ${fail ? 'falla y permite reintento' : 'confirma y genera planes'}',

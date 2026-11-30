@@ -48,7 +48,12 @@ class OnboardingScreen extends ConsumerWidget {
           // Cada paso empieza arriba; sin clave, el desplazamiento del paso anterior se conserva.
           key: ValueKey(current.draft.step),
           children: [
-            QuestionHero(step: current.draft.step),
+            QuestionHero(
+              step: current.draft.step,
+              position:
+                  current.draft.visibleSteps.indexOf(current.draft.step) + 1,
+              total: current.draft.visibleSteps.length,
+            ),
             if (current.complete)
               _PlanStatus(current: current)
             else

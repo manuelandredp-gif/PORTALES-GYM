@@ -47,6 +47,29 @@ class OnboardingDraft {
     'Listo',
   ];
 
+  static const _simplifiedSteps = [0, 1, 2, 4, 5, 7, 8, 10, 11, 12, 13];
+  bool get simplified => answers['simplified_onboarding'] == true;
+  List<int> get visibleSteps => simplified
+      ? _simplifiedSteps
+      : List.generate(steps.length, (index) => index, growable: false);
+
+  int adjacentStep(int delta) {
+    final visible = visibleSteps;
+    final index = visible.indexOf(step);
+    return visible[(index + delta).clamp(0, visible.length - 2)];
+  }
+
+  String get suggestedTrainingMode {
+    final days = number('days_per_week') ?? 0;
+    if (days <= 3) return 'full_body';
+    final usesSplit =
+        days >= 5 &&
+        text('level') != 'principiante' &&
+        text('training_status') == 'consistent' &&
+        (number('session_minutes') ?? 0) >= 45;
+    return usesSplit ? 'ppl' : 'upper_lower';
+  }
+
   String text(String key) => answers[key]?.toString() ?? '';
   double? number(String key) => double.tryParse(text(key).replaceAll(',', '.'));
   List<String> list(String key) {
@@ -111,7 +134,7 @@ class OnboardingDraft {
   };
 
   String? validateAll() {
-    for (var i = 1; i <= 10; i++) {
+    for (final i in visibleSteps.where((index) => index <= 10)) {
       final error = validateStep(i);
       if (error != null) return error;
     }
@@ -220,6 +243,18 @@ class OnboardingDraft {
   Map<String, Object?> toJson() => {'step': step, 'answers': answers};
   Map<String, Object?> get serverAnswers => {
     ...answers,
+    if (simplified) ...{
+      'train_mode': suggestedTrainingMode,
+      // The existing RPC requires zones; all zones represent no preference.
+      'focus_zones': const [
+        'pecho',
+        'espalda',
+        'hombros',
+        'brazos',
+        'core',
+        'piernas',
+      ],
+    },
     for (final key in ['weight_kg', 'height_cm'])
       if (number(key) != null) key: number(key),
     for (final key in ['age', 'days_per_week'])
