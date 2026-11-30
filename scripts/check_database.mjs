@@ -24,13 +24,16 @@ for(const file of migrations){
   try{await db.exec(await readFile(root+'/supabase/migrations/'+file,'utf8')); console.log('OK '+file);}
   catch(e){console.error('FAILED '+file,e.message);process.exit(1);}
 }
-// Focused backend checks still apply every migration, without reimporting the
-// nutrition catalog or claiming to have run its unrelated suites.
+// Focused checks apply every migration. --with-catalog loads the nutrition
+// seed once for suites that depend on it.
 const testFileIndex = process.argv.indexOf('--test-file');
 if (testFileIndex >= 0) {
   const file = process.argv[testFileIndex+1];
   const known = await readdir(root+'/supabase/tests');
   if (!file?.endsWith('.sql') || !known.includes(file)) throw new Error('Unknown SQL test file');
+  if (process.argv.includes('--with-catalog')) {
+    await db.exec(await readFile(root+'/supabase/seed/nutrition/catalog.sql','utf8'));
+  }
   await db.exec(await readFile(root+'/scripts/pg_assertions.sql','utf8'));
   try {
     const sql = (await readFile(root+'/supabase/tests/'+file,'utf8')).replace(/create extension if not exists pgtap;/gi,'');

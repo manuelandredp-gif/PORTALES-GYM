@@ -45,6 +45,12 @@ begin
        '{"kcal":400,"protein_g":20,"fat_g":12,"carbs_g":120}') then
     raise exception 'La selección comparó carbohidratos totales con la meta energética';
   end if;
+  first_choice := choose_recipe_ids(auth.uid(),jsonb_build_object(
+    'kcal',400,'protein_g',20,'fat_g',12,'avoid_ids',jsonb_build_array(old_recipe)
+  ));
+  if array_length(first_choice, 1) is distinct from 4 or old_recipe = any(first_choice) then
+    raise exception 'La selección normal repitió una receta excluida';
+  end if;
   insert into nutrition_plans(id,gym_id,member_id,kcal_target,protein_g,carbs_g,fat_g,water_ml,
     source,policy_id,policy_version,calculation,onboarding_fingerprint)
   select p,g,auth.uid(),(t->>'kcal')::numeric,(t->>'protein_g')::numeric,(t->>'carbs_g')::numeric,

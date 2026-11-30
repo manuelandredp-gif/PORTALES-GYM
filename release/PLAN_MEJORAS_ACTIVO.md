@@ -23,7 +23,7 @@ Actualizado el 30/11/2026. Registro de trabajo local y requisitos de publicació
 | Páginas legales | Completar y revisar los borradores, resolver el tratamiento de registros administrativos externos y registrar las URLs HTTPS verificadas. |
 | Candidato instalable | Probar cámara, sesión, sincronización y permisos por rol en teléfonos físicos. Verificar el target y el tamaño de descarga del AAB. |
 
-`node scripts/release_preflight.mjs --track production --platform all` informó ocho bloqueos. La pista beta Android informó seis. Las pruebas usan perfiles ficticios, bases en memoria y respuestas HTTP simuladas.
+`node scripts/release_preflight.mjs --track production --platform all` informó ocho bloqueos. La pista beta Android informó seis. Las pruebas usan perfiles ficticios, bases en memoria y respuestas HTTP simuladas. Flutter pasó 569 pruebas y el preflight pasó 12 pruebas Node. La corrida SQL detectó una repetición de receta en el perfil con alergia a maní y leche. La selección normal ahora excluye recetas usadas y el respaldo registra cualquier relajación. Pasaron las repeticiones de variedad y caché semanal con las 1.255 recetas, y la regresión de sustitución y exclusiones con datos sintéticos.
 
 ## 1. Entrenamiento y progreso
 

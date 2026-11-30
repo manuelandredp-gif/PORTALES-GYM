@@ -14,12 +14,13 @@ returns uuid[] language sql stable security definer set search_path=public,pg_te
    (select count(*) from public.recipe_ingredients ri join public.food_library f on f.id=ri.food_id
     where ri.recipe_id=r.id and (ri.food_id=any(pan.ids) or exists(select 1 from unnest(pan.terms) x(term)
     where f.name ilike '%'||x.term||'%' or f.food_group ilike '%'||x.term||'%'))) hits,
-   case when coalesce(p_targets->'avoid_ids','[]') @> jsonb_build_array(r.id) then 9 else 0 end
-   +case when q.category='cena' and not coalesce(v.cena_ligera,false) then .35 else 0 end repeat_penalty
+   case when q.category='cena' and not coalesce(v.cena_ligera,false) then .35 else 0 end repeat_penalty
   from (values('desayuno'::meal_type,.25),('almuerzo'::meal_type,.35),('snack'::meal_type,.15),('cena'::meal_type,.25)) q(category,share)
   cross join targets t cross join pan cross join lateral public.recommend_recipes(p_member,q.category) r
   left join public.recipe_variety_facts v on v.id=r.id
   where r.kcal>0 and t.k*q.share/nullif(r.kcal,0) between .25 and 4
+   -- A normal week can repeat a recipe only via the existing explicit fallback.
+   and not (coalesce(p_targets->'avoid_ids','[]') @> jsonb_build_array(r.id))
    and (v.protein_family is null or not coalesce(p_targets->'blocked_protein_codes','[]') @> jsonb_build_array(v.protein_family))
    and (v.carb_family is null or not coalesce(p_targets->'blocked_carb_codes','[]') @> jsonb_build_array(v.carb_family))
    -- Desayunos y snacks: la misma proteína base como máximo 2 veces por semana en cada uno.
