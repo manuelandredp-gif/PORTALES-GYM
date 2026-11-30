@@ -51,8 +51,8 @@ const homeMainAccesses = <HomeAccess>[
     id: 'programs',
     icon: Icons.event_note_outlined,
     title: 'Programas',
-    description: 'Calendario de tu entrenador',
-    route: '/rutinas/calendario',
+    description: 'Planes para tu objetivo',
+    route: '/programas',
     branch: false,
   ),
 ];

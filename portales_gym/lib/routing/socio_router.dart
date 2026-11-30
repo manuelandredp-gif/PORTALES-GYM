@@ -32,6 +32,7 @@ import '../socio/features/training/exercise_detail_screen.dart';
 import '../socio/features/training/exercise_library_screen.dart';
 import '../socio/features/training/exercise_reference_screen.dart';
 import '../socio/features/training/history_screen.dart';
+import '../socio/features/training/programs_screen.dart';
 import '../socio/features/training/training_calendar_screen.dart';
 import '../socio/features/notices/notice_detail_screen.dart';
 import '../socio/features/notices/notices_screen.dart';
@@ -225,6 +226,7 @@ final socioRouterProvider = Provider<GoRouter>((ref) {
         path: '/rutinas/calendario',
         builder: (_, _) => const TrainingCalendarScreen(),
       ),
+      GoRoute(path: '/programas', builder: (_, _) => const ProgramsScreen()),
       GoRoute(path: '/records', builder: (_, _) => const RecordsScreen()),
       GoRoute(path: '/asistencia', builder: (_, _) => const AttendanceScreen()),
       GoRoute(path: '/tarjeta', builder: (_, _) => const MemberCardScreen()),
