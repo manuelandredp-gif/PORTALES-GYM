@@ -208,7 +208,7 @@ class AchievementBadgeGrid extends StatelessWidget {
   @override
   Widget build(BuildContext context) => LayoutBuilder(
     builder: (context, constraints) {
-      final largeText = MediaQuery.textScalerOf(context).scale(14) > 20;
+      final largeText = MediaQuery.textScalerOf(context).scale(14) >= 20;
       return GridView.builder(
         shrinkWrap: true,
         physics: const NeverScrollableScrollPhysics(),
@@ -216,7 +216,7 @@ class AchievementBadgeGrid extends StatelessWidget {
           crossAxisCount: 3,
           mainAxisSpacing: 10,
           crossAxisSpacing: 10,
-          mainAxisExtent: largeText ? 190 : 158,
+          mainAxisExtent: largeText ? 280 : 168,
         ),
         itemCount: progress.length,
         itemBuilder: (_, index) => AchievementBadge(progress: progress[index]),
