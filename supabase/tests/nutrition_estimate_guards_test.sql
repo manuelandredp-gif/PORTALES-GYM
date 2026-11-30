@@ -7,7 +7,7 @@ insert into profiles(id,gym_id,full_name) values('8c000000-0000-0000-0000-000000
 insert into onboarding_responses(member_id,gym_id,goal,weight_kg,height_cm,age,level,days_per_week,train_mode,focus_zones,diet_mode,raw)
  values('8c000000-0000-0000-0000-000000000001','8c000000-0000-0000-0000-000000000002','grasa',80,180,30,'principiante',3,'full_body',array['pecho']::body_zone[],'omnivora',
  '{"goal":"grasa","weight_kg":80,"height_cm":180,"age":30,"sex":"masculino","activity_factor":1.375}'::jsonb);
-do $$ declare target jsonb;
+do $$ declare target jsonb; goal_name text;
 begin
  perform set_config('request.jwt.claim.sub','8c000000-0000-0000-0000-000000000001',true);
  target:=nutrition_targets(auth.uid());
@@ -23,6 +23,20 @@ begin
  target:=nutrition_targets(auth.uid());
  if target->>'reason' is distinct from 'goal_energy_conflict' or target->>'requires_professional'<>'true' then
    raise exception 'Presenta superávit como déficit';end if;
+ for goal_name in select unnest(array['mantener','salud','tonificar','rendimiento','musculo']) loop
+   update onboarding_responses set raw=raw||jsonb_build_object('goal',goal_name) where member_id=auth.uid();
+   target:=nutrition_targets(auth.uid());
+   if target->>'reason' is distinct from 'goal_energy_conflict' or target ? 'kcal' then
+     raise exception 'Mostró meta incoherente para %',goal_name;
+   end if;
+ end loop;
+ update onboarding_responses set raw=raw||'{"weight_kg":55,"height_cm":155,"age":60,"goal":"musculo"}'::jsonb where member_id=auth.uid();
+ target:=nutrition_targets(auth.uid());
+ if (target->>'kcal')::numeric is distinct from 1569.3 then raise exception 'Cambió un superávit válido';end if;
+ update onboarding_responses set raw=raw||'{"weight_kg":70,"height_cm":170,"age":30,"goal":"grasa"}'::jsonb where member_id=auth.uid();
+ target:=nutrition_targets(auth.uid());
+ if (target->>'kcal')::numeric is distinct from 1500 or (target->>'tdee')::numeric <= 1500 then
+   raise exception 'Rechazó un déficit reducido coherente';end if;
  update onboarding_responses set raw=raw||'{"age":17}'::jsonb where member_id=auth.uid();
  if (nutrition_targets(auth.uid())->>'requires_professional')::boolean is distinct from true then raise exception 'Menor sin revisión';end if;
  update onboarding_responses set raw=raw||'{"age":30,"professional_review":true}'::jsonb where member_id=auth.uid();

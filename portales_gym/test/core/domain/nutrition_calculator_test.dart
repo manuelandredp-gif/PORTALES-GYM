@@ -108,4 +108,57 @@ void main() {
     );
     expect(draft.change('days_per_week', 1.5).validateStep(5), isNotNull);
   });
+  test('el piso no se ofrece como mantenimiento, ni exagera el superávit', () {
+    for (final goal in const [
+      'mantener',
+      'salud',
+      'tonificar',
+      'rendimiento',
+      'grasa',
+    ]) {
+      final result = estimate(
+        w: 55,
+        h: 155,
+        age: 60,
+        sex: 'femenino',
+        activity: 1.2,
+        goal: goal,
+      )!;
+      expect(result.expenditure, closeTo(1269.3, 0.0001));
+      expect(result.requiresProfessional, isTrue);
+    }
+    expect(
+      estimate(
+        w: 45,
+        h: 150,
+        age: 65,
+        sex: 'femenino',
+        activity: 1.2,
+        goal: 'musculo',
+      )!.requiresProfessional,
+      isTrue,
+    );
+    expect(
+      estimate(
+        w: 55,
+        h: 155,
+        age: 60,
+        sex: 'femenino',
+        activity: 1.2,
+        goal: 'musculo',
+      )!.requiresProfessional,
+      isFalse,
+    );
+    final reducedDeficit = estimate(
+      w: 70,
+      h: 170,
+      age: 30,
+      sex: 'femenino',
+      activity: 1.2,
+      goal: 'grasa',
+    )!;
+    expect(reducedDeficit.floorApplied, isTrue);
+    expect(reducedDeficit.kcal, lessThan(reducedDeficit.expenditure));
+    expect(reducedDeficit.requiresProfessional, isFalse);
+  });
 }

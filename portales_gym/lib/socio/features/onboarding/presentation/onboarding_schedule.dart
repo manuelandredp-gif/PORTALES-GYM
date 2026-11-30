@@ -132,6 +132,11 @@ class CaloriePreview extends StatelessWidget {
         'Completa tus medidas y objetivo para ver tu estimación. Si tu caso requiere revisión profesional, no asignaremos una meta automática.',
       );
     }
+    if (estimate.requiresProfessional) {
+      return const Text(
+        'El límite de energía de la app es incompatible con tu objetivo. Tu meta requiere revisión nutricional.',
+      );
+    }
     return Card(
       child: Padding(
         padding: const EdgeInsets.all(18),
@@ -153,11 +158,6 @@ class CaloriePreview extends StatelessWidget {
             if (estimate.floorApplied)
               const Text(
                 'Se aplicó el límite de la app: 1500 kcal para mujeres / 1800 para hombres. No es un mínimo médico universal. Revisa la estimación con tu nutricionista.',
-              ),
-            if (draft.text('goal') == 'grasa' &&
-                estimate.kcal >= estimate.expenditure)
-              const Text(
-                'Esta estimación no deja un déficit respecto a tu gasto calculado. No permite anticipar pérdida de grasa; solicita revisión profesional.',
               ),
             const SizedBox(height: 8),
             const Text(

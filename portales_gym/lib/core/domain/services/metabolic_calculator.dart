@@ -102,7 +102,7 @@ abstract final class MetabolicCalculator {
       activity: activityMultipliers[act] ?? 1.375,
       goal: goal,
     );
-    if (estimate == null) {
+    if (estimate == null || estimate.requiresProfessional) {
       throw ArgumentError('Las medidas requieren revisión profesional');
     }
     return MetabolicPlan(

@@ -9,9 +9,10 @@ class NutritionEstimate {
     this.carbs,
     this.fat,
     this.floorApplied,
+    this.requiresProfessional,
   );
   final double bmr, expenditure, rawKcal, kcal, protein, carbs, fat;
-  final bool floorApplied;
+  final bool floorApplied, requiresProfessional;
 }
 
 abstract final class NutritionCalculator {
@@ -87,7 +88,11 @@ abstract final class NutritionCalculator {
     final protein = weightKg * (goal == 'grasa' ? 2 : 1.8);
     final fat = weightKg * .75;
     final carbs = (kcal - protein * 4 - fat * 9) / 4;
-    if (carbs < 0) return null;
+    if (bmr <= 0 || carbs < 0) return null;
+    final conflictsWithGoal = switch (goal) {
+      'grasa' => kcal >= expenditure,
+      _ => kcal > raw,
+    };
     return NutritionEstimate(
       bmr,
       expenditure,
@@ -97,6 +102,7 @@ abstract final class NutritionCalculator {
       carbs,
       fat,
       raw < floor,
+      conflictsWithGoal,
     );
   }
 
