@@ -143,6 +143,7 @@ class HomeScreen extends ConsumerWidget {
             photo: GymImages.athlete(member?.sex),
             onTap: () => context.go('/rutinas'),
           ),
+          const SizedBox(height: 12),
           for (var i = 0; i < main.length; i += 2) ...[
             IntrinsicHeight(
               child: Row(
@@ -251,13 +252,22 @@ class _Greeting extends StatelessWidget {
       children: [
         Text.rich(
           TextSpan(
-            text: firstName.isEmpty ? 'Hola 👋' : 'Hola, ',
+            text: firstName.isEmpty ? 'Hola ' : 'Hola, ',
             children: [
               if (firstName.isNotEmpty)
                 TextSpan(
-                  text: '$firstName 👋',
+                  text: '$firstName ',
                   style: TextStyle(color: theme.colorScheme.primary),
                 ),
+              // Icono propio: el emoji depende de la fuente del teléfono.
+              WidgetSpan(
+                alignment: PlaceholderAlignment.middle,
+                child: Icon(
+                  Icons.waving_hand_rounded,
+                  color: theme.colorScheme.primary,
+                  size: 30,
+                ),
+              ),
             ],
           ),
           style: theme.textTheme.headlineMedium,

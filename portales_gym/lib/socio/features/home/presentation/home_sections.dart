@@ -11,31 +11,54 @@ class HomeTile extends StatelessWidget {
     required this.onTap,
     required this.label,
     this.padding = const EdgeInsets.all(16),
+    this.glow = false,
   });
   final Widget child;
   final VoidCallback onTap;
   final String label;
   final EdgeInsetsGeometry padding;
+
+  /// Borde dorado con un brillo suave: solo para las tarjetas destacadas.
+  final bool glow;
   @override
   Widget build(BuildContext context) {
     final colors = Theme.of(context).colorScheme;
     final radius = BorderRadius.circular(MobileStyle.of(context).cardRadius);
+    final tile = Material(
+      color: colors.surface,
+      shape: RoundedRectangleBorder(
+        borderRadius: radius,
+        side: BorderSide(
+          color: glow
+              ? colors.primary.withValues(alpha: .55)
+              : colors.outlineVariant,
+        ),
+      ),
+      clipBehavior: Clip.antiAlias,
+      child: InkWell(
+        onTap: onTap,
+        child: Padding(padding: padding, child: child),
+      ),
+    );
     return Semantics(
       button: true,
       label: label,
       excludeSemantics: true,
-      child: Material(
-        color: colors.surface,
-        shape: RoundedRectangleBorder(
-          borderRadius: radius,
-          side: BorderSide(color: colors.outlineVariant),
-        ),
-        clipBehavior: Clip.antiAlias,
-        child: InkWell(
-          onTap: onTap,
-          child: Padding(padding: padding, child: child),
-        ),
-      ),
+      child: glow
+          ? DecoratedBox(
+              decoration: BoxDecoration(
+                borderRadius: radius,
+                boxShadow: [
+                  BoxShadow(
+                    color: colors.primary.withValues(alpha: .2),
+                    blurRadius: 14,
+                    spreadRadius: -2,
+                  ),
+                ],
+              ),
+              child: tile,
+            )
+          : tile,
     );
   }
 }
@@ -72,9 +95,19 @@ class WeeklyGoalCard extends StatelessWidget {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Text(
-            'Objetivo semanal',
-            style: theme.textTheme.titleMedium?.copyWith(color: colors.primary),
+          Row(
+            children: [
+              Icon(Icons.track_changes, color: colors.primary, size: 22),
+              const SizedBox(width: 8),
+              Flexible(
+                child: Text(
+                  'Objetivo semanal',
+                  style: theme.textTheme.titleMedium?.copyWith(
+                    color: colors.primary,
+                  ),
+                ),
+              ),
+            ],
           ),
           const SizedBox(height: 4),
           Text(
@@ -118,6 +151,7 @@ class WeeklyGoalCard extends StatelessWidget {
           ? 'Objetivo semanal: prepara tu plan'
           : 'Objetivo semanal: ${value.done} de ${value.goal} entrenamientos, $percent %',
       onTap: onTap,
+      glow: true,
       padding: EdgeInsets.zero,
       child: Stack(
         children: [
@@ -171,6 +205,7 @@ class HomeStat extends StatelessWidget {
     return HomeTile(
       label: '$label: $value',
       onTap: onTap,
+      glow: true,
       padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 14),
       child: Column(
         children: [
@@ -221,6 +256,7 @@ class HomeAccessCard extends StatelessWidget {
     return HomeTile(
       label: '$title. $description',
       onTap: onTap,
+      glow: true,
       padding: EdgeInsets.zero,
       child: Stack(
         children: [
