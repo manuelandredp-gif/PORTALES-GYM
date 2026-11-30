@@ -54,8 +54,9 @@ class NutritionTheme extends StatelessWidget {
 }
 
 class NutritionPage extends StatelessWidget {
-  const NutritionPage({super.key, required this.children});
+  const NutritionPage({super.key, required this.children, this.controller});
   final List<Widget> children;
+  final ScrollController? controller;
   @override
   Widget build(BuildContext context) => Material(
     color: Theme.of(context).scaffoldBackgroundColor,
@@ -65,6 +66,7 @@ class NutritionPage extends StatelessWidget {
         child: ConstrainedBox(
           constraints: const BoxConstraints(maxWidth: 1120),
           child: ListView(
+            controller: controller,
             padding: const EdgeInsetsDirectional.fromSTEB(16, 8, 16, 28),
             children: children,
           ),

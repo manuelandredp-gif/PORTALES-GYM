@@ -22,9 +22,15 @@ import 'training_error_state.dart';
 import '../progress/progress_overview_providers.dart';
 
 class WorkoutScreen extends ConsumerWidget {
-  const WorkoutScreen({super.key, required this.dayId, this.exerciseId});
+  const WorkoutScreen({
+    super.key,
+    required this.dayId,
+    this.exerciseId,
+    this.startOnOpen = false,
+  });
   final String dayId;
   final String? exerciseId;
+  final bool startOnOpen;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) => _WorkoutContent(
@@ -33,17 +39,25 @@ class WorkoutScreen extends ConsumerWidget {
       ref.watch(trainingRepositoryProvider),
       dayId,
       exerciseId,
+      startOnOpen,
     )),
     dayId: dayId,
     exerciseId: exerciseId,
+    startOnOpen: startOnOpen,
   );
 }
 
 /// A new account must never inherit the previous account's editable session.
 class _WorkoutContent extends ConsumerStatefulWidget {
-  const _WorkoutContent({super.key, required this.dayId, this.exerciseId});
+  const _WorkoutContent({
+    super.key,
+    required this.dayId,
+    this.exerciseId,
+    required this.startOnOpen,
+  });
   final String dayId;
   final String? exerciseId;
+  final bool startOnOpen;
   @override
   ConsumerState<_WorkoutContent> createState() => _WorkoutScreenState();
 }
@@ -89,6 +103,14 @@ class _WorkoutScreenState extends ConsumerState<_WorkoutContent> {
       _loading = true;
       _error = null;
     });
+    final day = widget.startOnOpen
+        ? dayById(
+            (await AsyncValue.guard(() => ref.read(routineProvider.future)))
+                .value,
+            widget.dayId,
+          )
+        : null;
+    if (!mounted) return;
     final result = await ref
         .read(trainingRepositoryProvider)
         .loadWorkout(widget.dayId);
@@ -99,6 +121,20 @@ class _WorkoutScreenState extends ConsumerState<_WorkoutContent> {
       if (result.esExito) _workout = result.valorOnull;
       _error = result.falloOnull?.mensaje;
     });
+
+    if (!result.esExito || day == null || day.items.isEmpty) return;
+    final finished = _workout?.finishedAt;
+    final timezone =
+        ref.read(memberContextProvider).value?.gymTimezone ?? 'America/Lima';
+    final completedToday =
+        finished != null &&
+        DateUtils.isSameDay(
+          gymDateAt(finished, timezone: timezone),
+          gymToday(ref.read(clockProvider), timezone: timezone),
+        );
+    if (_workout == null || (finished != null && !completedToday)) {
+      await _start(day);
+    }
   }
 
   Future<void> _save(WorkoutLog next, {bool alreadyBusy = false}) async {
@@ -116,6 +152,7 @@ class _WorkoutScreenState extends ConsumerState<_WorkoutContent> {
         if (next.finishedAt != null || next.sets.isEmpty) _restUntil = null;
       }
     });
+    if (result.esExito) ref.invalidate(workoutForDayProvider(next.dayId));
     if (result.esExito && next.finishedAt != null) {
       // saveWorkout persists locally first. Read server totals after its existing
       // synchronization attempt, without delaying local confirmation.

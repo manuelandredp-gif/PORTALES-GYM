@@ -11,7 +11,10 @@ void ensureTimeZones() {
   _zonesInitialized = true;
 }
 
-DateTime gymToday(Clock clock, {String timezone = 'America/Lima'}) {
+DateTime gymToday(Clock clock, {String timezone = 'America/Lima'}) =>
+    gymDateAt(clock.now(), timezone: timezone);
+
+DateTime gymDateAt(DateTime instant, {String timezone = 'America/Lima'}) {
   ensureTimeZones();
-  return tz.TZDateTime.from(clock.now(), tz.getLocation(timezone));
+  return tz.TZDateTime.from(instant, tz.getLocation(timezone));
 }

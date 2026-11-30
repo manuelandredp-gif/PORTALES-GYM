@@ -1,3 +1,6 @@
+import 'package:portales_gym/core/errors/result.dart';
+import 'package:portales_gym/core/models/nutrition.dart';
+import 'package:portales_gym/core/models/training.dart';
 import 'package:portales_gym/socio/features/nutrition/nutrition_extras.dart';
 import 'package:portales_gym/core/models/onboarding_draft.dart';
 import 'package:portales_gym/socio/features/onboarding/presentation/onboarding_visuals.dart';
@@ -47,6 +50,8 @@ Future<GoRouter> _mount(
   double scale = 1,
   bool empty = false,
   bool extrasFail = false,
+  PreviewTrainingRepository? training,
+  PreviewNutritionRepository? nutrition,
   String? sex = 'femenino',
   OnboardingDraft? draft,
 }) async {
@@ -104,7 +109,10 @@ Future<GoRouter> _mount(
       ),
       GoRoute(
         path: '/rutinas/sesion/day-preview',
-        builder: (_, _) => const WorkoutScreen(dayId: 'day-preview'),
+        builder: (_, state) => WorkoutScreen(
+          dayId: 'day-preview',
+          startOnOpen: state.uri.queryParameters['start'] == '1',
+        ),
       ),
       GoRoute(
         path: '/recuperar',
@@ -195,10 +203,10 @@ Future<GoRouter> _mount(
         authRepositoryProvider.overrideWithValue(auth),
         memberRepositoryProvider.overrideWithValue(member),
         trainingRepositoryProvider.overrideWithValue(
-          PreviewTrainingRepository(empty: empty),
+          training ?? PreviewTrainingRepository(empty: empty),
         ),
         nutritionRepositoryProvider.overrideWithValue(
-          PreviewNutritionRepository(empty: empty),
+          nutrition ?? PreviewNutritionRepository(empty: empty),
         ),
         achievementRepositoryProvider.overrideWithValue(
           PreviewAchievementRepository(),
@@ -235,6 +243,44 @@ Future<GoRouter> _mount(
     await tester.pumpAndSettle();
   }
   return router;
+}
+
+class _WorkoutFixture extends PreviewTrainingRepository {
+  int saves = 0;
+
+  @override
+  Future<Result<void>> saveWorkout(WorkoutLog value) {
+    saves++;
+    return super.saveWorkout(value);
+  }
+}
+
+class _WeekFixture extends PreviewNutritionRepository {
+  @override
+  Future<Result<NutritionPlan?>> loadPlan() async => Exito(
+    NutritionPlan.fromJson({
+      'id': 'week-plan',
+      'kcal_target': 1800,
+      'week': [
+        for (final (weekday, dish) in [
+          (2, 'Pollo con arroz'),
+          (3, 'Guiso de lentejas'),
+        ])
+          {
+            'weekday': weekday,
+            'training': false,
+            'meals': [
+              {
+                'id': 'meal-preview',
+                'type': 'almuerzo',
+                'portion_multiplier': 1,
+                'recipe': {'id': 'recipe-preview', 'name': dish, 'kcal': 520},
+              },
+            ],
+          },
+      ],
+    }),
+  );
 }
 
 void main() {
@@ -308,27 +354,42 @@ void main() {
       await tester.pumpWidget(const SizedBox.shrink());
     });
   }
-  testWidgets('seleccionar día consulta el plan vigente y su comida real', (
+  testWidgets('Comidas abre con el plato de hoy y permite cambiar de día', (
     tester,
   ) async {
-    await _mount(tester, '/nutricion');
-    expect(find.textContaining('Semana actual'), findsOneWidget);
+    await _mount(tester, '/nutricion', nutrition: _WeekFixture());
+    final today = find.text('Pollo con arroz');
+    expect(find.text('Qué comer hoy').hitTestable(), findsOneWidget);
+    expect(today.hitTestable(), findsOneWidget);
+    expect(find.text('Guiso de lentejas'), findsNothing);
+    final summary = find.text('Tus platos frente a tu objetivo');
+    await tester.scrollUntilVisible(
+      summary,
+      140,
+      scrollable: find.byType(Scrollable).first,
+    );
+    expect(
+      tester.getTopLeft(summary).dy,
+      greaterThan(tester.getTopLeft(today).dy),
+    );
     await tester.tap(find.widgetWithText(FilledButton, '14'));
     await tester.pumpAndSettle();
-    expect(
-      tester.widget<Text>(find.textContaining('Semana actual')).data,
-      contains('14'),
+    expect(find.textContaining('Qué comer el'), findsOneWidget);
+    final meal = find.text('Guiso de lentejas');
+    expect(meal.hitTestable(), findsOneWidget);
+    await tester.tap(find.text('Volver a hoy'));
+    await tester.pumpAndSettle();
+    expect(today.hitTestable(), findsOneWidget);
+    await tester.tap(today);
+    await tester.pumpAndSettle();
+    final detail = tester.widget<MealDetailScreen>(
+      find.byType(MealDetailScreen),
     );
-    expect(find.text('520'), findsOneWidget);
-    final meal = find.text('Pollo con arroz y verduras', skipOffstage: false);
-    await tester.ensureVisible(meal);
-    await tester.pumpAndSettle();
-    await tester.tap(meal);
-    await tester.pumpAndSettle();
-    expect(find.byType(MealDetailScreen), findsOneWidget);
+    expect(detail.date, DateTime(2026, 10, 13));
     expect(find.text('Ingredientes'), findsOneWidget);
     await tester.pumpWidget(const SizedBox.shrink());
   });
+
   testWidgets('el fallo de extras deja el plan y la receta navegables', (
     tester,
   ) async {
@@ -426,11 +487,75 @@ void main() {
       await tester.pumpWidget(const SizedBox.shrink());
     },
   );
+  testWidgets('Hoy inicia en un toque y al volver ofrece retomar', (
+    tester,
+  ) async {
+    final training = _WorkoutFixture();
+    final draft = OnboardingDraft(
+      answers: {
+        'training_schedule': {'2': 'tarde', '5': 'tarde'},
+      },
+    );
+    final router = await _mount(
+      tester,
+      '/inicio',
+      training: training,
+      draft: draft,
+    );
+    final start = find.widgetWithText(FilledButton, 'Iniciar entrenamiento');
+    expect(start.hitTestable(), findsOneWidget);
+    await tester.tap(start);
+    await tester.pumpAndSettle();
+    // push no actualiza la dirección del router: se comprueba la pantalla abierta.
+    final opened = tester.widget<WorkoutScreen>(find.byType(WorkoutScreen));
+    expect(opened.dayId, 'day-preview');
+    expect(opened.startOnOpen, isTrue);
+    final session = training.workout!;
+    expect(session.dayId, 'day-preview');
+    expect(session.finishedAt, isNull);
+    expect(training.saves, 1);
+
+    router.pop();
+    await tester.pumpAndSettle();
+    await tester.tap(
+      find.widgetWithText(FilledButton, 'Retomar entrenamiento'),
+    );
+    await tester.pumpAndSettle();
+    expect(find.byType(WorkoutScreen), findsOneWidget);
+    expect(training.workout?.id, session.id);
+    expect(training.saves, 1);
+    await tester.pumpWidget(const SizedBox.shrink());
+  });
+
+  testWidgets('Hoy retoma series pendientes incluso en un día de descanso', (
+    tester,
+  ) async {
+    final training = _WorkoutFixture()
+      ..workout = WorkoutLog(
+        id: 'interrumpida',
+        dayId: 'day-preview',
+        startedAt: DateTime.utc(2026, 10, 12, 18),
+        sets: [
+          {'exercise_id': 'exercise-preview', 'weight_kg': 25, 'reps': 10},
+        ],
+      );
+    await _mount(tester, '/inicio', training: training);
+    await tester.tap(
+      find.widgetWithText(FilledButton, 'Retomar entrenamiento'),
+    );
+    await tester.pumpAndSettle();
+    expect(find.byType(WorkoutScreen), findsOneWidget);
+    expect(training.workout?.id, 'interrumpida');
+    expect(training.workout?.sets.single['weight_kg'], 25);
+    expect(training.saves, 0);
+    await tester.pumpWidget(const SizedBox.shrink());
+  });
+
   testWidgets('sin planes no se inventan entrenamiento ni calorías', (
     tester,
   ) async {
     await _mount(tester, '/inicio', empty: true);
-    expect(find.text('Tu progreso, nuestra motivación.'), findsOneWidget);
+    expect(find.text('Ir a Entreno'), findsOneWidget);
     expect(find.text('Entrenamiento'), findsOneWidget);
     expect(find.textContaining('Plan activo'), findsNothing);
     expect(find.textContaining('kcal'), findsNothing);
@@ -492,6 +617,7 @@ void main() {
             'focus_zones': ['pecho', 'espalda'],
             'diet_mode': 'omnivora',
             'allergies_confirmed': true,
+            'has_limitations': 'false',
           },
         );
         await _mount(tester, '/onboarding', scale: scale, draft: draft);

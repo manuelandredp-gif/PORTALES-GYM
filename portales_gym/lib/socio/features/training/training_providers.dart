@@ -65,6 +65,19 @@ final trainingCalendarProvider =
           )
           .toList(growable: false);
     }, retry: (_, _) => null);
+
+/// Local session for a routine day, shared with the Today shortcut.
+final workoutForDayProvider = FutureProvider.autoDispose
+    .family<WorkoutLog?, String>((ref, dayId) async {
+      final uid = await ref.watch(identidadSesionProvider.future);
+      if (uid == null || !ref.mounted) throw const SesionNecesaria();
+      final result = await ref
+          .watch(trainingRepositoryProvider)
+          .loadWorkout(dayId);
+      if (result.falloOnull != null) throw result.falloOnull!;
+      return result.valorOnull;
+    }, retry: (_, _) => null);
+
 final workoutHistoryProvider =
     FutureProvider.autoDispose<List<Map<String, dynamic>>>((ref) async {
       final uid = await ref.watch(identidadSesionProvider.future);

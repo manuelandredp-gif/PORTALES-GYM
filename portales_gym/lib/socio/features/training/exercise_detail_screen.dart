@@ -130,6 +130,7 @@ class _ExerciseDetailContentState
       _error = result.falloOnull?.mensaje;
       if (result.esExito) _workout = next;
     });
+    if (result.esExito) ref.invalidate(workoutForDayProvider(next.dayId));
   }
 
   Future<void> _record(TrainingItem item) async {

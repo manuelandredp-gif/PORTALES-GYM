@@ -220,6 +220,7 @@ final socioRouterProvider = Provider<GoRouter>((ref) {
         builder: (_, s) => WorkoutScreen(
           dayId: s.pathParameters['id']!,
           exerciseId: s.uri.queryParameters['ejercicio'],
+          startOnOpen: s.uri.queryParameters['start'] == '1',
         ),
       ),
       GoRoute(

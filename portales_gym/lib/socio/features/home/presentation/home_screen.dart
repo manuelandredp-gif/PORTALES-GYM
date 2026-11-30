@@ -12,6 +12,7 @@ import '../../training/training_providers.dart';
 import 'home_dashboard_preferences.dart';
 import 'home_sections.dart';
 import 'home_weekly_goal.dart';
+import 'home_workout_action.dart';
 
 /// Acceso del Inicio; [id] coincide con el orden que guarda "Personalizar inicio".
 typedef HomeAccess = ({
@@ -138,7 +139,9 @@ class HomeScreen extends ConsumerWidget {
           ),
           const SizedBox(height: 18),
           _Greeting(firstName: firstName),
-          const SizedBox(height: 18),
+          const SizedBox(height: 12),
+          const HomeWorkoutAction(),
+          const SizedBox(height: 12),
           WeeklyGoalCard(
             goal: goal.value,
             photo: GymImages.athlete(member?.sex),
@@ -184,15 +187,6 @@ class HomeScreen extends ConsumerWidget {
                     value: streak == null ? '—' : '$streak',
                     label: 'Racha (días)',
                     onTap: () => context.push('/asistencia'),
-                  ),
-                ),
-                const SizedBox(width: 10),
-                Expanded(
-                  child: HomeStat(
-                    icon: Icons.event_available_rounded,
-                    value: goal.value == null ? '—' : '${goal.value!.done}',
-                    label: 'Entrenos esta semana',
-                    onTap: () => context.go('/rutinas'),
                   ),
                 ),
                 const SizedBox(width: 10),
@@ -272,13 +266,6 @@ class _Greeting extends StatelessWidget {
             ],
           ),
           style: theme.textTheme.headlineMedium,
-        ),
-        const SizedBox(height: 6),
-        Text(
-          'Tu progreso, nuestra motivación.',
-          style: theme.textTheme.bodyMedium?.copyWith(
-            color: theme.colorScheme.onSurfaceVariant,
-          ),
         ),
       ],
     );
