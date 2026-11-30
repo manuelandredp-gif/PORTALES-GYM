@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:go_router/go_router.dart';
 import 'package:qr_flutter/qr_flutter.dart';
 
 import '../../../core/errors/failure.dart';
@@ -11,7 +12,7 @@ class MemberCardScreen extends ConsumerWidget {
   const MemberCardScreen({super.key});
   @override
   Widget build(BuildContext context, WidgetRef ref) => Scaffold(
-    appBar: AppBar(title: const Text('Mi tarjeta de socio')),
+    appBar: AppBar(title: const Text('Mi tarjeta')),
     body: ref
         .watch(memberPassProvider)
         .when(
@@ -54,98 +55,168 @@ class MemberCardContent extends StatelessWidget {
   @override
   Widget build(BuildContext context) => MobilePage(
     children: [
-      GymHero(
-        title: 'Tu lugar está aquí.',
-        accent: 'está aquí.',
-        compact: true,
-        eyebrow: '${data.member.gymName.toUpperCase()} · TARJETA DIGITAL',
-        description: 'Lleva contigo lo que te identifica como parte del gym.',
-      ),
       DigitalMemberCard(data: data),
-      const SizedBox(height: 24),
-      Text(
-        'Lista para mostrar en recepción',
-        style: Theme.of(context).textTheme.titleLarge,
+      const SizedBox(height: 20),
+      _CardOption(
+        icon: Icons.person_outline,
+        title: 'Datos de miembro',
+        onTap: () => context.go('/perfil'),
+      ),
+      _CardOption(
+        icon: Icons.history,
+        title: 'Historial de accesos',
+        onTap: () => context.push('/asistencia'),
+      ),
+      _CardOption(
+        icon: Icons.credit_card_outlined,
+        title: 'Renovar plan',
+        onTap: () => _showRenew(context, refresh),
       ),
       const SizedBox(height: 12),
-      const Text(
-        'Este QR identifica tu cuenta. Recepción comprueba tu membresía antes de autorizar la entrada.',
-      ),
-      const SizedBox(height: 18),
-      OutlinedButton.icon(
-        onPressed: refresh,
-        icon: const Icon(Icons.refresh),
-        label: const Text('Actualizar mi membresía'),
+      Text(
+        'Este QR identifica tu cuenta. Recepción comprueba tu membresía '
+        'antes de autorizar la entrada.',
+        style: Theme.of(context).textTheme.bodySmall,
       ),
       const SizedBox(height: 20),
     ],
   );
 }
 
+void _showRenew(BuildContext context, VoidCallback refresh) =>
+    showModalBottomSheet<void>(
+      context: context,
+      showDragHandle: true,
+      isScrollControlled: true,
+      builder: (sheet) => Padding(
+        padding: const EdgeInsets.fromLTRB(20, 0, 20, 24),
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            Text('Renovar plan', style: Theme.of(sheet).textTheme.titleLarge),
+            const SizedBox(height: 10),
+            const Text(
+              'La renovación se hace en recepción. Cuando el gimnasio la '
+              'registre, actualiza aquí tu membresía.',
+            ),
+            const SizedBox(height: 18),
+            FilledButton.icon(
+              onPressed: () {
+                Navigator.of(sheet).pop();
+                refresh();
+              },
+              icon: const Icon(Icons.refresh),
+              label: const Text('Ya renové: actualizar'),
+            ),
+          ],
+        ),
+      ),
+    );
+
+class _CardOption extends StatelessWidget {
+  const _CardOption({
+    required this.icon,
+    required this.title,
+    required this.onTap,
+  });
+  final IconData icon;
+  final String title;
+  final VoidCallback onTap;
+  @override
+  Widget build(BuildContext context) {
+    final colors = Theme.of(context).colorScheme;
+    return Padding(
+      padding: const EdgeInsets.only(bottom: 10),
+      child: Material(
+        color: colors.surface,
+        shape: RoundedRectangleBorder(
+          borderRadius: BorderRadius.circular(18),
+          side: BorderSide(color: colors.outlineVariant),
+        ),
+        child: ListTile(
+          minVerticalPadding: 14,
+          shape: RoundedRectangleBorder(
+            borderRadius: BorderRadius.circular(18),
+          ),
+          leading: Icon(icon, color: colors.primary),
+          title: Text(title),
+          trailing: const Icon(Icons.chevron_right),
+          onTap: onTap,
+        ),
+      ),
+    );
+  }
+}
+
+/// Tarjeta de socio: marca, nombre y código a la izquierda, QR a la derecha.
+/// Con letra grande o poco ancho, el QR pasa debajo.
 class DigitalMemberCard extends StatelessWidget {
   const DigitalMemberCard({super.key, required this.data});
   final MemberPassData data;
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
+    final colors = theme.colorScheme;
+    final stacked =
+        MediaQuery.textScalerOf(context).scale(16) > 22 ||
+        MediaQuery.sizeOf(context).width < 340;
+    final info = Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Text(data.member.name, style: theme.textTheme.titleLarge),
+        const SizedBox(height: 10),
+        MemberCardStatus(data: data),
+        const SizedBox(height: 14),
+        Text('N.º DE SOCIO', style: theme.textTheme.labelSmall),
+        const SizedBox(height: 2),
+        Text(
+          data.memberCode ?? 'Código pendiente',
+          style: theme.textTheme.titleMedium?.copyWith(color: colors.primary),
+        ),
+        const SizedBox(height: 12),
+        Text(
+          data.active ? 'VIGENCIA HASTA' : 'VIGENCIA REGISTRADA',
+          style: theme.textTheme.labelSmall,
+        ),
+        const SizedBox(height: 2),
+        Text(data.validUntil, style: theme.textTheme.titleSmall),
+      ],
+    );
     return DecoratedBox(
       decoration: BoxDecoration(
-        borderRadius: BorderRadius.circular(28),
-        border: Border.all(
-          color: theme.colorScheme.primary.withValues(alpha: .6),
-        ),
+        borderRadius: BorderRadius.circular(24),
+        border: Border.all(color: colors.primary.withValues(alpha: .6)),
         gradient: LinearGradient(
           begin: AlignmentDirectional.topStart,
           end: AlignmentDirectional.bottomEnd,
           colors: [
-            theme.colorScheme.primary.withValues(alpha: .16),
-            theme.colorScheme.surface,
-            theme.colorScheme.surfaceContainerHighest,
+            colors.primary.withValues(alpha: .18),
+            colors.surface,
+            colors.surface,
           ],
         ),
       ),
       child: Padding(
-        padding: const EdgeInsets.all(24),
+        padding: const EdgeInsets.all(20),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
             MemberCardBrand(gymName: data.member.gymName),
-            const SizedBox(height: 28),
-            Align(
-              alignment: AlignmentDirectional.centerStart,
-              child: MemberCardAvatar(data: data),
-            ),
-            const SizedBox(height: 16),
-            Text(data.member.name, style: theme.textTheme.headlineMedium),
-            const SizedBox(height: 8),
-            Text(
-              data.member.gymName,
-              style: theme.textTheme.bodyMedium?.copyWith(
-                color: theme.colorScheme.onSurfaceVariant,
+            const SizedBox(height: 18),
+            if (stacked) ...[
+              info,
+              const SizedBox(height: 18),
+              Center(child: MemberCardQr(data: data)),
+            ] else
+              Row(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Expanded(child: info),
+                  const SizedBox(width: 14),
+                  MemberCardQr(data: data),
+                ],
               ),
-            ),
-            const SizedBox(height: 16),
-            MemberCardStatus(data: data),
-            const SizedBox(height: 24),
-            Text('N.º DE SOCIO', style: theme.textTheme.labelSmall),
-            const SizedBox(height: 6),
-            Text(
-              data.memberCode ?? 'Código pendiente',
-              style: theme.textTheme.titleLarge?.copyWith(
-                color: theme.colorScheme.primary,
-              ),
-            ),
-            const SizedBox(height: 20),
-            const Divider(),
-            const SizedBox(height: 20),
-            MemberCardQr(data: data),
-            const SizedBox(height: 24),
-            Text(
-              data.active ? 'VIGENCIA HASTA' : 'VIGENCIA REGISTRADA',
-              style: theme.textTheme.labelSmall,
-            ),
-            const SizedBox(height: 6),
-            Text(data.validUntil, style: theme.textTheme.titleSmall),
           ],
         ),
       ),
@@ -159,10 +230,15 @@ class MemberCardBrand extends StatelessWidget {
   @override
   Widget build(BuildContext context) => Row(
     children: [
-      Icon(
-        Icons.fitness_center,
-        color: Theme.of(context).colorScheme.primary,
-        size: 30,
+      ClipRRect(
+        borderRadius: BorderRadius.circular(8),
+        child: Image.asset(
+          'assets/images/logo.webp',
+          width: 34,
+          height: 34,
+          cacheWidth: 102,
+          excludeFromSemantics: true,
+        ),
       ),
       const SizedBox(width: 10),
       Expanded(
@@ -170,10 +246,6 @@ class MemberCardBrand extends StatelessWidget {
           gymName.toUpperCase(),
           style: Theme.of(context).textTheme.titleSmall,
         ),
-      ),
-      Icon(
-        Icons.shield_outlined,
-        color: Theme.of(context).colorScheme.onSurfaceVariant,
       ),
     ],
   );
@@ -279,9 +351,9 @@ class MemberCardQr extends StatelessWidget {
                     borderRadius: BorderRadius.circular(20),
                   ),
                   child: Padding(
-                    padding: const EdgeInsets.all(12),
+                    padding: const EdgeInsets.all(8),
                     child: SizedBox.square(
-                      dimension: 200,
+                      dimension: 112,
                       child: QrImageView(
                         data: data.qr!,
                         backgroundColor: Colors.white,
@@ -292,11 +364,8 @@ class MemberCardQr extends StatelessWidget {
                 ),
               ),
             ),
-            const SizedBox(height: 12),
-            Text(
-              'MI QR DE SOCIO',
-              style: Theme.of(context).textTheme.labelSmall,
-            ),
+            const SizedBox(height: 6),
+            Text('MI QR', style: Theme.of(context).textTheme.labelSmall),
           ],
         );
 }
