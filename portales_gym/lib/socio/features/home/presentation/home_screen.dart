@@ -192,6 +192,15 @@ class HomeScreen extends ConsumerWidget {
                 const SizedBox(width: 10),
                 Expanded(
                   child: HomeStat(
+                    icon: Icons.event_available_rounded,
+                    value: goal.value == null ? '—' : '${goal.value!.done}',
+                    label: 'Entrenos esta semana',
+                    onTap: () => context.go('/rutinas'),
+                  ),
+                ),
+                const SizedBox(width: 10),
+                Expanded(
+                  child: HomeStat(
                     icon: Icons.monitor_weight_outlined,
                     value: weight == null
                         ? '—'
@@ -266,6 +275,13 @@ class _Greeting extends StatelessWidget {
             ],
           ),
           style: theme.textTheme.headlineMedium,
+        ),
+        const SizedBox(height: 6),
+        Text(
+          'Tu progreso, nuestra motivación.',
+          style: theme.textTheme.bodyMedium?.copyWith(
+            color: theme.colorScheme.onSurfaceVariant,
+          ),
         ),
       ],
     );
