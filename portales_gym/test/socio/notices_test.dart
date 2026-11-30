@@ -78,37 +78,36 @@ Future<GoRouter> _mount(
 void main() {
   setUpAll(loadPreviewFonts);
 
-  testWidgets(
-    'lista con no leídos, filtros por tipo y detalle que marca leído',
-    (tester) async {
-      final repo = FakeNoticeRepository(_sample());
-      final router = await _mount(tester, repo);
-      expect(find.text('Tienes 2 avisos sin leer.'), findsOneWidget);
-      expect(find.text('Nuevo'), findsNWidgets(2));
-      await captureLayoutPreview(tester, 'fase7-avisos-lista');
+  testWidgets('lista con no leídos, pestañas y detalle que marca leído', (
+    tester,
+  ) async {
+    final repo = FakeNoticeRepository(_sample());
+    final router = await _mount(tester, repo);
+    expect(find.text('Tienes 2 avisos sin leer.'), findsOneWidget);
+    expect(find.text('Nuevo'), findsNWidgets(2));
+    await captureLayoutPreview(tester, 'fase7-avisos-lista');
 
-      await tester.tap(find.widgetWithText(ChoiceChip, 'Clases'));
-      await tester.pumpAndSettle();
-      expect(
-        find.text('Clase de movilidad para principiantes'),
-        findsOneWidget,
-      );
-      expect(find.text('Horario especial por feriado'), findsNothing);
-      await tester.tap(find.widgetWithText(ChoiceChip, 'Todos'));
-      await tester.pumpAndSettle();
+    await tester.tap(find.text('Logros'));
+    await tester.pumpAndSettle();
+    expect(find.text('Horario especial por feriado'), findsNothing);
+    expect(find.text('Aún no hay logros'), findsOneWidget);
+    await tester.tap(find.text('Avisos').last);
+    await tester.pumpAndSettle();
+    expect(find.text('Clase de movilidad para principiantes'), findsOneWidget);
+    await tester.tap(find.text('Todas'));
+    await tester.pumpAndSettle();
 
-      await tester.tap(find.text('Horario especial por feriado'));
-      await tester.pumpAndSettle();
-      expect(repo.read, ['n1']);
-      expect(find.textContaining('El lunes abrimos'), findsOneWidget);
-      await captureLayoutPreview(tester, 'fase7-avisos-detalle');
+    await tester.tap(find.text('Horario especial por feriado'));
+    await tester.pumpAndSettle();
+    expect(repo.read, ['n1']);
+    expect(find.textContaining('El lunes abrimos'), findsOneWidget);
+    await captureLayoutPreview(tester, 'fase7-avisos-detalle');
 
-      router.pop();
-      await tester.pumpAndSettle();
-      expect(find.text('Tienes 1 aviso sin leer.'), findsOneWidget);
-      expect(find.text('Nuevo'), findsOneWidget);
-    },
-  );
+    router.pop();
+    await tester.pumpAndSettle();
+    expect(find.text('Tienes 1 aviso sin leer.'), findsOneWidget);
+    expect(find.text('Nuevo'), findsOneWidget);
+  });
 
   testWidgets('un aviso ya leído no se vuelve a marcar', (tester) async {
     final repo = FakeNoticeRepository(_sample());
