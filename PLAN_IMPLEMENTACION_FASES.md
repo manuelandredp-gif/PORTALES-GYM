@@ -680,5 +680,6 @@ Hecho en esta auditoría: [x] entitlements de push y `remote-notification` en iO
 - [x] Corregir o borrar series y abandonar la sesión en curso (`20261130000300_workout_edits.sql`, `workout_edits_test.sql`): los récords se recalculan; una sesión terminada no cambia.
 - [x] Confirmación antes de "Actualizar mi plan" y antes de cambiar una receta.
 - [x] Aplicadas en Supabase `20261129000100…300` y `20261130000100…300` (30/11).
-- [x] Comidas con plan nuevo mostraba "Ocurrió un error": armar la semana tarda ~6 s y el límite de socios era 8 s. Límite subido a 15 s (`20261201000100`), aplicado en Supabase el 01/12.
+- [x] Límite de socios subido a 15 s (`20261201000100`, aplicado el 01/12): armar la semana tarda ~6 s.
+- [ ] Causa real del "Ocurrió un error" en Comidas: Supabase rechaza `UPDATE` sin `WHERE` desde la API y `ensure_recipe_variety_facts` tenía uno. Corregido en `20261201000200` con `safeupdate_test.sql`; falta aplicarlo en Supabase.
 - [ ] Acelerar `get_weekly_nutrition` (hoy ~6 s con plan nuevo) y volver al límite de 8 s.
