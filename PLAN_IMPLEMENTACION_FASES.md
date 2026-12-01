@@ -679,4 +679,6 @@ Hecho en esta auditoría: [x] entitlements de push y `remote-notification` en iO
 - [x] Progresión: salto por equipo (mancuerna 2, barra/cable 2,5, máquina 5 kg), sube tras una sesión completa sin "Al límite", baja ~10 % tras dos sesiones con repeticiones faltantes; el peso se precarga con la última serie ("Última vez: X kg × Y").
 - [x] Corregir o borrar series y abandonar la sesión en curso (`20261130000300_workout_edits.sql`, `workout_edits_test.sql`): los récords se recalculan; una sesión terminada no cambia.
 - [x] Confirmación antes de "Actualizar mi plan" y antes de cambiar una receta.
-- [ ] (tú) Aplicar en Supabase `20261129000100…300` y `20261130000100…300`.
+- [x] Aplicadas en Supabase `20261129000100…300` y `20261130000100…300` (30/11).
+- [x] Comidas con plan nuevo mostraba "Ocurrió un error": armar la semana tarda ~6 s y el límite de socios era 8 s. Límite subido a 15 s (`20261201000100`), aplicado en Supabase el 01/12.
+- [ ] Acelerar `get_weekly_nutrition` (hoy ~6 s con plan nuevo) y volver al límite de 8 s.
