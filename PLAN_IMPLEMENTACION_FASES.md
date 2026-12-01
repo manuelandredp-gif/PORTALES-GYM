@@ -681,5 +681,5 @@ Hecho en esta auditoría: [x] entitlements de push y `remote-notification` en iO
 - [x] Confirmación antes de "Actualizar mi plan" y antes de cambiar una receta.
 - [x] Aplicadas en Supabase `20261129000100…300` y `20261130000100…300` (30/11).
 - [x] Límite de socios subido a 15 s (`20261201000100`, aplicado el 01/12): armar la semana tarda ~6 s.
-- [ ] Causa real del "Ocurrió un error" en Comidas: Supabase rechaza `UPDATE` sin `WHERE` desde la API y `ensure_recipe_variety_facts` tenía uno. Corregido en `20261201000200` con `safeupdate_test.sql`; falta aplicarlo en Supabase.
+- [x] Causa real del "Ocurrió un error" en Comidas: Supabase rechaza `UPDATE` sin `WHERE` desde la API y `ensure_recipe_variety_facts` tenía uno. Corregido en `20261201000200` con `safeupdate_test.sql`, aplicado en Supabase el 01/12.
 - [ ] Acelerar `get_weekly_nutrition` (hoy ~6 s con plan nuevo) y volver al límite de 8 s.
