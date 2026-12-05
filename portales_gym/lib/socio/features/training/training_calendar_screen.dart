@@ -4,6 +4,7 @@ import 'package:intl/intl.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 
 import '../../../core/domain/services/training_schedule.dart';
+import '../../../data/feature_providers.dart';
 import '../../../design_system/design_system.dart';
 import 'training_providers.dart';
 
@@ -21,12 +22,23 @@ class _TrainingCalendarScreenState
   String? _message;
 
   Future<void> _reschedule(PlannedTrainingSession entry) async {
-    final now = DateTime.now();
+    final timezone =
+        ref.read(memberContextProvider).value?.gymTimezone ?? 'America/Lima';
+    final today = DateUtils.dateOnly(
+      gymToday(ref.read(clockProvider), timezone: timezone),
+    );
+    final lastDate = DateUtils.addDaysToDate(today, 365);
+    final current = DateUtils.dateOnly(entry.date);
+    final initial = current.isBefore(today)
+        ? today
+        : current.isAfter(lastDate)
+        ? lastDate
+        : current;
     final picked = await showDatePicker(
       context: context,
-      firstDate: now,
-      lastDate: now.add(const Duration(days: 365)),
-      initialDate: entry.date.isBefore(now) ? now : entry.date,
+      firstDate: today,
+      lastDate: lastDate,
+      initialDate: initial,
       helpText: 'Reprogramar sesión',
     );
     if (picked == null || !mounted) return;

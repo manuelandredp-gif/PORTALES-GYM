@@ -13,10 +13,25 @@ class PantryScreen extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final state = ref.watch(pantryControllerProvider);
     final current = state.value;
-    return NutritionTheme(
+    return Theme(
+      data: TemaSocio.oscuro,
       child: Builder(
         builder: (context) => Scaffold(
-          appBar: AppBar(title: const Text('Mi despensa')),
+          appBar: AppBar(
+            title: Text(
+              'Mi despensa',
+              style: Theme.of(context).textTheme.titleLarge,
+            ),
+            actions: [
+              Padding(
+                padding: const EdgeInsetsDirectional.only(end: 16),
+                child: Icon(
+                  Icons.shopping_basket_outlined,
+                  color: Theme.of(context).colorScheme.primary,
+                ),
+              ),
+            ],
+          ),
           body: state.when(
             loading: () => const Center(child: CircularProgressIndicator()),
             error: (error, _) => NutritionPage(
@@ -32,59 +47,61 @@ class PantryScreen extends ConsumerWidget {
                 ),
               ],
             ),
-            data: (data) => NutritionPage(
-              children: [
-                const MobileHeading(
-                  title: '¿Qué tienes en casa?',
-                  description: 'Marca tus alimentos para combinar más recetas. Puedes actualizar esta selección cuando hagas compras.',
+            data: (data) => PantryFoodPicker(
+              selectedIds: data.selection.foodIds,
+              enabled: !data.saving,
+              onToggle: ref.read(pantryControllerProvider.notifier).toggle,
+              error: data.error,
+              options: SwitchListTile.adaptive(
+                contentPadding: const EdgeInsets.symmetric(horizontal: 12),
+                title: const Text('Usar solo lo que tengo'),
+                subtitle: const Text(
+                  'Si lo desactivas, la lista de compras incluirá lo que falte.',
                 ),
-                SwitchListTile(
-                  title: const Text('Usar solo lo que tengo'),
-                  subtitle: const Text(
-                    'Incluye aceites y condimentos. Si lo desactivas, tu lista de compras incluirá lo que falte.',
-                  ),
-                  value: data.selection.strict,
-                  onChanged: data.saving
-                      ? null
-                      : ref.read(pantryControllerProvider.notifier).strict,
-                ),
-                PantryFoodPicker(
-                  selectedIds: data.selection.foodIds,
-                  enabled: !data.saving,
-                  onToggle: ref.read(pantryControllerProvider.notifier).toggle,
-                ),
-                if (data.error != null) CajaError(mensaje: data.error),
-              ],
+                value: data.selection.strict,
+                onChanged: data.saving
+                    ? null
+                    : ref.read(pantryControllerProvider.notifier).strict,
+              ),
             ),
           ),
           bottomNavigationBar: current == null
               ? null
               : SafeArea(
-                  minimum: const EdgeInsets.all(16),
-                  child: FilledButton.icon(
-                    onPressed: current.saving
-                        ? null
-                        : () async {
-                            final saved = await ref
-                                .read(pantryControllerProvider.notifier)
-                                .save();
-                            if (!context.mounted || !saved) return;
-                            ScaffoldMessenger.of(context).showSnackBar(
-                              const SnackBar(
-                                content: Text('Despensa guardada.'),
-                              ),
-                            );
-                            Navigator.of(context).pop();
-                          },
-                    icon: Icon(
-                      current.saving
-                          ? Icons.hourglass_top
-                          : Icons.kitchen_outlined,
-                    ),
-                    label: Text(
-                      current.saving
-                          ? 'Preparando tus comidas…'
-                          : 'Guardar y actualizar mi plan',
+                  minimum: const EdgeInsets.fromLTRB(16, 8, 16, 14),
+                  child: Center(
+                    heightFactor: 1,
+                    child: ConstrainedBox(
+                      constraints: const BoxConstraints(maxWidth: 680),
+                      child: SizedBox(
+                        width: double.infinity,
+                        child: FilledButton.icon(
+                          onPressed: current.saving
+                              ? null
+                              : () async {
+                                  final saved = await ref
+                                      .read(pantryControllerProvider.notifier)
+                                      .save();
+                                  if (!context.mounted || !saved) return;
+                                  ScaffoldMessenger.of(context).showSnackBar(
+                                    const SnackBar(
+                                      content: Text('Despensa guardada.'),
+                                    ),
+                                  );
+                                  Navigator.of(context).pop();
+                                },
+                          icon: Icon(
+                            current.saving
+                                ? Icons.hourglass_top
+                                : Icons.save_outlined,
+                          ),
+                          label: Text(
+                            current.saving
+                                ? 'Preparando tus comidas…'
+                                : 'Guardar y actualizar mi plan',
+                          ),
+                        ),
+                      ),
                     ),
                   ),
                 ),

@@ -5,7 +5,7 @@ import 'package:go_router/go_router.dart';
 import '../../../core/models/training.dart';
 import 'training_providers.dart';
 import 'training_error_state.dart';
-import 'exercise_machine_linker.dart';
+import 'history_screen.dart';
 import 'exercise_visuals.dart';
 import '../../../design_system/design_system.dart';
 
@@ -49,14 +49,29 @@ class TrainingDayScreen extends ConsumerWidget {
                   const SizedBox(height: 16),
                   _WarmUpTip(),
                   const SizedBox(height: 20),
-                  for (var i = 0; i < day.items.length; i++) ...[
-                    _EditorialExerciseCard(
-                      item: day.items[i],
-                      number: i + 1,
-                      dayId: dayId,
+                  for (final item in day.items)
+                    Padding(
+                      padding: const EdgeInsets.only(bottom: 5),
+                      child: TrainingExerciseTile(
+                        name: item.name,
+                        subtitle:
+                            '${item.sets} series · ${item.reps} reps · ${item.restSeconds} s',
+                        visual: ExerciseVisualResolver.forMetadata(
+                          name: item.name,
+                          zone: item.zone,
+                          equipment: item.equipment,
+                          pattern: item.pattern,
+                          libraryId: item.libraryId,
+                          sourceId: item.sourceId,
+                        ),
+                        onTap: () => context.push(
+                          Uri(
+                            path: '/rutinas/ejercicio/$dayId',
+                            queryParameters: {'eid': item.exerciseId},
+                          ).toString(),
+                        ),
+                      ),
                     ),
-                    if (i < day.items.length - 1) const SizedBox(height: 12),
-                  ],
                   const SizedBox(height: 24),
                   SizedBox(
                     width: double.infinity,
@@ -104,325 +119,15 @@ class _WarmUpTip extends StatelessWidget {
   }
 }
 
-// ---------------------------------------------------------------------------
-// Editorial Exercise Card — photo, muscles, sets/reps, tap for detail
-// ---------------------------------------------------------------------------
-
-class _EditorialExerciseCard extends StatelessWidget {
-  const _EditorialExerciseCard({
-    required this.item,
-    required this.number,
-    required this.dayId,
-  });
-  final TrainingItem item;
-  final int number;
-  final String dayId;
+class RecentTrainingSessionsScreen extends StatelessWidget {
+  const RecentTrainingSessionsScreen({super.key});
 
   @override
-  Widget build(BuildContext context) {
-    final theme = Theme.of(context);
-    final link = ExerciseMachineLinker.link(item);
-    final visual = ExerciseVisualResolver.forItem(item);
-    final tokens = MobileStyle.of(context);
-    final textScale = MediaQuery.textScalerOf(context).scale(16);
-    final showPhoto = textScale <= 24;
-
-    final muscles = <String>[
-      ...item.primaryMuscles,
-      if (link?.animation != null) ...[
-        if (item.primaryMuscles.isEmpty) link!.animation!.primaryMuscles,
-      ],
-    ];
-
-    return Material(
-      color: theme.colorScheme.surface.withValues(alpha: .94),
-      shape: RoundedRectangleBorder(
-        borderRadius: BorderRadius.circular(tokens.cardRadius),
-        side: BorderSide(color: theme.colorScheme.outlineVariant),
-      ),
-      clipBehavior: Clip.antiAlias,
-      child: InkWell(
-        borderRadius: BorderRadius.circular(tokens.cardRadius),
-        onTap: () => context.push(
-          Uri(
-            path: '/rutinas/ejercicio/$dayId',
-            queryParameters: {'eid': item.exerciseId},
-          ).toString(),
-        ),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.stretch,
-          children: [
-            if (showPhoto)
-              SizedBox(
-                height: 180,
-                child: Stack(
-                  fit: StackFit.expand,
-                  children: [
-                    Image.asset(
-                      visual.asset,
-                      fit: BoxFit.contain,
-                      excludeFromSemantics: true,
-                      cacheWidth: 480,
-                    ),
-                    DecoratedBox(
-                      decoration: BoxDecoration(
-                        gradient: LinearGradient(
-                          begin: Alignment.topCenter,
-                          end: Alignment.bottomCenter,
-                          colors: [
-                            Colors.transparent,
-                            Colors.black.withValues(alpha: .78),
-                          ],
-                        ),
-                      ),
-                    ),
-                    Positioned(
-                      left: 14,
-                      top: 10,
-                      child: Container(
-                        width: 30,
-                        height: 30,
-                        decoration: BoxDecoration(
-                          color: theme.colorScheme.primary,
-                          borderRadius: BorderRadius.circular(8),
-                        ),
-                        alignment: Alignment.center,
-                        child: Text(
-                          '$number',
-                          style: theme.textTheme.labelLarge?.copyWith(
-                            color: theme.colorScheme.onPrimary,
-                            fontWeight: FontWeight.w700,
-                          ),
-                        ),
-                      ),
-                    ),
-                    if (link?.videoAsset != null)
-                      Positioned(
-                        right: 14,
-                        top: 10,
-                        child: Container(
-                          padding: const EdgeInsets.symmetric(
-                            horizontal: 8,
-                            vertical: 4,
-                          ),
-                          decoration: BoxDecoration(
-                            color: Colors.black.withValues(alpha: .6),
-                            borderRadius: BorderRadius.circular(6),
-                          ),
-                          child: Row(
-                            mainAxisSize: MainAxisSize.min,
-                            children: [
-                              const Icon(
-                                Icons.play_circle_outline,
-                                size: 14,
-                                color: Colors.white,
-                              ),
-                              const SizedBox(width: 4),
-                              Text(
-                                'Demo',
-                                style: theme.textTheme.labelSmall?.copyWith(
-                                  color: Colors.white,
-                                ),
-                              ),
-                            ],
-                          ),
-                        ),
-                      ),
-                    Positioned(
-                      left: 14,
-                      right: 14,
-                      bottom: 10,
-                      child: Text(
-                        item.name,
-                        style: theme.textTheme.titleSmall?.copyWith(
-                          color: Colors.white,
-                        ),
-                        maxLines: 2,
-                        overflow: TextOverflow.ellipsis,
-                      ),
-                    ),
-                  ],
-                ),
-              ),
-            Padding(
-              padding: const EdgeInsets.all(14),
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  if (!showPhoto)
-                    Row(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        Container(
-                          width: 32,
-                          height: 32,
-                          decoration: BoxDecoration(
-                            color: theme.colorScheme.primaryContainer,
-                            borderRadius: BorderRadius.circular(8),
-                          ),
-                          alignment: Alignment.center,
-                          child: Text(
-                            '$number',
-                            style: theme.textTheme.labelLarge?.copyWith(
-                              color: theme.colorScheme.onPrimaryContainer,
-                              fontWeight: FontWeight.w700,
-                            ),
-                          ),
-                        ),
-                        const SizedBox(width: 12),
-                        Expanded(
-                          child: Text(
-                            item.name,
-                            style: theme.textTheme.titleSmall,
-                          ),
-                        ),
-                        Icon(
-                          Icons.chevron_right,
-                          size: 20,
-                          color: theme.colorScheme.onSurfaceVariant,
-                        ),
-                      ],
-                    ),
-                  if (!showPhoto) const SizedBox(height: 10),
-                  Wrap(
-                    spacing: 8,
-                    runSpacing: 6,
-                    children: [
-                      _InfoChip(
-                        icon: Icons.repeat,
-                        label: '${item.sets} × ${item.reps}',
-                      ),
-                      _InfoChip(
-                        icon: Icons.timer_outlined,
-                        label: '${item.restSeconds}s',
-                      ),
-                      if (item.weight > 0)
-                        _InfoChip(
-                          icon: Icons.fitness_center,
-                          label:
-                              '${item.weight.toStringAsFixed(item.weight == item.weight.roundToDouble() ? 0 : 1)} kg',
-                        ),
-                      if (item.weight == 0 &&
-                          item.equipment.isNotEmpty &&
-                          item.equipment != 'peso_corporal')
-                        const _InfoChip(
-                          icon: Icons.tune,
-                          label: 'Carga por ajustar',
-                        ),
-                    ],
-                  ),
-                  if (muscles.isNotEmpty) ...[
-                    const SizedBox(height: 8),
-                    Wrap(
-                      spacing: 6,
-                      runSpacing: 4,
-                      children: [
-                        for (final m in muscles.take(3)) _MuscleTag(label: m),
-                      ],
-                    ),
-                  ],
-                  if (link != null && showPhoto)
-                    Padding(
-                      padding: const EdgeInsets.only(top: 6),
-                      child: Row(
-                        children: [
-                          Icon(
-                            Icons.photo_camera_outlined,
-                            size: 13,
-                            color: theme.colorScheme.onSurfaceVariant,
-                          ),
-                          const SizedBox(width: 4),
-                          Flexible(
-                            child: Text(
-                              link.machineName,
-                              style: theme.textTheme.labelSmall?.copyWith(
-                                color: theme.colorScheme.onSurfaceVariant,
-                              ),
-                              maxLines: 1,
-                              overflow: TextOverflow.ellipsis,
-                            ),
-                          ),
-                        ],
-                      ),
-                    ),
-                  if (item.instructions.isNotEmpty && !showPhoto) ...[
-                    const SizedBox(height: 8),
-                    Text(
-                      item.instructions,
-                      style: theme.textTheme.bodySmall?.copyWith(
-                        color: theme.colorScheme.onSurfaceVariant,
-                      ),
-                      maxLines: 2,
-                      overflow: TextOverflow.ellipsis,
-                    ),
-                  ],
-                ],
-              ),
-            ),
-          ],
-        ),
-      ),
-    );
-  }
+  Widget build(BuildContext context) => Scaffold(
+    appBar: AppBar(title: const Text('Sesiones recientes')),
+    body: const MobilePage(children: [WorkoutHistoryList()]),
+  );
 }
-
-class _InfoChip extends StatelessWidget {
-  const _InfoChip({required this.icon, required this.label});
-  final IconData icon;
-  final String label;
-
-  @override
-  Widget build(BuildContext context) {
-    final theme = Theme.of(context);
-    return Container(
-      padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
-      decoration: BoxDecoration(
-        color: theme.colorScheme.surfaceContainerHighest.withValues(alpha: .5),
-        borderRadius: BorderRadius.circular(6),
-      ),
-      child: Row(
-        mainAxisSize: MainAxisSize.min,
-        children: [
-          Icon(icon, size: 14, color: theme.colorScheme.onSurfaceVariant),
-          const SizedBox(width: 4),
-          Text(
-            label,
-            style: theme.textTheme.labelSmall?.copyWith(
-              color: theme.colorScheme.onSurfaceVariant,
-            ),
-          ),
-        ],
-      ),
-    );
-  }
-}
-
-class _MuscleTag extends StatelessWidget {
-  const _MuscleTag({required this.label});
-  final String label;
-  @override
-  Widget build(BuildContext context) {
-    final theme = Theme.of(context);
-    return Container(
-      padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 3),
-      decoration: BoxDecoration(
-        color: theme.colorScheme.primary.withValues(alpha: .12),
-        borderRadius: BorderRadius.circular(10),
-      ),
-      child: Text(
-        label,
-        style: theme.textTheme.labelSmall?.copyWith(
-          color: theme.colorScheme.primary,
-          fontWeight: FontWeight.w600,
-        ),
-      ),
-    );
-  }
-}
-
-// ---------------------------------------------------------------------------
-// Records Screen
-// ---------------------------------------------------------------------------
 
 class RecordsScreen extends ConsumerWidget {
   const RecordsScreen({super.key});

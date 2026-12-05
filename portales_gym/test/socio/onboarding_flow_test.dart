@@ -6,6 +6,7 @@ import 'package:portales_gym/core/errors/failure.dart';
 import 'package:portales_gym/core/errors/result.dart';
 import 'package:portales_gym/core/models/onboarding_draft.dart';
 import 'package:portales_gym/core/models/training.dart';
+import 'package:portales_gym/core/models/workout_sync.dart';
 import 'package:portales_gym/core/models/nutrition.dart';
 import 'package:portales_gym/core/repositories/training_repository.dart';
 import 'package:portales_gym/core/repositories/nutrition_repository.dart';
@@ -50,7 +51,10 @@ class _Training implements TrainingRepository {
   @override
   Future<int> pendingCount() async => 0;
   @override
-  Future<void> synchronize() async {}
+  Stream<List<PendingWorkoutSync>> watchPendingWorkouts() =>
+      Stream.value(const []);
+  @override
+  Future<void> synchronize({bool retryRejected = false}) async {}
   @override
   Future<Result<List<Map<String, dynamic>>>> history() async => const Exito([]);
   @override

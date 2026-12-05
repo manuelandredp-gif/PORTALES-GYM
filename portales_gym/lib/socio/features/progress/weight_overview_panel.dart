@@ -2,6 +2,7 @@ import 'dart:math' as math;
 
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:intl/intl.dart';
 
 import '../../../core/models/attendance_history.dart';
 import '../../../core/models/weight_trend.dart';
@@ -12,23 +13,27 @@ import '../training/weight_history_panel.dart';
 import 'progress_overview_providers.dart';
 
 class WeightOverviewPanel extends ConsumerWidget {
-  const WeightOverviewPanel({super.key});
+  const WeightOverviewPanel({super.key, this.summary = false});
+  final bool summary;
+
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    final preferences = ref.watch(memberPlanPreferencesProvider);
-    final rawGoal = preferences.value?.number('target_weight_kg');
-    final goal =
-        rawGoal != null && rawGoal.isFinite && rawGoal >= 20 && rawGoal <= 400
-        ? rawGoal
-        : null;
-    return ref
-        .watch(weightTrendProvider)
-        .when(
-          loading: () => const MemberPanel(
-            child: Center(child: CircularProgressIndicator()),
-          ),
-          error: (_, _) => MemberPanel(
-            child: Column(
+    final theme = Theme.of(context);
+    final weight = ref.watch(weightTrendProvider);
+    void register() => showMemberPanel(
+      context,
+      'Registrar peso',
+      const WeightHistoryPanel(formOnly: true),
+    );
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        MemberPanel(
+          flat: true,
+          child: weight.when(
+            loading: () => const LinearProgressIndicator(),
+            error: (_, _) => Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 const Text('No se pudo consultar tu historial de peso.'),
                 TextButton(
@@ -37,252 +42,174 @@ class WeightOverviewPanel extends ConsumerWidget {
                 ),
               ],
             ),
+            data: (trend) => trend.points.isEmpty
+                ? Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Text('Tu peso', style: theme.textTheme.titleLarge),
+                      const SizedBox(height: 8),
+                      Text(
+                        'Registra tu primer peso para ver su evolución.',
+                        style: theme.textTheme.bodySmall,
+                      ),
+                    ],
+                  )
+                : WeightOverviewContent(trend: trend),
           ),
-          data: (trend) => MemberPanel(
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.stretch,
-              children: [
-                if (trend.points.isEmpty) ...[
-                  const Text(
-                    'Tu peso, en perspectiva',
-                    style: TextStyle(fontSize: 21, fontWeight: FontWeight.w700),
-                  ),
-                  const SizedBox(height: 8),
-                  const Text(
-                    'Registra tu primer peso para comenzar a ver su evolución.',
-                  ),
-                ] else
-                  WeightOverviewContent(trend: trend),
-                const SizedBox(height: 14),
-                WeightGoalSummary(
-                  trend: trend,
-                  goal: goal,
-                  onGoal: preferences.hasValue
-                      ? () => showDialog<void>(
-                          context: context,
-                          builder: (_) => const WeightGoalDialog(),
-                        )
-                      : null,
-                ),
-                const SizedBox(height: 8),
-                Align(
-                  alignment: AlignmentDirectional.centerStart,
-                  child: TextButton.icon(
-                    onPressed: () => showMemberPanel(
-                      context,
-                      'Registrar peso',
-                      const WeightHistoryPanel(),
-                    ),
-                    icon: const Icon(Icons.add, size: 18),
-                    label: const Text('Registrar peso'),
-                  ),
-                ),
-                if (preferences.hasError)
-                  TextButton(
-                    onPressed: () =>
-                        ref.invalidate(memberPlanPreferencesProvider),
-                    child: const Text('Reintentar carga de tu meta'),
-                  ),
-              ],
-            ),
+        ),
+        if (!summary) ...[
+          const SizedBox(height: 12),
+          FilledButton.icon(
+            onPressed: register,
+            icon: const Icon(Icons.add_rounded),
+            label: const Text('Registrar peso'),
           ),
-        );
+          const SizedBox(height: 12),
+          _WeightGoal(trend: weight.value),
+          if (weight.value case WeightTrend(:final points)
+              when points.isNotEmpty) ...[
+            const SizedBox(height: 14),
+            Text('Historial de peso', style: theme.textTheme.titleMedium),
+            const SizedBox(height: 6),
+            _WeightEntries(points: points),
+          ],
+        ],
+      ],
+    );
   }
 }
 
 class WeightOverviewContent extends StatelessWidget {
   const WeightOverviewContent({super.key, required this.trend});
   final WeightTrend trend;
-  @override
-  Widget build(BuildContext context) => LayoutBuilder(
-    builder: (_, c) {
-      final stacked =
-          c.maxWidth < 280 || MediaQuery.textScalerOf(context).scale(14) > 20;
-      final change = trend.change!;
-      final intro = Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          const Text(
-            'Tu peso,\nen perspectiva',
-            style: TextStyle(
-              fontSize: 20,
-              height: 1.1,
-              fontWeight: FontWeight.w700,
-            ),
-          ),
-          const SizedBox(height: 10),
-          const Text(
-            'Evolución de tu peso en el tiempo.',
-            style: TextStyle(fontSize: 13, color: Color(0xFFBEC8CE)),
-          ),
-          const SizedBox(height: 10),
-          Container(
-            padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 5),
-            decoration: BoxDecoration(
-              color: memberGold.withValues(alpha: .13),
-              border: Border.all(color: memberGold.withValues(alpha: .4)),
-              borderRadius: BorderRadius.circular(8),
-            ),
-            child: Text(
-              '${change > 0
-                  ? '+'
-                  : change < 0
-                  ? '−'
-                  : ''}${change.abs().toStringAsFixed(1)} kg',
-              style: const TextStyle(
-                color: memberGold,
-                fontSize: 17,
-                fontWeight: FontWeight.w700,
-              ),
-            ),
-          ),
-          const SizedBox(height: 5),
-          const Text(
-            'Desde el primer registro',
-            style: TextStyle(fontSize: 11, color: Color(0xFFBEC8CE)),
-          ),
-        ],
-      );
-      return stacked
-          ? Column(
-              crossAxisAlignment: CrossAxisAlignment.stretch,
-              children: [
-                intro,
-                const SizedBox(height: 16),
-                WeightOverviewChart(points: trend.points),
-              ],
-            )
-          : Row(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Expanded(flex: 4, child: intro),
-                const SizedBox(width: 12),
-                Expanded(
-                  flex: 6,
-                  child: WeightOverviewChart(points: trend.points),
-                ),
-              ],
-            );
-    },
-  );
-}
 
-class WeightGoalSummary extends StatelessWidget {
-  const WeightGoalSummary({
-    super.key,
-    required this.trend,
-    required this.goal,
-    required this.onGoal,
-  });
-  final WeightTrend trend;
-  final double? goal;
-  final VoidCallback? onGoal;
   @override
   Widget build(BuildContext context) {
-    final progress = trend.progressTo(goal);
-    final children = [
-      _WeightValue(
-        icon: Icons.monitor_weight_outlined,
-        label: 'Peso actual',
-        value: trend.current == null
-            ? '—'
-            : '${trend.current!.toStringAsFixed(1)} kg',
-      ),
-      Material(
-        color: Colors.transparent,
-        child: InkWell(
-          onTap: onGoal,
-          borderRadius: BorderRadius.circular(10),
-          child: _WeightValue(
-            icon: Icons.track_changes,
-            label: 'Meta',
-            value: goal == null ? 'Definir' : '${goal!.toStringAsFixed(1)} kg',
-          ),
-        ),
-      ),
-      _WeightValue(
-        icon: Icons.trending_up,
-        label: 'Progreso',
-        value: progress == null ? '—' : '${(progress * 100).round()}%',
-        progress: progress,
-      ),
-    ];
-    return MemberPanel(
-      padding: const EdgeInsets.all(10),
-      child: LayoutBuilder(
-        builder: (_, c) =>
-            c.maxWidth < 240 || MediaQuery.textScalerOf(context).scale(12) > 18
-            ? Column(
-                crossAxisAlignment: CrossAxisAlignment.stretch,
-                children: [
-                  for (final child in children)
-                    Padding(
-                      padding: const EdgeInsets.symmetric(vertical: 7),
-                      child: child,
-                    ),
-                ],
-              )
-            : Row(
+    final theme = Theme.of(context);
+    final colors = theme.colorScheme;
+    final change = trend.change!;
+    final changeLabel =
+        '${change > 0
+            ? '+'
+            : change < 0
+            ? '−'
+            : ''}'
+        '${change.abs().toStringAsFixed(1)} kg';
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        Text('Tu peso', style: theme.textTheme.titleMedium),
+        const SizedBox(height: 5),
+        Wrap(
+          alignment: WrapAlignment.spaceBetween,
+          crossAxisAlignment: WrapCrossAlignment.center,
+          spacing: 12,
+          runSpacing: 8,
+          children: [
+            Text(
+              '${trend.current!.toStringAsFixed(1)} kg',
+              style: theme.textTheme.displayMedium,
+            ),
+            if (trend.points.length > 1)
+              Column(
+                mainAxisSize: MainAxisSize.min,
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  for (final child in children) Expanded(child: child),
+                  DecoratedBox(
+                    decoration: BoxDecoration(
+                      color: colors.primary.withValues(alpha: .08),
+                      border: Border.all(
+                        color: colors.primary.withValues(alpha: .5),
+                      ),
+                      borderRadius: BorderRadius.circular(30),
+                    ),
+                    child: Padding(
+                      padding: const EdgeInsets.symmetric(
+                        horizontal: 10,
+                        vertical: 4,
+                      ),
+                      child: Text(
+                        changeLabel,
+                        style: theme.textTheme.labelMedium?.copyWith(
+                          color: colors.primary,
+                        ),
+                      ),
+                    ),
+                  ),
+                  const SizedBox(height: 3),
+                  Text(
+                    'Desde el primer registro',
+                    style: theme.textTheme.bodySmall?.copyWith(fontSize: 10),
+                  ),
                 ],
               ),
+          ],
+        ),
+        const SizedBox(height: 14),
+        WeightOverviewChart(points: trend.points),
+      ],
+    );
+  }
+}
+
+class _WeightGoal extends ConsumerWidget {
+  const _WeightGoal({required this.trend});
+  final WeightTrend? trend;
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final preferences = ref.watch(memberPlanPreferencesProvider);
+    final rawGoal = preferences.value?.number('target_weight_kg');
+    final goal =
+        rawGoal != null && rawGoal.isFinite && rawGoal >= 20 && rawGoal <= 400
+        ? rawGoal
+        : null;
+    final ratio = trend?.progressTo(goal);
+    if (preferences.hasError) {
+      return TextButton(
+        onPressed: () => ref.invalidate(memberPlanPreferencesProvider),
+        child: const Text('Reintentar carga de tu meta'),
+      );
+    }
+    if (!preferences.hasValue) return const SizedBox.shrink();
+    return MemberShortcut(
+      icon: Icons.track_changes,
+      title: goal == null ? 'Definir meta de peso' : 'Meta de peso',
+      detail: goal == null
+          ? null
+          : '${goal.toStringAsFixed(1)} kg'
+                '${ratio == null ? '' : ' · ${(ratio * 100).round()}% de la meta'}',
+      onTap: () => showDialog<void>(
+        context: context,
+        builder: (_) => const WeightGoalDialog(),
       ),
     );
   }
 }
 
-class _WeightValue extends StatelessWidget {
-  const _WeightValue({
-    required this.icon,
-    required this.label,
-    required this.value,
-    this.progress,
-  });
-  final IconData icon;
-  final String label, value;
-  final double? progress;
+class _WeightEntries extends StatelessWidget {
+  const _WeightEntries({required this.points});
+  final List<WeightPoint> points;
+
+  List<Widget> _rows(Iterable<WeightPoint> entries) => [
+    for (final point in entries)
+      ListTile(
+        contentPadding: const EdgeInsets.symmetric(horizontal: 12),
+        title: Text(DateFormat('dd/MM/yyyy').format(point.day)),
+        trailing: Text('${point.kg.toStringAsFixed(1)} kg'),
+      ),
+  ];
+
   @override
-  Widget build(BuildContext context) => Padding(
-    padding: const EdgeInsets.symmetric(horizontal: 4, vertical: 4),
-    child: Row(
-      children: [
-        if (progress == null)
-          Icon(icon, color: memberGold, size: 20)
-        else
-          SizedBox(
-            width: 22,
-            height: 22,
-            child: CircularProgressIndicator(
-              value: progress,
-              strokeWidth: 3,
-              color: memberGreen,
-              backgroundColor: const Color(0xFF26343C),
-            ),
-          ),
-        const SizedBox(width: 7),
-        Expanded(
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              Text(
-                label,
-                style: const TextStyle(fontSize: 10, color: Color(0xFFBEC8CE)),
-              ),
-              const SizedBox(height: 4),
-              Text(
-                value,
-                style: const TextStyle(
-                  fontSize: 14,
-                  fontWeight: FontWeight.w700,
-                ),
-              ),
-            ],
-          ),
+  Widget build(BuildContext context) => Column(
+    children: [
+      ..._rows(points.reversed.take(5)),
+      if (points.length > 5)
+        ExpansionTile(
+          title: const Text('Registros anteriores'),
+          children: _rows(points.reversed.skip(5)),
         ),
-      ],
-    ),
+    ],
   );
 }
 
@@ -384,157 +311,145 @@ class _WeightGoalDialogState extends ConsumerState<WeightGoalDialog> {
 class WeightOverviewChart extends StatelessWidget {
   const WeightOverviewChart({super.key, required this.points});
   final List<WeightPoint> points;
+
   static String date(DateTime d) =>
-      '${d.day.toString().padLeft(2, '0')} ${attendanceMonths[d.month - 1].substring(0, 3)}';
+      '${d.day} ${attendanceMonths[d.month - 1].substring(0, 3)}';
+
   @override
-  Widget build(BuildContext context) => Semantics(
-    excludeSemantics: true,
-    label:
-        '${points.length} registros de peso. Primero: ${points.first.kg} kg, ${date(points.first.day)}. Último: ${points.last.kg} kg, ${date(points.last.day)}.',
-    child: Column(
-      children: [
-        LayoutBuilder(
-          builder: (_, c) {
-            final height = 125 + MediaQuery.textScalerOf(context).scale(12);
-            final painter = _WeightOverviewPainter(
-              points,
-              Size(c.maxWidth, height),
-            );
-            final labelWidth = math.min(
-              c.maxWidth,
-              MediaQuery.textScalerOf(context).scale(65),
-            );
-            return SizedBox(
-              height: height,
-              child: Stack(
-                children: [
-                  Positioned.fill(child: CustomPaint(painter: painter)),
-                  for (final i in {0, points.length - 1})
-                    Positioned(
-                      left: (painter.positions[i].dx - labelWidth / 2).clamp(
-                        0,
-                        c.maxWidth - labelWidth,
-                      ),
-                      top: (painter.positions[i].dy - 30).clamp(0, height - 30),
-                      child: Container(
-                        width: labelWidth,
-                        padding: const EdgeInsets.symmetric(
-                          horizontal: 3,
-                          vertical: 3,
-                        ),
-                        decoration: BoxDecoration(
-                          color: const Color(0xFF091116),
-                          border: Border.all(
-                            color: memberGold.withValues(alpha: .7),
-                          ),
-                          borderRadius: BorderRadius.circular(6),
-                        ),
-                        child: Text(
-                          '${points[i].kg.toStringAsFixed(1)} kg',
-                          textAlign: TextAlign.center,
-                          style: const TextStyle(
-                            fontSize: 10,
-                            fontWeight: FontWeight.w700,
-                          ),
-                        ),
-                      ),
+  Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    final colors = theme.colorScheme;
+    final minimum = points.map((p) => p.kg).reduce(math.min);
+    final maximum = points.map((p) => p.kg).reduce(math.max);
+    final step = math.max(1.0, ((maximum - minimum + 1) / 3).ceilToDouble());
+    final low = minimum.floorToDouble() - 1;
+    final high = low + step * 4;
+    final axisStyle = theme.textTheme.bodySmall?.copyWith(fontSize: 11);
+    return Semantics(
+      excludeSemantics: true,
+      label:
+          '${points.length} registros de peso. Primero: ${points.first.kg} kg, '
+          '${date(points.first.day)}. Último: ${points.last.kg} kg, ${date(points.last.day)}.',
+      child: Row(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Column(
+            children: [
+              for (var i = 0; i < 5; i++)
+                SizedBox(
+                  height: 27,
+                  child: Text(
+                    (high - i * step).toStringAsFixed(0),
+                    style: axisStyle,
+                  ),
+                ),
+            ],
+          ),
+          const SizedBox(width: 9),
+          Expanded(
+            child: Column(
+              children: [
+                SizedBox(
+                  height: 116,
+                  width: double.infinity,
+                  child: CustomPaint(
+                    painter: _WeightOverviewPainter(
+                      points: points,
+                      low: low,
+                      high: high,
+                      lineColor: colors.primary,
+                      gridColor: colors.outlineVariant,
                     ),
-                ],
-              ),
-            );
-          },
-        ),
-        const SizedBox(height: 7),
-        Row(
-          mainAxisAlignment: MainAxisAlignment.spaceBetween,
-          children: [
-            Text(
-              date(points.first.day),
-              style: const TextStyle(fontSize: 9, color: Color(0xFFBEC8CE)),
+                  ),
+                ),
+                const SizedBox(height: 8),
+                Row(
+                  mainAxisAlignment: points.length == 1
+                      ? MainAxisAlignment.center
+                      : MainAxisAlignment.spaceBetween,
+                  children: [
+                    Text(date(points.first.day), style: axisStyle),
+                    if (points.length > 1)
+                      Text(date(points.last.day), style: axisStyle),
+                  ],
+                ),
+              ],
             ),
-            if (points.length > 2)
-              Text(
-                date(points[points.length ~/ 2].day),
-                style: const TextStyle(fontSize: 9, color: Color(0xFFBEC8CE)),
-              ),
-            if (points.length > 1)
-              Text(
-                date(points.last.day),
-                style: const TextStyle(fontSize: 9, color: Color(0xFFBEC8CE)),
-              ),
-          ],
-        ),
-      ],
-    ),
-  );
+          ),
+        ],
+      ),
+    );
+  }
 }
 
 class _WeightOverviewPainter extends CustomPainter {
-  _WeightOverviewPainter(this.points, this.dimensions) {
-    final low = points.map((p) => p.kg).reduce(math.min) - 1;
-    final high = points.map((p) => p.kg).reduce(math.max) + 1;
-    final first = points.first.day.millisecondsSinceEpoch;
-    final range = math.max(1, points.last.day.millisecondsSinceEpoch - first);
-    positions = [
-      for (final p in points)
-        Offset(
-          points.length == 1
-              ? dimensions.width / 2
-              : 5 +
-                    (dimensions.width - 10) *
-                        (p.day.millisecondsSinceEpoch - first) /
-                        range,
-          30 + (dimensions.height - 40) * (1 - (p.kg - low) / (high - low)),
-        ),
-    ];
-    for (var i = 0; i < positions.length; i++) {
-      i == 0
-          ? line.moveTo(positions[i].dx, positions[i].dy)
-          : line.lineTo(positions[i].dx, positions[i].dy);
-    }
-    area.addPath(line, Offset.zero);
-    area.lineTo(positions.last.dx, dimensions.height - 5);
-    area.lineTo(positions.first.dx, dimensions.height - 5);
-    area.close();
-    fill.shader = LinearGradient(
-      begin: Alignment.topCenter,
-      end: Alignment.bottomCenter,
-      colors: [
-        memberGold.withValues(alpha: .4),
-        memberGold.withValues(alpha: .02),
-      ],
-    ).createShader(Offset.zero & dimensions);
-  }
+  const _WeightOverviewPainter({
+    required this.points,
+    required this.low,
+    required this.high,
+    required this.lineColor,
+    required this.gridColor,
+  });
   final List<WeightPoint> points;
-  final Size dimensions;
-  late final List<Offset> positions;
-  final Path line = Path(), area = Path();
-  final Paint stroke = Paint()
-    ..color = memberGold
-    ..strokeWidth = 2.5
-    ..style = PaintingStyle.stroke;
-  final Paint fill = Paint();
-  final Paint ring = Paint()..color = memberGold;
-  final Paint center = Paint()..color = const Color(0xFF091116);
-  final Paint axis = Paint()
-    ..color = const Color(0xFF41505A)
-    ..strokeWidth = 1;
+  final double low, high;
+  final Color lineColor, gridColor;
+
   @override
   void paint(Canvas canvas, Size size) {
-    canvas.drawLine(
-      Offset(5, size.height - 5),
-      Offset(size.width - 5, size.height - 5),
-      axis,
-    );
+    const top = 8.0;
+    final bottom = size.height;
+    final first = points.first.day.millisecondsSinceEpoch;
+    final range = math.max(1, points.last.day.millisecondsSinceEpoch - first);
+    final positions = [
+      for (final point in points)
+        Offset(
+          points.length == 1
+              ? size.width / 2
+              : 4 +
+                    (size.width - 8) *
+                        (point.day.millisecondsSinceEpoch - first) /
+                        range,
+          top + (bottom - top) * (1 - (point.kg - low) / (high - low)),
+        ),
+    ];
+    final grid = Paint()..color = gridColor.withValues(alpha: .65);
+    for (var i = 0; i <= 4; i++) {
+      final y = top + (bottom - top) * i / 4;
+      canvas.drawLine(Offset(0, y), Offset(size.width, y), grid);
+    }
+    final line = Path()..moveTo(positions.first.dx, positions.first.dy);
+    for (final point in positions.skip(1)) {
+      line.lineTo(point.dx, point.dy);
+    }
+    final area = Path.from(line)
+      ..lineTo(positions.last.dx, bottom)
+      ..lineTo(positions.first.dx, bottom)
+      ..close();
+    final fill = Paint()
+      ..shader = LinearGradient(
+        begin: Alignment.topCenter,
+        end: Alignment.bottomCenter,
+        colors: [
+          lineColor.withValues(alpha: .30),
+          lineColor.withValues(alpha: .02),
+        ],
+      ).createShader(Offset.zero & size);
+    final stroke = Paint()
+      ..color = lineColor
+      ..strokeWidth = 2.5
+      ..strokeJoin = StrokeJoin.round
+      ..style = PaintingStyle.stroke;
     canvas.drawPath(area, fill);
     canvas.drawPath(line, stroke);
-    for (final index in {0, points.length ~/ 2, points.length - 1}) {
-      canvas.drawCircle(positions[index], 4.5, ring);
-      canvas.drawCircle(positions[index], 2, center);
+    final dot = Paint()..color = lineColor;
+    for (final i in {0, positions.length ~/ 2, positions.length - 1}) {
+      canvas.drawCircle(positions[i], 3.5, dot);
     }
   }
 
   @override
   bool shouldRepaint(covariant _WeightOverviewPainter old) =>
-      old.points != points || old.dimensions != dimensions;
+      old.points != points ||
+      old.lineColor != lineColor ||
+      old.gridColor != gridColor;
 }

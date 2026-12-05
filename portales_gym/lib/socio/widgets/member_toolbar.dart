@@ -7,7 +7,8 @@ import '../features/notices/notices_controller.dart';
 import 'member_feature_widgets.dart';
 
 class MemberToolbar extends ConsumerWidget implements PreferredSizeWidget {
-  const MemberToolbar({super.key});
+  const MemberToolbar({super.key, this.showBrand = false});
+  final bool showBrand;
   @override
   Size get preferredSize => const Size.fromHeight(56);
   @override
@@ -22,22 +23,29 @@ class MemberToolbar extends ConsumerWidget implements PreferredSizeWidget {
         'Portales Gym';
     return AppBar(
       toolbarHeight: 56,
-      backgroundColor: const Color(0xFF080F13),
+      backgroundColor: showBrand
+          ? Theme.of(context).colorScheme.surfaceContainerLowest
+          : const Color(0xFF080F13),
       titleSpacing: 18,
-      title: Row(
-        children: [
-          const Icon(Icons.fitness_center, color: memberGold, size: 25),
-          const SizedBox(width: 9),
-          Expanded(
-            child: Text(
-              gym,
-              maxLines: 1,
-              overflow: TextOverflow.ellipsis,
-              style: const TextStyle(fontSize: 19, fontWeight: FontWeight.w700),
+      title: showBrand
+          ? MemberBrand(name: gym)
+          : Row(
+              children: [
+                const Icon(Icons.fitness_center, color: memberGold, size: 25),
+                const SizedBox(width: 9),
+                Expanded(
+                  child: Text(
+                    gym,
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
+                    style: const TextStyle(
+                      fontSize: 19,
+                      fontWeight: FontWeight.w700,
+                    ),
+                  ),
+                ),
+              ],
             ),
-          ),
-        ],
-      ),
       actions: [
         IconButton(
           tooltip: unread > 0 ? 'Avisos: $unread sin leer' : 'Avisos',
@@ -57,4 +65,33 @@ class MemberToolbar extends ConsumerWidget implements PreferredSizeWidget {
       ],
     );
   }
+}
+
+class MemberBrand extends StatelessWidget {
+  const MemberBrand({super.key, this.name = 'Portales Gym'});
+  final String name;
+
+  @override
+  Widget build(BuildContext context) => Row(
+    children: [
+      ClipRRect(
+        borderRadius: BorderRadius.circular(9),
+        child: Image.asset(
+          'assets/images/logo.webp',
+          width: 34,
+          height: 34,
+          excludeFromSemantics: true,
+        ),
+      ),
+      const SizedBox(width: 8),
+      Expanded(
+        child: Text(
+          name,
+          maxLines: 1,
+          overflow: TextOverflow.ellipsis,
+          style: Theme.of(context).textTheme.titleMedium,
+        ),
+      ),
+    ],
+  );
 }

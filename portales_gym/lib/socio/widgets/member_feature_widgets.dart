@@ -94,27 +94,32 @@ class MemberPanel extends StatelessWidget {
     super.key,
     required this.child,
     this.accent = false,
+    this.flat = false,
     this.padding = const EdgeInsets.all(16),
   });
   final Widget child;
   final bool accent;
+  final bool flat;
   final EdgeInsetsGeometry padding;
   @override
   Widget build(BuildContext context) => DecoratedBox(
     decoration: BoxDecoration(
+      color: flat && !accent ? Theme.of(context).colorScheme.surface : null,
       borderRadius: BorderRadius.circular(20),
       border: Border.all(
         color: accent
             ? memberGold.withValues(alpha: .65)
             : const Color(0xFF42515A),
       ),
-      gradient: LinearGradient(
-        begin: Alignment.topLeft,
-        end: Alignment.bottomRight,
-        colors: accent
-            ? const [Color(0xFF292710), Color(0xFF091116)]
-            : const [Color(0xFF13212A), Color(0xFF080F13)],
-      ),
+      gradient: flat && !accent
+          ? null
+          : LinearGradient(
+              begin: Alignment.topLeft,
+              end: Alignment.bottomRight,
+              colors: accent
+                  ? const [Color(0xFF292710), Color(0xFF091116)]
+                  : const [Color(0xFF13212A), Color(0xFF080F13)],
+            ),
     ),
     child: Padding(padding: padding, child: child),
   );
@@ -128,12 +133,16 @@ class MemberShortcut extends StatelessWidget {
     required this.onTap,
     this.detail,
     this.accent = false,
+    this.image,
+    this.compact = false,
   });
   final IconData icon;
   final String title;
   final String? detail;
   final VoidCallback onTap;
   final bool accent;
+  final String? image;
+  final bool compact;
   @override
   Widget build(BuildContext context) => Material(
     color: Colors.transparent,
@@ -142,40 +151,53 @@ class MemberShortcut extends StatelessWidget {
       onTap: onTap,
       child: MemberPanel(
         accent: accent,
-        padding: const EdgeInsets.all(14),
-        child: Row(
-          crossAxisAlignment: CrossAxisAlignment.start,
+        padding: EdgeInsets.all(compact ? 10 : 14),
+        child: Stack(
           children: [
-            Icon(icon, color: memberGold, size: 24),
-            const SizedBox(width: 10),
-            Expanded(
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Text(
-                    title,
-                    style: const TextStyle(
-                      fontSize: 16,
-                      fontWeight: FontWeight.w700,
-                      height: 1.2,
-                    ),
-                  ),
-                  if (detail != null) ...[
-                    const SizedBox(height: 6),
-                    Text(
-                      detail!,
-                      style: const TextStyle(
-                        color: Color(0xFFBEC8CE),
-                        fontSize: 13,
-                        height: 1.3,
-                      ),
-                    ),
-                  ],
-                ],
+            if (image != null &&
+                Theme.of(context).brightness == Brightness.dark)
+              PositionedDirectional(
+                end: 0,
+                top: 0,
+                bottom: 0,
+                width: 105,
+                child: MemberCardPhoto(asset: image!, opacity: .45),
               ),
+            Row(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Icon(icon, color: memberGold, size: compact ? 20 : 24),
+                SizedBox(width: compact ? 7 : 10),
+                Expanded(
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Text(
+                        title,
+                        style: TextStyle(
+                          fontSize: compact ? 14 : 16,
+                          fontWeight: FontWeight.w700,
+                          height: 1.2,
+                        ),
+                      ),
+                      if (detail != null) ...[
+                        const SizedBox(height: 6),
+                        Text(
+                          detail!,
+                          style: const TextStyle(
+                            color: Color(0xFFBEC8CE),
+                            fontSize: 13,
+                            height: 1.3,
+                          ),
+                        ),
+                      ],
+                    ],
+                  ),
+                ),
+                const SizedBox(width: 4),
+                const Icon(Icons.chevron_right, size: 18),
+              ],
             ),
-            const SizedBox(width: 4),
-            const Icon(Icons.chevron_right, size: 18),
           ],
         ),
       ),
@@ -240,3 +262,30 @@ Future<void> showMemberPanel(
     ),
   ),
 );
+
+class MemberCardPhoto extends StatelessWidget {
+  const MemberCardPhoto({super.key, required this.asset, this.opacity = .85});
+  final String asset;
+  final double opacity;
+
+  @override
+  Widget build(BuildContext context) => ShaderMask(
+    shaderCallback: (rect) => LinearGradient(
+      begin: AlignmentDirectional.centerStart,
+      end: AlignmentDirectional.centerEnd,
+      colors: [
+        Colors.transparent,
+        Colors.black.withValues(alpha: opacity),
+      ],
+      stops: const [0, .85],
+    ).createShader(rect, textDirection: Directionality.of(context)),
+    blendMode: BlendMode.dstIn,
+    child: Image.asset(
+      asset,
+      fit: BoxFit.cover,
+      cacheWidth: 400,
+      excludeFromSemantics: true,
+      errorBuilder: (_, _, _) => const SizedBox.shrink(),
+    ),
+  );
+}

@@ -8,6 +8,7 @@ import 'package:http/testing.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 import 'package:portales_gym/core/errors/failure.dart';
 import 'package:portales_gym/core/models/training.dart';
+import 'package:portales_gym/core/models/workout_sync.dart';
 import 'package:portales_gym/data/local/local_database.dart';
 import 'package:portales_gym/data/repositories/supabase_training_repository.dart';
 
@@ -381,12 +382,13 @@ void main() {
       'p_session': {'id': 'session-b'},
     });
     final sent = <String>[];
+    var accepted = false;
     handle = (request) async {
       final id =
           ((jsonDecode(request.body) as Map)['p_session'] as Map)['id']
               as String;
       sent.add(id);
-      return id == 'session-a'
+      return id == 'session-a' && !accepted
           ? _response({
               'code': '22023',
               'message': 'Hora de inicio inválida',
@@ -397,6 +399,80 @@ void main() {
     await repo.synchronize();
     expect(sent, ['session-a', 'session-b']);
     expect((await db.pending('member-a')).map((x) => x.id), ['session-a']);
+    expect(
+      (await repo.watchPendingWorkouts().first).single.issue,
+      WorkoutSyncIssue.invalid,
+    );
+    await repo.synchronize();
+    expect(sent, ['session-a', 'session-b']);
+    accepted = true;
+    await repo.synchronize(retryRejected: true);
+    expect(sent, ['session-a', 'session-b', 'session-a']);
+    expect(await repo.pendingCount(), 0);
+  });
+
+  test(
+    'distingue conflictos definitivos y conserva la copia sin reenviarla',
+    () async {
+      final repo = SupabaseTrainingRepository(client, db, gymId: 'gym-a');
+      final log = WorkoutLog(
+        id: 'closed',
+        dayId: 'day-a',
+        startedAt: DateTime.utc(2026),
+      );
+      final calls = <String>[];
+      handle = (request) async {
+        final payload = jsonDecode(request.body) as Map<String, dynamic>;
+        final id =
+            (payload['p_session'] as Map<String, dynamic>)['id'] as String;
+        calls.add(id);
+        return _response({
+          'code': id == 'closed' ? 'PW001' : 'PW002',
+        }, status: 400);
+      };
+      await db.enqueue('member-a:gym-a', 'discarded', 'workout', {
+        'p_member': 'member-a',
+        'p_session': {'id': 'discarded'},
+      });
+      await repo.saveWorkout(log);
+      await repo.synchronize();
+      expect(
+        (await repo.watchPendingWorkouts().first).map((entry) => entry.issue),
+        [WorkoutSyncIssue.discarded, WorkoutSyncIssue.closed],
+      );
+      expect((await repo.loadWorkout('day-a')).valorOnull?.id, log.id);
+      await repo.synchronize(retryRejected: true);
+      expect(calls, ['discarded', 'closed']);
+      await _session(client, 'member-b');
+      expect(await repo.watchPendingWorkouts().first, isEmpty);
+    },
+  );
+
+  test('la cola observada muestra el vencimiento y se vacía tras renovar el acceso', () async {
+    final repo = SupabaseTrainingRepository(client, db, gymId: 'gym-a');
+    final sawIssue = Completer<void>();
+    final cleared = Completer<void>();
+    final subscription = repo.watchPendingWorkouts().listen((current) {
+      if (current.singleOrNull?.issue == WorkoutSyncIssue.signIn &&
+          !sawIssue.isCompleted) {
+        sawIssue.complete();
+      }
+      if (current.isEmpty && sawIssue.isCompleted && !cleared.isCompleted) {
+        cleared.complete();
+      }
+    });
+    addTearDown(subscription.cancel);
+    await db.enqueue('member-a:gym-a', 'session-a', 'workout', {
+      'p_member': 'member-a',
+      'p_session': {'id': 'session-a'},
+    });
+    handle = (_) async => _response({'code': 'PGRST301'}, status: 401);
+    await repo.synchronize();
+    await sawIssue.future.timeout(const Duration(seconds: 3));
+    await _session(client, 'member-a');
+    handle = (_) async => _response(null);
+    await repo.synchronize();
+    await cleared.future.timeout(const Duration(seconds: 3));
   });
 
   test('membresía vencida muestra su propio mensaje', () async {
@@ -408,6 +484,36 @@ void main() {
     expect(result.falloOnull, isA<MembresiaNoVigente>());
   });
 
+  test(
+    'un cierre local pendiente sobrevive un guardado y un abandono atrasados',
+    () async {
+      handle = (_) async => throw http.ClientException('offline');
+      final repo = SupabaseTrainingRepository(client, db, gymId: 'gym-a');
+      final open = WorkoutLog(
+        id: 'session-a',
+        dayId: 'day-a',
+        startedAt: DateTime.utc(2026),
+      );
+      final closed = open
+          .withReflection(notes: 'Terminé')
+          .finish(DateTime.utc(2026, 1, 1, 1));
+      expect((await repo.saveWorkout(open)).esExito, isTrue);
+      expect((await repo.saveWorkout(closed)).esExito, isTrue);
+      expect((await repo.saveWorkout(open)).esExito, isFalse);
+      expect((await repo.discardWorkout(open)).esExito, isFalse);
+      expect((await repo.saveWorkout(closed)).esExito, isTrue);
+      await repo.synchronize();
+      expect(
+        (await repo.loadWorkout(open.dayId)).valorOnull?.toJson(),
+        closed.toJson(),
+      );
+      expect(
+        (await db.pending('member-a:gym-a')).single.payload['p_session'],
+        closed.toJson(),
+      );
+    },
+  );
+
   test('failed synchronization preserves queued workout for retry', () async {
     await db.enqueue('member-a', 'session-a', 'workout', {
       'p_member': 'member-a',
@@ -417,8 +523,43 @@ void main() {
     final repo = SupabaseTrainingRepository(client, db);
     await repo.synchronize();
     expect(await repo.pendingCount(), 1);
+    expect(
+      (await repo.watchPendingWorkouts().first).single.issue,
+      WorkoutSyncIssue.offline,
+    );
     handle = (_) async => _response(null);
     await repo.synchronize();
     expect(await repo.pendingCount(), 0);
+  });
+
+  test('el abandono local oculta el borrador anterior y rechaza otro guardado del mismo UUID', () async {
+    handle = (_) async => throw http.ClientException('offline');
+    final repo = SupabaseTrainingRepository(client, db, gymId: 'gym-a');
+    final open = WorkoutLog(
+      id: 'session-a',
+      dayId: 'day-a',
+      startedAt: DateTime.utc(2026),
+    );
+    await db.write('member-a', 'routine', {
+      ..._routine,
+      'gym_id': 'gym-a',
+      'routine_days': [
+        {
+          'id': 'day-a',
+          'name': 'Piernas',
+          'day_index': 1,
+          'routine_items': <Object>[],
+        },
+      ],
+    });
+    await db.write('member-a', 'workout:day-a', open.toJson());
+    expect((await repo.loadWorkout(open.dayId)).valorOnull?.id, open.id);
+    expect((await repo.discardWorkout(open)).esExito, isTrue);
+    expect((await repo.loadWorkout(open.dayId)).valorOnull, isNull);
+    expect((await repo.saveWorkout(open)).esExito, isFalse);
+    await repo.synchronize();
+    final pending = (await repo.watchPendingWorkouts().first).single;
+    expect(pending.discarding, isTrue);
+    expect(pending.startedAt, open.startedAt);
   });
 }

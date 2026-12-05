@@ -18,7 +18,7 @@ class LocalDatabase extends GeneratedDatabase {
       );
 
   @override
-  int get schemaVersion => 1;
+  int get schemaVersion => 2;
   @override
   Iterable<TableInfo<Table, Object?>> get allTables => const [];
   @override
@@ -30,10 +30,24 @@ class LocalDatabase extends GeneratedDatabase {
         'CREATE TABLE cache (scope TEXT NOT NULL, key TEXT NOT NULL, payload TEXT NOT NULL, PRIMARY KEY(scope,key))',
       );
       await customStatement(
-        'CREATE TABLE outbox (scope TEXT NOT NULL, id TEXT NOT NULL, kind TEXT NOT NULL, payload TEXT NOT NULL, PRIMARY KEY(scope,id))',
+        'CREATE TABLE outbox (scope TEXT NOT NULL, id TEXT NOT NULL, kind TEXT NOT NULL, payload TEXT NOT NULL, sync_error TEXT, PRIMARY KEY(scope,id))',
       );
     },
+    onUpgrade: (_, from, _) async {
+      if (from < 2) {
+        await customStatement('ALTER TABLE outbox ADD COLUMN sync_error TEXT');
+      }
+    },
   );
+
+  Stream<void> get outboxChanges => Stream.multi((listener) {
+    final changes = tableUpdates(const TableUpdateQuery.onTableName('outbox'))
+        .listen((_) => listener.add(null), onDone: listener.close);
+    listener.onCancel = changes.cancel;
+    listener.add(null);
+  });
+
+  void _outboxChanged() => notifyUpdates({const TableUpdate('outbox')});
 
   Future<Map<String, dynamic>?> read(String scope, String key) async {
     final rows = await customSelect(
@@ -61,32 +75,18 @@ class LocalDatabase extends GeneratedDatabase {
     Map<String, Object?>? cached,
   }) => transaction(() async {
     await customStatement(
-      'INSERT INTO outbox(scope,id,kind,payload) VALUES(?,?,?,?) ON CONFLICT(scope,id) DO UPDATE SET payload=excluded.payload',
+      'INSERT INTO outbox(scope,id,kind,payload) VALUES(?,?,?,?) ON CONFLICT(scope,id) DO UPDATE SET payload=excluded.payload, sync_error=NULL',
       [scope, id, kind, jsonEncode(payload)],
     );
     if (cacheKey != null && cached != null) {
       await write(scope, cacheKey, cached);
     }
-  });
-
-  /// Encola [payload] y borra la copia local [cacheKey] en una sola transacción.
-  Future<void> discard(
-    String scope,
-    String id,
-    String kind,
-    Map<String, Object?> payload, {
-    required String cacheKey,
-  }) => transaction(() async {
-    await enqueue(scope, id, kind, payload);
-    await customStatement('DELETE FROM cache WHERE scope=? AND key=?', [
-      scope,
-      cacheKey,
-    ]);
+    _outboxChanged();
   });
 
   Future<List<PendingWrite>> pending(String scope) async {
     final rows = await customSelect(
-      'SELECT id,kind,payload FROM outbox WHERE scope=? ORDER BY rowid',
+      'SELECT id,kind,payload,sync_error FROM outbox WHERE scope=? ORDER BY rowid',
       variables: [Variable(scope)],
     ).get();
     return rows
@@ -95,6 +95,7 @@ class LocalDatabase extends GeneratedDatabase {
             row.read<String>('id'),
             row.read<String>('kind'),
             jsonDecode(row.read<String>('payload')) as Map<String, dynamic>,
+            syncError: row.readNullable<String>('sync_error'),
           ),
         )
         .toList();
@@ -104,15 +105,36 @@ class LocalDatabase extends GeneratedDatabase {
     String scope,
     String id, {
     Map<String, Object?>? expected,
-  }) => expected == null
-      ? customStatement('DELETE FROM outbox WHERE scope=? AND id=?', [
-          scope,
-          id,
-        ])
-      : customStatement(
-          'DELETE FROM outbox WHERE scope=? AND id=? AND payload=?',
-          [scope, id, jsonEncode(expected)],
-        );
+  }) async {
+    final changed = await customUpdate(
+      'DELETE FROM outbox WHERE scope=? AND id=?'
+      '${expected == null ? '' : ' AND payload=?'}',
+      variables: [
+        Variable(scope),
+        Variable(id),
+        if (expected != null) Variable(jsonEncode(expected)),
+      ],
+    );
+    if (changed > 0) _outboxChanged();
+  }
+
+  Future<void> setSyncError(
+    String scope,
+    PendingWrite write,
+    String error,
+  ) async {
+    final changed = await customUpdate(
+      'UPDATE outbox SET sync_error=? WHERE scope=? AND id=? AND payload=? AND sync_error IS NOT ?',
+      variables: [
+        Variable(error),
+        Variable(scope),
+        Variable(write.id),
+        Variable(jsonEncode(write.payload)),
+        Variable(error),
+      ],
+    );
+    if (changed > 0) _outboxChanged();
+  }
 
   /// Known profile/plan changes must not replay an incompatible offline plan.
   Future<void> invalidateNutritionForMember(
@@ -137,6 +159,7 @@ class LocalDatabase extends GeneratedDatabase {
         [uid, uid.length + 1, '$uid:'],
       );
     }
+    _outboxChanged();
   });
 
   /// Un reinicio confirmado por el servidor descarta solo el formulario antiguo.
@@ -154,7 +177,8 @@ class LocalDatabase extends GeneratedDatabase {
 }
 
 class PendingWrite {
-  const PendingWrite(this.id, this.kind, this.payload);
+  const PendingWrite(this.id, this.kind, this.payload, {this.syncError});
   final String id, kind;
   final Map<String, dynamic> payload;
+  final String? syncError;
 }

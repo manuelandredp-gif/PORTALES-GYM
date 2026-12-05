@@ -1,4 +1,5 @@
 import 'package:flutter_test/flutter_test.dart';
+import 'package:portales_gym/data/gym_calendar.dart';
 import 'package:portales_gym/socio/features/home/presentation/home_screen.dart';
 import 'package:portales_gym/socio/features/home/presentation/home_weekly_goal.dart';
 
@@ -29,6 +30,20 @@ void main() {
       DateTime.utc(2026, 11, 30, 6),
     );
     expect(goal.done, 0);
+  });
+
+  test('usa la medianoche del gimnasio y deja fuera sesiones futuras', () {
+    final mondayInLima = gymDateAt(DateTime.utc(2026, 11, 30, 6));
+    final goal = weeklyGoalFrom(
+      [
+        {'finished_at': '2026-11-30T04:59:59Z'},
+        {'finished_at': '2026-11-30T05:00:00Z'},
+        {'finished_at': '2026-12-07T06:00:00Z'},
+      ],
+      3,
+      mondayInLima,
+    );
+    expect(goal, (done: 1, goal: 3));
   });
 
   test('los accesos siguen el orden de "Personalizar inicio"', () {

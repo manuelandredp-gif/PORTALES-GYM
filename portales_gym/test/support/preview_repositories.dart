@@ -1,6 +1,7 @@
 import 'package:portales_gym/core/errors/result.dart';
 import 'package:portales_gym/core/models/nutrition.dart';
 import 'package:portales_gym/core/models/training.dart';
+import 'package:portales_gym/core/models/workout_sync.dart';
 import 'package:portales_gym/core/repositories/nutrition_repository.dart';
 import 'package:portales_gym/core/repositories/training_repository.dart';
 import 'package:portales_gym/socio/features/nutrition/nutrition_controller.dart';
@@ -90,7 +91,10 @@ class PreviewTrainingRepository implements TrainingRepository {
   @override
   Future<int> pendingCount() async => 0;
   @override
-  Future<void> synchronize() async {}
+  Stream<List<PendingWorkoutSync>> watchPendingWorkouts() =>
+      Stream.value(const []);
+  @override
+  Future<void> synchronize({bool retryRejected = false}) async {}
   @override
   Future<Result<List<Map<String, dynamic>>>> history() async => Exito(
     empty

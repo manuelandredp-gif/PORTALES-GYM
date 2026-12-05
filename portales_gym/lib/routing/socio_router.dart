@@ -227,6 +227,10 @@ final socioRouterProvider = Provider<GoRouter>((ref) {
         path: '/rutinas/calendario',
         builder: (_, _) => const TrainingCalendarScreen(),
       ),
+      GoRoute(
+        path: '/rutinas/sesiones',
+        builder: (_, _) => const RecentTrainingSessionsScreen(),
+      ),
       GoRoute(path: '/programas', builder: (_, _) => const ProgramsScreen()),
       GoRoute(path: '/records', builder: (_, _) => const RecordsScreen()),
       GoRoute(path: '/asistencia', builder: (_, _) => const AttendanceScreen()),

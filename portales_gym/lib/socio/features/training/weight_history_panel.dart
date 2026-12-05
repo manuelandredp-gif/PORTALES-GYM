@@ -8,7 +8,8 @@ import '../nutrition/nutrition_extras.dart';
 import '../nutrition/nutrition_controller.dart';
 
 class WeightHistoryPanel extends ConsumerStatefulWidget {
-  const WeightHistoryPanel({super.key});
+  const WeightHistoryPanel({super.key, this.formOnly = false});
+  final bool formOnly;
   @override
   ConsumerState<WeightHistoryPanel> createState() => _WeightHistoryPanelState();
 }
@@ -62,47 +63,52 @@ class _WeightHistoryPanelState extends ConsumerState<WeightHistoryPanel> {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
-          Text(
-            'Tu peso, en perspectiva',
-            style: Theme.of(context).textTheme.titleLarge,
-          ),
-          const Text(
-            'Cada registro actualiza la estimación de calorías y el plan. Un registro diario; puedes corregirlo.',
-          ),
-          const SizedBox(height: 16),
-          ref
-              .watch(weightHistoryProvider)
-              .when(
-                loading: () => const LinearProgressIndicator(),
-                error: (_, _) => TextButton(
-                  onPressed: () => ref.invalidate(weightHistoryProvider),
-                  child: const Text('Reintentar historial de peso'),
-                ),
-                data: (rows) => Column(
-                  crossAxisAlignment: CrossAxisAlignment.stretch,
-                  children: [
-                    if (rows.isEmpty) const Text('Aún no registraste tu peso.'),
-                    if (rows.isNotEmpty) ...[
-                      Semantics(
-                        label:
-                            'Tendencia de peso. ${rows.length} mediciones. Último peso ${rows.last['weight_kg']} kg.',
-                        child: SizedBox(
-                          height: 140,
-                          child: CustomPaint(
-                            painter: WeightTrendPainter(
-                              rows,
-                              Theme.of(context).colorScheme.primary,
+          if (!widget.formOnly) ...[
+            Text(
+              'Tu peso, en perspectiva',
+              style: Theme.of(context).textTheme.titleLarge,
+            ),
+            const Text(
+              'Cada registro actualiza la estimación de calorías y el plan. Un registro diario; puedes corregirlo.',
+            ),
+            const SizedBox(height: 16),
+            ref
+                .watch(weightHistoryProvider)
+                .when(
+                  loading: () => const LinearProgressIndicator(),
+                  error: (_, _) => TextButton(
+                    onPressed: () => ref.invalidate(weightHistoryProvider),
+                    child: const Text('Reintentar historial de peso'),
+                  ),
+                  data: (rows) => Column(
+                    crossAxisAlignment: CrossAxisAlignment.stretch,
+                    children: [
+                      if (rows.isEmpty)
+                        const Text('Aún no registraste tu peso.'),
+                      if (rows.isNotEmpty) ...[
+                        Semantics(
+                          label:
+                              'Tendencia de peso. ${rows.length} mediciones. Último peso ${rows.last['weight_kg']} kg.',
+                          child: SizedBox(
+                            height: 140,
+                            child: CustomPaint(
+                              painter: WeightTrendPainter(
+                                rows,
+                                Theme.of(context).colorScheme.primary,
+                              ),
                             ),
                           ),
                         ),
-                      ),
-                      for (final row in rows.reversed.take(7))
-                        Text('${row['measured_on']} · ${row['weight_kg']} kg'),
+                        for (final row in rows.reversed.take(7))
+                          Text(
+                            '${row['measured_on']} · ${row['weight_kg']} kg',
+                          ),
+                      ],
                     ],
-                  ],
+                  ),
                 ),
-              ),
-          const SizedBox(height: 16),
+            const SizedBox(height: 16),
+          ],
           TextField(
             controller: _weight,
             enabled: !_saving,

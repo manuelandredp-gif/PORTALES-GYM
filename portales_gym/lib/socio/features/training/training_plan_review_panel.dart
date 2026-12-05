@@ -30,6 +30,11 @@ class TrainingPlanReviewPanel extends StatelessWidget {
         expandedCrossAxisAlignment: CrossAxisAlignment.stretch,
         childrenPadding: const EdgeInsets.all(16),
         children: [
+          if (routine.prescriptionSummary.isNotEmpty)
+            Padding(
+              padding: const EdgeInsets.only(bottom: 10),
+              child: Text(routine.prescriptionSummary),
+            ),
           if (routine.source == 'plantilla' &&
               routine.prescriptionSummary.isEmpty)
             const Text(

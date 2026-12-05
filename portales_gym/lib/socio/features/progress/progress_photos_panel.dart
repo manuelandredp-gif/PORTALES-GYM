@@ -150,16 +150,23 @@ class _ProgressPhotosPanelState extends ConsumerState<ProgressPhotosPanel> {
                 ),
               ],
             ),
-            const Text(
-              'Solo tú las ves: ni tu coach ni el gimnasio tienen acceso. Se reducen y se les quitan los datos de ubicación antes de subirlas.',
-            ),
+            Text('Solo tú puedes verlas.', style: theme.textTheme.bodySmall),
             const SizedBox(height: 12),
             progress.when(
               loading: () => const LinearProgressIndicator(),
-              error: (error, _) => Text(
-                error is Failure
-                    ? error.mensaje
-                    : 'No se pudieron cargar tus fotos.',
+              error: (error, _) => Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text(
+                    error is Failure
+                        ? error.mensaje
+                        : 'No se pudieron cargar tus fotos.',
+                  ),
+                  TextButton(
+                    onPressed: () => ref.invalidate(progressProvider),
+                    child: const Text('Reintentar fotos'),
+                  ),
+                ],
               ),
               data: (snapshot) => Column(
                 crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -176,6 +183,18 @@ class _ProgressPhotosPanelState extends ConsumerState<ProgressPhotosPanel> {
                       'Llegaste al máximo. Borra alguna para subir otra.',
                     ),
                   const SizedBox(height: 8),
+                  if (!snapshot.fromCache && snapshot.photos.length >= 2)
+                    TextButton.icon(
+                      onPressed: _busy
+                          ? null
+                          : () => showDialog<void>(
+                              context: context,
+                              builder: (_) =>
+                                  _ComparePhotos(photos: snapshot.photos),
+                            ),
+                      icon: const Icon(Icons.compare_outlined),
+                      label: const Text('Comparar fotos'),
+                    ),
                   if (snapshot.photos.isEmpty)
                     const Text(
                       'Aún no tienes fotos. Una por mes ayuda a ver cambios.',
@@ -183,7 +202,7 @@ class _ProgressPhotosPanelState extends ConsumerState<ProgressPhotosPanel> {
                   else
                     LayoutBuilder(
                       builder: (context, constraints) => GridView.count(
-                        crossAxisCount: constraints.maxWidth > 420 ? 4 : 3,
+                        crossAxisCount: constraints.maxWidth > 420 ? 4 : 2,
                         shrinkWrap: true,
                         physics: const NeverScrollableScrollPhysics(),
                         mainAxisSpacing: 8,
@@ -198,9 +217,24 @@ class _ProgressPhotosPanelState extends ConsumerState<ProgressPhotosPanel> {
                               excludeSemantics: true,
                               child: InkWell(
                                 onTap: _busy ? null : () => _open(photo),
-                                child: snapshot.fromCache
-                                    ? const _Placeholder('Sin conexión')
-                                    : _PhotoTile(photo),
+                                child: Column(
+                                  children: [
+                                    Expanded(
+                                      child: SizedBox(
+                                        width: double.infinity,
+                                        child: snapshot.fromCache
+                                            ? const _Placeholder('Sin conexión')
+                                            : _PhotoTile(photo),
+                                      ),
+                                    ),
+                                    const SizedBox(height: 4),
+                                    Text(
+                                      _day.format(photo.takenOn),
+                                      textAlign: TextAlign.center,
+                                      style: theme.textTheme.bodySmall,
+                                    ),
+                                  ],
+                                ),
                               ),
                             ),
                         ],
@@ -234,6 +268,95 @@ class _ProgressPhotosPanelState extends ConsumerState<ProgressPhotosPanel> {
       ),
     );
   }
+}
+
+class _ComparePhotos extends StatefulWidget {
+  const _ComparePhotos({required this.photos});
+  final List<ProgressPhoto> photos;
+
+  @override
+  State<_ComparePhotos> createState() => _ComparePhotosState();
+}
+
+class _ComparePhotosState extends State<_ComparePhotos> {
+  late var _before = widget.photos.last.id;
+  late var _after = widget.photos.first.id;
+
+  Widget _selection(
+    String value,
+    String other,
+    String label,
+    ValueChanged<String> onChanged,
+  ) {
+    final photos = widget.photos;
+    final selected = photos.firstWhere((photo) => photo.id == value);
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        Text(label, style: Theme.of(context).textTheme.labelSmall),
+        DropdownButton<String>(
+          value: value,
+          isExpanded: true,
+          items: [
+            for (final (i, photo) in photos.indexed)
+              if (photo.id != other)
+                DropdownMenuItem(
+                  value: photo.id,
+                  child: Text(
+                    _day.format(photo.takenOn),
+                    overflow: TextOverflow.ellipsis,
+                    semanticsLabel:
+                        'Foto ${i + 1}, ${_day.format(photo.takenOn)}',
+                  ),
+                ),
+          ],
+          onChanged: (value) {
+            if (value != null) onChanged(value);
+          },
+        ),
+        AspectRatio(aspectRatio: 3 / 4, child: _PhotoTile(selected)),
+      ],
+    );
+  }
+
+  @override
+  Widget build(BuildContext context) => AlertDialog(
+    title: const Text('Comparar fotos'),
+    insetPadding: const EdgeInsets.symmetric(horizontal: 14, vertical: 24),
+    contentPadding: const EdgeInsets.fromLTRB(16, 14, 16, 16),
+    scrollable: true,
+    content: SizedBox(
+      width: 460,
+      child: Row(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Expanded(
+            child: _selection(
+              _before,
+              _after,
+              'Primera foto',
+              (id) => setState(() => _before = id),
+            ),
+          ),
+          const SizedBox(width: 10),
+          Expanded(
+            child: _selection(
+              _after,
+              _before,
+              'Segunda foto',
+              (id) => setState(() => _after = id),
+            ),
+          ),
+        ],
+      ),
+    ),
+    actions: [
+      TextButton(
+        onPressed: () => Navigator.pop(context),
+        child: const Text('Cerrar'),
+      ),
+    ],
+  );
 }
 
 class _PhotoTile extends ConsumerWidget {

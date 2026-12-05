@@ -1,3 +1,5 @@
+import 'dart:math' as math;
+
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -8,6 +10,7 @@ import 'features/progress/measurements_panel.dart';
 import 'features/progress/progress_photos_panel.dart';
 import 'features/training/weight_history_panel.dart';
 import 'widgets/member_feature_widgets.dart';
+import 'widgets/member_reference_layout.dart';
 import 'widgets/member_toolbar.dart';
 
 /// Orden de las ramas del shell en `socio_router.dart`.
@@ -40,8 +43,17 @@ class MemberShell extends ConsumerWidget {
             ? GymImages.athlete(ref.watch(memberContextProvider).value?.sex)
             : GymImages.background,
         child: Scaffold(
-          backgroundColor: Colors.transparent,
-          appBar: noAppBar ? null : const MemberToolbar(),
+          backgroundColor: switch (index) {
+            MemberBranch.inicio ||
+            MemberBranch.comidas => MemberReference(context).background,
+            MemberBranch.entreno => Theme.of(
+              context,
+            ).colorScheme.surfaceContainerLowest,
+            _ => Colors.transparent,
+          },
+          appBar: noAppBar
+              ? null
+              : MemberToolbar(showBrand: index == MemberBranch.progreso),
           body: SafeArea(
             top: noAppBar && !ownAppBar,
             bottom: false,
@@ -67,6 +79,16 @@ class MemberNavigation extends StatelessWidget {
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
     final compact = MediaQuery.textScalerOf(context).scale(12) > 18;
+    if (navigation.currentIndex == MemberBranch.inicio ||
+        navigation.currentIndex == MemberBranch.comidas) {
+      return _referenceBar(context);
+    }
+    final showQuickActions = switch (navigation.currentIndex) {
+      MemberBranch.inicio ||
+      MemberBranch.progreso ||
+      MemberBranch.logros => true,
+      _ => false,
+    };
     Widget item(
       int branch,
       IconData icon,
@@ -105,7 +127,7 @@ class MemberNavigation extends StatelessWidget {
                   MemberBranch.inicio,
                   Icons.home_outlined,
                   Icons.home,
-                  'Hoy',
+                  showQuickActions ? 'Inicio' : 'Hoy',
                 ),
                 item(
                   MemberBranch.entreno,
@@ -113,12 +135,18 @@ class MemberNavigation extends StatelessWidget {
                   Icons.fitness_center,
                   'Entreno',
                 ),
-                item(
-                  MemberBranch.comidas,
-                  Icons.restaurant_outlined,
-                  Icons.restaurant,
-                  'Comidas',
-                ),
+                if (showQuickActions)
+                  const SizedBox(
+                    width: 56,
+                    child: Center(child: QuickActionsButton()),
+                  )
+                else
+                  item(
+                    MemberBranch.comidas,
+                    Icons.restaurant_outlined,
+                    Icons.restaurant,
+                    'Comidas',
+                  ),
                 item(
                   MemberBranch.progreso,
                   Icons.show_chart_rounded,
@@ -132,6 +160,151 @@ class MemberNavigation extends StatelessWidget {
                   'Perfil',
                 ),
               ],
+            ),
+          ),
+        ),
+      ),
+    );
+  }
+
+  Widget _referenceBar(BuildContext context) {
+    final style = MemberReference(context);
+    final isHome = navigation.currentIndex == MemberBranch.inicio;
+    final safe = MediaQuery.paddingOf(context);
+    final height =
+        style.unit(61) +
+        math.max(
+          0,
+          MediaQuery.textScalerOf(context).scale(style.unit(12)) -
+              style.unit(15),
+        );
+    Widget item(int branch, IconData icon, IconData active, String label) {
+      final selected = navigation.currentIndex == branch;
+      final color = selected ? style.gold : style.ink;
+      return Expanded(
+        flex: style.largeText && selected ? 3 : 1,
+        child: Semantics(
+          label: label,
+          selected: selected,
+          button: true,
+          onTap: () => _go(branch),
+          excludeSemantics: true,
+          child: InkWell(
+            onTap: () => _go(branch),
+            borderRadius: BorderRadius.circular(style.unit(18)),
+            child: Padding(
+              padding: EdgeInsets.symmetric(vertical: style.unit(6)),
+              child: Ink(
+                decoration: selected
+                    ? BoxDecoration(
+                        borderRadius: BorderRadius.circular(style.unit(18)),
+                        border: Border.all(
+                          color: style.gold.withValues(alpha: .55),
+                        ),
+                        gradient: RadialGradient(
+                          center: Alignment.topLeft,
+                          radius: 1.85,
+                          colors: [
+                            style.gold.withValues(alpha: .40),
+                            style.gold.withValues(alpha: .07),
+                          ],
+                        ),
+                      )
+                    : null,
+                child: Column(
+                  mainAxisAlignment: MainAxisAlignment.center,
+                  children: [
+                    if (branch == MemberBranch.entreno)
+                      style.dumbbell(22, color)
+                    else
+                      Icon(
+                        selected ? active : icon,
+                        size: style.unit(21),
+                        color: color,
+                      ),
+                    style.gap(2),
+                    if (!style.largeText || selected)
+                      Text(
+                        label,
+                        maxLines: 1,
+                        overflow: TextOverflow.ellipsis,
+                        style: style.text(
+                          12,
+                          color: color,
+                          weight: FontWeight.w600,
+                        ),
+                      ),
+                  ],
+                ),
+              ),
+            ),
+          ),
+        ),
+      );
+    }
+
+    return style.viewport(
+      child: Padding(
+        padding: EdgeInsets.fromLTRB(
+          style.unit(isHome ? 10 : 8),
+          0,
+          style.unit(isHome ? 9 : 8),
+          math.max(safe.bottom, style.unit(17)),
+        ),
+        child: MemberReferencePanel(
+          key: const ValueKey('member-reference-nav'),
+          radius: 23,
+          child: SizedBox(
+            height: height,
+            child: Padding(
+              padding: EdgeInsets.symmetric(
+                horizontal: style.unit(isHome ? 7 : 8.5),
+              ),
+              child: Row(
+                crossAxisAlignment: CrossAxisAlignment.stretch,
+                children: [
+                  item(
+                    MemberBranch.inicio,
+                    Icons.home_outlined,
+                    Icons.home,
+                    'Inicio',
+                  ),
+                  item(
+                    MemberBranch.entreno,
+                    Icons.fitness_center,
+                    Icons.fitness_center,
+                    'Entreno',
+                  ),
+                  if (isHome)
+                    Expanded(
+                      child: Center(
+                        child: QuickActionsButton(
+                          diameter: style.unit(44),
+                          iconSize: style.unit(28),
+                        ),
+                      ),
+                    )
+                  else
+                    item(
+                      MemberBranch.comidas,
+                      Icons.restaurant_outlined,
+                      Icons.restaurant,
+                      'Comidas',
+                    ),
+                  item(
+                    MemberBranch.progreso,
+                    Icons.show_chart_rounded,
+                    Icons.insights_rounded,
+                    'Progreso',
+                  ),
+                  item(
+                    MemberBranch.perfil,
+                    Icons.person_outline,
+                    Icons.person,
+                    'Perfil',
+                  ),
+                ],
+              ),
             ),
           ),
         ),
@@ -164,6 +337,7 @@ class MemberNavItem extends StatelessWidget {
       button: true,
       selected: selected,
       label: label,
+      onTap: onTap,
       excludeSemantics: true,
       child: InkWell(
         onTap: onTap,
@@ -192,7 +366,8 @@ class MemberNavItem extends StatelessWidget {
 }
 
 class QuickActionsButton extends StatelessWidget {
-  const QuickActionsButton({super.key});
+  const QuickActionsButton({super.key, this.diameter = 48, this.iconSize = 28});
+  final double diameter, iconSize;
   @override
   Widget build(BuildContext context) {
     final colors = Theme.of(context).colorScheme;
@@ -205,8 +380,8 @@ class QuickActionsButton extends StatelessWidget {
           customBorder: const CircleBorder(),
           onTap: () => _open(context),
           child: SizedBox.square(
-            dimension: 48,
-            child: Icon(Icons.add, size: 28, color: colors.onPrimary),
+            dimension: diameter,
+            child: Icon(Icons.add, size: iconSize, color: colors.onPrimary),
           ),
         ),
       ),

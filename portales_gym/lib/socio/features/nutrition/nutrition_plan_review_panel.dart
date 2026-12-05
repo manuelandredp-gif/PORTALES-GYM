@@ -4,13 +4,19 @@ import '../../../core/models/nutrition.dart';
 import '../../../core/models/nutrition_plan_review.dart';
 
 class NutritionPlanReviewPanel extends StatelessWidget {
-  const NutritionPlanReviewPanel({super.key, required this.plan});
+  const NutritionPlanReviewPanel({
+    super.key,
+    required this.plan,
+    this.initiallyExpanded = false,
+  });
   final NutritionPlan plan;
+  final bool initiallyExpanded;
   @override
   Widget build(BuildContext context) {
     final review = NutritionPlanReview(plan);
     return Card(
       child: ExpansionTile(
+        initiallyExpanded: initiallyExpanded,
         leading: const Icon(Icons.balance_outlined),
         title: const Text('Tus platos frente a tu objetivo'),
         subtitle: Text(

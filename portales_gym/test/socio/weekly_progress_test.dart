@@ -168,8 +168,17 @@ void main() {
             // La semana vive en la pestaña "Rutinas".
             await tester.tap(find.text('Rutinas'));
             await tester.pumpAndSettle();
+          } else {
+            expect(find.text('Tu evolución, en un solo lugar'), findsOneWidget);
+            expect(find.text('esta semana'), findsOneWidget);
+            expect(find.text('Tu peso'), findsOneWidget);
+            expect(find.text('Meta de peso'), findsNothing);
+            await tester.tap(find.text('Peso'));
+            await tester.pumpAndSettle();
           }
-          final target = training ? find.text('Empuje') : find.text('Meta');
+          final target = training
+              ? find.text('Empuje')
+              : find.text('Meta de peso');
           await tester.scrollUntilVisible(
             target,
             200,

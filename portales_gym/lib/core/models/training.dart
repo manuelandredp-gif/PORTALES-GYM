@@ -87,10 +87,11 @@ class TrainingRoutine {
     required this.title,
     required this.source,
     required this.days,
+    this.goal = '',
     this.prescriptionSummary = '',
     this.equipmentChanged = false,
   });
-  final String id, title, source;
+  final String id, title, source, goal;
   final String prescriptionSummary;
   final bool equipmentChanged;
   final List<TrainingDay> days;
@@ -99,6 +100,7 @@ class TrainingRoutine {
         id: json['id'],
         title: json['title'],
         source: json['source'],
+        goal: json['goal'] as String? ?? '',
         equipmentChanged: json['equipment_changed'] == true,
         prescriptionSummary: json['prescription_context'] is Map
             ? (json['prescription_context'] as Map)['summary'] as String? ?? ''

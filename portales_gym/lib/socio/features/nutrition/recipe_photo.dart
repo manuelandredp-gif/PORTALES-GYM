@@ -44,17 +44,20 @@ class RecipePhoto extends StatelessWidget {
                   errorBuilder: (_, _, _) => RecipePhotoFallback(
                     asset: asset,
                     decodeWidth: height < 220 ? 360 : 720,
+                    compact: height < 80,
                   ),
                   loadingBuilder: (_, child, progress) => progress == null
                       ? child
                       : RecipePhotoFallback(
                           asset: asset,
                           decodeWidth: height < 220 ? 360 : 720,
+                          compact: height < 80,
                         ),
                 )
               : RecipePhotoFallback(
                   asset: asset,
                   decodeWidth: height < 220 ? 360 : 720,
+                  compact: height < 80,
                 ),
           if (reference != null)
             PositionedDirectional(
@@ -73,8 +76,10 @@ class RecipePhotoFallback extends StatelessWidget {
     super.key,
     required this.asset,
     this.decodeWidth = 720,
+    this.compact = false,
   });
   final int decodeWidth;
+  final bool compact;
   final String? asset;
   @override
   Widget build(BuildContext context) => asset != null
@@ -86,15 +91,21 @@ class RecipePhotoFallback extends StatelessWidget {
         )
       : ColoredBox(
           color: Theme.of(context).colorScheme.surfaceContainerHighest,
-          child: const Center(
-            child: Column(
-              mainAxisSize: MainAxisSize.min,
-              children: [
-                Icon(Icons.restaurant_outlined, size: 40),
-                SizedBox(height: 8),
-                Text('Foto pendiente'),
-              ],
-            ),
+          child: Center(
+            child: compact
+                ? const Icon(
+                    Icons.restaurant_outlined,
+                    size: 26,
+                    semanticLabel: 'Foto pendiente',
+                  )
+                : const Column(
+                    mainAxisSize: MainAxisSize.min,
+                    children: [
+                      Icon(Icons.restaurant_outlined, size: 40),
+                      SizedBox(height: 8),
+                      Text('Foto pendiente'),
+                    ],
+                  ),
           ),
         );
 }

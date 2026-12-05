@@ -5,8 +5,9 @@ import 'package:go_router/go_router.dart';
 import '../../../../core/models/training.dart';
 import '../../../../core/models/training_week.dart';
 import '../../../../data/feature_providers.dart';
-import '../../../../design_system/design_system.dart';
 import '../../../member_plan_preferences.dart';
+import '../../../widgets/member_reference_layout.dart';
+import 'home_sections.dart';
 import '../../training/training_providers.dart';
 
 class HomeWorkoutAction extends ConsumerWidget {
@@ -43,6 +44,7 @@ class HomeWorkoutAction extends ConsumerWidget {
       final day = activeDay;
       return _WorkoutActionCard(
         title: day.name,
+        detail: 'Sesión en curso',
         label: 'Retomar entrenamiento',
         onPressed: () => _open(context, day),
       );
@@ -80,7 +82,7 @@ class HomeWorkoutAction extends ConsumerWidget {
     ).slots[today.weekday - 1].day;
     if (day == null || day.items.isEmpty) {
       return _WorkoutActionCard(
-        title: 'Hoy no tienes entrenamiento programado',
+        title: 'Día de descanso',
         label: 'Ver mi rutina',
         onPressed: () => context.go('/rutinas'),
       );
@@ -98,6 +100,7 @@ class HomeWorkoutAction extends ConsumerWidget {
 
     return _WorkoutActionCard(
       title: day.name,
+      detail: 'Entrenamiento de hoy',
       label: 'Iniciar entrenamiento',
       onPressed: () => _open(context, day, start: true),
     );
@@ -112,25 +115,106 @@ class HomeWorkoutAction extends ConsumerWidget {
 }
 
 class _WorkoutActionCard extends StatelessWidget {
-  const _WorkoutActionCard({required this.title, this.label, this.onPressed});
+  const _WorkoutActionCard({
+    required this.title,
+    this.detail,
+    this.label,
+    this.onPressed,
+  });
   final String title;
-  final String? label;
+  final String? detail, label;
   final VoidCallback? onPressed;
 
   @override
-  Widget build(BuildContext context) => MobileFeaturePanel(
-    child: Column(
-      crossAxisAlignment: CrossAxisAlignment.stretch,
-      children: [
-        Text(title, style: Theme.of(context).textTheme.titleMedium),
-        const SizedBox(height: 8),
-        if (label != null)
-          FilledButton(onPressed: onPressed, child: Text(label!))
-        else
-          const LinearProgressIndicator(
-            semanticsLabel: 'Consultando tu entrenamiento',
+  Widget build(BuildContext context) {
+    final style = MemberReference(context);
+    return MemberReferencePanel(
+      key: const ValueKey('home-workout'),
+      child: Stack(
+        children: [
+          if (style.dark && !style.largeText)
+            const Positioned.fill(
+              child: HomePhoto(
+                asset: 'assets/images/workout-pull-hero.webp',
+                widthFactor: .62,
+                alignment: Alignment(.85, -.35),
+              ),
+            ),
+          ConstrainedBox(
+            constraints: BoxConstraints(minHeight: style.unit(116.5)),
+            child: Padding(
+              padding: EdgeInsets.fromLTRB(
+                style.unit(16),
+                style.unit(10.5),
+                style.unit(16),
+                style.unit(10.5),
+              ),
+              child: Column(
+                mainAxisAlignment: MainAxisAlignment.center,
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  if (detail != null) ...[
+                    Row(
+                      children: [
+                        style.dumbbell(23, style.gold),
+                        style.space(8),
+                        Flexible(
+                          child: Text(
+                            detail!,
+                            style: style.text(13.5, color: style.muted),
+                          ),
+                        ),
+                      ],
+                    ),
+                    style.gap(1),
+                  ],
+                  Text(
+                    title,
+                    style: style.text(
+                      title.length > 25 ? 19 : 28,
+                      weight: FontWeight.w700,
+                      height: 1.06,
+                    ),
+                  ),
+                  style.gap(6),
+                  if (label == null)
+                    const LinearProgressIndicator(
+                      semanticsLabel: 'Consultando tu entrenamiento',
+                    )
+                  else
+                    FilledButton(
+                      onPressed: onPressed,
+                      style: FilledButton.styleFrom(
+                        minimumSize: Size(style.unit(223), style.unit(35)),
+                        padding: EdgeInsets.symmetric(
+                          horizontal: style.unit(13),
+                          vertical: style.unit(5),
+                        ),
+                        shape: RoundedRectangleBorder(
+                          borderRadius: BorderRadius.circular(style.unit(13)),
+                        ),
+                        backgroundColor: style.gold,
+                        foregroundColor: style.colors.onPrimary,
+                        tapTargetSize: MaterialTapTargetSize.shrinkWrap,
+                        textStyle: style.text(14, weight: FontWeight.w700),
+                      ),
+                      child: Row(
+                        mainAxisSize: MainAxisSize.min,
+                        children: [
+                          Icon(Icons.play_arrow_rounded, size: style.unit(21)),
+                          style.space(6),
+                          Flexible(
+                            child: Text(label!, textAlign: TextAlign.center),
+                          ),
+                        ],
+                      ),
+                    ),
+                ],
+              ),
+            ),
           ),
-      ],
-    ),
-  );
+        ],
+      ),
+    );
+  }
 }

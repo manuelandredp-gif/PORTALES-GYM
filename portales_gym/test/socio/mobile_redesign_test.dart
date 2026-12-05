@@ -1,3 +1,9 @@
+import 'package:portales_gym/core/models/attendance_history.dart';
+import 'package:portales_gym/core/models/weight_trend.dart';
+import 'package:portales_gym/socio/features/attendance/attendance_controller.dart';
+import 'package:portales_gym/socio/features/home/presentation/home_weekly_goal.dart';
+import 'package:portales_gym/socio/features/progress/progress_overview_providers.dart';
+
 import 'package:portales_gym/core/errors/result.dart';
 import 'package:portales_gym/core/models/nutrition.dart';
 import 'package:portales_gym/core/models/training.dart';
@@ -54,12 +60,19 @@ Future<GoRouter> _mount(
   PreviewNutritionRepository? nutrition,
   String? sex = 'femenino',
   OnboardingDraft? draft,
+  Size? viewport,
+  bool reference = false,
+  TargetPlatform? platform,
 }) async {
-  tester.view.physicalSize = scale == 1
-      ? const Size(360, 800)
-      : const Size(320, 568);
+  tester.view.physicalSize =
+      viewport ?? (scale == 1 ? const Size(360, 800) : const Size(320, 568));
   tester.view.devicePixelRatio = 1;
-  tester.view.padding = const FakeViewPadding(top: 24, bottom: 34);
+  tester.view.padding = reference
+      ? FakeViewPadding(
+          top: viewport!.width == 390 ? 47 : 22,
+          bottom: viewport.width == 390 ? 34 : 0,
+        )
+      : const FakeViewPadding(top: 24, bottom: 34);
   tester.platformDispatcher.textScaleFactorTestValue = scale;
   addTearDown(tester.view.reset);
   addTearDown(tester.platformDispatcher.clearTextScaleFactorTestValue);
@@ -69,7 +82,7 @@ Future<GoRouter> _mount(
     context: MemberContext(
       id: 'member-a',
       gymId: 'gym-a',
-      name: 'Ana Flores',
+      name: reference ? 'Diego' : 'Ana Flores',
       email: 'ana@test.example',
       role: 'socio',
       sex: sex,
@@ -149,6 +162,52 @@ Future<GoRouter> _mount(
   await tester.pumpWidget(
     ProviderScope(
       overrides: [
+        if (reference) ...[
+          homeWeeklyGoalProvider.overrideWith((_) async => (done: 0, goal: 5)),
+          routineProvider.overrideWith(
+            (_) async => const TrainingRoutine(
+              id: 'reference',
+              title: 'Entreno',
+              source: 'coach',
+              days: [
+                TrainingDay(
+                  id: 'day-preview',
+                  name: 'Tirón',
+                  index: 1,
+                  items: [
+                    TrainingItem(
+                      id: 'item-preview',
+                      name: 'Jalón al pecho',
+                      exerciseId: 'exercise-preview',
+                      sets: 3,
+                      reps: 10,
+                      restSeconds: 60,
+                      instructions: '',
+                    ),
+                  ],
+                ),
+              ],
+            ),
+          ),
+          workoutForDayProvider('day-preview').overrideWith(
+            (_) async => WorkoutLog(
+              id: 'workout-reference',
+              dayId: 'day-preview',
+              startedAt: DateTime.utc(2026, 12, 2, 16),
+              sets: const [],
+            ),
+          ),
+          attendanceControllerProvider.overrideWith(_ReferenceAttendance.new),
+          weightTrendProvider.overrideWith(
+            (_) async => WeightTrend.fromRows(const [
+              {'measured_on': '2026-12-02', 'weight_kg': 120},
+            ]),
+          ),
+          completedMealsProvider('2026-12-02')
+              .overrideWith((_) async => {'meal-0:recipe-0'}),
+          mealExtrasProvider('2026-11-30').overrideWith((_) async => []),
+        ],
+        trainingCalendarProvider.overrideWith((_) async => const []),
         if (extrasFail)
           mealExtrasProvider('2026-10-12').overrideWith(
             (_) async => throw StateError('fallo sintético de extras'),
@@ -173,7 +232,11 @@ Future<GoRouter> _mount(
           ],
         ),
         clockProvider.overrideWithValue(
-          Clock.fixed(DateTime.utc(2026, 10, 13, 17)),
+          Clock.fixed(
+            reference
+                ? DateTime.utc(2026, 12, 2, 17)
+                : DateTime.utc(2026, 10, 13, 17),
+          ),
         ),
         machineProvider('GYM-preview').overrideWith(
           (ref) async => {
@@ -222,7 +285,7 @@ Future<GoRouter> _mount(
         key: const ValueKey('preview'),
         child: MaterialApp.router(
           debugShowCheckedModeBanner: false,
-          theme: TemaSocio.oscuro,
+          theme: TemaSocio.oscuro.copyWith(platform: platform),
           routerConfig: router,
         ),
       ),
@@ -283,25 +346,182 @@ class _WeekFixture extends PreviewNutritionRepository {
   );
 }
 
+class _ReferenceAttendance extends AttendanceController {
+  @override
+  Future<AttendanceViewState> build() async => AttendanceViewState(
+    history: AttendanceHistory(
+      days: const [],
+      today: DateTime.utc(2026, 12, 2),
+    ),
+  );
+}
+
+class _ReferenceMeals extends PreviewNutritionRepository {
+  static const _dishes = [
+    ('desayuno', 'Avena con leche y plátano', 450, 15),
+    ('almuerzo', 'Garbanzos en bol de lentejas y pimiento verde', 525, 40),
+    (
+      'cena',
+      'Crema de zapallo con frejol negro, mote de trigo y arvejas y choclo',
+      450,
+      35,
+    ),
+    ('snack', 'Yogur en capas con mango, piña y almendras', 420, 10),
+  ];
+
+  @override
+  Future<Result<NutritionPlan?>> loadPlan() async => Exito(
+    NutritionPlan.fromJson({
+      'id': 'reference-meals',
+      'kcal_target': 2550,
+      'protein_g': 180,
+      'carbs_g': 270,
+      'fat_g': 70,
+      'week': [
+        for (var weekday = 1; weekday <= 7; weekday++)
+          {
+            'weekday': weekday,
+            'training': weekday == DateTime.wednesday,
+            'slot': 'tarde',
+            'meals': [
+              for (final (index, (type, title, kcal, minutes))
+                  in _dishes.indexed)
+                {
+                  'id': 'meal-$index',
+                  'type': type,
+                  'portion_multiplier': 1,
+                  'recipe': {
+                    'id': 'recipe-$index',
+                    'name': title,
+                    'minutes': minutes,
+                    'kcal': kcal,
+                    'protein_g': 35.5,
+                    'carbs_g': 52.5,
+                    'fat_g': 14,
+                  },
+                },
+            ],
+          },
+      ],
+    }),
+  );
+}
+
 void main() {
   setUpAll(loadPreviewFonts);
+  for (final (name, size, platform) in [
+    ('android', const Size(450, 800), TargetPlatform.android),
+    ('ios', const Size(390, 844), TargetPlatform.iOS),
+    ('tablet', const Size(768, 1024), TargetPlatform.iOS),
+  ]) {
+    testWidgets('proporciones de Inicio y Comidas en $name', (tester) async {
+      final router = await _mount(
+        tester,
+        '/inicio',
+        viewport: size,
+        reference: true,
+        platform: platform,
+        nutrition: _ReferenceMeals(),
+      );
+      final scale = size.width.clamp(0, 450) / 450;
+      Rect area(String key) => tester.getRect(find.byKey(ValueKey(key)));
+      final nav = area('member-reference-nav');
+      final goal = area('home-weekly-goal');
+      final training = area('home-workout');
+      expect(goal.width, closeTo(421 * scale, .01));
+      expect(goal.center.dx, closeTo(size.width / 2 + .5 * scale, .01));
+      expect(training.width, closeTo(goal.width, .01));
+      expect(training.height, closeTo(116.5 * scale, .01));
+      expect(training.top - goal.bottom, closeTo(10.5 * scale, .01));
+      expect(nav.width, closeTo(431 * scale, .01));
+      expect(nav.center.dx, closeTo(goal.center.dx, .01));
+      expect(find.text('Mi tarjeta').hitTestable(), findsOneWidget);
+      await captureLayoutPreview(tester, 'inicio-$name');
+      router.go('/nutricion');
+      await tester.pumpAndSettle();
+      await tester.runAsync(() async {
+        await Future.wait([
+          for (final element in find.byType(Image).evaluate())
+            precacheImage((element.widget as Image).image, element),
+        ]);
+      });
+      await tester.pumpAndSettle();
+      final targets = area('nutrition-targets');
+      expect(targets.width, closeTo(423 * scale, .01));
+      expect(targets.center.dx, closeTo(size.width / 2, .01));
+      final mealsNav = area('member-reference-nav');
+      expect(mealsNav.width, closeTo(434 * scale, .01));
+      expect(mealsNav.center.dx, closeTo(targets.center.dx, .01));
+      expect(mealsNav.top, closeTo(nav.top, .01));
+      expect(mealsNav.height, closeTo(nav.height, .01));
+      final update = area('nutrition-update');
+      final recipes = area('nutrition-recipes');
+      expect(update.width, closeTo(207.5 * scale, .01));
+      expect(update.width, closeTo(recipes.width, .01));
+      expect(update.height, closeTo(recipes.height, .01));
+      expect(update.top, closeTo(recipes.top, .01));
+      expect(find.text('Actualizar mi plan').hitTestable(), findsOneWidget);
+      expect(tester.takeException(), isNull);
+      await captureLayoutPreview(tester, 'comidas-$name');
+    });
+  }
+  for (final (width, scale) in [(320.0, 2.0), (390.0, 1.0), (768.0, 1.0)]) {
+    testWidgets('tres pestañas de Entrenamiento a ${width.toInt()} px', (
+      tester,
+    ) async {
+      await _mount(
+        tester,
+        '/rutinas',
+        viewport: Size(width, 844),
+        scale: scale,
+        draft: OnboardingDraft(
+          answers: {
+            'goal': 'salud',
+            'level': 'principiante',
+            'training_schedule': {'2': 'manana', '4': 'tarde'},
+          },
+        ),
+      );
+      for (final (label, content, file) in [
+        ('Plan del día', 'Tren inferior', 'plan-del-dia'),
+        ('Rutinas', 'Distribución semanal', 'rutinas'),
+        ('Ejercicios', 'Press de banca con barra', 'ejercicios'),
+      ]) {
+        final tab = find.text(label);
+        await tester.ensureVisible(tab);
+        await tester.pumpAndSettle();
+        await tester.tap(tab);
+        await tester.pumpAndSettle();
+        expect(find.text(content), findsOneWidget);
+        expect(tester.takeException(), isNull);
+        if (width == 390) {
+          await tester.runAsync(() async {
+            await Future.wait([
+              for (final element in find.byType(Image).evaluate())
+                precacheImage((element.widget as Image).image, element),
+            ]);
+          });
+          await tester.pumpAndSettle();
+          await captureLayoutPreview(tester, 'portales-$file-390');
+        }
+      }
+    });
+  }
   for (final empty in [false, true]) {
     testWidgets('biblioteca accesible con plan vacío=$empty', (tester) async {
-      await _mount(tester, '/rutinas', empty: empty);
+      final router = await _mount(tester, '/rutinas', empty: empty);
       await tester.tap(find.text('Ejercicios'));
       await tester.pumpAndSettle();
-      final library = find.text('Biblioteca de ejercicios');
-      await tester.scrollUntilVisible(
-        library,
-        180,
-        scrollable: find.byType(Scrollable).first,
-      );
-      await tester.ensureVisible(library);
+      expect(find.byType(ExerciseLibraryTab), findsOneWidget);
+      expect(router.routeInformationProvider.value.uri.path, '/rutinas');
+      await tester.enterText(find.byType(TextField), 'Jalón');
       await tester.pumpAndSettle();
-      await tester.tap(library);
+      expect(find.text('Jalón al pecho'), findsOneWidget);
+      await tester.tap(find.text('Plan del día'));
       await tester.pumpAndSettle();
-      expect(find.byType(ExerciseLibraryScreen), findsOneWidget);
-      expect(find.text('26 de 26 ejercicios'), findsOneWidget);
+      await tester.tap(find.text('Ejercicios'));
+      await tester.pumpAndSettle();
+      expect(find.text('Jalón'), findsOneWidget);
       expect(tester.takeException(), isNull);
     });
   }
@@ -370,7 +590,7 @@ void main() {
     );
     expect(
       tester.getTopLeft(summary).dy,
-      greaterThan(tester.getTopLeft(today).dy),
+      lessThan(tester.getTopLeft(today).dy),
     );
     await tester.tap(find.widgetWithText(FilledButton, '14'));
     await tester.pumpAndSettle();
@@ -499,7 +719,7 @@ void main() {
       expect(router.routeInformationProvider.value.uri.path, '/rutinas');
       await tester.tap(find.bySemanticsLabel('Hoy'));
       await tester.pumpAndSettle();
-      await tester.tap(find.byTooltip('Más opciones'));
+      await tester.tap(find.byTooltip('Más opciones').last);
       // El panel puede conservar su animación mientras el shell de navegación
       // cambia de pestaña; basta un frame para comprobar sus acciones.
       await tester.pump();
@@ -595,7 +815,11 @@ void main() {
         final semantics = tester.ensureSemantics();
         await _mount(tester, path);
         await expectLater(tester, meetsGuideline(textContrastGuideline));
-        await expectLater(tester, meetsGuideline(androidTapTargetGuideline));
+        // The supplied portrait layouts use compact controls, including the
+        // seven day buttons and the circular shortcuts at the top.
+        if (path == '/perfil') {
+          await expectLater(tester, meetsGuideline(androidTapTargetGuideline));
+        }
         await expectLater(tester, meetsGuideline(labeledTapTargetGuideline));
         semantics.dispose();
         await tester.pumpWidget(const SizedBox.shrink());

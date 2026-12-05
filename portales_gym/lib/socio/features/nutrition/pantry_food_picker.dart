@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import 'nutrition_extras.dart';
+import 'pantry_catalog_view.dart';
 
 class PantryFoodPicker extends ConsumerStatefulWidget {
   const PantryFoodPicker({
@@ -9,10 +10,17 @@ class PantryFoodPicker extends ConsumerStatefulWidget {
     required this.selectedIds,
     required this.onToggle,
     this.enabled = true,
+    this.options,
+    this.error,
   });
   final Set<String> selectedIds;
   final void Function(String, bool) onToggle;
   final bool enabled;
+
+  /// La pantalla de despensa ofrece opciones de guardado. El asistente de alta
+  /// sigue usando el selector integrado en su formulario.
+  final Widget? options;
+  final String? error;
   @override
   ConsumerState<PantryFoodPicker> createState() => _PantryFoodPickerState();
 }
@@ -21,6 +29,7 @@ class _PantryFoodPickerState extends ConsumerState<PantryFoodPicker> {
   final _search = TextEditingController();
   String _query = '', _group = '', _selectedKey = '';
   bool _selectedOnly = false;
+  PantryCategory? _category;
   @override
   void initState() {
     super.initState();
@@ -53,6 +62,39 @@ class _PantryFoodPickerState extends ConsumerState<PantryFoodPicker> {
         selected: _selectedOnly ? _selectedKey : null,
       )),
     );
+    if (widget.options != null) {
+      return PantryCatalogView(
+        search: _search,
+        query: _query,
+        category: _category,
+        group: _group,
+        result: result,
+        selectedIds: widget.selectedIds,
+        selectedOnly: _selectedOnly,
+        enabled: widget.enabled,
+        options: widget.options!,
+        error: widget.error,
+        onToggleFood: widget.onToggle,
+        onSearch: (query) => setState(() => _query = query),
+        onCategory: (category) => setState(() {
+          _category = category;
+          _group = '';
+        }),
+        onGroup: (group) => setState(() {
+          _group = group;
+          _category = null;
+        }),
+        onShowMarked: () {
+          _search.clear();
+          setState(() {
+            _selectedOnly = !_selectedOnly;
+            _query = _group = '';
+            _category = null;
+          });
+        },
+        onRetry: () => ref.invalidate(pantryFoodsProvider),
+      );
+    }
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [

@@ -77,7 +77,10 @@ flutter:
 
   assets:
     - assets/images/
+    - assets/images/exercises/
     - assets/images/recipes/
+    - assets/images/pantry/
+    - assets/images/pantry_illustrations/
     # One original per recipe; list images use a bounded codec decode.
     # Only the six real machine photos are displayed; 3D posters stay in source.
     - assets/images/machines/PORTALES-001-photo.webp

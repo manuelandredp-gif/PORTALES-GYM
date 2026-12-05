@@ -12,23 +12,7 @@ WeeklyGoal weeklyGoalFrom(
   List<Map<String, dynamic>> history,
   int goal,
   DateTime today,
-) {
-  final monday = today.subtract(
-    Duration(
-      days: today.weekday - 1,
-      hours: today.hour,
-      minutes: today.minute,
-      seconds: today.second,
-      milliseconds: today.millisecond,
-      microseconds: today.microsecond,
-    ),
-  );
-  final done = history.where((row) {
-    final finished = DateTime.tryParse('${row['finished_at']}');
-    return finished != null && !finished.isBefore(monday);
-  }).length;
-  return (done: done, goal: goal);
-}
+) => (done: completedWorkoutsThisWeek(history, today), goal: goal);
 
 /// `null` si aún no hay rutina con días: no hay meta que mostrar.
 final homeWeeklyGoalProvider = FutureProvider.autoDispose<WeeklyGoal?>((

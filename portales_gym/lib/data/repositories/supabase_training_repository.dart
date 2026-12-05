@@ -1,4 +1,5 @@
 import 'dart:async';
+import 'dart:convert';
 
 import 'package:http/http.dart' as http;
 import 'package:supabase_flutter/supabase_flutter.dart';
@@ -6,10 +7,13 @@ import 'package:supabase_flutter/supabase_flutter.dart';
 import '../../core/errors/failure.dart';
 import '../../core/errors/result.dart';
 import '../../core/models/training.dart';
+import '../../core/models/training_catalog_exercise.dart';
+import '../../core/models/workout_sync.dart';
 import '../../core/repositories/training_repository.dart';
 import '../local/local_database.dart';
 
-class SupabaseTrainingRepository implements TrainingRepository {
+class SupabaseTrainingRepository
+    implements TrainingRepository, TrainingCatalogRepository {
   SupabaseTrainingRepository(
     this.client,
     this.database, {
@@ -124,6 +128,62 @@ class SupabaseTrainingRepository implements TrainingRepository {
   }
 
   @override
+  Future<Result<List<TrainingCatalogExercise>>> loadExerciseCatalog() async {
+    final uid = _uid;
+    if (uid.isEmpty) return const Fallo(SesionNecesaria());
+    List<TrainingCatalogExercise> decode(Map<String, dynamic> snapshot) =>
+        (snapshot['rows'] as List)
+            .cast<Map<String, dynamic>>()
+            .map(TrainingCatalogExercise.fromJson)
+            .toList(growable: false);
+    const key = 'training-exercise-catalog';
+    try {
+      final rows = await client
+          .rpc('get_my_training_catalog')
+          .timeout(savedDataTimeout);
+      if (_uid != uid) return const Fallo(SesionNecesaria());
+      final snapshot = <String, dynamic>{'rows': rows};
+      final exercises = decode(snapshot);
+      await _cache(uid, key, snapshot);
+      return _uid == uid ? Exito(exercises) : const Fallo(SesionNecesaria());
+    } on PostgrestException catch (error) {
+      return Fallo(_remoteFailure(error));
+    } on TimeoutException {
+      return _offline(uid, key, decode);
+    } on http.ClientException {
+      return _offline(uid, key, decode);
+    } catch (_) {
+      return const Fallo(FallaDesconocida());
+    }
+  }
+
+  @override
+  Future<Result<void>> addRoutineExercise({
+    required String dayId,
+    required String exerciseId,
+  }) async {
+    final uid = _uid;
+    if (uid.isEmpty) return const Fallo(SesionNecesaria());
+    try {
+      await client
+          .rpc(
+            'add_my_routine_exercise',
+            params: {'p_day': dayId, 'p_exercise': exerciseId},
+          )
+          .timeout(requestTimeout);
+      return _uid == uid ? Result.ok() : const Fallo(SesionNecesaria());
+    } on PostgrestException catch (error) {
+      return Fallo(
+        error.code == '22023'
+            ? DatosInvalidos(error.message)
+            : _remoteFailure(error),
+      );
+    } catch (_) {
+      return const Fallo(SinConexion());
+    }
+  }
+
+  @override
   Future<Result<void>> generateRoutine() async {
     final uid = _uid;
     if (uid.isEmpty) return const Fallo(SesionNecesaria());
@@ -170,35 +230,67 @@ class SupabaseTrainingRepository implements TrainingRepository {
     final uid = _uid;
     if (uid.isEmpty) return const Fallo(SesionNecesaria());
     try {
-      var row = await database.read(_scope(uid), 'workout:$dayId');
-      if (row == null && gymId != null) {
-        final legacyRoutine = await database.read(uid, 'routine');
-        if (legacyRoutine?['gym_id'] == gymId &&
-            TrainingRoutine.fromJson(legacyRoutine!).days
-                .any((day) => day.id == dayId)) {
-          row = await database.read(uid, 'workout:$dayId');
-        }
-      }
+      final row = await _workoutRow(uid, dayId);
       if (_uid != uid) return const Fallo(SesionNecesaria());
-      return Exito(row == null ? null : WorkoutLog.fromJson(row));
+      return Exito(
+        row == null || row['discarded'] == true
+            ? null
+            : WorkoutLog.fromJson(row),
+      );
     } catch (_) {
       return const Fallo(NoSePudoGuardar());
     }
   }
+
+  Future<Map<String, dynamic>?> _workoutRow(String uid, String dayId) async {
+    final row = await database.read(_scope(uid), 'workout:$dayId');
+    if (row != null || gymId == null) return row;
+    final legacyRoutine = await database.read(uid, 'routine');
+    if (legacyRoutine?['gym_id'] == gymId &&
+        TrainingRoutine.fromJson(legacyRoutine!).days
+            .any((day) => day.id == dayId)) {
+      return database.read(uid, 'workout:$dayId');
+    }
+    return null;
+  }
+
+  static const _localClosed = DatosInvalidos(
+    'La sesión ya se cerró en este dispositivo.',
+  );
 
   @override
   Future<Result<void>> saveWorkout(WorkoutLog workout) async {
     final uid = _uid;
     if (uid.isEmpty) return const Fallo(SesionNecesaria());
     try {
-      await database.enqueue(
-        _scope(uid),
-        workout.id,
-        'workout',
-        {'p_member': uid, 'p_session': workout.toJson()},
-        cacheKey: 'workout:${workout.dayId}',
-        cached: workout.toJson(),
-      );
+      final snapshot = workout.toJson();
+      final result = await database.transaction<Result<void>>(() async {
+        final current = await _workoutRow(uid, workout.dayId);
+        if (_uid != uid) return const Fallo(SesionNecesaria());
+        if (current?['id'] == workout.id) {
+          if (current?['discarded'] == true) {
+            return const Fallo(
+              DatosInvalidos('La sesión ya se abandonó en este dispositivo.'),
+            );
+          }
+          if (current?['finished_at'] != null) {
+            return jsonEncode(snapshot) ==
+                    jsonEncode(WorkoutLog.fromJson(current!).toJson())
+                ? Result.ok()
+                : const Fallo(_localClosed);
+          }
+        }
+        await database.enqueue(
+          _scope(uid),
+          workout.id,
+          'workout',
+          {'p_member': uid, 'p_session': snapshot},
+          cacheKey: 'workout:${workout.dayId}',
+          cached: snapshot,
+        );
+        return Result.ok();
+      });
+      if (!result.esExito) return result;
       unawaited(synchronize());
       return _uid == uid ? Result.ok() : const Fallo(SesionNecesaria());
     } catch (_) {
@@ -211,11 +303,38 @@ class SupabaseTrainingRepository implements TrainingRepository {
     final uid = _uid;
     if (uid.isEmpty) return const Fallo(SesionNecesaria());
     try {
-      // Mismo id en la cola: reemplaza la foto pendiente de la sesión.
-      await database.discard(_scope(uid), workout.id, 'workout', {
-        'p_member': uid,
-        'p_session': {'id': workout.id, 'discarded': true},
-      }, cacheKey: 'workout:${workout.dayId}');
+      final result = await database.transaction<Result<void>>(() async {
+        final current = await _workoutRow(uid, workout.dayId);
+        if (_uid != uid) return const Fallo(SesionNecesaria());
+        if (current != null && current['id'] != workout.id) {
+          return const Fallo(
+            DatosInvalidos(
+              'Hay otra sesión guardada para este día. Vuelve a abrir el entrenamiento.',
+            ),
+          );
+        }
+        if (workout.finishedAt != null || current?['finished_at'] != null) {
+          return const Fallo(_localClosed);
+        }
+        if (current?['discarded'] == true) return Result.ok();
+        final discarded = {
+          'id': workout.id,
+          'routine_day_id': workout.dayId,
+          'started_at': workout.startedAt.toUtc().toIso8601String(),
+          'discarded': true,
+        };
+        // La marca local evita reabrir la sesión antes de confirmar el abandono remoto.
+        await database.enqueue(
+          _scope(uid),
+          workout.id,
+          'workout',
+          {'p_member': uid, 'p_session': discarded},
+          cacheKey: 'workout:${workout.dayId}',
+          cached: {'id': workout.id, 'discarded': true},
+        );
+        return Result.ok();
+      });
+      if (!result.esExito) return result;
       unawaited(synchronize());
       return _uid == uid ? Result.ok() : const Fallo(SesionNecesaria());
     } catch (_) {
@@ -224,58 +343,129 @@ class SupabaseTrainingRepository implements TrainingRepository {
   }
 
   @override
-  Future<int> pendingCount() async {
+  Future<int> pendingCount() async => (await _pendingWorkouts(_uid)).length;
+
+  @override
+  Stream<List<PendingWorkoutSync>> watchPendingWorkouts() {
     final uid = _uid;
-    if (uid.isEmpty) return 0;
-    var count = (await database.pending(_scope(uid)))
-        .where((x) => x.kind == 'workout')
-        .length;
-    if (gymId != null) {
-      count += (await database.pending(uid))
-          .where((x) => x.kind == 'workout')
-          .length;
+    return database.outboxChanges.asyncMap((_) => _pendingWorkouts(uid));
+  }
+
+  Iterable<String> _queueScopes(String uid) => [
+    _scope(uid),
+    if (gymId != null) uid,
+  ];
+
+  Future<List<PendingWorkoutSync>> _pendingWorkouts(String uid) async {
+    if (uid.isEmpty || _uid != uid) return const [];
+    final pending = <PendingWorkoutSync>[];
+    for (final scope in _queueScopes(uid)) {
+      for (final item in await database.pending(scope)) {
+        if (item.kind != 'workout') continue;
+        final session = item.payload['p_session'] as Map<String, dynamic>?;
+        pending.add(
+          PendingWorkoutSync(
+            id: item.id,
+            dayId: session?['routine_day_id'] as String?,
+            startedAt: DateTime.tryParse('${session?['started_at']}'),
+            discarding: session?['discarded'] == true,
+            issue: _storedSyncIssue(item),
+          ),
+        );
+      }
     }
-    return _uid == uid ? count : 0;
+    return _uid == uid ? pending : const [];
   }
 
   @override
-  Future<void> synchronize() {
+  Future<void> synchronize({bool retryRejected = false}) async {
     final uid = _uid;
-    if (uid.isEmpty) return Future.value();
-    return _syncing ??= _drain(uid).whenComplete(() => _syncing = null);
+    if (uid.isEmpty) return;
+    if (retryRejected) await _syncing;
+    if (_uid != uid) return;
+    await (_syncing ??= _drain(
+      uid,
+      retryRejected: retryRejected,
+    ).whenComplete(() => _syncing = null));
   }
 
-  Future<void> _drain(String uid) async {
-    final rejected = <String>{};
+  WorkoutSyncIssue? _storedSyncIssue(PendingWrite item) => WorkoutSyncIssue
+      .values
+      .where((issue) => issue.name == item.syncError)
+      .firstOrNull;
+
+  WorkoutSyncIssue _workoutSyncIssue(PostgrestException error) =>
+      MembresiaNoVigente.matches(error.code, error.message)
+      ? WorkoutSyncIssue.membership
+      : switch (error.code) {
+          'PW001' => WorkoutSyncIssue.closed,
+          'PW002' => WorkoutSyncIssue.discarded,
+          '401' ||
+          'PGRST301' ||
+          'PGRST302' ||
+          'PGRST303' => WorkoutSyncIssue.signIn,
+          '403' || '42501' => WorkoutSyncIssue.access,
+          '22023' ||
+          '22P02' ||
+          '22007' ||
+          '22008' ||
+          '23514' => WorkoutSyncIssue.invalid,
+          '57014' || '504' => WorkoutSyncIssue.timeout,
+          _ => WorkoutSyncIssue.unavailable,
+        };
+
+  Future<void> _drain(String uid, {required bool retryRejected}) async {
+    final attempted = <(String, String, String)>{};
     try {
       while (_uid == uid) {
-        var progressed = false;
-        for (final scope in [_scope(uid), if (gymId != null) uid]) {
+        var sent = false;
+        for (final scope in _queueScopes(uid)) {
           final items = (await database.pending(scope))
               .where((x) => x.kind == 'workout')
               .toList();
           for (final item in items) {
             if (_uid != uid) return;
-            if (rejected.contains('$scope/${item.id}')) continue;
+            final issue = _storedSyncIssue(item);
+            if (issue?.isTerminal == true ||
+                (!retryRejected && issue?.requiresManualRetry == true) ||
+                !attempted.add((scope, item.id, jsonEncode(item.payload)))) {
+              continue;
+            }
+            sent = true;
+            WorkoutSyncIssue? failure;
             try {
               await client
                   .rpc('save_workout', params: item.payload)
                   .timeout(requestTimeout);
-            } on PostgrestException {
-              rejected.add('$scope/${item.id}');
-              // Rechazado por el servidor: queda guardado para reintentar,
-              // pero no bloquea a los entrenamientos que vienen detrás.
-              continue;
+            } on PostgrestException catch (error) {
+              failure = _workoutSyncIssue(error);
+            } on TimeoutException {
+              failure = WorkoutSyncIssue.timeout;
+            } on http.ClientException {
+              failure = WorkoutSyncIssue.offline;
+            } catch (_) {
+              failure = WorkoutSyncIssue.unavailable;
             }
             if (_uid != uid) return;
-            await database.acknowledge(scope, item.id, expected: item.payload);
-            progressed = true;
+            if (failure == null) {
+              await database.acknowledge(
+                scope,
+                item.id,
+                expected: item.payload,
+              );
+            } else {
+              await database.setSyncError(scope, item, failure.name);
+              if (failure == WorkoutSyncIssue.offline ||
+                  failure == WorkoutSyncIssue.timeout) {
+                return;
+              }
+            }
           }
         }
-        if (!progressed) return;
+        if (!sent) return;
       }
     } catch (_) {
-      /* La escritura permanece en disco para reintentar. */
+      // Un fallo de SQLite deja los envíos en la cola para el próximo intento.
     }
   }
 

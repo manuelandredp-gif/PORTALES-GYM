@@ -1,4 +1,5 @@
 import 'package:flutter_test/flutter_test.dart';
+import 'package:portales_gym/core/domain/services/training_schedule.dart';
 import 'package:portales_gym/core/models/onboarding_draft.dart';
 import 'package:portales_gym/core/models/training.dart';
 import 'package:portales_gym/core/models/training_week.dart';
@@ -84,6 +85,34 @@ void main() {
       'day-8',
       'day-9',
     ]);
+  });
+
+  test('una sesión reprogramada ocupa la nueva fecha civil del gimnasio', () {
+    final week = TrainingWeek(
+      routineOf(2),
+      null,
+      date: DateTime.utc(2026, 12, 1, 20),
+      calendar: [
+        PlannedTrainingSession(
+          id: 'moved',
+          dayId: 'day-1',
+          originalDate: DateTime(2026, 11, 30),
+          date: DateTime(2026, 12, 2),
+          state: PlannedSessionState.rescheduled,
+        ),
+        PlannedTrainingSession(
+          id: 'skipped',
+          dayId: 'day-2',
+          date: DateTime(2026, 12, 4),
+          state: PlannedSessionState.skipped,
+        ),
+      ],
+    );
+    expect(week.dated, isTrue);
+    expect(week.slots[0].day, isNull);
+    expect(week.slots[2].day?.id, 'day-1');
+    expect(week.slots[4].day, isNull);
+    expect(week.upcoming?.day?.id, 'day-1');
   });
   test(
     'weight goal measures change against actual baseline for loss and gain',

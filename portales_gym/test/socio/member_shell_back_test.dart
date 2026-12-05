@@ -49,7 +49,11 @@ void main() {
       ),
     );
     await tester.pumpAndSettle();
-    await tester.tap(find.bySemanticsLabel('Comidas'));
+    await tester.tap(find.byTooltip('Más opciones'));
+    await tester.pumpAndSettle();
+    await tester.ensureVisible(find.text('Comida'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Comida'));
     await tester.pumpAndSettle();
     expect(find.text('pantalla /nutricion'), findsOneWidget);
 
@@ -68,7 +72,7 @@ void main() {
     addTearDown(tester.view.reset);
     addTearDown(tester.platformDispatcher.clearTextScaleFactorTestValue);
     for (final (path, label) in const [
-      ('/inicio', 'Hoy'),
+      ('/inicio', 'Inicio'),
       ('/nutricion', 'Comidas'),
       ('/progreso', 'Progreso'),
       ('/rutinas', 'Entreno'),

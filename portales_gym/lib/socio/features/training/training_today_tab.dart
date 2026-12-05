@@ -1,67 +1,139 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
 import '../../../core/domain/services/training_duration.dart';
 import '../../../core/models/onboarding_draft.dart';
 import '../../../core/models/training.dart';
 import '../../../core/models/training_week.dart';
+import '../../../data/gym_calendar.dart';
 import '../../../design_system/design_system.dart';
 import 'exercise_visuals.dart';
+import 'training_providers.dart';
 
-/// "Plan del día": la sesión que toca hoy según tu semana, o el descanso.
 class TodayTrainingTab extends StatelessWidget {
   const TodayTrainingTab({
     super.key,
     required this.routine,
     required this.preferences,
     required this.weekday,
+    this.today,
+    this.timezone = 'America/Lima',
+    this.week,
   });
+
   final TrainingRoutine routine;
   final OnboardingDraft? preferences;
   final int weekday;
+  final DateTime? today;
+  final String timezone;
+  final TrainingWeek? week;
+
   @override
   Widget build(BuildContext context) {
-    final week = TrainingWeek(routine, preferences);
-    final today = week.slots.where((s) => s.weekday == weekday).firstOrNull;
-    final training = week.slots.where((s) => s.day != null).toList();
-    // Sin sesión hoy: la siguiente de la semana o, si ya pasó, la del lunes.
-    final slot = today?.day != null
-        ? today
-        : training.where((s) => s.weekday > weekday).firstOrNull ??
-              training.firstOrNull;
+    final schedule = week ?? TrainingWeek(routine, preferences);
+    final slots = schedule.slots;
+    final current = slots[weekday - 1];
+    final rest = current.day == null;
+    final next =
+        schedule.upcoming ??
+        slots.where((s) => s.day != null && s.weekday > weekday).firstOrNull ??
+        (schedule.dated ? null : slots.where((s) => s.day != null).firstOrNull);
+    final slot = rest ? next : current;
     final day = slot?.day;
-    final rest = today?.day == null;
+
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        if (rest) ...[const _RestToday(), const SizedBox(height: 18)],
-        if (slot != null && day != null) ...[
-          if (rest)
+        if (rest) ...[
+          TrainingPanel(
+            child: ListTile(
+              leading: Icon(
+                Icons.bedtime_outlined,
+                color: Theme.of(context).colorScheme.primary,
+              ),
+              title: const Text('Hoy toca recuperar'),
+              subtitle: const Text('Descanso o movilidad suave'),
+            ),
+          ),
+          if (day != null) ...[
+            const SizedBox(height: 16),
             Text(
               'Próxima sesión',
-              style: Theme.of(context).textTheme.titleLarge,
+              style: Theme.of(context).textTheme.titleMedium,
             ),
-          if (rest) const SizedBox(height: 10),
-          TodayWorkoutCard(
-            day: day,
-            focus: slot.focus,
-            heading: rest ? _weekdays[slot.weekday - 1] : 'Hoy',
-          ),
-          if (day.items.isNotEmpty) ...[
-            const SizedBox(height: 22),
-            Text(
-              'Ejercicios del día',
-              style: Theme.of(context).textTheme.titleLarge,
-            ),
-            const SizedBox(height: 10),
-          ],
-          for (final item in day.items) ...[
-            ExerciseRow(item: item, dayId: day.id),
             const SizedBox(height: 8),
           ],
         ],
+        if (slot != null && day != null)
+          if (today != null && !rest)
+            Consumer(
+              builder: (context, ref, _) {
+                final state = ref.watch(workoutForDayProvider(day.id));
+                final log = state.value;
+                final finished = log?.finishedAt;
+                final completedLocally =
+                    finished != null &&
+                    DateUtils.isSameDay(
+                      gymDateAt(finished, timezone: timezone),
+                      today,
+                    );
+                final local = finished == null || completedLocally ? log : null;
+                final synced = state.hasValue && local == null
+                    ? _completedSession(
+                        ref.watch(workoutHistoryProvider).value ?? const [],
+                        day.id,
+                      )
+                    : null;
+                return _DayPlan(
+                  day: day,
+                  focus: slot.focus,
+                  log: local ?? synced,
+                  completed: completedLocally || synced != null,
+                  viewHistory: synced != null,
+                  loading: state.isLoading && !state.hasValue,
+                  onRetry: state.hasError
+                      ? () => ref.invalidate(workoutForDayProvider(day.id))
+                      : null,
+                );
+              },
+            )
+          else
+            _DayPlan(
+              day: day,
+              focus: slot.focus,
+              heading: rest ? _weekdays[slot.weekday - 1] : 'Hoy',
+              preview: rest,
+            ),
       ],
     );
+  }
+
+  WorkoutLog? _completedSession(List<Map<String, dynamic>> rows, String dayId) {
+    for (final row in rows) {
+      if (row['routine_day_id'] != dayId || row['id'] is! String) continue;
+      final finished = DateTime.tryParse('${row['finished_at']}');
+      final started = DateTime.tryParse('${row['started_at']}');
+      if (finished == null ||
+          started == null ||
+          !DateUtils.isSameDay(
+            gymDateAt(finished, timezone: timezone),
+            today,
+          )) {
+        continue;
+      }
+      return WorkoutLog(
+        id: row['id'] as String,
+        dayId: dayId,
+        startedAt: started,
+        finishedAt: finished,
+        sets: [
+          for (final set in (row['sets'] as List? ?? const []).whereType<Map>())
+            Map<String, Object?>.from(set),
+        ],
+      );
+    }
+    return null;
   }
 }
 
@@ -75,74 +147,288 @@ const _weekdays = [
   'Domingo',
 ];
 
-/// Tarjeta principal de hoy: foto, músculos, ejercicios, duración y "Comenzar".
+class _DayPlan extends StatelessWidget {
+  const _DayPlan({
+    required this.day,
+    required this.focus,
+    this.heading = 'Hoy',
+    this.preview = false,
+    this.log,
+    this.completed = false,
+    this.viewHistory = false,
+    this.loading = false,
+    this.onRetry,
+  });
+
+  final TrainingDay day;
+  final TrainingFocus focus;
+  final String heading;
+  final bool preview, completed, viewHistory, loading;
+  final WorkoutLog? log;
+  final VoidCallback? onRetry;
+
+  @override
+  Widget build(BuildContext context) {
+    final workingSets = <Object?, int>{};
+    for (final set in log?.sets ?? const <Map<String, Object?>>[]) {
+      if (set['set_kind'] != 'warmup') {
+        workingSets.update(
+          set['exercise_id'],
+          (count) => count + 1,
+          ifAbsent: () => 1,
+        );
+      }
+    }
+    bool done(TrainingItem item) =>
+        item.sets > 0 && (workingSets[item.exerciseId] ?? 0) >= item.sets;
+
+    final theme = Theme.of(context);
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        TodayWorkoutCard(
+          day: day,
+          focus: focus,
+          heading: heading,
+          action: completed
+              ? 'Ver sesión completada'
+              : preview
+              ? 'Ver próxima sesión'
+              : log != null
+              ? 'Retomar entrenamiento'
+              : 'Comenzar entrenamiento',
+          startOnOpen: !preview && log == null,
+          sessionPath: preview
+              ? '/rutinas/dia/${day.id}'
+              : viewHistory
+              ? '/rutinas/sesiones'
+              : null,
+          loading: loading,
+          onRetry: onRetry,
+        ),
+        if (day.items.isNotEmpty && !preview) ...[
+          const SizedBox(height: 16),
+          Wrap(
+            alignment: WrapAlignment.spaceBetween,
+            crossAxisAlignment: WrapCrossAlignment.center,
+            spacing: 8,
+            runSpacing: 5,
+            children: [
+              Text('Ejercicios del día', style: theme.textTheme.titleLarge),
+              if (!loading && onRetry == null)
+                DecoratedBox(
+                  decoration: BoxDecoration(
+                    color: theme.colorScheme.surface,
+                    border: Border.all(color: theme.colorScheme.outlineVariant),
+                    borderRadius: BorderRadius.circular(20),
+                  ),
+                  child: Padding(
+                    padding: const EdgeInsets.symmetric(
+                      horizontal: 9,
+                      vertical: 4,
+                    ),
+                    child: Text(
+                      '${day.items.where(done).length}/${day.items.length} completados',
+                      style: theme.textTheme.labelSmall,
+                    ),
+                  ),
+                ),
+            ],
+          ),
+          const SizedBox(height: 8),
+          for (final item in day.items)
+            Padding(
+              padding: const EdgeInsets.only(bottom: 5),
+              child: ExerciseRow(
+                item: item,
+                dayId: day.id,
+                completed: loading || onRetry != null ? null : done(item),
+              ),
+            ),
+        ],
+      ],
+    );
+  }
+}
+
 class TodayWorkoutCard extends StatelessWidget {
   const TodayWorkoutCard({
     super.key,
     required this.day,
     required this.focus,
     this.heading = 'Hoy',
+    this.action = 'Comenzar entrenamiento',
+    this.startOnOpen = false,
+    this.sessionPath,
+    this.loading = false,
+    this.onRetry,
   });
+
   final TrainingDay day;
   final TrainingFocus focus;
+  final String heading, action;
+  final String? sessionPath;
+  final bool startOnOpen, loading;
+  final VoidCallback? onRetry;
 
-  /// "Hoy" o el día de la próxima sesión ("Lunes").
-  final String heading;
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
     final colors = theme.colorScheme;
     final minutes = estimatedSessionMinutes(day);
-    final largeText = MediaQuery.textScalerOf(context).scale(16) > 24;
-    final photo = focus == TrainingFocus.legs
-        ? GymImages.workoutLower
-        : GymImages.workoutUpper;
-    return Semantics(
-      container: true,
-      label: '$heading: ${day.name}',
-      child: Material(
-        color: colors.surface,
-        shape: RoundedRectangleBorder(
-          borderRadius: BorderRadius.circular(
-            MobileStyle.of(context).cardRadius,
-          ),
-          side: BorderSide(color: colors.outlineVariant),
-        ),
-        clipBehavior: Clip.antiAlias,
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.stretch,
-          children: [
-            _WorkoutHero(
-              heading: heading,
-              name: day.name,
-              focus: focus,
-              photo: photo,
-              largeText: largeText,
+    final photo = switch (focus) {
+      TrainingFocus.pull => 'assets/images/workout-pull-hero.webp',
+      TrainingFocus.push ||
+      TrainingFocus.upper => 'assets/images/workout-push-hero.webp',
+      _ => GymImages.workoutLower,
+    };
+    final enlarged = MediaQuery.textScalerOf(context).scale(16) > 21;
+    return TrainingPanel(
+      child: Stack(
+        children: [
+          Positioned.fill(
+            child: Image.asset(
+              photo,
+              fit: BoxFit.cover,
+              alignment: Alignment.centerRight,
+              cacheWidth: 840,
+              excludeFromSemantics: true,
             ),
-            Padding(
-              padding: const EdgeInsets.all(16),
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.stretch,
-                children: [
-                  _WorkoutFacts(
-                    exerciseCount: day.items.length,
-                    minutes: minutes,
+          ),
+          Positioned.fill(
+            child: DecoratedBox(
+              decoration: BoxDecoration(
+                gradient: LinearGradient(
+                  colors: [
+                    const Color(0xFA070B0C),
+                    const Color(0xFF080D10)
+                        .withValues(alpha: enlarged ? .90 : .66),
+                    const Color(0xFF080D10)
+                        .withValues(alpha: enlarged ? .82 : .06),
+                  ],
+                  stops: const [0, .45, 1],
+                ),
+              ),
+            ),
+          ),
+          const Positioned.fill(
+            child: DecoratedBox(
+              decoration: BoxDecoration(
+                gradient: LinearGradient(
+                  begin: Alignment.topCenter,
+                  end: Alignment.bottomCenter,
+                  colors: [
+                    Colors.transparent,
+                    Colors.transparent,
+                    Color(0xEF080D10),
+                  ],
+                  stops: [0, .41, 1],
+                ),
+              ),
+            ),
+          ),
+          Padding(
+            padding: const EdgeInsets.all(13),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                DecoratedBox(
+                  decoration: BoxDecoration(
+                    color: colors.primary,
+                    borderRadius: BorderRadius.circular(7),
                   ),
-                  const SizedBox(height: 16),
-                  Semantics(
-                    button: true,
-                    label: 'Comenzar entrenamiento ${day.name}',
+                  child: Padding(
+                    padding: const EdgeInsets.symmetric(
+                      horizontal: 9,
+                      vertical: 3,
+                    ),
+                    child: Text(
+                      heading,
+                      style: theme.textTheme.labelSmall?.copyWith(
+                        color: colors.onPrimary,
+                      ),
+                    ),
+                  ),
+                ),
+                const SizedBox(height: 7),
+                FractionallySizedBox(
+                  widthFactor: enlarged ? 1 : .66,
+                  alignment: AlignmentDirectional.centerStart,
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Text(
+                        day.name,
+                        style: theme.textTheme.headlineMedium?.copyWith(
+                          color: Colors.white,
+                        ),
+                      ),
+                      const SizedBox(height: 4),
+                      Text(
+                        trainingDayMuscles(day, focus),
+                        style: theme.textTheme.bodySmall?.copyWith(
+                          color: const Color(0xFFCED7DB),
+                        ),
+                      ),
+                    ],
+                  ),
+                ),
+                const SizedBox(height: 14),
+                Wrap(
+                  spacing: 16,
+                  runSpacing: 6,
+                  children: [
+                    _Fact(
+                      icon: Icons.fitness_center_outlined,
+                      text:
+                          '${day.items.length} ${day.items.length == 1 ? 'ejercicio' : 'ejercicios'}',
+                    ),
+                    if (minutes != null)
+                      _Fact(
+                        icon: Icons.schedule_outlined,
+                        text: '≈ $minutes min',
+                      ),
+                  ],
+                ),
+                if (day.items.isNotEmpty) const SizedBox(height: 10),
+                if (loading && day.items.isNotEmpty)
+                  const LinearProgressIndicator(
+                    semanticsLabel: 'Consultando sesión',
+                  )
+                else if (day.items.isNotEmpty)
+                  SizedBox(
+                    width: double.infinity,
                     child: FilledButton(
-                      onPressed: () =>
-                          context.push('/rutinas/sesion/${day.id}'),
-                      child: const Row(
+                      onPressed:
+                          onRetry ??
+                          () => context.push(
+                            sessionPath ??
+                                Uri(
+                                  path: '/rutinas/sesion/${day.id}',
+                                  queryParameters: startOnOpen
+                                      ? const {'start': '1'}
+                                      : null,
+                                ).toString(),
+                          ),
+                      style: FilledButton.styleFrom(
+                        minimumSize: const Size(0, 46),
+                        shape: RoundedRectangleBorder(
+                          borderRadius: BorderRadius.circular(12),
+                        ),
+                      ),
+                      child: Row(
+                        mainAxisSize: MainAxisSize.min,
                         mainAxisAlignment: MainAxisAlignment.center,
                         children: [
-                          Icon(Icons.play_arrow_rounded),
-                          SizedBox(width: 8),
-                          Expanded(
+                          Icon(
+                            onRetry == null
+                                ? Icons.play_arrow_rounded
+                                : Icons.refresh,
+                          ),
+                          const SizedBox(width: 7),
+                          Flexible(
                             child: Text(
-                              'Comenzar entrenamiento',
+                              onRetry == null ? action : 'Reintentar sesión',
                               textAlign: TextAlign.center,
                             ),
                           ),
@@ -150,385 +436,98 @@ class TodayWorkoutCard extends StatelessWidget {
                       ),
                     ),
                   ),
-                ],
-              ),
-            ),
-          ],
-        ),
-      ),
-    );
-  }
-}
-
-class _WorkoutHero extends StatelessWidget {
-  const _WorkoutHero({
-    required this.heading,
-    required this.name,
-    required this.focus,
-    required this.photo,
-    required this.largeText,
-  });
-  final String heading, name, photo;
-  final TrainingFocus focus;
-  final bool largeText;
-
-  @override
-  Widget build(BuildContext context) {
-    final theme = Theme.of(context);
-    final title = '$heading: $name';
-    final description = trainingFocusDescription(focus);
-    final content = Padding(
-      padding: const EdgeInsets.all(18),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        mainAxisAlignment: MainAxisAlignment.end,
-        children: [
-          Text(title, style: theme.textTheme.headlineSmall),
-          const SizedBox(height: 4),
-          Text(description, style: theme.textTheme.bodyMedium),
-        ],
-      ),
-    );
-    if (largeText) {
-      return Column(
-        crossAxisAlignment: CrossAxisAlignment.stretch,
-        children: [
-          SizedBox(
-            height: 156,
-            child: Image.asset(
-              photo,
-              fit: BoxFit.cover,
-              cacheWidth: 900,
-              excludeFromSemantics: true,
-              errorBuilder: (_, _, _) => const SizedBox.shrink(),
+              ],
             ),
           ),
-          content,
-        ],
-      );
-    }
-    return SizedBox(
-      height: 220,
-      child: Stack(
-        fit: StackFit.expand,
-        children: [
-          Image.asset(
-            photo,
-            fit: BoxFit.cover,
-            cacheWidth: 900,
-            excludeFromSemantics: true,
-            errorBuilder: (_, _, _) => const SizedBox.shrink(),
-          ),
-          DecoratedBox(
-            decoration: BoxDecoration(
-              gradient: LinearGradient(
-                begin: Alignment.topCenter,
-                end: Alignment.bottomCenter,
-                colors: [
-                  Colors.black.withValues(alpha: .12),
-                  Colors.black.withValues(alpha: .86),
-                ],
-              ),
-            ),
-          ),
-          content,
         ],
       ),
-    );
-  }
-}
-
-class _WorkoutFacts extends StatelessWidget {
-  const _WorkoutFacts({required this.exerciseCount, required this.minutes});
-  final int exerciseCount;
-  final int? minutes;
-
-  @override
-  Widget build(BuildContext context) {
-    final facts = [
-      _Fact(icon: Icons.fitness_center, text: '$exerciseCount ejercicios'),
-      if (minutes != null) _Fact(icon: Icons.schedule, text: '≈ $minutes min'),
-    ];
-    final largeText = MediaQuery.textScalerOf(context).scale(16) > 24;
-    if (!largeText) {
-      return Wrap(spacing: 20, runSpacing: 10, children: facts);
-    }
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.start,
-      children: [
-        for (var i = 0; i < facts.length; i++) ...[
-          _Fact(
-            icon: i == 0 ? Icons.fitness_center : Icons.schedule,
-            text: i == 0 ? '$exerciseCount ejercicios' : '≈ $minutes min',
-            expandText: true,
-          ),
-          if (i < facts.length - 1) const SizedBox(height: 8),
-        ],
-      ],
     );
   }
 }
 
 class _Fact extends StatelessWidget {
-  const _Fact({
-    required this.icon,
-    required this.text,
-    this.expandText = false,
-  });
+  const _Fact({required this.icon, required this.text});
   final IconData icon;
   final String text;
-  final bool expandText;
-  @override
-  Widget build(BuildContext context) {
-    final theme = Theme.of(context);
-    return Row(
-      mainAxisSize: MainAxisSize.min,
-      children: [
-        Icon(icon, size: 18, color: theme.colorScheme.onSurfaceVariant),
-        const SizedBox(width: 6),
-        if (expandText)
-          Expanded(child: Text(text, style: theme.textTheme.bodyMedium))
-        else
-          Text(text, style: theme.textTheme.bodyMedium),
-      ],
-    );
-  }
-}
-
-/// Fila de ejercicio: miniatura de la máquina si existe, series, repeticiones.
-class ExerciseRow extends StatelessWidget {
-  const ExerciseRow({super.key, required this.item, required this.dayId});
-  final TrainingItem item;
-  final String dayId;
-  @override
-  Widget build(BuildContext context) {
-    final theme = Theme.of(context);
-    final colors = theme.colorScheme;
-    final largeText = MediaQuery.textScalerOf(context).scale(16) > 24;
-    final visual = ExerciseVisualResolver.forItem(item);
-    return Semantics(
-      button: true,
-      label: '${item.name}. ${item.sets} series de ${item.reps} repeticiones',
-      excludeSemantics: true,
-      child: Material(
-        color: colors.surface,
-        shape: RoundedRectangleBorder(
-          borderRadius: BorderRadius.circular(16),
-          side: BorderSide(color: colors.outlineVariant),
-        ),
-        clipBehavior: Clip.antiAlias,
-        child: InkWell(
-          onTap: () => context.push(
-            Uri(
-              path: '/rutinas/ejercicio/$dayId',
-              queryParameters: {'eid': item.exerciseId},
-            ).toString(),
-          ),
-          child: Padding(
-            padding: const EdgeInsets.all(10),
-            child: largeText
-                ? _LargeExerciseRow(
-                    item: item,
-                    visual: visual,
-                    colors: colors,
-                    theme: theme,
-                  )
-                : _CompactExerciseRow(
-                    item: item,
-                    visual: visual,
-                    colors: colors,
-                    theme: theme,
-                  ),
-          ),
-        ),
-      ),
-    );
-  }
-}
-
-class _CompactExerciseRow extends StatelessWidget {
-  const _CompactExerciseRow({
-    required this.item,
-    required this.visual,
-    required this.colors,
-    required this.theme,
-  });
-  final TrainingItem item;
-  final ExerciseVisual visual;
-  final ColorScheme colors;
-  final ThemeData theme;
 
   @override
   Widget build(BuildContext context) => Row(
+    mainAxisSize: MainAxisSize.min,
     children: [
-      _ExerciseThumbnail(visual: visual, colors: colors),
-      const SizedBox(width: 12),
-      Expanded(
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            Text(item.name, style: theme.textTheme.titleSmall),
-            const SizedBox(height: 2),
-            Text(
-              '${item.sets} series · ${item.reps} reps',
-              style: theme.textTheme.bodySmall,
-            ),
-          ],
-        ),
+      Icon(icon, size: 17, color: Theme.of(context).colorScheme.primary),
+      const SizedBox(width: 6),
+      Text(
+        text,
+        style: Theme.of(context).textTheme.labelMedium
+            ?.copyWith(color: Colors.white),
       ),
-      Icon(Icons.chevron_right, color: colors.onSurfaceVariant),
     ],
   );
 }
 
-class _LargeExerciseRow extends StatelessWidget {
-  const _LargeExerciseRow({
+class ExerciseRow extends StatelessWidget {
+  const ExerciseRow({
+    super.key,
     required this.item,
-    required this.visual,
-    required this.colors,
-    required this.theme,
+    required this.dayId,
+    this.completed,
   });
   final TrainingItem item;
-  final ExerciseVisual visual;
-  final ColorScheme colors;
-  final ThemeData theme;
+  final String dayId;
+  final bool? completed;
 
-  @override
-  Widget build(BuildContext context) => Column(
-    crossAxisAlignment: CrossAxisAlignment.start,
-    children: [
-      Row(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          _ExerciseThumbnail(visual: visual, colors: colors),
-          const SizedBox(width: 12),
-          Expanded(child: Text(item.name, style: theme.textTheme.titleSmall)),
-          Icon(Icons.chevron_right, color: colors.onSurfaceVariant),
-        ],
-      ),
-      const SizedBox(height: 8),
-      Text(
-        '${item.sets} series · ${item.reps} reps',
-        style: theme.textTheme.bodySmall,
-      ),
-    ],
-  );
-}
-
-class _ExerciseThumbnail extends StatelessWidget {
-  const _ExerciseThumbnail({required this.visual, required this.colors});
-  final ExerciseVisual visual;
-  final ColorScheme colors;
-
-  @override
-  Widget build(BuildContext context) => ClipRRect(
-    borderRadius: BorderRadius.circular(12),
-    child: SizedBox.square(
-      dimension: 56,
-      child: Image.asset(
-        visual.asset,
-        fit: BoxFit.cover,
-        cacheWidth: 168,
-        excludeFromSemantics: true,
-        errorBuilder: (_, _, _) => ColoredBox(
-          color: colors.surfaceContainerHigh,
-          child: Icon(Icons.fitness_center, color: colors.primary),
-        ),
-      ),
-    ),
-  );
-}
-
-class _RestToday extends StatelessWidget {
-  const _RestToday();
   @override
   Widget build(BuildContext context) {
-    final theme = Theme.of(context);
-    return Material(
-      color: theme.colorScheme.surfaceContainerHigh,
-      shape: RoundedRectangleBorder(
-        borderRadius: BorderRadius.circular(MobileStyle.of(context).cardRadius),
-      ),
-      child: Padding(
-        padding: const EdgeInsets.all(16),
-        child: Row(
-          children: [
-            Icon(Icons.bedtime_outlined, color: theme.colorScheme.primary),
-            const SizedBox(width: 12),
-            Expanded(
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Text(
-                    'Hoy toca recuperar',
-                    style: theme.textTheme.titleMedium,
-                  ),
-                  Text(
-                    'Descansa o haz movilidad suave. Si quieres, puedes adelantar tu próxima sesión.',
-                    style: theme.textTheme.bodySmall,
-                  ),
-                ],
-              ),
+    final colors = Theme.of(context).colorScheme;
+    return TrainingExerciseTile(
+      name: item.name,
+      subtitle: '${item.sets} series · ${item.reps} reps',
+      visual: ExerciseVisualResolver.forItem(item, preferDemonstration: true),
+      trailing: completed == null
+          ? const Icon(Icons.chevron_right_rounded, size: 19)
+          : Icon(
+              completed!
+                  ? Icons.check_circle_rounded
+                  : Icons.radio_button_unchecked_rounded,
+              color: completed! ? colors.primary : colors.onSurfaceVariant,
+              semanticLabel: completed!
+                  ? 'Ejercicio completado'
+                  : 'Ejercicio pendiente',
+              size: 20,
             ),
-          ],
-        ),
+      onTap: () => context.push(
+        Uri(
+          path: '/rutinas/ejercicio/$dayId',
+          queryParameters: {'eid': item.exerciseId},
+        ).toString(),
       ),
     );
   }
 }
 
-/// "Ejercicios": todos los de tu rutina (sin repetir) y la biblioteca completa.
-class RoutineExercisesTab extends StatelessWidget {
-  const RoutineExercisesTab({super.key, required this.routine});
-  final TrainingRoutine? routine;
-  @override
-  Widget build(BuildContext context) {
-    final seen = <String>{};
-    final entries = [
-      for (final day in routine?.days ?? const <TrainingDay>[])
-        for (final item in day.items)
-          if (seen.add(item.exerciseId)) (item: item, dayId: day.id),
-    ];
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.stretch,
-      children: [
-        Card(
-          margin: EdgeInsets.zero,
-          child: ListTile(
-            leading: Icon(
-              Icons.menu_book_outlined,
-              color: Theme.of(context).colorScheme.primary,
-            ),
-            title: const Text('Biblioteca de ejercicios'),
-            subtitle: const Text('Guías con músculos, equipo y técnica'),
-            trailing: const Icon(Icons.chevron_right),
-            onTap: () => context.push('/ejercicios'),
-          ),
-        ),
-        if (entries.isNotEmpty) ...[
-          const SizedBox(height: 18),
-          Text(
-            'En tu rutina (${entries.length})',
-            style: Theme.of(context).textTheme.titleLarge,
-          ),
-          const SizedBox(height: 10),
-        ],
-        for (final entry in entries) ...[
-          ExerciseRow(item: entry.item, dayId: entry.dayId),
-          const SizedBox(height: 8),
-        ],
-      ],
-    );
+String trainingDayMuscles(TrainingDay? day, TrainingFocus focus) {
+  final muscles = <String, String>{};
+  for (final item in day?.items ?? const <TrainingItem>[]) {
+    final primary = item.primaryMuscles.firstOrNull
+        ?.split(RegExp(r'[,;.]'))
+        .first
+        .trim();
+    final group = primary?.isNotEmpty == true
+        ? primary!
+        : exerciseZoneLabel(item.zone);
+    if (group.isNotEmpty) muscles.putIfAbsent(group.toLowerCase(), () => group);
   }
+  return muscles.isEmpty
+      ? trainingFocusDescription(focus)
+      : muscles.values.take(4).join(' · ');
 }
 
-/// Qué trabaja cada tipo de día; lo usan la semana y "Plan del día".
 String trainingFocusDescription(TrainingFocus focus) => switch (focus) {
-  TrainingFocus.push => 'Pecho, hombros y tríceps.',
-  TrainingFocus.pull => 'Espalda, deltoides posteriores y bíceps.',
-  TrainingFocus.legs => 'Piernas, glúteos y pantorrillas.',
-  TrainingFocus.upper => 'Pecho, espalda, hombros y brazos.',
-  TrainingFocus.full => 'Trabajo de cuerpo completo.',
-  TrainingFocus.mobility => 'Recuperación y movimiento suave.',
-  TrainingFocus.rest => 'Recupera energía para la próxima semana.',
+  TrainingFocus.push => 'Pecho, hombros y tríceps',
+  TrainingFocus.pull => 'Espalda, deltoides posteriores y bíceps',
+  TrainingFocus.legs => 'Piernas, glúteos y pantorrillas',
+  TrainingFocus.upper => 'Pecho, espalda, hombros y brazos',
+  TrainingFocus.full => 'Cuerpo completo',
+  TrainingFocus.mobility => 'Recuperación y movimiento suave',
+  TrainingFocus.rest => 'Recuperación',
 };

@@ -3,8 +3,6 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:intl/intl.dart';
 
-import '../../../core/models/attendance_history.dart';
-import '../../../core/models/workout_summary.dart';
 import '../../../design_system/design_system.dart';
 import '../../widgets/member_feature_widgets.dart';
 import '../../widgets/member_tabs.dart';
@@ -12,9 +10,12 @@ import '../attendance/attendance_controller.dart';
 import '../nutrition/nutrition_extras.dart';
 import '../progress/measurements_panel.dart';
 import '../progress/progress_photos_panel.dart';
+import '../progress/progress_providers.dart';
 import '../progress/progress_overview_providers.dart';
 import '../progress/weight_overview_panel.dart';
 import 'training_providers.dart';
+
+enum _ProgressAction { attendance, sessions, refresh }
 
 class HistoryScreen extends ConsumerStatefulWidget {
   const HistoryScreen({super.key});
@@ -26,258 +27,217 @@ class HistoryScreen extends ConsumerStatefulWidget {
 class _HistoryScreenState extends ConsumerState<HistoryScreen> {
   var _tab = 0;
 
+  void _selectTab(int value) => setState(() => _tab = value);
+
+  void _refresh() {
+    ref.invalidate(attendanceControllerProvider);
+    ref.invalidate(workoutSummaryProvider);
+    ref.invalidate(weightHistoryProvider);
+    ref.invalidate(workoutHistoryProvider);
+    ref.invalidate(progressProvider);
+  }
+
+  void _openAction(_ProgressAction action) {
+    switch (action) {
+      case _ProgressAction.attendance:
+        context.push('/asistencia');
+      case _ProgressAction.sessions:
+        showMemberPanel(
+          context,
+          'Sesiones recientes',
+          const WorkoutHistoryList(),
+        );
+      case _ProgressAction.refresh:
+        _refresh();
+    }
+  }
+
   @override
   Widget build(BuildContext context) {
-    final attendance = ref.watch(attendanceControllerProvider);
-    final workouts = ref.watch(workoutSummaryProvider);
-    final overview = _OverviewTab(
-      attendance: attendance.value?.history,
-      summary: workouts.value,
-      onRetryStats: workouts.hasError || attendance.hasError
-          ? () {
-              ref.invalidate(workoutSummaryProvider);
-              ref.invalidate(attendanceControllerProvider);
-            }
-          : null,
-      onRefresh: () {
-        ref.invalidate(workoutSummaryProvider);
-        ref.invalidate(attendanceControllerProvider);
-        ref.invalidate(weightHistoryProvider);
-        ref.invalidate(workoutHistoryProvider);
-      },
+    final base = Theme.of(context);
+    return Theme(
+      data: base.copyWith(
+        colorScheme: base.colorScheme.copyWith(
+          surface: const Color(0xFF112129),
+          primary: const Color(0xFFFFD21C),
+        ),
+      ),
+      child: Builder(builder: _page),
     );
+  }
+
+  Widget _page(BuildContext context) {
+    final theme = Theme.of(context);
     return ColoredBox(
-      color: const Color(0xFF080F13),
-      child: MobilePage(
+      color: theme.colorScheme.surfaceContainerLowest,
+      child: ListView(
+        padding: EdgeInsets.fromLTRB(
+          MobileStyle.of(context).pageInset,
+          10,
+          MobileStyle.of(context).pageInset,
+          24,
+        ),
         children: [
-          const SizedBox(height: 8),
-          Text('Progreso', style: Theme.of(context).textTheme.headlineSmall),
-          const SizedBox(height: 12),
+          Row(
+            children: [
+              Expanded(
+                child: Text('Progreso', style: theme.textTheme.headlineLarge),
+              ),
+              PopupMenuButton<_ProgressAction>(
+                tooltip: 'Opciones de progreso',
+                onSelected: _openAction,
+                itemBuilder: (_) => const [
+                  PopupMenuItem(
+                    value: _ProgressAction.attendance,
+                    child: Text('Calendario de asistencia'),
+                  ),
+                  PopupMenuItem(
+                    value: _ProgressAction.sessions,
+                    child: Text('Sesiones recientes'),
+                  ),
+                  PopupMenuItem(
+                    value: _ProgressAction.refresh,
+                    child: Text('Actualizar progreso'),
+                  ),
+                ],
+              ),
+            ],
+          ),
+          Text(
+            'Tu evolución, en un solo lugar',
+            style: theme.textTheme.bodyMedium?.copyWith(
+              color: theme.colorScheme.onSurfaceVariant,
+            ),
+          ),
+          const SizedBox(height: 18),
           Semantics(
             label: 'Secciones de progreso',
             child: MemberTabs(
               labels: const ['Resumen', 'Peso', 'Medidas', 'Fotos'],
               selected: _tab,
-              onSelected: (value) => setState(() => _tab = value),
+              onSelected: _selectTab,
+              fillWidth: true,
             ),
           ),
           const SizedBox(height: 16),
-          AnimatedSwitcher(
-            duration: const Duration(milliseconds: 220),
-            child: KeyedSubtree(
-              key: ValueKey(_tab),
-              child: switch (_tab) {
-                0 => overview,
-                1 => const _WeightTab(),
-                2 => const MeasurementsPanel(),
-                _ => const ProgressPhotosPanel(),
-              },
-            ),
-          ),
+          switch (_tab) {
+            0 => _OverviewTab(onPhotos: () => _selectTab(3)),
+            1 => const WeightOverviewPanel(),
+            2 => const MeasurementsPanel(historyOnly: true),
+            _ => const ProgressPhotosPanel(),
+          },
         ],
       ),
     );
   }
 }
 
-class _WeightTab extends StatelessWidget {
-  const _WeightTab();
-  @override
-  Widget build(BuildContext context) => const Column(
-    crossAxisAlignment: CrossAxisAlignment.stretch,
-    children: [
-      Text(
-        'Evolución de peso',
-        style: TextStyle(fontSize: 22, fontWeight: FontWeight.w800),
-      ),
-      SizedBox(height: 5),
-      Text(
-        'Consulta tu tendencia y registra cada cambio con fecha real.',
-        style: TextStyle(color: Color(0xFFBEC8CE)),
-      ),
-      SizedBox(height: 12),
-      WeightOverviewPanel(),
-    ],
-  );
-}
-
-class _OverviewTab extends StatelessWidget {
-  const _OverviewTab({
-    required this.attendance,
-    required this.summary,
-    required this.onRetryStats,
-    required this.onRefresh,
-  });
-  final AttendanceHistory? attendance;
-  final WorkoutSummary? summary;
-  final VoidCallback? onRetryStats;
-  final VoidCallback onRefresh;
+class _OverviewTab extends ConsumerWidget {
+  const _OverviewTab({required this.onPhotos});
+  final VoidCallback onPhotos;
 
   @override
-  Widget build(BuildContext context) => Column(
-    crossAxisAlignment: CrossAxisAlignment.stretch,
-    children: [
-      ProgressStats(attendance: attendance, summary: summary),
-      if (onRetryStats != null)
-        TextButton.icon(
-          onPressed: onRetryStats,
-          icon: const Icon(Icons.refresh),
-          label: const Text('Reintentar estadísticas'),
+  Widget build(BuildContext context, WidgetRef ref) {
+    final attendance = ref.watch(attendanceControllerProvider);
+    final workouts = ref.watch(weeklyWorkoutCountProvider);
+    final history = attendance.value?.history;
+    final elapsed = history?.today.weekday;
+    final consistency = history == null
+        ? '—'
+        : '${(history.visitsThisWeek / elapsed! * 100).round()}%';
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        LayoutBuilder(
+          builder: (context, constraints) {
+            final cards = [
+              _StatCard(
+                icon: Icons.local_fire_department_outlined,
+                value: history?.currentStreak.toString() ?? '—',
+                label: 'Racha',
+                detail: 'días seguidos',
+                accent: true,
+              ),
+              _StatCard(
+                icon: Icons.event_available_outlined,
+                value: workouts.value?.toString() ?? '—',
+                label: 'Entrenos',
+                detail: 'esta semana',
+              ),
+              _StatCard(
+                icon: Icons.trending_up_rounded,
+                value: consistency,
+                label: 'Constancia',
+                detail: 'semanal',
+              ),
+            ];
+            final stacked =
+                constraints.maxWidth < 260 ||
+                MediaQuery.textScalerOf(context).scale(12) > 17;
+            return stacked
+                ? Column(
+                    crossAxisAlignment: CrossAxisAlignment.stretch,
+                    children: [
+                      for (final (i, card) in cards.indexed) ...[
+                        if (i > 0) const SizedBox(height: 8),
+                        card,
+                      ],
+                    ],
+                  )
+                : IntrinsicHeight(
+                    child: Row(
+                      crossAxisAlignment: CrossAxisAlignment.stretch,
+                      children: [
+                        for (final (i, card) in cards.indexed) ...[
+                          if (i > 0) const SizedBox(width: 8),
+                          Expanded(child: card),
+                        ],
+                      ],
+                    ),
+                  );
+          },
         ),
-      if (summary?.fromCache == true)
-        const Padding(
-          padding: EdgeInsets.only(top: 8),
-          child: Text(
-            'Sesiones guardadas en este dispositivo. Actualiza al recuperar conexión.',
-            style: TextStyle(fontSize: 12, color: Color(0xFFBEC8CE)),
+        if (workouts.hasError || attendance.hasError)
+          TextButton(
+            onPressed: () {
+              ref.invalidate(workoutHistoryProvider);
+              ref.invalidate(attendanceControllerProvider);
+            },
+            child: const Text('Reintentar estadísticas'),
           ),
-        ),
-      const SizedBox(height: 14),
-      const WeightOverviewPanel(),
-      const SizedBox(height: 14),
-      MemberShortcutPair(
-        first: MemberShortcut(
-          icon: Icons.straighten,
-          title: 'Registrar medidas',
-          onTap: () => showMemberPanel(
-            context,
-            'Tus medidas',
-            const MeasurementsPanel(),
-          ),
-        ),
-        second: MemberShortcut(
-          icon: Icons.camera_alt_outlined,
-          title: 'Fotos privadas',
-          onTap: () => showMemberPanel(
-            context,
-            'Fotos privadas',
-            const ProgressPhotosPanel(),
-          ),
-        ),
-      ),
-      const SizedBox(height: 18),
-      Row(
-        children: [
-          const Icon(Icons.calendar_month_outlined, color: memberGold),
-          const SizedBox(width: 8),
-          const Expanded(
-            child: Text(
-              'Tu constancia',
-              style: TextStyle(fontSize: 21, fontWeight: FontWeight.w700),
+        const SizedBox(height: 14),
+        const WeightOverviewPanel(summary: true),
+        const SizedBox(height: 14),
+        MemberShortcutPair(
+          first: MemberShortcut(
+            icon: Icons.straighten,
+            title: 'Registrar medidas',
+            compact: true,
+            onTap: () => showMemberPanel(
+              context,
+              'Registrar medidas',
+              const MeasurementsPanel(formOnly: true),
             ),
           ),
-          IconButton(
-            tooltip: 'Ver calendario',
-            onPressed: () => context.push('/asistencia'),
-            icon: const Icon(Icons.chevron_right),
+          second: MemberShortcut(
+            icon: Icons.camera_alt_outlined,
+            title: 'Fotos de progreso',
+            compact: true,
+            onTap: onPhotos,
           ),
-        ],
-      ),
-      if (attendance != null)
-        AttendanceWeekStrip(history: attendance!)
-      else if (onRetryStats == null)
-        const LinearProgressIndicator(),
-      const SizedBox(height: 18),
-      MemberShortcutPair(
-        first: MemberShortcut(
+        ),
+        const SizedBox(height: 14),
+        MemberShortcut(
           icon: Icons.emoji_events_outlined,
           title: 'Mis logros',
-          detail: 'Desbloquea logros entrenando con constancia.',
+          detail: 'Metas, rachas y récords',
           accent: true,
+          image: 'assets/images/home-achievements.webp',
           onTap: () => context.go('/logros'),
         ),
-        second: MemberShortcut(
-          icon: Icons.signal_cellular_alt,
-          title: 'Mis récords',
-          detail: 'Tus mejores marcas en cada ejercicio.',
-          onTap: () => context.push('/records'),
-        ),
-      ),
-      const SizedBox(height: 16),
-      MemberShortcut(
-        icon: Icons.history,
-        title: 'Sesiones recientes',
-        detail: 'Consulta tus últimos entrenamientos registrados.',
-        onTap: () => showMemberPanel(
-          context,
-          'Sesiones recientes',
-          const WorkoutHistoryList(),
-        ),
-      ),
-      Align(
-        alignment: AlignmentDirectional.centerEnd,
-        child: TextButton.icon(
-          onPressed: onRefresh,
-          icon: const Icon(Icons.refresh, size: 18),
-          label: const Text('Actualizar progreso'),
-        ),
-      ),
-    ],
-  );
-}
-
-class ProgressStats extends StatelessWidget {
-  const ProgressStats({
-    super.key,
-    required this.attendance,
-    required this.summary,
-  });
-  final AttendanceHistory? attendance;
-  final WorkoutSummary? summary;
-  @override
-  Widget build(BuildContext context) => LayoutBuilder(
-    builder: (_, c) {
-      final cards = [
-        _StatCard(
-          icon: Icons.local_fire_department_rounded,
-          value: attendance?.currentStreak.toString() ?? '—',
-          label: 'Racha',
-          detail: 'días seguidos',
-          accent: true,
-        ),
-        _StatCard(
-          icon: Icons.calendar_month,
-          value: summary?.thisMonth.toString() ?? '—',
-          label: 'Entrenos',
-          detail: 'este mes',
-        ),
-        _StatCard(
-          icon: Icons.insights_rounded,
-          value: attendance == null
-              ? '—'
-              : '${_weeklyConsistency(attendance!)}%',
-          label: 'Constancia',
-          detail: 'esta semana',
-          green: true,
-        ),
-      ];
-      return MediaQuery.textScalerOf(context).scale(12) > 18 || c.maxWidth < 270
-          ? Column(
-              crossAxisAlignment: CrossAxisAlignment.stretch,
-              children: [
-                for (final card in cards)
-                  Padding(
-                    padding: const EdgeInsets.only(bottom: 8),
-                    child: card,
-                  ),
-              ],
-            )
-          : Row(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                for (var i = 0; i < cards.length; i++) ...[
-                  if (i > 0) const SizedBox(width: 8),
-                  Expanded(child: cards[i]),
-                ],
-              ],
-            );
-    },
-  );
-}
-
-int _weeklyConsistency(AttendanceHistory history) {
-  final elapsed = history.today.weekday.clamp(1, 7);
-  return ((history.visitsThisWeek / elapsed) * 100).round();
+      ],
+    );
+  }
 }
 
 class _StatCard extends StatelessWidget {
@@ -287,145 +247,36 @@ class _StatCard extends StatelessWidget {
     required this.label,
     required this.detail,
     this.accent = false,
-    this.green = false,
   });
   final IconData icon;
   final String value, label, detail;
-  final bool accent, green;
-  @override
-  Widget build(BuildContext context) => MemberPanel(
-    accent: accent,
-    padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 12),
-    child: Column(
-      children: [
-        Icon(
-          icon,
-          color: accent
-              ? memberGold
-              : green
-              ? memberGreen
-              : Colors.white,
-          size: 25,
-        ),
-        const SizedBox(height: 5),
-        Text(
-          value,
-          style: const TextStyle(
-            fontSize: 27,
-            fontWeight: FontWeight.w800,
-            height: 1.1,
-          ),
-        ),
-        const SizedBox(height: 3),
-        Text(label, style: const TextStyle(fontSize: 13)),
-        const SizedBox(height: 5),
-        Container(
-          padding: const EdgeInsets.symmetric(horizontal: 7, vertical: 3),
-          decoration: BoxDecoration(
-            color: (accent ? memberGold : const Color(0xFFBCD0DB)).withValues(
-              alpha: .14,
-            ),
-            borderRadius: BorderRadius.circular(12),
-          ),
-          child: Text(
-            detail,
-            textAlign: TextAlign.center,
-            style: const TextStyle(fontSize: 10, color: Color(0xFFCDD5DA)),
-          ),
-        ),
-      ],
-    ),
-  );
-}
+  final bool accent;
 
-class AttendanceWeekStrip extends StatelessWidget {
-  const AttendanceWeekStrip({super.key, required this.history});
-  final AttendanceHistory history;
-  @override
-  Widget build(BuildContext context) => LayoutBuilder(
-    builder: (_, c) {
-      final width = MediaQuery.textScalerOf(context).scale(12) > 18
-          ? 70.0
-          : (c.maxWidth - 36) / 7;
-      final monday = history.today.subtract(
-        Duration(days: history.today.weekday - 1),
-      );
-      return SingleChildScrollView(
-        scrollDirection: Axis.horizontal,
-        child: Row(
-          children: [
-            for (var i = 0; i < 7; i++) ...[
-              if (i > 0) const SizedBox(width: 6),
-              _AttendanceCell(
-                date: monday.add(Duration(days: i)),
-                history: history,
-                width: width,
-              ),
-            ],
-          ],
-        ),
-      );
-    },
-  );
-}
-
-class _AttendanceCell extends StatelessWidget {
-  const _AttendanceCell({
-    required this.date,
-    required this.history,
-    required this.width,
-  });
-  final DateTime date;
-  final AttendanceHistory history;
-  final double width;
   @override
   Widget build(BuildContext context) {
-    final visited = history.days.contains(date), today = date == history.today;
-    return Semantics(
-      label: AttendanceDayCell(
-        date: date,
-        visited: visited,
-        today: today,
-        selected: false,
-        future: date.isAfter(history.today),
-      ).label,
-      excludeSemantics: true,
-      child: Container(
-        width: width,
-        padding: const EdgeInsets.symmetric(vertical: 10, horizontal: 2),
-        decoration: BoxDecoration(
-          borderRadius: BorderRadius.circular(12),
-          color: visited ? memberGold : const Color(0xFF16232B),
-          border: Border.all(
-            color: today ? memberGold : const Color(0xFF3C4B53),
+    final theme = Theme.of(context);
+    return MemberPanel(
+      accent: accent,
+      flat: true,
+      padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 12),
+      child: Column(
+        mainAxisAlignment: MainAxisAlignment.center,
+        children: [
+          Icon(icon, color: theme.colorScheme.primary, size: 20),
+          const SizedBox(height: 5),
+          Text(value, style: theme.textTheme.headlineSmall),
+          const SizedBox(height: 4),
+          Text(
+            label,
+            textAlign: TextAlign.center,
+            style: theme.textTheme.labelSmall,
           ),
-        ),
-        child: Column(
-          children: [
-            Text(
-              const [
-                'Lun',
-                'Mar',
-                'Mié',
-                'Jue',
-                'Vie',
-                'Sáb',
-                'Dom',
-              ][date.weekday - 1],
-              style: TextStyle(
-                fontSize: 12,
-                fontWeight: FontWeight.w600,
-                color: visited ? Colors.black : const Color(0xFFBEC8CE),
-              ),
-            ),
-            const SizedBox(height: 7),
-            Icon(
-              visited ? Icons.check : Icons.radio_button_unchecked,
-              size: 21,
-              color: visited ? Colors.black : const Color(0xFF8B9CA7),
-            ),
-          ],
-        ),
+          Text(
+            detail,
+            textAlign: TextAlign.center,
+            style: theme.textTheme.bodySmall?.copyWith(fontSize: 11),
+          ),
+        ],
       ),
     );
   }
@@ -434,38 +285,53 @@ class _AttendanceCell extends StatelessWidget {
 class WorkoutHistoryList extends ConsumerWidget {
   const WorkoutHistoryList({super.key});
   @override
-  Widget build(BuildContext context, WidgetRef ref) => ref
-      .watch(workoutHistoryProvider)
-      .when(
-        loading: () => const Center(child: CircularProgressIndicator()),
-        error: (_, _) => TextButton(
-          onPressed: () => ref.invalidate(workoutHistoryProvider),
-          child: const Text('Reintentar sesiones'),
-        ),
-        data: (rows) => rows.isEmpty
-            ? const MobileEmptyState(
-                icon: Icons.fitness_center,
-                title: 'Tu historia empieza con una sesión',
-                detail: 'Registra tus series desde tu rutina. Al sincronizar, aparecerán aquí.',
-              )
-            : Column(
-                children: [
-                  _WorkoutHistorySummary(rows: rows),
-                  const SizedBox(height: 12),
-                  for (final row in rows)
-                    ListTile(
-                      leading: const Icon(
-                        Icons.fitness_center,
-                        color: memberGold,
+  Widget build(BuildContext context, WidgetRef ref) {
+    final summary = ref.watch(workoutSummaryProvider).value;
+    return ref
+        .watch(workoutHistoryProvider)
+        .when(
+          loading: () => const Center(child: CircularProgressIndicator()),
+          error: (_, _) => TextButton(
+            onPressed: () => ref.invalidate(workoutHistoryProvider),
+            child: const Text('Reintentar sesiones'),
+          ),
+          data: (rows) => rows.isEmpty
+              ? const MobileEmptyState(
+                  icon: Icons.fitness_center,
+                  title: 'Tu historia empieza con una sesión',
+                  detail: 'Registra tus series desde tu rutina. Al sincronizar, aparecerán aquí.',
+                )
+              : Column(
+                  children: [
+                    _WorkoutHistorySummary(rows: rows),
+                    if (summary != null)
+                      Padding(
+                        padding: const EdgeInsets.only(top: 10),
+                        child: Text(
+                          '${summary.thisMonth} entrenamientos este mes'
+                          '${summary.fromCache ? ' · guardados en este dispositivo' : ''}',
+                          style: Theme.of(context).textTheme.bodySmall,
+                        ),
                       ),
-                      title: Text(_date(row['started_at'])),
-                      subtitle: Text(
-                        row['finished_at'] == null ? 'En curso' : _detail(row),
+                    const SizedBox(height: 12),
+                    for (final row in rows)
+                      ListTile(
+                        leading: const Icon(
+                          Icons.fitness_center,
+                          color: memberGold,
+                        ),
+                        title: Text(_date(row['started_at'])),
+                        subtitle: Text(
+                          row['finished_at'] == null
+                              ? 'En curso'
+                              : _detail(row),
+                        ),
                       ),
-                    ),
-                ],
-              ),
-      );
+                  ],
+                ),
+        );
+  }
+
   static String _date(Object? raw) {
     final date = DateTime.tryParse(raw?.toString() ?? '');
     return date == null

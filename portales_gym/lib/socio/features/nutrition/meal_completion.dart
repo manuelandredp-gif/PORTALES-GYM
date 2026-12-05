@@ -2,7 +2,10 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../core/models/nutrition.dart';
+import '../../widgets/member_reference_layout.dart';
 import 'nutrition_extras.dart';
+
+String mealCompletionKey(PlannedMeal meal) => '${meal.id}:${meal.recipe.id}';
 
 class MealCompletion extends ConsumerStatefulWidget {
   const MealCompletion({super.key, required this.meal, required this.date});
@@ -20,7 +23,7 @@ class _MealCompletionState extends ConsumerState<MealCompletion> {
     setState(() => _saving = true);
     final result = await repo.completeMeal(
       widget.date,
-      '${widget.meal.id}:${widget.meal.recipe.id}',
+      mealCompletionKey(widget.meal),
       selected,
     );
     if (!mounted) return;
@@ -36,14 +39,27 @@ class _MealCompletionState extends ConsumerState<MealCompletion> {
   @override
   Widget build(BuildContext context) {
     final done = ref.watch(completedMealsProvider(widget.date));
-    return CheckboxListTile(
-      contentPadding: EdgeInsets.zero,
-      title: const Text('Ya comí esta receta'),
-      subtitle: const Text('Registro personal en este dispositivo'),
-      value:
-          done.value?.contains('${widget.meal.id}:${widget.meal.recipe.id}') ==
-          true,
-      onChanged: _saving || !done.hasValue ? null : (v) => _save(v == true),
+    final selected =
+        done.value?.contains(mealCompletionKey(widget.meal)) ?? false;
+    final style = MemberReference(context);
+    final toggle = _saving || !done.hasValue ? null : () => _save(!selected);
+    return Semantics(
+      checked: selected,
+      enabled: toggle != null,
+      button: true,
+      child: Tooltip(
+        message: selected ? 'Quitar marca de comida' : 'Ya comí esta receta',
+        child: InkWell(
+          onTap: toggle,
+          child: Center(
+            child: Icon(
+              selected ? Icons.check_circle : Icons.radio_button_unchecked,
+              size: style.unit(22),
+              color: selected ? const Color(0xFF52DB71) : style.muted,
+            ),
+          ),
+        ),
+      ),
     );
   }
 }

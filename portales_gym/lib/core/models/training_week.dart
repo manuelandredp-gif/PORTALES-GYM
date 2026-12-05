@@ -1,3 +1,4 @@
+import '../domain/services/training_schedule.dart';
 import 'onboarding_draft.dart';
 import 'training.dart';
 
@@ -35,9 +36,81 @@ class TrainingWeekSlot {
 
 /// Calendar placement never renames a saved day or changes its exercises/ID.
 class TrainingWeek {
-  TrainingWeek(TrainingRoutine routine, OnboardingDraft? preferences) {
+  TrainingWeek(
+    TrainingRoutine routine,
+    OnboardingDraft? preferences, {
+    DateTime? date,
+    List<PlannedTrainingSession> calendar = const [],
+  }) {
     final ordered = [...routine.days]
       ..sort((a, b) => a.index.compareTo(b.index));
+    if (date != null && calendar.isNotEmpty) {
+      final days = {for (final day in ordered) day.id: day};
+      DateTime civilDate(DateTime day) =>
+          DateTime.utc(day.year, day.month, day.day);
+      final monday = DateTime.utc(
+        date.year,
+        date.month,
+        date.day - date.weekday + 1,
+      );
+      final sunday = monday.add(const Duration(days: 7));
+      bool inWeek(DateTime? day) =>
+          day != null &&
+          !civilDate(day).isBefore(monday) &&
+          civilDate(day).isBefore(sunday);
+      final relevant = calendar.where((entry) => days.containsKey(entry.dayId));
+      final hasDatedWeek = relevant.any(
+        (entry) => inWeek(entry.date) || inWeek(entry.originalDate),
+      );
+      if (hasDatedWeek) {
+        dated = true;
+        final entries =
+            relevant
+                .where(
+                  (entry) =>
+                      entry.state != PlannedSessionState.plannedRest &&
+                      entry.state != PlannedSessionState.skipped,
+                )
+                .toList()
+              ..sort((a, b) => a.date.compareTo(b.date));
+        slots = List.unmodifiable([
+          for (var weekday = 1; weekday <= 7; weekday++)
+            TrainingWeekSlot(
+              weekday: weekday,
+              day:
+                  days[entries
+                      .where(
+                        (entry) =>
+                            inWeek(entry.date) && entry.date.weekday == weekday,
+                      )
+                      .firstOrNull
+                      ?.dayId],
+            ),
+        ]);
+        final today = civilDate(date);
+        final next = entries
+            .where(
+              (entry) =>
+                  civilDate(entry.date).isAfter(today) &&
+                  entry.state != PlannedSessionState.completed,
+            )
+            .firstOrNull;
+        upcoming = next == null
+            ? null
+            : TrainingWeekSlot(
+                weekday: next.date.weekday,
+                day: days[next.dayId],
+              );
+        suggested = false;
+        final assigned = slots.map((slot) => slot.day?.id).toSet();
+        additionalDays = List.unmodifiable(
+          ordered.where((day) => !assigned.contains(day.id)),
+        );
+        return;
+      }
+    }
+    dated = false;
+    upcoming = null;
     final raw = preferences?.answers['training_schedule'];
     final chosen = raw is Map
         ? raw.keys.map((k) => int.tryParse('$k')).toList()
@@ -62,6 +135,8 @@ class TrainingWeek {
     additionalDays = List.unmodifiable(ordered.skip(weekdays.length));
   }
   late final bool suggested;
+  late final bool dated;
+  late final TrainingWeekSlot? upcoming;
   late final List<TrainingWeekSlot> slots;
   late final List<TrainingDay> additionalDays;
   static const _suggested = <int, List<int>>{

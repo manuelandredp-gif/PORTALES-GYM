@@ -30,7 +30,7 @@ class _Repository extends PreviewTrainingRepository {
   }
 
   @override
-  Future<void> synchronize() async {
+  Future<void> synchronize({bool retryRejected = false}) async {
     syncs++;
   }
 }

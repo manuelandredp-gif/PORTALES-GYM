@@ -22,6 +22,7 @@ import 'training_screens.dart';
 import 'training_tools.dart';
 import 'training_error_state.dart';
 import 'workout_set_edit_dialog.dart';
+import 'workout_sync_indicator.dart';
 import '../progress/progress_overview_providers.dart';
 
 class WorkoutScreen extends ConsumerWidget {
@@ -413,7 +414,7 @@ class _WorkoutScreenState extends ConsumerState<_WorkoutContent> {
 
   Future<void> _abandon() async {
     final workout = _workout;
-    if (workout == null || _busy) return;
+    if (workout == null || workout.finishedAt != null || _busy) return;
     final count = workout.sets.length;
     if (!await _confirm(
           '¿Abandonar la sesión?',
@@ -422,7 +423,9 @@ class _WorkoutScreenState extends ConsumerState<_WorkoutContent> {
               : 'Se borrarán ${count == 1 ? 'la serie registrada' : 'las $count series registradas'}. No se puede deshacer.',
           'Abandonar',
         ) ||
-        !mounted) {
+        !mounted ||
+        _busy ||
+        !identical(_workout, workout)) {
       return;
     }
     setState(() => _busy = true);
@@ -489,7 +492,15 @@ class _WorkoutScreenState extends ConsumerState<_WorkoutContent> {
                   child: Text('Día sin ejercicios disponibles.'),
                 );
               }
+              final syncStatus = ref.watch(workoutSyncStatusProvider);
+              final pending = syncStatus.value
+                  ?.where((entry) => entry.id == _workout?.id)
+                  .firstOrNull;
+              final showSyncNotice =
+                  syncStatus.hasError || syncStatus.value?.isNotEmpty == true;
+              final conflict = pending?.issue?.isTerminal == true;
               final finished = _workout?.finishedAt != null;
+              final readOnly = finished || conflict;
 
               ref.watch(workoutHistoryProvider);
               final last = _lastSet(_selected(day));
@@ -530,7 +541,9 @@ class _WorkoutScreenState extends ConsumerState<_WorkoutContent> {
                               ),
                               Text(
                                 finished
-                                    ? 'Sesión terminada · $setCount series'
+                                    ? '${pending == null && syncStatus.hasValue ? 'Sesión terminada' : 'Sesión terminada en este dispositivo'} · $setCount series'
+                                    : conflict
+                                    ? 'Copia guardada en este dispositivo'
                                     : setCount > 0
                                     ? '$setCount ${setCount == 1 ? 'serie registrada' : 'series registradas'}'
                                     : 'Registra cada serie para guardarla.',
@@ -542,6 +555,11 @@ class _WorkoutScreenState extends ConsumerState<_WorkoutContent> {
                       ],
                     ),
                   ),
+
+                  if (showSyncNotice) ...[
+                    const SizedBox(height: 8),
+                    WorkoutSyncIndicator(routine: routine),
+                  ],
 
                   if (_error != null)
                     Padding(
@@ -566,14 +584,14 @@ class _WorkoutScreenState extends ConsumerState<_WorkoutContent> {
                     ),
                   ),
 
-                  if (_restUntil != null && !finished)
+                  if (_restUntil != null && !readOnly)
                     RestCountdown(
                       until: _restUntil!,
                       durationSeconds: _restSeconds,
                     ),
 
-                  if (finished) ...[
-                    if (_sessionRecommendations.isNotEmpty) ...[
+                  if (readOnly) ...[
+                    if (!conflict && _sessionRecommendations.isNotEmpty) ...[
                       const SizedBox(height: 12),
                       MobileFeaturePanel(
                         calm: true,
@@ -829,7 +847,7 @@ class _WorkoutScreenState extends ConsumerState<_WorkoutContent> {
                           subtitle: Text(
                             '${s['set_kind'] == 'warmup' ? 'Aproximación · ' : ''}${s['weight_kg']} kg · ${s['reps']} rep · ${s['rpe'] ?? 'Esfuerzo no registrado'}',
                           ),
-                          trailing: finished
+                          trailing: readOnly
                               ? null
                               : PopupMenuButton<bool>(
                                   tooltip: 'Opciones de la serie',
@@ -850,29 +868,10 @@ class _WorkoutScreenState extends ConsumerState<_WorkoutContent> {
                         ),
                       ),
                   ],
-
-                  const SizedBox(height: 16),
-                  OutlinedButton.icon(
-                    onPressed: _busy
-                        ? null
-                        : () async {
-                            await ref
-                                .read(trainingRepositoryProvider)
-                                .synchronize();
-                            final count = await ref
-                                .read(trainingRepositoryProvider)
-                                .pendingCount();
-                            if (mounted) {
-                              setState(
-                                () => _error = count == 0
-                                    ? 'Todo sincronizado.'
-                                    : '$count sesiones pendientes; se conservan en tu dispositivo.',
-                              );
-                            }
-                          },
-                    icon: const Icon(Icons.sync),
-                    label: const Text('Comprobar sincronización'),
-                  ),
+                  if (!showSyncNotice) ...[
+                    const SizedBox(height: 16),
+                    WorkoutSyncIndicator(routine: routine, showCheck: true),
+                  ],
                 ],
               );
             },

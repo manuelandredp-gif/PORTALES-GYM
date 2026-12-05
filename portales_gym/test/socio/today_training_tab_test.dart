@@ -1,9 +1,11 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:portales_gym/core/models/training.dart';
 import 'package:portales_gym/core/models/training_week.dart';
 import 'package:portales_gym/design_system/design_system.dart';
 import 'package:portales_gym/socio/features/training/training_today_tab.dart';
+import 'package:portales_gym/socio/features/training/training_providers.dart';
 
 import '../support/layout_previews.dart';
 
@@ -54,7 +56,8 @@ void main() {
   testWidgets('día de entrenamiento: "Hoy" con sus ejercicios', (tester) async {
     final slot = training.first;
     await _pump(tester, slot.weekday);
-    expect(find.text('Hoy: ${slot.day!.name}'), findsOneWidget);
+    expect(find.text('Hoy'), findsOneWidget);
+    expect(find.text(slot.day!.name), findsOneWidget);
     expect(find.text('Comenzar entrenamiento'), findsOneWidget);
     expect(find.text('4 series · 10 reps'), findsOneWidget);
     expect(find.text('Hoy toca recuperar'), findsNothing);
@@ -160,8 +163,9 @@ void main() {
       ),
     );
     await tester.pumpAndSettle();
-    expect(find.text('Hoy: ${slot.day!.name}'), findsOneWidget);
-    expect(find.text('1 ejercicios'), findsOneWidget);
+    expect(find.text('Hoy'), findsOneWidget);
+    expect(find.text(slot.day!.name), findsOneWidget);
+    expect(find.text('1 ejercicio'), findsOneWidget);
     expect(find.text('Comenzar entrenamiento'), findsOneWidget);
     expect(tester.takeException(), isNull);
     await captureLayoutPreview(tester, 'entrenamiento-plan-normal');
@@ -192,7 +196,8 @@ void main() {
         ),
       ),
     );
-    expect(find.text('Hoy: ${slot.day!.name}'), findsOneWidget);
+    expect(find.text('Hoy'), findsOneWidget);
+    expect(find.text(slot.day!.name), findsOneWidget);
     expect(find.text('Comenzar entrenamiento'), findsOneWidget);
     expect(tester.takeException(), isNull);
     await captureLayoutPreview(tester, 'entrenamiento-plan-del-dia');
@@ -218,11 +223,57 @@ void main() {
         'Sábado',
         'Domingo',
       ];
-      expect(
-        find.text('${names[next.weekday - 1]}: ${next.day!.name}'),
-        findsOneWidget,
-      );
-      expect(find.textContaining('Hoy:'), findsNothing);
+      expect(find.text(names[next.weekday - 1]), findsOneWidget);
+      expect(find.text(next.day!.name), findsOneWidget);
+      expect(find.text('Ejercicios del día'), findsNothing);
     },
   );
+
+  testWidgets('el progreso usa series efectivas de la sesión local', (
+    tester,
+  ) async {
+    final day = _routine.days.first;
+    final item = day.items.single;
+    final today = DateTime(2026, 12, 7);
+    var effectiveSets = 3;
+    await tester.pumpWidget(
+      ProviderScope(
+        overrides: [
+          workoutForDayProvider(day.id).overrideWith(
+            (_) async => WorkoutLog(
+              id: 'active',
+              dayId: day.id,
+              startedAt: today,
+              sets: [
+                {'exercise_id': item.exerciseId, 'set_kind': 'warmup'},
+                for (var i = 0; i < effectiveSets; i++)
+                  {'exercise_id': item.exerciseId, 'set_kind': 'work'},
+              ],
+            ),
+          ),
+        ],
+        child: MaterialApp(
+          theme: TemaSocio.oscuro,
+          home: Scaffold(
+            body: SingleChildScrollView(
+              child: TodayTrainingTab(
+                routine: _routine,
+                preferences: null,
+                weekday: today.weekday,
+                today: today,
+              ),
+            ),
+          ),
+        ),
+      ),
+    );
+    await tester.pumpAndSettle();
+    expect(find.text('0/1 completados'), findsOneWidget);
+    expect(find.text('Retomar entrenamiento'), findsOneWidget);
+    effectiveSets = 4;
+    ProviderScope.containerOf(tester.element(find.byType(TodayTrainingTab)))
+        .invalidate(workoutForDayProvider(day.id));
+    await tester.pumpAndSettle();
+    expect(find.text('1/1 completados'), findsOneWidget);
+  });
 }

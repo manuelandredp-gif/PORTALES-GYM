@@ -1,193 +1,164 @@
 import 'package:flutter/material.dart';
 
-import '../../../../design_system/design_system.dart';
+import '../../../widgets/member_reference_layout.dart';
 import 'home_weekly_goal.dart';
 
-/// Tarjeta base del Inicio: fondo de tarjeta, borde suave y efecto al pulsar.
-class HomeTile extends StatelessWidget {
-  const HomeTile({
-    super.key,
-    required this.child,
-    required this.onTap,
-    required this.label,
-    this.padding = const EdgeInsets.all(16),
-    this.glow = false,
-  });
-  final Widget child;
-  final VoidCallback onTap;
-  final String label;
-  final EdgeInsetsGeometry padding;
+class WeeklyGoalCard extends StatelessWidget {
+  const WeeklyGoalCard({super.key, required this.goal, required this.onTap});
 
-  /// Borde dorado con un brillo suave: solo para las tarjetas destacadas.
-  final bool glow;
+  final WeeklyGoal? goal;
+  final VoidCallback onTap;
+
   @override
   Widget build(BuildContext context) {
-    final colors = Theme.of(context).colorScheme;
-    final radius = BorderRadius.circular(MobileStyle.of(context).cardRadius);
-    final tile = Material(
-      color: colors.surface,
-      shape: RoundedRectangleBorder(
-        borderRadius: radius,
-        side: BorderSide(
-          color: glow
-              ? colors.primary.withValues(alpha: .55)
-              : colors.outlineVariant,
+    final style = MemberReference(context);
+    final value = goal;
+    final ratio = value == null
+        ? 0.0
+        : (value.done / value.goal).clamp(0.0, 1.0);
+    final percent = (ratio * 100).round();
+    final heading = Row(
+      mainAxisSize: MainAxisSize.min,
+      children: [
+        Icon(
+          Icons.track_changes_rounded,
+          color: style.gold,
+          size: style.unit(23),
+        ),
+        style.space(7),
+        Flexible(
+          child: Text(
+            'Objetivo semanal',
+            style: style.text(17, weight: FontWeight.w700, color: style.gold),
+          ),
+        ),
+      ],
+    );
+    final count = DecoratedBox(
+      decoration: BoxDecoration(
+        color: style.background.withValues(alpha: .45),
+        borderRadius: BorderRadius.circular(style.unit(18)),
+        border: Border.all(color: style.border, width: style.unit(.9)),
+      ),
+      child: Padding(
+        padding: EdgeInsets.symmetric(
+          horizontal: style.unit(9),
+          vertical: style.unit(3),
+        ),
+        child: Row(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            Icon(
+              Icons.calendar_today_outlined,
+              color: style.gold,
+              size: style.unit(15),
+            ),
+            style.space(8),
+            Flexible(
+              child: Text(
+                '${value?.done ?? '—'}/${value?.goal ?? '—'} entrenamientos',
+                style: style.text(11.5, weight: FontWeight.w600),
+              ),
+            ),
+          ],
         ),
       ),
-      clipBehavior: Clip.antiAlias,
+    );
+
+    return MemberReferencePanel(
+      key: const ValueKey('home-weekly-goal'),
+      radius: 13.5,
       child: InkWell(
         onTap: onTap,
-        child: Padding(padding: padding, child: child),
-      ),
-    );
-    return Semantics(
-      button: true,
-      label: label,
-      excludeSemantics: true,
-      child: glow
-          ? DecoratedBox(
-              decoration: BoxDecoration(
-                borderRadius: radius,
-                boxShadow: [
-                  BoxShadow(
-                    color: colors.primary.withValues(alpha: .2),
-                    blurRadius: 14,
-                    spreadRadius: -2,
-                  ),
-                ],
-              ),
-              child: tile,
-            )
-          : tile,
-    );
-  }
-}
-
-/// "Objetivo semanal": entrenamientos hechos / días de la rutina, con foto a un lado.
-class WeeklyGoalCard extends StatelessWidget {
-  const WeeklyGoalCard({
-    super.key,
-    required this.goal,
-    required this.photo,
-    required this.onTap,
-  });
-  final WeeklyGoal? goal;
-  final String photo;
-  final VoidCallback onTap;
-
-  static String message(WeeklyGoal goal) => goal.done >= goal.goal
-      ? '¡Meta cumplida esta semana!'
-      : goal.done == 0
-      ? 'Empieza tu semana con energía.'
-      : 'Mantén la constancia.';
-
-  @override
-  Widget build(BuildContext context) {
-    final theme = Theme.of(context);
-    final colors = theme.colorScheme;
-    final value = goal;
-    final ratio = value == null ? 0.0 : (value.done / value.goal).clamp(0, 1);
-    final percent = (ratio * 100).round();
-    // Con letra grande el texto necesita todo el ancho: la foto se oculta.
-    final showPhoto = MediaQuery.textScalerOf(context).scale(10) <= 13;
-    final text = Padding(
-      padding: const EdgeInsets.all(18),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          Row(
-            children: [
-              Icon(Icons.track_changes, color: colors.primary, size: 22),
-              const SizedBox(width: 8),
-              Flexible(
-                child: Text(
-                  'Objetivo semanal',
-                  style: theme.textTheme.titleMedium?.copyWith(
-                    color: colors.primary,
-                  ),
-                ),
-              ),
-            ],
-          ),
-          const SizedBox(height: 4),
-          Text(
-            value == null
-                ? 'Prepara tu plan para medir tu semana.'
-                : message(value),
-            style: theme.textTheme.bodyMedium,
-          ),
-          const SizedBox(height: 14),
-          if (value != null) ...[
-            Row(
+        child: ConstrainedBox(
+          constraints: BoxConstraints(minHeight: style.unit(79)),
+          child: Padding(
+            padding: EdgeInsets.fromLTRB(
+              style.unit(16),
+              style.unit(9),
+              style.unit(8),
+              style.unit(9),
+            ),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Expanded(
-                  child: Text(
-                    '${value.done}/${value.goal} entrenamientos',
-                    style: theme.textTheme.bodySmall,
+                if (style.largeText) ...[
+                  heading,
+                  style.gap(4),
+                  count,
+                ] else
+                  Row(
+                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                    children: [
+                      Flexible(child: heading),
+                      count,
+                    ],
                   ),
+                style.gap(1),
+                Text(
+                  value == null
+                      ? 'Prepara tu plan para medir tu semana.'
+                      : ratio == 1
+                      ? '¡Meta cumplida esta semana!'
+                      : 'Completa tus entrenamientos de la semana.',
+                  style: style.text(12, color: style.muted),
                 ),
-                Text('$percent%', style: theme.textTheme.labelMedium),
+                style.gap(4),
+                if (value == null)
+                  Text(
+                    'Ver mi entrenamiento →',
+                    style: style.text(12, color: style.gold),
+                  )
+                else
+                  Padding(
+                    padding: EdgeInsets.only(right: style.unit(5)),
+                    child: Row(
+                      children: [
+                        Expanded(
+                          child: Container(
+                            decoration: BoxDecoration(
+                              border: Border.all(
+                                color: style.border,
+                                width: style.unit(.9),
+                              ),
+                              borderRadius: BorderRadius.circular(
+                                style.unit(8),
+                              ),
+                            ),
+                            child: ClipRRect(
+                              borderRadius: BorderRadius.circular(
+                                style.unit(8),
+                              ),
+                              child: LinearProgressIndicator(
+                                value: ratio,
+                                minHeight: style.unit(9.5),
+                                backgroundColor: style.dark
+                                    ? const Color(0xFF25323A)
+                                    : style.colors.surfaceContainerHighest,
+                                color: style.gold,
+                                semanticsLabel: 'Objetivo semanal',
+                                semanticsValue: '$percent %',
+                              ),
+                            ),
+                          ),
+                        ),
+                        style.space(17),
+                        Text(
+                          '$percent%',
+                          style: style.text(14, weight: FontWeight.w700),
+                        ),
+                      ],
+                    ),
+                  ),
               ],
             ),
-            const SizedBox(height: 8),
-            LinearProgressIndicator(
-              value: ratio.toDouble(),
-              backgroundColor: colors.surfaceContainerHigh,
-              semanticsLabel: 'Objetivo semanal',
-              semanticsValue: '$percent %',
-            ),
-          ] else
-            Text(
-              'Ver mi entrenamiento →',
-              style: theme.textTheme.labelMedium?.copyWith(
-                color: colors.primary,
-              ),
-            ),
-        ],
-      ),
-    );
-    return HomeTile(
-      label: value == null
-          ? 'Objetivo semanal: prepara tu plan'
-          : 'Objetivo semanal: ${value.done} de ${value.goal} entrenamientos, $percent %',
-      onTap: onTap,
-      glow: true,
-      padding: EdgeInsets.zero,
-      child: Stack(
-        children: [
-          if (showPhoto)
-            PositionedDirectional(
-              top: 0,
-              bottom: 0,
-              end: 0,
-              width: 132,
-              child: ShaderMask(
-                // La foto se funde con la tarjeta para que el texto siga legible.
-                shaderCallback: (rect) => const LinearGradient(
-                  colors: [Colors.transparent, Colors.black],
-                  stops: [0, .55],
-                ).createShader(rect),
-                blendMode: BlendMode.dstIn,
-                child: Image.asset(
-                  photo,
-                  fit: BoxFit.cover,
-                  cacheWidth: 400,
-                  excludeFromSemantics: true,
-                  errorBuilder: (_, _, _) => const SizedBox.shrink(),
-                ),
-              ),
-            ),
-          Padding(
-            padding: EdgeInsetsDirectional.only(end: showPhoto ? 104 : 0),
-            child: text,
           ),
-        ],
+        ),
       ),
     );
   }
 }
 
-/// Un indicador: icono, número destacado y descripción.
 class HomeStat extends StatelessWidget {
   const HomeStat({
     super.key,
@@ -196,46 +167,52 @@ class HomeStat extends StatelessWidget {
     required this.label,
     required this.onTap,
   });
+
   final IconData icon;
   final String value, label;
   final VoidCallback onTap;
+
   @override
   Widget build(BuildContext context) {
-    final theme = Theme.of(context);
-    return HomeTile(
-      label: '$label: $value',
-      onTap: onTap,
-      glow: true,
-      padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 14),
-      child: Column(
-        children: [
-          Icon(icon, color: theme.colorScheme.primary, size: 22),
-          const SizedBox(height: 6),
-          FittedBox(
-            fit: BoxFit.scaleDown,
-            child: Text(
-              value,
-              maxLines: 1,
-              style: theme.textTheme.titleLarge?.copyWith(
-                fontWeight: FontWeight.w800,
-              ),
+    final style = MemberReference(context);
+    return MemberReferencePanel(
+      child: InkWell(
+        onTap: onTap,
+        child: ConstrainedBox(
+          constraints: BoxConstraints(minHeight: style.unit(89)),
+          child: Padding(
+            padding: EdgeInsets.fromLTRB(
+              style.unit(5),
+              style.unit(6),
+              style.unit(5),
+              style.unit(7),
+            ),
+            child: Column(
+              children: [
+                Icon(icon, color: style.gold, size: style.unit(19)),
+                style.gap(3),
+                FittedBox(
+                  fit: BoxFit.scaleDown,
+                  child: Text(
+                    value,
+                    style: style.text(20, weight: FontWeight.w700),
+                  ),
+                ),
+                style.gap(2),
+                Text(
+                  label,
+                  textAlign: TextAlign.center,
+                  style: style.text(11.75, color: style.muted),
+                ),
+              ],
             ),
           ),
-          const SizedBox(height: 2),
-          Text(
-            label,
-            textAlign: TextAlign.center,
-            maxLines: 2,
-            overflow: TextOverflow.ellipsis,
-            style: theme.textTheme.bodySmall,
-          ),
-        ],
+        ),
       ),
     );
   }
 }
 
-/// Acceso principal: icono amarillo, título y una línea de descripción.
 class HomeAccessCard extends StatelessWidget {
   const HomeAccessCard({
     super.key,
@@ -243,75 +220,79 @@ class HomeAccessCard extends StatelessWidget {
     required this.title,
     required this.description,
     required this.onTap,
-    this.image,
+    required this.image,
   });
+
   final IconData icon;
-  final String title, description;
-  final String? image;
+  final String title, description, image;
   final VoidCallback onTap;
+
   @override
   Widget build(BuildContext context) {
-    final theme = Theme.of(context);
-    final colors = theme.colorScheme;
-    return HomeTile(
-      label: '$title. $description',
-      onTap: onTap,
-      glow: true,
-      padding: EdgeInsets.zero,
+    final style = MemberReference(context);
+    return MemberReferencePanel(
+      key: ValueKey('home-access-$title'),
+      radius: 12.5,
       child: Stack(
         children: [
-          if (image != null)
+          if (style.dark && !style.largeText)
             Positioned.fill(
-              child: Align(
-                alignment: AlignmentDirectional.centerEnd,
-                child: FractionallySizedBox(
-                  widthFactor: .6,
-                  heightFactor: 1,
-                  child: Image.asset(
-                    image!,
-                    fit: BoxFit.cover,
-                    alignment: Alignment.centerRight,
-                    cacheWidth: 360,
-                    excludeFromSemantics: true,
-                  ),
-                ),
-              ),
+              child: HomePhoto(asset: image, widthFactor: .67, opacity: .88),
             ),
-          if (image != null)
-            Positioned.fill(
-              child: DecoratedBox(
-                decoration: BoxDecoration(
-                  gradient: LinearGradient(
-                    begin: AlignmentDirectional.centerStart,
-                    end: AlignmentDirectional.centerEnd,
-                    colors: [
-                      colors.surface,
-                      colors.surface,
-                      Colors.transparent,
-                    ],
-                    stops: const [0, .45, 1],
-                  ),
+          InkWell(
+            onTap: onTap,
+            child: ConstrainedBox(
+              constraints: BoxConstraints(minHeight: style.unit(71)),
+              child: Padding(
+                padding: EdgeInsets.fromLTRB(
+                  style.unit(15),
+                  style.unit(7.5),
+                  style.unit(31),
+                  style.unit(8),
                 ),
-              ),
-            ),
-          Padding(
-            padding: const EdgeInsets.all(14),
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Row(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  mainAxisAlignment: MainAxisAlignment.center,
                   children: [
-                    Icon(icon, color: colors.primary, size: 30),
-                    const Spacer(),
-                    const Icon(Icons.chevron_right, size: 20),
+                    if (icon == Icons.fitness_center)
+                      style.dumbbell(21, style.gold)
+                    else
+                      Icon(icon, color: style.gold, size: style.unit(20)),
+                    Text(
+                      title,
+                      style: style.text(14.5, weight: FontWeight.w700),
+                    ),
+                    style.gap(2),
+                    Text(
+                      description,
+                      style: style.text(10, color: style.muted),
+                    ),
                   ],
                 ),
-                const SizedBox(height: 8),
-                Text(
-                  title,
-                  style: theme.textTheme.titleMedium?.copyWith(fontSize: 16),
+              ),
+            ),
+          ),
+          Positioned(
+            right: style.unit(6.5),
+            bottom: style.unit(7.5),
+            child: IgnorePointer(
+              child: Container(
+                width: style.unit(22),
+                height: style.unit(22),
+                decoration: BoxDecoration(
+                  color: style.background.withValues(alpha: .6),
+                  border: Border.all(
+                    color: style.border,
+                    width: style.unit(.8),
+                  ),
+                  shape: BoxShape.circle,
                 ),
-              ],
+                child: Icon(
+                  Icons.chevron_right,
+                  color: style.ink,
+                  size: style.unit(19),
+                ),
+              ),
             ),
           ),
         ],
@@ -320,7 +301,45 @@ class HomeAccessCard extends StatelessWidget {
   }
 }
 
-/// Acceso secundario compacto (Logros, Mi tarjeta, Avisos).
+class HomePhoto extends StatelessWidget {
+  const HomePhoto({
+    super.key,
+    required this.asset,
+    required this.widthFactor,
+    this.opacity = 1,
+    this.alignment = Alignment.centerRight,
+  });
+
+  final String asset;
+  final double widthFactor, opacity;
+  final Alignment alignment;
+
+  @override
+  Widget build(BuildContext context) => Align(
+    alignment: Alignment.centerRight,
+    child: FractionallySizedBox(
+      widthFactor: widthFactor,
+      heightFactor: 1,
+      child: ShaderMask(
+        blendMode: BlendMode.dstIn,
+        shaderCallback: (rect) => LinearGradient(
+          colors: [
+            Colors.transparent,
+            Colors.white.withValues(alpha: opacity),
+          ],
+          stops: const [0, .57],
+        ).createShader(rect),
+        child: Image.asset(
+          asset,
+          fit: BoxFit.cover,
+          alignment: alignment,
+          excludeFromSemantics: true,
+        ),
+      ),
+    ),
+  );
+}
+
 class HomeShortcut extends StatelessWidget {
   const HomeShortcut({
     super.key,
@@ -329,54 +348,86 @@ class HomeShortcut extends StatelessWidget {
     required this.onTap,
     this.badge = 0,
   });
+
   final IconData icon;
   final String title;
   final VoidCallback onTap;
   final int badge;
+
   @override
   Widget build(BuildContext context) {
-    final theme = Theme.of(context);
-    return HomeTile(
-      label: badge > 0 ? '$title: $badge sin leer' : title,
-      onTap: onTap,
-      padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 12),
-      child: Column(
-        children: [
-          Badge(
-            isLabelVisible: badge > 0,
-            label: Text('$badge'),
-            backgroundColor: theme.colorScheme.primary,
-            textColor: theme.colorScheme.onPrimary,
-            child: Icon(icon, color: theme.colorScheme.primary),
+    final style = MemberReference(context);
+    return MemberReferencePanel(
+      child: InkWell(
+        onTap: onTap,
+        child: ConstrainedBox(
+          constraints: BoxConstraints(minHeight: style.unit(52)),
+          child: Padding(
+            padding: EdgeInsets.symmetric(
+              horizontal: style.unit(3),
+              vertical: style.unit(5),
+            ),
+            child: Column(
+              mainAxisAlignment: MainAxisAlignment.center,
+              children: [
+                Badge(
+                  isLabelVisible: badge > 0,
+                  label: Text('$badge'),
+                  backgroundColor: style.gold,
+                  textColor: style.colors.onPrimary,
+                  child: Icon(icon, color: style.gold, size: style.unit(19)),
+                ),
+                style.gap(2),
+                Text(
+                  title,
+                  textAlign: TextAlign.center,
+                  style: style.text(12.5, weight: FontWeight.w600),
+                ),
+              ],
+            ),
           ),
-          const SizedBox(height: 6),
-          Text(
-            title,
-            textAlign: TextAlign.center,
-            maxLines: 2,
-            style: theme.textTheme.labelMedium,
-          ),
-        ],
+        ),
       ),
     );
   }
 }
 
-/// Título de sección con acción opcional a la derecha.
 class HomeSectionTitle extends StatelessWidget {
-  const HomeSectionTitle(this.title, {super.key, this.action});
+  const HomeSectionTitle(this.title, {super.key, required this.onTap});
+
   final String title;
-  final Widget? action;
+  final VoidCallback onTap;
+
   @override
-  Widget build(BuildContext context) => Padding(
-    padding: const EdgeInsets.only(top: 22, bottom: 10),
-    child: Row(
-      children: [
-        Expanded(
-          child: Text(title, style: Theme.of(context).textTheme.titleLarge),
-        ),
-        ?action,
-      ],
-    ),
-  );
+  Widget build(BuildContext context) {
+    final style = MemberReference(context);
+    return ConstrainedBox(
+      constraints: BoxConstraints(minHeight: style.unit(26)),
+      child: Row(
+        children: [
+          Expanded(
+            child: Text(
+              title,
+              style: style.text(17.5, weight: FontWeight.w700),
+            ),
+          ),
+          TextButton.icon(
+            iconAlignment: IconAlignment.end,
+            style: TextButton.styleFrom(
+              foregroundColor: style.gold,
+              padding: EdgeInsets.symmetric(horizontal: style.unit(3)),
+              minimumSize: Size(0, style.unit(26)),
+              tapTargetSize: MaterialTapTargetSize.shrinkWrap,
+            ),
+            onPressed: onTap,
+            icon: Icon(Icons.arrow_forward, size: style.unit(16)),
+            label: Text(
+              'Ver detalles',
+              style: style.text(12, weight: FontWeight.w700, color: style.gold),
+            ),
+          ),
+        ],
+      ),
+    );
+  }
 }

@@ -46,13 +46,48 @@ void main() {
     final repo = _Repository();
     final foods = [
       for (final (id, name, group) in [
-        ('rice', 'Arroz', 'Cereales'),
+        (
+          '41ad46e7-85e9-5318-b667-9f38e4d936b4',
+          'Zapallo macre',
+          'VERDURAS, HORTALIZAS Y DERIVADOS',
+        ),
+        (
+          'a677af8a-1be9-5c57-8f86-fc495c85c19b',
+          'Zapallo loche',
+          'VERDURAS, HORTALIZAS Y DERIVADOS',
+        ),
+        (
+          '55887c04-0b9d-584c-9324-17eb63627fd0',
+          'Zapallo italiano',
+          'VERDURAS, HORTALIZAS Y DERIVADOS',
+        ),
+        (
+          'e9cbeea3-5613-59de-94c7-98c748e4a7f9',
+          'Zapallo criollo',
+          'VERDURAS, HORTALIZAS Y DERIVADOS',
+        ),
+        (
+          '9335e456-6ea6-59f2-a7cd-90bb8e957292',
+          'Zapallo ombligo',
+          'VERDURAS, HORTALIZAS Y DERIVADOS',
+        ),
+        (
+          '05168fe0-0583-5bc3-b7a8-ac92bd6b509a',
+          'Arroz blanco corriente',
+          'Cereales',
+        ),
         ('oats', 'Avena', 'Cereales'),
         ('chicken', 'Pollo', 'Carnes'),
         ('banana', 'Plátano', 'Frutas'),
         ('lentils', 'Lentejas', 'Legumbres'),
       ])
         <String, dynamic>{'id': id, 'name': name, 'food_group': group},
+      for (var index = 0; index < 1116; index++)
+        <String, dynamic>{
+          'id': 'other-$index',
+          'name': 'Alimento $index',
+          'food_group': 'Misceláneos',
+        },
     ];
     await tester.pumpWidget(
       ProviderScope(
@@ -73,20 +108,93 @@ void main() {
       ),
     );
     await tester.pumpAndSettle();
+    expect(find.text('1126 alimentos disponibles'), findsOneWidget);
+    expect(find.byType(CheckboxListTile).evaluate().length, lessThan(20));
     expect(find.text('Guardar y actualizar mi plan'), findsOneWidget);
     expect(
       tester.getRect(find.text('Guardar y actualizar mi plan')).bottom,
       lessThan(844),
     );
     expect(tester.takeException(), isNull);
-    await captureLayoutPreview(tester, 'pantry-mobile');
+    Future<void> capturePantry(String name) async {
+      await tester.runAsync(() async {
+        final context = tester.element(find.byType(Scaffold));
+        await Future.wait([
+          for (final image in tester.widgetList<Image>(find.byType(Image)))
+            precacheImage(image.image, context),
+        ]);
+      });
+      await tester.pumpAndSettle();
+      await captureLayoutPreview(tester, name);
+    }
+
+    await capturePantry('pantry-mobile');
+
+    await tester.enterText(find.byType(TextField), 'zapallo');
+    await tester.pumpAndSettle();
+    for (final name in const [
+      'Zapallo macre',
+      'Zapallo loche',
+      'Zapallo italiano',
+      'Zapallo criollo',
+    ]) {
+      expect(
+        find.descendant(
+          of: find.widgetWithText(CheckboxListTile, name),
+          matching: find.byType(Image),
+        ),
+        findsOneWidget,
+      );
+    }
+    await capturePantry('pantry-zapallos');
+
+    await tester.enterText(find.byType(TextField), 'zapallo ombligo');
+    await tester.pumpAndSettle();
+    final ombligo = find.widgetWithText(CheckboxListTile, 'Zapallo ombligo');
+    expect(
+      find.descendant(of: ombligo, matching: find.byType(Image)),
+      findsOneWidget,
+    );
+    expect(find.text('Verduras · Ilustración IA'), findsOneWidget);
+    expect(find.text('1 resultado'), findsOneWidget);
+    await capturePantry('pantry-zapallo-ombligo');
+
+    await tester.enterText(find.byType(TextField), 'lentejas');
+    await tester.pumpAndSettle();
+    expect(find.byIcon(Icons.image_not_supported_outlined), findsOneWidget);
+
+    await tester.enterText(find.byType(TextField), '');
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Proteínas'));
+    await tester.pumpAndSettle();
+    expect(find.text('Zapallo macre'), findsNothing);
+    await tester.tap(find.widgetWithText(CheckboxListTile, 'Pollo'));
+    await tester.pumpAndSettle();
+    expect(find.text('1 seleccionado'), findsOneWidget);
+
+    await tester.enterText(find.byType(TextField), 'sin coincidencias');
+    await tester.pumpAndSettle();
+    expect(find.text('No encontramos coincidencias'), findsOneWidget);
+    await tester.tap(find.text('Ver marcados (1)'));
+    await tester.pumpAndSettle();
+    expect(find.text('Pollo'), findsOneWidget);
+    expect(find.text('Lentejas'), findsNothing);
+    expect(find.text('Arroz blanco corriente'), findsNothing);
+
+    await tester.tap(find.text('Guardar y actualizar mi plan'));
+    expect(repo.saved?.foodIds, {'chicken'});
+    repo.pending.complete(const Fallo(DatosInvalidos('No se guardó.')));
+    await tester.pumpAndSettle();
+    expect(find.text('No se guardó.'), findsOneWidget);
+    expect(find.text('1 seleccionado'), findsOneWidget);
+    expect(tester.takeException(), isNull);
   });
   test(
-    'search keeps all 1125 foods and combines accents, groups and selection',
+    'search keeps all 1126 foods and combines accents, groups and selection',
     () {
       final foods =
           List.generate(
-              1125,
+              1124,
               (i) => PantryFood(id: '$i', name: 'Alimento $i', group: 'Otros'),
             )
             ..add(
@@ -103,7 +211,7 @@ void main() {
                 group: 'Legumbres',
               ),
             );
-      expect(PantrySearchResult(foods, '', '', null).foods, hasLength(1127));
+      expect(PantrySearchResult(foods, '', '', null).foods, hasLength(1126));
       expect(
         PantrySearchResult(
           foods,
@@ -123,8 +231,8 @@ void main() {
       );
       expect(PantrySearchResult(foods, '', '', '').foods, isEmpty);
       expect(
-        PantrySearchResult(foods, '1124', '', null).foods.single.id,
-        '1124',
+        PantrySearchResult(foods, '1123', '', null).foods.single.id,
+        '1123',
       );
     },
   );

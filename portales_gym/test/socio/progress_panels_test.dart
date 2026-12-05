@@ -174,6 +174,22 @@ void main() {
     );
     await captureLayoutPreview(tester, 'fase7-progreso-historial');
     await _see(tester, find.text('2 de 60 fotos'));
+    await _tap(tester, find.text('Comparar fotos'));
+    final comparison = find.byType(AlertDialog);
+    expect(
+      find.descendant(of: comparison, matching: find.text('01/10/2026')),
+      findsOneWidget,
+    );
+    expect(
+      find.descendant(of: comparison, matching: find.text('01/11/2026')),
+      findsOneWidget,
+    );
+    await tester.tap(
+      find.descendant(of: comparison, matching: find.text('Cerrar')),
+    );
+    await tester.pumpAndSettle();
+    expect(repo.added, isEmpty);
+    expect(repo.deletedPhotos, isEmpty);
     await _see(tester, find.text('Agregar foto de la galería'));
     expect(find.text('No disponible'), findsNWidgets(2));
     await captureLayoutPreview(tester, 'fase7-progreso-fotos');

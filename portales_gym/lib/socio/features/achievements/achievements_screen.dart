@@ -1,9 +1,11 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:go_router/go_router.dart';
 
 import '../../../core/errors/failure.dart';
 import '../../../core/models/achievement.dart';
 import '../../../design_system/design_system.dart';
+import '../../widgets/member_feature_widgets.dart';
 import '../../widgets/member_tabs.dart';
 import 'achievement_provider.dart';
 
@@ -11,10 +13,10 @@ class AchievementsScreen extends ConsumerWidget {
   const AchievementsScreen({super.key});
   @override
   Widget build(BuildContext context, WidgetRef ref) => Scaffold(
-    backgroundColor: Colors.transparent,
+    backgroundColor: Theme.of(context).colorScheme.surfaceContainerLowest,
     appBar: AppBar(
       backgroundColor: Colors.transparent,
-      title: const Text('Logros'),
+      title: const Text('Mis logros'),
       actions: const [AppBarBadge(icon: Icons.emoji_events)],
     ),
     body: ref
@@ -58,33 +60,52 @@ class AchievementsContent extends ConsumerWidget {
   const AchievementsContent({super.key, required this.data});
   final AchievementsState data;
   @override
-  Widget build(BuildContext context, WidgetRef ref) => MobilePage(
-    children: [
-      const MobileHeading(
-        title: 'Logros',
-        description: 'Tus metas también cuentan.',
-      ),
-      AchievementSummaryCard(data: data),
-      const SizedBox(height: 16),
-      Text('Insignias', style: Theme.of(context).textTheme.titleLarge),
-      const SizedBox(height: 8),
-      MemberTabs(
-        labels: const ['Todas', 'Entreno', 'Constancia', 'Más'],
-        selected: _tabFor(data.selectedCategory),
-        onSelected: (tab) => ref
-            .read(achievementsProvider.notifier)
-            .filterByCategory(_categoryFor(tab)),
-      ),
-      const SizedBox(height: 16),
-      AchievementBadgeGrid(progress: data.filtered),
-      if (data.filtered.isEmpty)
-        const Padding(
-          padding: EdgeInsets.symmetric(vertical: 24),
-          child: Text('No hay insignias en esta categoría.'),
+  Widget build(BuildContext context, WidgetRef ref) {
+    final unlocked = data.filtered.where((badge) => badge.unlocked).toList();
+    final pending = data.filtered.where((badge) => !badge.unlocked).toList()
+      ..sort((a, b) => b.progress.compareTo(a.progress));
+    return MobilePage(
+      children: [
+        const SizedBox(height: 8),
+        AchievementSummaryCard(data: data),
+        const SizedBox(height: 16),
+        MemberShortcut(
+          icon: Icons.bar_chart_rounded,
+          title: 'Récords personales',
+          onTap: () => context.push('/records'),
         ),
-      const SizedBox(height: 20),
-    ],
-  );
+        const SizedBox(height: 16),
+        MemberTabs(
+          labels: const ['Todas', 'Entreno', 'Constancia', 'Más'],
+          selected: _tabFor(data.selectedCategory),
+          onSelected: (tab) => ref
+              .read(achievementsProvider.notifier)
+              .filterByCategory(_categoryFor(tab)),
+        ),
+        const SizedBox(height: 16),
+        Text(
+          'Insignias desbloqueadas',
+          style: Theme.of(context).textTheme.titleMedium,
+        ),
+        const SizedBox(height: 8),
+        if (unlocked.isEmpty)
+          const Text('Aún no hay insignias desbloqueadas en esta categoría.')
+        else
+          AchievementBadgeGrid(progress: unlocked),
+        const SizedBox(height: 16),
+        Text(
+          'Metas pendientes',
+          style: Theme.of(context).textTheme.titleMedium,
+        ),
+        const SizedBox(height: 8),
+        if (pending.isEmpty)
+          const Text('No hay metas pendientes en esta categoría.')
+        else
+          AchievementBadgeGrid(progress: pending),
+        const SizedBox(height: 20),
+      ],
+    );
+  }
 }
 
 class AchievementSummaryCard extends StatelessWidget {
@@ -99,13 +120,16 @@ class AchievementSummaryCard extends StatelessWidget {
       decoration: BoxDecoration(
         borderRadius: radius,
         border: Border.all(
-          color: theme.colorScheme.primary.withValues(alpha: .65),
+          color: theme.colorScheme.primary.withValues(alpha: .4),
         ),
         gradient: LinearGradient(
           begin: AlignmentDirectional.topStart,
           end: AlignmentDirectional.bottomEnd,
           colors: [
-            theme.colorScheme.primary.withValues(alpha: .22),
+            Color.alphaBlend(
+              theme.colorScheme.primary.withValues(alpha: .08),
+              theme.colorScheme.surface,
+            ),
             theme.colorScheme.surface.withValues(alpha: .97),
           ],
         ),
@@ -117,7 +141,7 @@ class AchievementSummaryCard extends StatelessWidget {
   Widget _summary(BuildContext context, _AchievementLevel level) {
     final theme = Theme.of(context);
     return Padding(
-      padding: const EdgeInsets.all(24),
+      padding: const EdgeInsets.all(18),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
